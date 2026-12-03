@@ -135,8 +135,12 @@ namespace jeLib
 				}
 			}
 
+#ifdef __EMSCRIPTEN__
+			m_je8086.runUntilSample();
+#else
 			while (m_je8086.getSampleBuffer().empty())
 				m_je8086.step();
+#endif
 
 			m_audioOut.push_back(m_je8086.getSampleBuffer().front());
 			m_je8086.clearSampleBuffer();

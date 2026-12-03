@@ -1,5 +1,6 @@
 #pragma once
 #include "h8s.hpp"
+#include <algorithm>
 #include <functional>
 #include <queue>
 
@@ -20,7 +21,13 @@ public:
 	void tick_extclock(int which) {
 		channels[which].gra++;
 	}
-	void tick()
+	void tick() { tickTo(state->cycles); }
+	// VERIFIED (vendored change): the board may skip tick() until the cycle count reaches nextEvent, the first
+	// compare match or overflow of a running channel. The increments of skipped calls telescope into the next
+	// call, and the shift changes only through write(), which first ticks to syncPoint, the cycle count at the
+	// end of the previous instruction, where the per-instruction tick ran. read() does the same.
+	uint64_t nextEvent = 0, syncPoint = 0;
+	void tickTo(uint64_t now)
 	{
 		for (int i = 0; i < 5; i++)
 		{
@@ -29,7 +36,11 @@ public:
 			class channel& c = channels[i];
 			if (c.tcr & 4) continue;			// skip externally clocked channels
 			int shift = (c.tcr & 3);
-			unsigned int inc = (unsigned int)((state->cycles >> shift) - (lastCycles >> shift));	// how many cycles have passed?
+			unsigned int inc = (unsigned int)((now >> shift) - (lastCycles >> shift));	// how many cycles have passed?
+			// VERIFIED (vendored change): when none of the counts tcnt .. tcnt+inc-1 equals GRA, GRB or 0, the loop
+			// below only increments, so the counter advances in one step; otherwise the loop runs as before.
+			const uint16 n = c.tcnt;
+			if (uint16(c.gra - n) >= inc && uint16(c.grb - n) >= inc && uint16(0 - n) >= inc) { c.tcnt = uint16(n + inc); continue; }
 			for (int j = 0; j < inc; j++)
 			{
 				uint16 nt = c.tcnt + 1;
@@ -53,9 +64,27 @@ public:
 				c.tcnt = nt;
 			}
 		}
-		lastCycles = state->cycles;
+		lastCycles = now;
+		plan();
 	}
-	virtual uint8_t read(uint32_t address) {
+	void plan()
+	{
+		nextEvent = ~0ull;
+		for (int i = 0; i < 5; i++)
+		{
+			if (!(tstr & (1 << i)) || (tmdr & (1 << i))) continue;
+			const class channel& c = channels[i];
+			if (c.tcr & 4) continue;
+			const int shift = c.tcr & 3;
+			// The check before increment d + 1 sees tcnt + d.
+			const uint32_t d = std::min({uint16(c.gra - c.tcnt), uint16(c.grb - c.tcnt), uint16(0 - c.tcnt)});
+			nextEvent = std::min<uint64_t>(nextEvent, ((lastCycles >> shift) + d + 1) << shift);
+		}
+	}
+	void catchUp() { if (syncPoint > lastCycles) tickTo(syncPoint); }
+	virtual uint8_t read(uint32_t address) { catchUp(); return readRegister(address); }
+	virtual void write(uint32_t address, uint8_t value) { catchUp(); writeRegister(address, value); plan(); }
+	uint8_t readRegister(uint32_t address) {
 		if (address<0xffff60 || address >= 0xffffa0) return 0;
 		address -= 0xffff60;
 		switch (address)
@@ -92,7 +121,7 @@ public:
 		return 0;
 	}
 		
-	virtual void write(uint32_t address, uint8_t value) {
+	void writeRegister(uint32_t address, uint8_t value) {
 		if (address<0xffff60 || address >= 0xffffa0) return;
 		address -= 0xffff60;
 		switch (address)
@@ -204,7 +233,8 @@ public:
 				return data[address];
 		}
 	}
-	virtual void write(uint32_t address, uint8_t value) {
+	virtual void write(uint32_t address, uint8_t value) { catchUp(); writeRegister(address, value); plan(); }
+	void writeRegister(uint32_t address, uint8_t value) {
 		address &= 7;
 		switch (address)
 		{
@@ -230,12 +260,19 @@ public:
 				break;
 		}
 	}
-	void provideMIDI(const uint8 *data, size_t len) {for (size_t i = 0; i < len; i++) tosend.push(data[i]);}
-	void tick()
+	void provideMIDI(const uint8 *data, size_t len) {for (size_t i = 0; i < len; i++) tosend.push(data[i]); nextEvent = 0;}
+	// VERIFIED (vendored change): like Timers, the board may skip tick() until the cycle count reaches nextEvent:
+	// the transmit timer's expiry, or at once while received bytes wait. Skipped calls only subtract elapsed cycles
+	// from txrtimer, which telescopes; write() first ticks to syncPoint, so TDR and SCR writes see the per-instruction
+	// state. Reads need no catch-up: txrtimer is not readable and the flags change only at events.
+	uint64_t nextEvent = 0, syncPoint = 0;
+	void plan() { nextEvent = !tosend.empty() ? 0 : txrtimer ? lastcycles + static_cast<unsigned>(txrtimer) : ~0ull; }
+	void catchUp() { if (syncPoint > lastcycles) tickTo(syncPoint); }
+	void tick() { tickTo(state->getCycles()); }
+	void tickTo(unsigned long long cycles)
 	{
 		if (txrtimer)
 		{
-			unsigned long long cycles = state->getCycles();
 			int diff = (int)(cycles - lastcycles);
 			lastcycles = cycles;
 			txrtimer -= diff;
@@ -254,6 +291,7 @@ public:
 			tosend.pop();
 			state->interrupt(53 + irqoff);
 		}
+		plan();
 	}
 protected:
 	static constexpr int clocktime = (16000000 / 31250) * 10;	// 5120 clocks to send a midi byte.

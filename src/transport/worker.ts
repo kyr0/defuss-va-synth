@@ -66,7 +66,7 @@ async function start(cmd:InitCommand): Promise<void> {
   if(initializing||session||closing) throw new Error('Invalid worker initialization');
   initializing=true;
   pipe=new AudioPipe(cmd.pipe);
-  const device=await openDevice(cmd.model,cmd.firmware,cmd.rate,new URL(cmd.base),cmd.mode);
+  const device=await openDevice(cmd.model,cmd.firmware,cmd.rate,new URL(cmd.base),cmd.mode,true);
   if(closing) { device.close(); throw new Error('Synth closed during initialization'); }
   session=new Session(device,cmd.preroll);
   if(cmd.initialEvents) session.schedule(cmd.initialEvents);

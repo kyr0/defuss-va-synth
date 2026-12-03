@@ -26,6 +26,9 @@ namespace jeLib
 		void clearSampleBuffer() { m_sampleBuffer.clear(); }
 
 		void step();
+#ifdef __EMSCRIPTEN__
+		void runUntilSample();
+#endif
 
 		bool hasDoneFactoryReset() const { return m_factoryreset; }
 

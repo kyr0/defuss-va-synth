@@ -195,13 +195,18 @@ namespace dsp56k
             int32_t block = 0;                  // table slot of a compiled region; 0 none, -1 never
         };
         std::vector<WasmRunOp> m_wasmRunOps;
-        std::array<uint32_t, 28> m_wasmBlockDesc{};
+        std::array<uint32_t, 31> m_wasmBlockDesc{};
+        // Set by a compiled region whose memory or stack write changed a value; the polling tracker clears it when it arms.
+        uint8_t m_wasmRegionWrote = 0;
         void wasmReleaseBlock(WasmRunOp& _run);
         void wasmCompileBlock(TWord _pc, WasmRunOp& _run);
         // Counts peripheral reads and writes; any of them can change interrupts, clocks or audio buffers.
         mutable uint64_t m_wasmPeriphAccesses = 0;
         bool wasmRunnable(TWord opcode) const;
         uint64_t execRunWasm();
+        // A region at a backward short Bcc, after `_done` instructions of its call: runs the polling-loop check
+        // there and returns the instructions it skipped.
+        uint32_t wasmBackedge(uint32_t _done, TWord _pc);
 #endif
 
 		ASMJIT_FORCE_INLINE void exec() noexcept

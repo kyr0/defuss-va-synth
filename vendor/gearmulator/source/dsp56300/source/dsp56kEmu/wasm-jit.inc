@@ -112,7 +112,8 @@ EM_JS_DEPS(va_dsp_table, "$wasmTable,$wasmMemory");
 EM_JS(int, va_dsp_compile_impl, (const uint32_t* desc, uint32_t pc), {
     const compile = Module['defussDspCompile'];
     if (!compile) return 0;
-    const fn = compile(wasmMemory, desc, pc, Module['_va_dsp_classify']);
+    const fn = compile(wasmMemory, desc, pc, Module['_va_dsp_classify'], Module['_va_dsp_backedge']);
+    if (fn === false) return -2;
     if (!fn) return 0;
     let slots = Module['defussDspSlots'];
     if (!slots) Module['defussDspSlots'] = slots = { byFn: new Map(), bySlot: [], free: [] };
@@ -139,6 +140,9 @@ EM_JS(void, va_dsp_release_impl, (int slot), {
 
 namespace {
 const dsp56k::Opcodes* virusClassifyOpcodes = nullptr;
+// One byte per compiled region (descriptor word 28): the compiler sets it to retire a region whose code turned out
+// to be patched at run time, and the region's entry guard then returns -1.
+uint8_t virusRegionStale[65536];
 }
 
 // Classification for the block compiler from the interpreter's own opcode tables: (move << 8) | alu,
@@ -169,6 +173,16 @@ extern "C" EMSCRIPTEN_KEEPALIVE uint32_t va_dsp_classify(uint32_t op) {
         case Rts: return 0x1000f;
         case Asl_ii: return 0x10010;
         case Asr_ii: return 0x10011;
+        case Movex_Rnxxx: return 0x10012;
+        case Movey_Rnxxx: return 0x10013;
+        case Movex_Rnxxxx: return 0x10014;
+        case Movey_Rnxxxx: return 0x10015;
+        case Add_xx: return 0x10016;
+        case Add_xxxx: return 0x10017;
+        case Sub_xx: return 0x10018;
+        case Sub_xxxx: return 0x10019;
+        case Cmp_xxS2: return 0x1001a;
+        case Cmp_xxxxS2: return 0x1001b;
         default: return 0xffff;
         }
     }
@@ -231,12 +245,31 @@ void dsp56k::DSP::wasmCompileBlock(TWord _pc, WasmRunOp& _run) {
              at(&ccrCache.dirty), at(mem.getMemAreaPtr(MemArea_X)), at(mem.getMemAreaPtr(MemArea_Y)),
              at(mem.getMemAreaPtr(MemArea_P)), mem.getBridgedMemoryAddress(), mem.size(MemArea_X), mem.size(MemArea_P),
              static_cast<uint32_t>(SR_S0 | SR_S1 | SR_SC | SR_DM | SR_SA | SR_SM | SR_RM),
-             at(&reg.sp), at(&reg.sc), at(&reg.ss[0]), at(&reg.la), at(&reg.lc), static_cast<uint32_t>(SR_LF), 1};
+             at(&reg.sp), at(&reg.sc), at(&reg.ss[0]), at(&reg.la), at(&reg.lc), static_cast<uint32_t>(SR_LF), 1, at(virusRegionStale), at(&m_wasmRegionWrote), at(this)};
     }
+    const int block = va_dsp_compile_impl(d.data(), _pc);
+    // -2: the compiler deferred this region (real-time pacing); the fast loop asks again 32 passes later.
+    if (block == -2) { _run.block = 0; _run.count = 32; return; }
     ++_run.compiles;
-    _run.block = va_dsp_compile_impl(d.data(), _pc);
+    _run.block = block;
     if (_run.block > 0) ++blockCompiles;
     else _run.block = -1;
+}
+
+// execRunWasm adds a region's instructions to m_instructions after it returns; the check runs as if they had
+// already been counted, at the Bcc, with PC past it as when the fast loop steps it.
+uint32_t dsp56k::DSP::wasmBackedge(uint32_t _done, TWord _pc) {
+    const auto start = m_instructions;
+    m_instructions += _done;
+    pcCurrentInstruction = _pc;
+    reg.pc.var = _pc + 1;
+    checkWasmPollLoop(mem.get(MemArea_P, _pc));
+    const auto skipped = static_cast<uint32_t>(m_instructions - start - _done);
+    m_instructions = start;
+    return skipped;
+}
+extern "C" EMSCRIPTEN_KEEPALIVE uint32_t va_dsp_backedge(uint32_t dsp, uint32_t done, uint32_t pc) {
+    return reinterpret_cast<dsp56k::DSP*>(static_cast<uintptr_t>(dsp))->wasmBackedge(done, pc);
 }
 
 // Instructions that execRunWasm leaves to exec(): hardware loop set-up and REP manipulate the loop
@@ -283,19 +316,24 @@ uint64_t dsp56k::DSP::execRunWasm() {
             run.fast = wasmRunnable(op);
         }
         if (!run.fast) break;
-        // Compiled regions bypass the polling-loop tracker, so they wait until it disarms.
-        const bool polling = m_wasmPoll.active;
-        if (polling) {
-        } else if (run.block > 0) {
+        // Regions also run while the polling-loop tracker is armed: they set m_wasmRegionWrote on any memory or
+        // stack write that changed a value, and the tracker only skips after an iteration without one.
+        if (run.block > 0) {
             // A region runs at most `budget` instructions, so it stops wherever exec() would have reached the
             // peripheral clock. It checks its own words, mode bits and loop registers and returns -1 if they changed.
             const auto budget = static_cast<uint32_t>(std::min<uint64_t>(limit - m_instructions, 0x7fffffff));
-            const auto n = reinterpret_cast<uint32_t (*)(uint32_t)>(run.block)(budget);
+            const auto n = reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(run.block)(budget, 0);
             ++blockCalls;
             if (n == 0xffffffff) {
                 wasmReleaseBlock(run);
                 run.count = 0;
                 if (run.compiles >= 8) run.block = -1;
+            } else if (n == 0xfffffffe) {
+                // The guest rewrote code the region holds: compile again now, from the current words.
+                wasmReleaseBlock(run);
+                if (run.compiles >= 8) run.block = -1;
+                else wasmCompileBlock(pc, run);
+                ++blockSkips;
             } else if (n) {
                 m_instructions += n;
                 blockInstructions += n;
@@ -307,7 +345,7 @@ uint64_t dsp56k::DSP::execRunWasm() {
             } else {
                 ++blockSkips;
             }
-        } else if (run.block == 0 && ++run.count >= 1024) {
+        } else if (run.block == 0 && ++run.count >= 64) {
             wasmCompileBlock(pc, run);
         }
         pcCurrentInstruction = pc;
@@ -315,7 +353,7 @@ uint64_t dsp56k::DSP::execRunWasm() {
         reg.pc.var = pc + 1;
         m_currentOpLen = 1;
         // execNormalWasm's polling-loop check, before the instruction executes; a skip advances the clock.
-        if (polling || (op & 0xff0e20) == 0x050600) checkWasmPollLoop(op);
+        if (m_wasmPoll.active || (op & 0xff0e20) == 0x050600) checkWasmPollLoop(op);
         (this->*m_opcodeCache[pc].op)(op);
         ++m_instructions;
         if (sr_test_noCache(SR_LF) && reg.pc.var == reg.la.var + 1) {

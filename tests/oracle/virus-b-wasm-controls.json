@@ -5,7 +5,7 @@
   "mode": "jit",
   "firmwareSha256": "7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f",
   "node": "v26.13.1",
-  "javascriptSha256": "2889fb6db9b2b52f542385879012e885e396e73584358080ee3b994970240564",
+  "javascriptSha256": "d79a2ff99bd42336832c5789257b43ad17fcc8b4f9072b7004dad94b7a7c88ad",
   "controls": {
     "score": {
       "scoreSha256": "53ce085d67494102af594ed94bd21b61b9c241df1c0197dc9fe3c86ed5c4c62b",
@@ -43,6 +43,6 @@
       "byteExact": true
     }
   },
-  "wasmSha256": "182881c8db6cbc282a8210c20c84e68c3a0c597299a3d1bee8e633920652c35c",
-  "factorySha256": "ae08f1a74aa07983bfafc340240d33fe7178b8353f877f20e3bcfc50640b8ee9"
+  "wasmSha256": "a682872ab8d7e05c3e024f1b3e66665519c7977d888fa8c51fefc78c643a6483",
+  "factorySha256": "c68449b51b5e56d183e353649fff92d2d6a7fc4d9feb8b64452b89753c9d32b3"
 }

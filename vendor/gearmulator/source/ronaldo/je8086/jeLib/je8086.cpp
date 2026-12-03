@@ -89,9 +89,17 @@ namespace jeLib
 			m_midiInEvents.clear();
 		}
 
+#ifdef __EMSCRIPTEN__
+		// The timers and the serial port tick only when an event is due (Timers::nextEvent, Serial::nextEvent).
+		timers.syncPoint = midi.syncPoint = now;
+		emu.step();
+		if (emu.getCycles() >= timers.nextEvent) timers.tick();
+		if (emu.getCycles() >= midi.nextEvent) midi.tick();
+#else
 		emu.step();
 		timers.tick();
 		midi.tick();
+#endif
 
 #ifdef __EMSCRIPTEN__
 		// A cycle counter that moves backwards keeps the original call.
@@ -105,6 +113,34 @@ namespace jeLib
 		asics.runForCycles(emu.getCycles() * 1323 / 625); // Convert from uC cycles to DSP steps. (this is (clockrate / 2) / (uc clock = 16000000), simplified)
 #endif
 	}
+
+#ifdef __EMSCRIPTEN__
+	// step() until the board has a sample. While no MIDI input is queued, an instruction after which no timer,
+	// serial or ASIC event is due leaves step() nothing else to do, so such instructions run back to back.
+	void Je8086::runUntilSample()
+	{
+		while (m_sampleBuffer.empty())
+		{
+			if (!m_midiInEvents.empty()) { step(); continue; }
+			uint64_t c = emu.getCycles(), prev;
+			do
+			{
+				prev = c;
+				timers.syncPoint = midi.syncPoint = c;
+				emu.step();
+				c = emu.getCycles();
+			} while (c >= prev && c < timers.nextEvent && c < midi.nextEvent && c < m_nextAsicCycle);
+			// The rest of step() for the last instruction.
+			if (c >= timers.nextEvent) timers.tick();
+			if (c >= midi.nextEvent) midi.tick();
+			if (c >= m_nextAsicCycle || c < prev) {
+				asics.runForCycles(c * 1323 / 625);
+				m_nextAsicCycle = asics.nextSampleCycle();
+			}
+			m_lastAsicCycle = c;
+		}
+	}
+#endif
 
 	void Je8086::setButton(const devices::SwitchType _type, const bool _pressed)
 	{

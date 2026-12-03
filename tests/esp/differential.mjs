@@ -33,15 +33,20 @@ try {
       compared++;
     }
   }
-  compare(12);
+  // Cycle timing compiles after 32 quiet interpreted frames (ESP::cycleCompileDelay).
+  const settle=36;
+  compare(settle);
   const before=jit.stats.compiled;
-  write(0,20,word(0x20,0x13,250,1));compare(4);
+  write(0,20,word(0x20,0x13,250,1));compare(settle);
   const changed=jit.stats.compiled;assert.ok(changed>before);
-  write(0,20,word(0x20,0x13,1,1));compare(4);
-  assert.equal(jit.stats.compiled,changed,'Ordinary coefficient updates remain live');
-  write(0,20,word(0x34,0xc3,7));compare(9);
+  // A coefficient compiled as a constant recompiles once on its first edit; the word then reads it live.
+  write(0,20,word(0x20,0x13,1,1));compare(settle);
+  assert.equal(jit.stats.compiled,changed+1,'First coefficient edit recompiles');
+  write(0,20,word(0x20,0x13,2,1));compare(settle);
+  assert.equal(jit.stats.compiled,changed+1,'Edited coefficients remain live');
+  write(0,20,word(0x34,0xc3,7));compare(settle);
   assert.ok(jit.stats.unsupported>0,'Control-flow block ran the cycle-accurate interpreter');
-  write(0,20,word(0x20,0x13,250,1));compare(8);
+  write(0,20,word(0x20,0x13,250,1));compare(settle);
   function uc(address,value) {
     candidate._chip_uc(a,address,value);reference._chip_uc(b,address,value);
   }
@@ -50,12 +55,12 @@ try {
     for(let i=0;i<4;i++)uc(pc*4+i,(packed>>>(8*i))&255);
   }
   const structural=jit.stats.compiled;
-  upload(0x54,22,word(0x34,0xd6,77,2));compare(6);
+  upload(0x54,22,word(0x34,0xd6,77,2));compare(settle);
   assert.ok(jit.stats.compiled>structural);
-  upload(0x55,22,0x126e);compare(5); // packed pair of live coefficients and shifts
-  upload(0x56,22,0x10821040);compare(5); // five ERAM controls in one bus transaction
-  candidate._chip_byte(a,22*4+2,0x18);reference._chip_byte(b,22*4+2,0x18);compare(5);
-  candidate._chip_reset(a);reference._chip_reset(b);compare(5);
+  upload(0x55,22,0x126e);compare(settle); // packed pair of coefficients and shifts
+  upload(0x56,22,0x10821040);compare(settle); // five ERAM controls in one bus transaction
+  candidate._chip_byte(a,22*4+2,0x18);reference._chip_byte(b,22*4+2,0x18);compare(settle);
+  candidate._chip_reset(a);reference._chip_reset(b);compare(settle);
   assert.ok(jit.stats.compiledFrames>0);
 
 } finally {candidate._chip_close(a);reference._chip_close(b);}

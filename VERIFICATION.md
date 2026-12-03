@@ -16,15 +16,15 @@ The public demo was exercised in Chromium 158.0.8127.91 with both firmware ZIPs.
 
 These are observations from headless Chromium on Linux and Node 24.22.3, both using the supplied firmware. With the first release engines, in the 6.5-second native-rate offline trace, the cycle JP JIT ran at 2.28 times real time, the desktop JP JIT at 2.01 times, and Virus B at 1.34 times.
 
-The current engines were timed against those first engines on one Apple M5 Max with Node 26.13.1, interleaved, best of five runs each. Every run hashed its PCM and matched the native digest. The background load average was about 5. The details are in `evidence/offline-speed-m5.json`.
+The current engines were timed against those first engines on one Apple M5 Max with Node 26.13.1, in interleaved rounds. Every run hashed its PCM and matched the native digest. The details and each row's rounds and load are in `evidence/offline-speed-m5.json`.
 
 | Score | First release | Current | Speedup |
 |---|---:|---:|---:|
-| JP-8000 cycle JIT | 1,934 ms | 884 ms | 2.2 |
-| JP-8000 desktop JIT | 2,293 ms | 1,214 ms | 1.9 |
-| Virus B JIT | 3,094 ms | 1,259 ms | 2.5 |
+| JP-8000 cycle JIT | 2,072 ms | 517 ms | 4.0 |
+| JP-8000 desktop JIT | 2,586 ms | 918 ms | 2.8 |
+| Virus B JIT | 3,290 ms | 889 ms | 3.7 |
 
-The JP gain comes from scheduling ERAM transactions at compile time, 96-cycle segments and fewer board-loop divisions. The Virus gain comes from the region compiler described in [the architecture](ARCH.md). VERIFIED: The Virus row is the best of eight interleaved pairs on the supported firmware; the medians were 3,182 ms and 1,312 ms. The JP exports kept their earlier SHA-256 values, so the converter and the JP core produce identical bytes at the output rate. In one live headless Chromium run per instrument on the same machine, neither instrument lost a frame (`evidence/demo-live-m5.json`). That run does not qualify continuous live playback. The Virus trace executed 44,323,576 fractional multiply or multiply-accumulate instructions in runtime-generated Wasm. Empty polling iterations have their own counter.
+The JP gain comes from constant coefficients, one function per frame, fewer compiles during boot, event-driven H8 peripherals and the scheduled ERAM transactions described in [the architecture](ARCH.md). Desktop timing reads every coefficient and shift live, so it does not get the constant coefficients. The Virus gain comes from the region compiler. VERIFIED: Each JP row is the best of interleaved rounds (eight for cycle, six for desktop) at a load average of 7 to 10; the medians were 2,248 ms and 542 ms (cycle) and 2,740 ms and 947 ms (desktop). VERIFIED: The Virus row is the best of six interleaved rounds at a load average of 8 to 10; the medians were 3,425 ms and 993 ms. At a load average of about 3 the same comparison measured 3,068 ms and 810 ms, and the previous region compiler took 1,227 ms in those rounds. The JP exports kept their earlier SHA-256 values, so the converter and the JP core produce identical bytes at the output rate. In one live headless Chromium run per instrument on the same machine, neither instrument lost a frame (`evidence/demo-live-m5.json`). That run does not qualify continuous live playback.
 
 The following real AudioContext runs used 48 kHz stereo, a 2,048-frame FIFO and a two-second musical preroll. In the nine-second captures, every stereo pair actually delivered from the ring matched the corresponding offline pair exactly. The instrument clock advances only for delivered audio. The worklet counts every missing frame and zero-fills that part of its output.
 
@@ -49,6 +49,10 @@ Each variant rebuilt both engines from a copy of `vendor/gearmulator` and ran in
 | wasm64 (`MEMORY64`), interpreter mode | −15% | −20% | no |
 
 VERIFIED: All differences except wasm64 are within the run-to-run spread of these best-of-five figures. Emscripten 7 is an unreleased Homebrew build and needs a source fix. Wasm64 cannot run either runtime compiler, which emits wasm32 code against the engine memory. VERIFIED: Emscripten 5.0.4 has no OpenMP header; a 7.0.0-git OpenMP probe ran on 18 threads. Neither engine has a parallel loop to give it; the [architecture](ARCH.md) explains the rack's thread-per-instrument model instead.
+
+## Compiler checks
+
+A lower compile threshold makes the region compiler translate more of the firmware than the shipped threshold of 64 runs per PC. VERIFIED: With the threshold rebuilt at 256 and 16, and at the shipped 64, the Virus score stayed bit-exact against the native digest. The run at 256 first failed: `SUB #xx` took its six bits at bit 0, while the interpreter's `TReg56(TWord)` conversion places them at bit 24. The fix and a test for `ADD`, `SUB` and `CMP #xx` are in `tests/virus/regions.test.ts`.
 
 ## Firmware checks
 

@@ -40,7 +40,8 @@ export async function identifyFirmware(bytes: Uint8Array): Promise<'jp8000' | 'v
   if (devices['virus-b'].hash === hex) return 'virus-b';
   throw new Error(`Unrecognized firmware revision (${hex.slice(0,12)}). See the supported firmware table.`);
 }
-export async function openDevice(model: Model, firmware: Uint8Array, outputRate: number, assets: URL, mode: Execution = 'jit'): Promise<Device> {
+/** `realtime` paces the Virus region compiler for a live render loop (createDspJit). */
+export async function openDevice(model: Model, firmware: Uint8Array, outputRate: number, assets: URL, mode: Execution = 'jit', realtime = false): Promise<Device> {
   if (model === 'nord2x') throw new Error('Nord Lead 2X has no qualified JIT backend in this release');
   if (mode !== 'jit' && mode !== 'interpreter' && !(model==='jp8000' && mode==='desktop-jit')) throw new RangeError('Unsupported execution mode');
   if (!Number.isSafeInteger(outputRate) || outputRate < 8000 || outputRate > 192000) throw new RangeError('Unsupported output rate');
@@ -52,7 +53,7 @@ export async function openDevice(model: Model, firmware: Uint8Array, outputRate:
     import(new URL(`${def.name}_engine.mjs`, assets).href), readWasm(new URL(`${def.name}_engine.wasm`, assets))
   ]);
   const esp = model === 'jp8000' && mode !== 'interpreter' ? createEspJit(mode==='desktop-jit'?'desktop':'cycle') : undefined;
-  const dsp = model === 'virus-b' && mode === 'jit' ? createDspJit() : undefined;
+  const dsp = model === 'virus-b' && mode === 'jit' ? createDspJit({ realtime }) : undefined;
   const mod: Module = await factory.default({ wasmBinary, noInitialRun: true, print(){}, ...esp?.options, ...dsp?.options });
   if (model === 'virus-b') {
     if (mode === 'jit' && !mod._va_virus_jit_mode) throw new Error('Virus engine lacks its JIT entry point');

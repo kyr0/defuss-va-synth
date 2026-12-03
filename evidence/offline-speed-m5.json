@@ -1,45 +1,46 @@
 {
-  "host": "Apple M5 Max (18 cores), macOS, Node v26.13.1; background load average about 5",
-  "method": "scripts/bench.mjs, best of 5 interleaved runs per build; every run hashed its PCM and matched the native digest",
-  "baseline": {
-    "hostSha256": "e4b5d2632ad8ac1da801f6c561a52a2f4ddb70398cb2b47fb71649ee38056ffe",
-    "je8086WasmSha256": "c25b371ab2966bef5f82e1818497505ef64e19dd0979ab29a3d23f37b5e99aaf"
+ "host": "Apple M5 Max (18 cores), macOS, Node v26.13.1; background load average about 5",
+ "method": "scripts/bench.mjs, best of 5 interleaved runs per build; every run hashed its PCM and matched the native digest",
+ "baseline": {
+  "hostSha256": "e4b5d2632ad8ac1da801f6c561a52a2f4ddb70398cb2b47fb71649ee38056ffe",
+  "je8086WasmSha256": "c25b371ab2966bef5f82e1818497505ef64e19dd0979ab29a3d23f37b5e99aaf"
+ },
+ "renderMs": {
+  "jp8000 jit": {
+   "baseline": [
+    2072,
+    2248
+   ],
+   "optimized": [
+    517,
+    542
+   ]
   },
-  "renderMs": {
-    "jp8000 jit": {
-      "baseline": [
-        1934,
-        2026
-      ],
-      "optimized": [
-        933,
-        884
-      ]
-    },
-    "jp8000 desktop-jit": {
-      "baseline": [
-        2409,
-        2293
-      ],
-      "optimized": [
-        1306,
-        1214
-      ]
-    },
-    "virus-b jit": {
-      "baseline": [
-        3094,
-        3182
-      ],
-      "optimized": [
-        1259,
-        1312
-      ]
-    }
+  "jp8000 desktop-jit": {
+   "baseline": [
+    2586,
+    2740
+   ],
+   "optimized": [
+    918,
+    947
+   ]
   },
-  "audioSeconds": {
-    "jp8000": 6.5,
-    "virus-b": 6.5
-  },
-  "virusMethod": "Interleaved A/B, 8 pairs, [best, median]: first-release osirus engine (wasm 4537f18f) against the region compiler (wasm 182881c8, host 336f94bb); every render bit-exact against the native digest on the supported Virus B firmware"
+  "virus-b jit": {
+   "baseline": [
+    3290,
+    3424.5
+   ],
+   "optimized": [
+    889,
+    993
+   ]
+  }
+ },
+ "audioSeconds": {
+  "jp8000": 6.5,
+  "virus-b": 6.5
+ },
+ "virusMethod": "Interleaved rounds, [best, median]: first-release osirus engine (wasm 4537f18f) against the shipped region compiler (wasm a682872a), six rounds at load average 8 to 10; every render bit-exact against the native digest on the supported Virus B firmware. An earlier run at load average about 3 measured [3068, 3094] against [810, 816] on wasm f0f54450, which differs only in the real-time compile deferral that offline rendering never takes.",
+ "jpMethod": "Interleaved rounds, [best, median]: first-release je8086 engine and host (wasm c25b371a) against the current build (wasm dee4b998), eight rounds for cycle JIT and six for desktop JIT, load average 7 to 10; every render bit-exact against the native digest on the supported JP-8000 firmware."
 }

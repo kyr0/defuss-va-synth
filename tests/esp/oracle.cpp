@@ -24,8 +24,11 @@ EMSCRIPTEN_KEEPALIVE void chip_eram(Chip* c, unsigned pcCommit, unsigned mode, u
     auto& e = c->shared.eram;
     e.eramActiveCurrent = true; e.eramPCCommit = pcCommit; e.eramModeCurrent = mode; e.eramEffectiveAddr = address;
 }
+// IRAM and GRAM only ever hold 24-bit values on the device: every writer clamps, sign-extends or masks to 24 bits
+// (ESPCore::step, the board transfers), and the compiler relies on it. Seeds are reachable states.
+static int32_t se24(int32_t v) { return static_cast<int32_t>(static_cast<uint32_t>(v) << 8) >> 8; }
 EMSCRIPTEN_KEEPALIVE void chip_set(Chip* c, unsigned index, int32_t value) {
-    c->writeIRAM0(value,index);c->writeIRAM1(~value,index);c->writeGRAM(value ^ 0x321056,index);
+    c->writeIRAM0(se24(value),index);c->writeIRAM1(se24(~value),index);c->writeGRAM(se24(value ^ 0x321056),index);
 }
 EMSCRIPTEN_KEEPALIVE void chip_frame(Chip* c, bool compiled) {
     if(compiled)c->runWasmFrame();else for(unsigned n=0;n<384;n++)c->step_cores();

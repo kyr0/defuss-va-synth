@@ -28,8 +28,9 @@ test('generated chip functions track upstream state on a ROM-free program and a 
       const word=(0x20<<16)|((i%256)<<10)|(i%256);
       a._chip_program(chip,0,i,word);b._chip_program(ref,0,i,word);
     }
-    for(let frame=0;frame<15;frame++){
-      if(frame===7){a._chip_program(chip,0,9,0x405143);b._chip_program(ref,0,9,0x405143);}
+    // Cycle timing compiles a rewritten program after 32 quiet interpreted frames (ESP::cycleCompileDelay).
+    for(let frame=0;frame<80;frame++){
+      if(frame===40){a._chip_program(chip,0,9,0x405143);b._chip_program(ref,0,9,0x405143);}
       a._chip_frame(chip,1);b._chip_frame(ref,0);
       expect(a._chip_hash(chip)).toBe(b._chip_hash(ref));
     }
@@ -60,12 +61,12 @@ test('ERAM transactions scheduled at compile time track the chip across segment,
       program(1,pc,pc%4===3?word(0x04,next()%256,next()%256,ctrl):word(0x34,[0xcb,0xc7,0xcc][pc%4]!,next()%256,ctrl));
       program(0,pc,word([0x00,0x04,0x08,0x20][pc%4]!,next()%256,next()%256));
     }
-    for(let frame=0;frame<24;frame++){
-      // Structural rewrites recompile from the live state after the interpreted warm-up frames.
-      if(frame===9) program(1,92,word(0x34,0xcb,17,0));
-      if(frame===15) program(1,92,word(0x34,0xcb,17,0x18));
+    for(let frame=0;frame<130;frame++){
+      // Structural rewrites recompile from the live state after 32 interpreted quiet frames.
+      if(frame===40) program(1,92,word(0x34,0xcb,17,0));
+      if(frame===80) program(1,92,word(0x34,0xcb,17,0x18));
       // A pending commit that no schedule predicts takes the guarded generic path until it drains.
-      if(frame===19){a._chip_eram(chip,150,0x10,0x123);b._chip_eram(ref,150,0x10,0x123);}
+      if(frame===120){a._chip_eram(chip,150,0x10,0x123);b._chip_eram(ref,150,0x10,0x123);}
       a._chip_frame(chip,1);b._chip_frame(ref,0);
       expect(a._chip_hash(chip)).toBe(b._chip_hash(ref));
     }

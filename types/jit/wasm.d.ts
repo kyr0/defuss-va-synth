@@ -1,12 +1,25 @@
 /** Small Wasm binary encoder for straight-line, void ESP sample functions. */
 export declare function unsigned(value: number): number[];
+/** Growable byte buffer. VERIFIED: plain number arrays boxed every byte and the builder rendered the JP score 5 to 8% slower. */
+declare class Bytes {
+    data: Uint8Array;
+    length: number;
+    constructor(capacity?: number);
+    reserve(n: number): void;
+    byte(b: number): void;
+    unsigned(value: number): void;
+    signed(value: number): void;
+    append(bytes: ArrayLike<number>): void;
+    view(): Uint8Array<ArrayBufferLike>;
+}
 export declare class Body {
-    readonly bytes: number[];
+    readonly out: Bytes;
     locals: number;
     local(): number;
     constant(value: number): void;
     get(local: number): void;
     set(local: number): void;
+    tee(local: number): void;
     op(...ops: number[]): void;
     memory(op: number, offset?: number, alignment?: number): void;
     load(address: number, op?: number, align?: number): void;
@@ -23,3 +36,4 @@ export declare class Body {
  */
 export declare function build(shared: boolean, bodies: Body[]): Uint8Array<ArrayBuffer>;
 export declare function dispatch(functions: (() => void)[]): () => void;
+export {};

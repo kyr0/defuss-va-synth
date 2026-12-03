@@ -8,4 +8,5 @@ export interface Device {
 }
 /** Local-only identity check before giving a full ROM to the board emulator. */
 export declare function identifyFirmware(bytes: Uint8Array): Promise<'jp8000' | 'virus-b'>;
-export declare function openDevice(model: Model, firmware: Uint8Array, outputRate: number, assets: URL, mode?: Execution): Promise<Device>;
+/** `realtime` paces the Virus region compiler for a live render loop (createDspJit). */
+export declare function openDevice(model: Model, firmware: Uint8Array, outputRate: number, assets: URL, mode?: Execution, realtime?: boolean): Promise<Device>;

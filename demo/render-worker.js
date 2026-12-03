@@ -217,50 +217,83 @@ function unsigned(value) {
   } while (value);
   return out;
 }
-function pushUnsigned(out, value) {
-  value >>>= 0;
-  while (value >= 128) {
-    out.push(value & 127 | 128);
-    value >>>= 7;
+var Bytes = class {
+  data;
+  length = 0;
+  constructor(capacity = 1024) {
+    this.data = new Uint8Array(capacity);
   }
-  out.push(value);
-}
-function pushSigned(out, value) {
-  value |= 0;
-  for (; ; ) {
-    const part = value & 127;
-    value >>= 7;
-    if (value === 0 && !(part & 64) || value === -1 && part & 64) {
-      out.push(part);
-      return;
+  reserve(n) {
+    if (this.length + n <= this.data.length) return;
+    const grown = new Uint8Array(Math.max(2 * this.data.length, this.length + n));
+    grown.set(this.data.subarray(0, this.length));
+    this.data = grown;
+  }
+  byte(b) {
+    this.reserve(1);
+    this.data[this.length++] = b;
+  }
+  unsigned(value) {
+    this.reserve(5);
+    value >>>= 0;
+    while (value >= 128) {
+      this.data[this.length++] = value & 127 | 128;
+      value >>>= 7;
     }
-    out.push(part | 128);
+    this.data[this.length++] = value;
   }
-}
+  signed(value) {
+    this.reserve(5);
+    value |= 0;
+    for (; ; ) {
+      const part = value & 127;
+      value >>= 7;
+      if (value === 0 && !(part & 64) || value === -1 && part & 64) {
+        this.data[this.length++] = part;
+        return;
+      }
+      this.data[this.length++] = part | 128;
+    }
+  }
+  append(bytes) {
+    this.reserve(bytes.length);
+    this.data.set(bytes, this.length);
+    this.length += bytes.length;
+  }
+  view() {
+    return this.data.subarray(0, this.length);
+  }
+};
 var Body = class {
-  bytes = [];
+  // A 384-cycle ESP frame body is about 50 KB.
+  out = new Bytes(1 << 16);
   locals = 0;
   local() {
     return this.locals++;
   }
   constant(value) {
-    this.bytes.push(65);
-    pushSigned(this.bytes, value);
+    this.out.byte(65);
+    this.out.signed(value);
   }
   get(local) {
-    this.bytes.push(32);
-    pushUnsigned(this.bytes, local);
+    this.out.byte(32);
+    this.out.unsigned(local);
   }
   set(local) {
-    this.bytes.push(33);
-    pushUnsigned(this.bytes, local);
+    this.out.byte(33);
+    this.out.unsigned(local);
+  }
+  tee(local) {
+    this.out.byte(34);
+    this.out.unsigned(local);
   }
   op(...ops) {
-    this.bytes.push(...ops);
+    for (const op of ops) this.out.byte(op);
   }
   memory(op, offset = 0, alignment = 2) {
-    this.bytes.push(op, alignment);
-    pushUnsigned(this.bytes, offset);
+    this.out.byte(op);
+    this.out.byte(alignment);
+    this.out.unsigned(offset);
   }
   load(address2, op = 40, align = 2) {
     this.constant(0);
@@ -284,24 +317,36 @@ var Body = class {
   }
   /** Direct call to function `index` of the same module. */
   call(index) {
-    this.bytes.push(16);
-    pushUnsigned(this.bytes, index);
+    this.out.byte(16);
+    this.out.unsigned(index);
   }
 };
 function build(shared, bodies) {
-  const section = (id, content) => [id, ...unsigned(content.length)].concat(content);
-  const types = section(1, [2, 96, 3, 127, 127, 127, 0, 96, 0, 0]);
-  const memType = shared ? [3, 0, ...unsigned(65536)] : [0, 0];
-  const imports = section(2, [2, 1, 101, 1, 109, 2, ...memType, 1, 101, 1, 116, 0, 0]);
-  const functions = section(3, [...unsigned(bodies.length), ...bodies.map(() => 1)]);
-  const exports = section(7, [1, 3, 114, 117, 110, 0, ...unsigned(bodies.length)]);
-  const code = unsigned(bodies.length);
+  const code = new Bytes(bodies.reduce((n, body) => n + body.out.length + 16, 16));
+  code.unsigned(bodies.length);
   for (const body of bodies) {
-    const instructions = [1, ...unsigned(body.locals), 127].concat(body.bytes, [11]);
-    code.push(...unsigned(instructions.length));
-    for (const byte of instructions) code.push(byte);
+    const head = new Bytes();
+    head.byte(1);
+    head.unsigned(body.locals);
+    head.byte(127);
+    code.unsigned(head.length + body.out.length + 1);
+    code.append(head.view());
+    code.append(body.out.view());
+    code.byte(11);
   }
-  return Uint8Array.from([0, 97, 115, 109, 1, 0, 0, 0].concat(types, imports, functions, exports, section(10, code)));
+  const out = new Bytes(code.length + 128);
+  const section = (id, content) => {
+    out.byte(id);
+    out.unsigned(content.length);
+    out.append(content);
+  };
+  out.append([0, 97, 115, 109, 1, 0, 0, 0]);
+  section(1, [2, 96, 3, 127, 127, 127, 0, 96, 0, 0]);
+  section(2, [2, 1, 101, 1, 109, 2, ...shared ? [3, 0, ...unsigned(65536)] : [0, 0], 1, 101, 1, 116, 0, 0]);
+  section(3, [...unsigned(bodies.length), ...bodies.map(() => 1)]);
+  section(7, [1, 3, 114, 117, 110, 0, ...unsigned(bodies.length)]);
+  section(10, code.view());
+  return out.data.slice(0, out.length);
 }
 var dispatchModules = /* @__PURE__ */ new Map();
 function dispatch(functions) {
@@ -396,11 +441,12 @@ var REPLACES_IRAM_INPUT = /* @__PURE__ */ new Set([
   124
 ]);
 var Core = class {
-  constructor(emit, core, shared, memory, parameters = 0) {
+  constructor(emit, core, shared, memory, parameters = 0, live) {
     this.emit = emit;
     this.core = core;
     this.shared = shared;
     this.parameters = parameters;
+    this.live = live;
     const e = emit;
     this.words = new Uint32Array(memory.buffer, core[7], CYCLES);
     this.offset = e.local();
@@ -427,6 +473,7 @@ var Core = class {
   core;
   shared;
   parameters;
+  live;
   accumulators;
   offset;
   lastA;
@@ -448,11 +495,15 @@ var Core = class {
     e.constant(2);
     e.op(SHL);
   }
+  /** Push clamp(se30(local), 24 bits): accumulator locals hold values reduced mod 2^30 only where observed. */
   sat(local) {
     const e = this.emit;
+    e.get(local);
+    e.sign(30);
+    e.set(this.a);
     e.constant(-8388608);
-    e.get(local);
-    e.get(local);
+    e.get(this.a);
+    e.get(this.a);
     e.constant(-8388608);
     e.op(LT, SELECT);
     e.set(this.a);
@@ -467,6 +518,31 @@ var Core = class {
     this.emit.get(this.a);
     this.emit.memory(54, base);
   }
+  // IRAM entries this segment has stored or loaded, by mem, and the local holding each value. Only this core's
+  // own steps write its IRAM while the segment runs (the ERAM call reaches ERAM state only), so a later read of
+  // the same entry reuses the local instead of loading again.
+  iramValues = /* @__PURE__ */ new Map();
+  /** Push IRAM entry mem. */
+  readIram(mem) {
+    const e = this.emit, known = this.iramValues.get(mem);
+    if (known !== void 0) {
+      e.get(known);
+      return;
+    }
+    const v = e.local();
+    this.indexed(mem);
+    e.memory(40, this.core[0]);
+    e.tee(v);
+    this.iramValues.set(mem, v);
+  }
+  /** Store this.a to IRAM entry mem. */
+  storeIram(mem) {
+    const e = this.emit, v = e.local();
+    this.storeIndexed(this.core[0], mem);
+    e.get(this.a);
+    e.set(v);
+    this.iramValues.set(mem, v);
+  }
   skipValue() {
     const e = this.emit;
     if (this.stepsSinceCondition >= 10) e.constant(0);
@@ -478,22 +554,24 @@ var Core = class {
       }
     }
   }
-  step(pc) {
+  step(pc, lastAUsed = true) {
     const e = this.emit, w = this.words[pc], slot = pc % 3;
     if (w) {
       const op = w >>> 16 & 124, mem = w >>> 10 & 255, shifted = w >>> 8 & 3, coef = w & 255;
       const A = this.accumulators[0], B = this.accumulators[1];
       let dest = 0, clear = false, shift = [7, 6, 5, 3][shifted];
+      const known = !!this.live && !this.live[pc], gainValue = coef << 24 >> 24;
       const gain = () => {
-        e.load(this.parameters ? this.parameters + 2 * pc : this.core[7] + 4 * pc, 44, 0);
+        if (known) e.constant(gainValue);
+        else e.load(this.parameters ? this.parameters + 2 * pc : this.core[7] + 4 * pc, 44, 0);
       };
+      const doublePrecision = op === 52 && mem >= 192 && (mem & 15) === 6;
+      const zeroProduct = known && gainValue === 0 && op !== 48 && !doublePrecision;
+      const inputUnused = zeroProduct && !lastAUsed && (op < 8 || op === 16 || op === 20 || op === 32 || op === 36 || op >= 96 && op < 128 && !(op & 8));
       const readsRam = !REPLACES_IRAM_INPUT.has(op) && !(op === 48 && coef & 4) && !(op === 52 && (mem >= 160 && mem < 176 || mem >= 192 && ((mem & 15) === 6 || (mem & 15) >= 10)));
-      if (readsRam) {
+      if (readsRam && !inputUnused) {
         if (mem >= 1 && mem <= 4) e.constant([0, 16, 1024, 65536, 4194304][mem]);
-        else {
-          this.indexed(mem);
-          e.memory(40, this.core[0]);
-        }
+        else this.readIram(mem);
         e.set(this.a);
       }
       const pipe = (acc2) => acc2.history[slot];
@@ -501,7 +579,7 @@ var Core = class {
         this.sat(pipe(acc2));
         e.set(this.a);
       };
-      const iram = () => this.storeIndexed(this.core[0], mem);
+      const iram = () => this.storeIram(mem);
       let customGain = false;
       switch (op) {
         case 0:
@@ -527,9 +605,11 @@ var Core = class {
           dest = shifted >> 1;
           clear = op === 36;
           shift = shifted & 1 ? 6 : 7;
-          this.indexed(mem);
-          e.memory(40, this.shared[0]);
-          e.set(this.a);
+          if (!inputUnused) {
+            this.indexed(mem);
+            e.memory(40, this.shared[0]);
+            e.set(this.a);
+          }
           break;
         case 48: {
           dest = coef >> 1 & 1;
@@ -592,8 +672,7 @@ var Core = class {
             e.constant(0);
             this.sat(pipe(mem & 1 ? B : A));
             e.memory(54, this.shared[2] + 4 * (mem >> 1 & 7));
-            this.indexed(mem);
-            e.memory(40, this.core[0]);
+            this.readIram(mem);
             e.set(this.a);
           }
           if (mem >= 192) {
@@ -618,15 +697,17 @@ var Core = class {
                 customGain = true;
                 break;
               case 7:
-                e.save(this.shared[3], pipe(reg));
+                e.constant(0);
+                e.get(pipe(reg));
+                e.sign(30);
+                e.memory(54, this.shared[3]);
                 break;
               case 10:
               case 11:
                 e.constant(0);
                 this.sat(pipe(reg));
                 e.memory(54, (mem & 15) === 10 ? this.shared[1] : this.shared[5]);
-                this.indexed(mem);
-                e.memory(40, this.core[0]);
+                this.readIram(mem);
                 e.set(this.a);
                 break;
               case 12:
@@ -634,7 +715,7 @@ var Core = class {
               case 14:
               case 15:
                 e.assign(this.a, this.shared[4]);
-                this.storeIndexed(this.core[0], mem | 240);
+                this.storeIram(mem | 240);
                 break;
             }
           }
@@ -672,12 +753,14 @@ var Core = class {
         case 100:
         case 112:
         case 116:
-          e.get(this.a);
-          e.constant(-1);
-          e.op(XOR);
-          e.constant(8388607);
-          e.op(AND);
-          e.set(this.a);
+          if (!inputUnused) {
+            e.get(this.a);
+            e.constant(-1);
+            e.op(XOR);
+            e.constant(8388607);
+            e.op(AND);
+            e.set(this.a);
+          }
           clear = (op & 4) !== 0;
           break;
         case 104:
@@ -699,34 +782,53 @@ var Core = class {
           clear = (op & 4) !== 0;
           break;
       }
-      if (this.stepsSinceCondition < 10) {
-        e.constant(0);
+      if (!inputUnused) {
+        if (this.stepsSinceCondition < 10) {
+          e.constant(0);
+          e.get(this.a);
+          e.get(this.skip);
+          e.constant(1 << this.stepsSinceCondition);
+          e.op(AND, SELECT);
+          e.set(this.a);
+        }
         e.get(this.a);
-        this.skipValue();
-        e.constant(1);
-        e.op(AND, SELECT);
-        e.set(this.a);
+        e.set(this.lastA);
       }
-      e.get(this.a);
-      e.set(this.lastA);
       e.constant(op === 48 ? 1 : 0);
       e.set(this.last30);
       const acc = this.accumulators[dest];
       const old = acc.current;
       const next = acc.pool.find((x) => x !== acc.history[(slot + 1) % 3] && x !== acc.history[(slot + 2) % 3]);
-      if (!clear) e.get(old);
-      e.get(this.a);
-      e.sign(24);
-      if (customGain) e.get(this.b);
-      else gain();
-      e.op(MUL);
-      if (this.parameters) e.load(this.parameters + 2 * pc + 1, 45, 0);
-      else e.constant(shift);
-      e.op(SHR);
-      if (!clear) e.op(ADD);
-      e.sign(30);
-      e.set(next);
-      acc.current = next;
+      if (zeroProduct) {
+        if (clear) {
+          e.constant(0);
+          e.set(next);
+          acc.current = next;
+        }
+      } else {
+        if (!clear) e.get(old);
+        e.get(this.a);
+        const k = Math.log2(gainValue);
+        if (known && !customGain && Number.isInteger(k) && !this.parameters) {
+          if (k > shift) {
+            e.constant(k - shift);
+            e.op(SHL);
+          } else if (k < shift) {
+            e.constant(shift - k);
+            e.op(SHR);
+          }
+        } else {
+          if (customGain) e.get(this.b);
+          else gain();
+          e.op(MUL);
+          if (this.parameters) e.load(this.parameters + 2 * pc + 1, 45, 0);
+          else e.constant(shift);
+          e.op(SHR);
+        }
+        if (!clear) e.op(ADD);
+        e.set(next);
+        acc.current = next;
+      }
       if (op === 80) {
         this.skipValue();
         e.constant(1);
@@ -734,6 +836,7 @@ var Core = class {
         e.constant(960);
         e.constant(48);
         e.get(next);
+        e.sign(30);
         e.constant(0);
         e.op(LT, SELECT, OR);
         e.set(this.skip);
@@ -745,9 +848,15 @@ var Core = class {
   }
   finish() {
     const e = this.emit;
+    const store = (address2, local) => {
+      e.constant(0);
+      e.get(local);
+      e.sign(30);
+      e.memory(54, address2);
+    };
     for (const a of this.accumulators) {
-      e.save(a.accAt, a.current);
-      for (let i = 0; i < 3; i++) e.save(a.histAt + 4 * i, a.history[i]);
+      store(a.accAt, a.current);
+      for (let i = 0; i < 3; i++) store(a.histAt + 4 * i, a.history[i]);
     }
     this.skipValue();
     e.set(this.skip);
@@ -985,7 +1094,7 @@ var StaticEram = class {
     }
   }
 };
-function compile(memory, desc, tick, start, end, entry) {
+function compile(memory, desc, tick, start, end, entry, live) {
   const shared = desc.subarray(24);
   const words = [desc.subarray(0, 12), desc.subarray(12, 24)].map((core) => new Uint32Array(memory.buffer, core[7], CYCLES));
   for (const program of words) {
@@ -994,13 +1103,26 @@ function compile(memory, desc, tick, start, end, entry) {
       if (op === 52 && mem >= 192 && (mem & 15) < 4) return null;
     }
   }
+  const lastAUsed = words.map((program) => {
+    const used = Array.from({ length: end }, () => true);
+    let next = true;
+    for (let pc = end - 1; pc >= start; pc--) {
+      used[pc] = next;
+      const w = program[pc];
+      if (w) next = (w >>> 16 & 124) === 52 && (w >>> 10 & 255) >= 192 && (w >>> 10 & 15) === 6;
+    }
+    return used;
+  });
   const segment = (eram, finish) => {
     const emit = new Body();
-    const cores = [new Core(emit, desc.subarray(0, 12), shared, memory, desc[35]), new Core(emit, desc.subarray(12, 24), shared, memory, desc[36])];
+    const cores = [
+      new Core(emit, desc.subarray(0, 12), shared, memory, desc[35], live?.subarray(0, CYCLES)),
+      new Core(emit, desc.subarray(12, 24), shared, memory, desc[36], live?.subarray(CYCLES))
+    ];
     for (let pc = start; pc < end; pc++) {
       eram(emit, cores[1].words[pc] >>> 23 & 31, pc);
-      cores[1].step(pc);
-      cores[0].step(pc);
+      cores[1].step(pc, lastAUsed[1][pc]);
+      cores[0].step(pc, lastAUsed[0][pc]);
     }
     cores[0].finish();
     cores[1].finish();
@@ -1077,7 +1199,10 @@ function structuralWord(w) {
   if (w === 0 || (w >>> 16 & 124) === 48) return w;
   return (w & ~255 | 2147483648) >>> 0;
 }
-var SEGMENT = 96;
+function signatureWord(w, live) {
+  return live ? structuralWord(w) : w;
+}
+var SEGMENT = 384;
 function createEspJit(timing = "cycle") {
   const desktop = timing === "desktop";
   let compiled = 0, unsupported = 0, generatedBytes = 0, compileMs = 0, cacheHits = 0;
@@ -1090,7 +1215,7 @@ function createEspJit(timing = "cycle") {
     options: {
       defussEspDesktop: desktop,
       defussEspCompile(memory, address2, tick) {
-        const desc = new Uint32Array(memory.buffer, address2, 48);
+        const desc = new Uint32Array(memory.buffer, address2, 50);
         let chips = live.get(memory);
         if (!chips) {
           chips = /* @__PURE__ */ new Map();
@@ -1099,43 +1224,50 @@ function createEspJit(timing = "cycle") {
         const key = desc[32], previous = chips.get(key);
         const first = new Uint32Array(memory.buffer, desc[7], CYCLES);
         const second = new Uint32Array(memory.buffer, desc[19], CYCLES);
-        if (previous && first.every((v, i) => structuralWord(v) === previous.signature[i]) && second.every((v, i) => structuralWord(v) === previous.signature[CYCLES + i])) {
-          cacheHits++;
-          return previous.run;
-        }
-        const start = performance.now();
-        const signature = new Uint32Array(2 * CYCLES), segments = [];
+        const edits = new Uint8Array(memory.buffer, desc[48], 2 * CYCLES), liveFlags = new Uint8Array(2 * CYCLES);
+        for (let i = 0; i < 2 * CYCLES; i++) liveFlags[i] = desktop || edits[i] ? 1 : 0;
+        const signature = new Uint32Array(4 * CYCLES);
         for (let i = 0; i < CYCLES; i++) {
-          signature[i] = structuralWord(first[i]);
-          signature[CYCLES + i] = structuralWord(second[i]);
+          signature[i] = signatureWord(first[i], liveFlags[i]);
+          signature[CYCLES + i] = signatureWord(second[i], liveFlags[CYCLES + i]);
+          signature[2 * CYCLES + i] = liveFlags[i];
+          signature[3 * CYCLES + i] = liveFlags[CYCLES + i];
         }
+        const publish = (run2) => {
+          new Uint8Array(memory.buffer, desc[49], 2 * CYCLES).set(run2 ? liveFlags : liveFlags.fill(1));
+          return run2;
+        };
+        if (previous && signature.every((v, i) => v === previous.signature[i])) {
+          cacheHits++;
+          return publish(previous.run);
+        }
+        const start = performance.now(), segments = [];
         const entries = desc[31] ? predictEram(second, readEramControl(memory, eramAddresses(desc))) : [];
         for (let offset = 0; offset < CYCLES; offset += SEGMENT) {
           const entry = entries[offset / SEGMENT];
-          const words = new Uint32Array(2 * SEGMENT + 4);
-          words.set(signature.subarray(offset, offset + SEGMENT));
-          words.set(signature.subarray(CYCLES + offset, CYCLES + offset + SEGMENT), SEGMENT);
-          if (entry) words.set([+entry.activeNext, entry.activeNext ? entry.start : 0, +entry.activeCurrent, entry.activeCurrent ? entry.commit : 0], 2 * SEGMENT);
+          const words = new Uint32Array(4 * SEGMENT + 4);
+          for (let q = 0; q < 4; q++) words.set(signature.subarray(q * CYCLES + offset, q * CYCLES + offset + SEGMENT), q * SEGMENT);
+          if (entry) words.set([+entry.activeNext, entry.activeNext ? entry.start : 0, +entry.activeCurrent, entry.activeCurrent ? entry.commit : 0], 4 * SEGMENT);
           const old = previous?.segments[offset / SEGMENT];
           if (old && words.every((word, i) => word === old.signature[i])) {
             segments.push(old);
             continue;
           }
-          const result = compile(memory, desc, tick, offset, offset + SEGMENT, entry);
+          const result = compile(memory, desc, tick, offset, offset + SEGMENT, entry, desktop ? void 0 : liveFlags);
           if (result) {
             compiled++;
             generatedBytes += result.bytes;
           }
           segments.push({ signature: words, run: result?.run ?? null });
         }
-        const run = segments.some((s) => !s.run) ? null : dispatch(segments.map((s) => s.run));
+        const run = segments.some((s) => !s.run) ? null : segments.length === 1 ? segments[0].run : dispatch(segments.map((s) => s.run));
         if (!run) {
           unsupported++;
           if (desktop) throw new Error("Desktop ESP execution does not support a program with delayed jumps");
         }
         chips.set(key, { signature, run, segments });
         compileMs += performance.now() - start;
-        return run;
+        return publish(run);
       },
       defussEspRelease(memory, address2) {
         const chips = live.get(memory);
@@ -1168,6 +1300,8 @@ var END2 = 11;
 var BR = 12;
 var BR_IF = 13;
 var RETURN = 15;
+var CALL = 16;
+var RETURN_CALL = 18;
 var BLOCK = 2;
 var LOOP = 3;
 var VOID2 = 64;
@@ -1258,6 +1392,9 @@ var Fn = class {
   params;
   bytes = [];
   types = [];
+  /** Bytes of another function body spliced in at `insertAt` when encoding, without copying them here. */
+  inserted = [];
+  insertAt = 0;
   local(type) {
     this.types.push(type);
     return this.params + this.types.length - 1;
@@ -1318,33 +1455,45 @@ var Fn = class {
       head.push(type);
     }
     const size = [];
-    unsigned32(size, head.length + this.bytes.length + 1);
-    return { size, head, body: this.bytes };
+    unsigned32(size, head.length + this.bytes.length + this.inserted.length + 1);
+    return { size, head, body: [this.bytes.slice(0, this.insertAt), this.inserted, this.bytes.slice(this.insertAt)] };
   }
 };
-function moduleBytes(fn, shared) {
+function moduleBytes(fn, shared, links = 0, backedge = false) {
   const section = (id, content) => [id, ...unsigned(content.length)].concat(content);
   const memory = shared ? [3, 0, ...unsigned(65536)] : [0, 0];
   const { size, head, body } = fn.encode();
-  const code = 1 + size.length + head.length + body.length + 1;
+  const bodyLength = body.reduce((n, part) => n + part.length, 0);
+  const code = 1 + size.length + head.length + bodyLength + 1;
+  const imports = [...unsigned(1 + links + (backedge ? 1 : 0)), 1, 101, 1, 109, 2, ...memory];
+  for (let i = 0; i < links; i++) {
+    const name = [..."f" + i].map((c) => c.charCodeAt(0));
+    imports.push(1, 101, name.length, ...name, 0, 0);
+  }
+  if (backedge) imports.push(1, 101, 1, 98, 0, 1);
   const prefix = [0, 97, 115, 109, 1, 0, 0, 0].concat(
-    section(1, [1, 96, 1, I32, 1, I32]),
-    section(2, [1, 1, 101, 1, 109, 2, ...memory]),
+    section(1, [2, 96, 2, I32, I32, 1, I32, 96, 3, I32, I32, I32, 1, I32]),
+    section(2, imports),
     section(3, [1, 0]),
-    section(7, [1, 3, 114, 117, 110, 0, 0]),
+    section(7, [1, 3, 114, 117, 110, 0, ...unsigned(links + (backedge ? 1 : 0))]),
     [10],
     unsigned(code),
     [1],
     size,
     head
   );
-  const out = new Uint8Array(prefix.length + body.length + 1);
+  const out = new Uint8Array(prefix.length + bodyLength + 1);
   out.set(prefix);
-  out.set(body, prefix.length);
+  let at = prefix.length;
+  for (const part of body) {
+    out.set(part, at);
+    at += part.length;
+  }
   out[out.length - 1] = END2;
   return out;
 }
-var INLINE = /* @__PURE__ */ new Set([9, 10, 11, 16, 17]);
+var INLINE = /* @__PURE__ */ new Set([9, 10, 11, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]);
+var EXTENDED = /* @__PURE__ */ new Set([7, 8, 20, 21, 23, 25, 27]);
 var isJump = (kind) => kind !== 0 && !INLINE.has(kind);
 var Block = class {
   constructor(d, view, start, words) {
@@ -1367,7 +1516,8 @@ var Block = class {
   view;
   start;
   words;
-  f = new Fn();
+  f = new Fn(2);
+  // (budget, instructions already run by the regions that tail-called this one)
   /** Register groups the block reads or writes; only these are loaded and stored. */
   used = /* @__PURE__ */ new Set();
   regs = {
@@ -1439,6 +1589,8 @@ var Block = class {
   }
   done = this.f.local(I32);
   pcOut = this.f.local(I32);
+  /** 1 when a block's words no longer match P memory. */
+  codeChanged = this.f.local(I32);
   r;
   n;
   agu = /* @__PURE__ */ new Map();
@@ -1447,9 +1599,17 @@ var Block = class {
   used32 = 0;
   used64 = 0;
   writes = { x: false, y: false, a: false, b: false, ccr: false, stack: false, lc: false, r: /* @__PURE__ */ new Set(), n: /* @__PURE__ */ new Set() };
+  /** The current instruction wrote memory that can hold this region's code (bridged P); reset per instruction. */
   writesMemory = false;
+  /** 1 once a memory or stack write of this call changed a value; the epilogue reports it to the polling tracker. */
+  wrote = this.f.local(I32);
+  wroteAny = false;
   /** Scale-up mode (SR S1) as compiled; the entry guard requires it unchanged. */
   s1;
+  /** Back-edge hook call sites: where their register stores go once the region's writes are known. */
+  backedges = [];
+  /** Function index of the imported back-edge hook, or -1 when backward short Bcc stays with the fast loop. */
+  backedgeHook = -1;
   /** Scratch locals, recycled per instruction. */
   tmp32() {
     if (this.used32 === this.t32.length) this.t32.push(this.f.local(I32));
@@ -1620,6 +1780,12 @@ function constantInMemory(k, ea) {
 }
 function inMemory(k, ea) {
   const f = k.f, d = k.d;
+  if (d.sizeXY === d.sizeP) {
+    f.get(ea);
+    f.i32(d.sizeP);
+    f.op(I32_LT_U);
+    return;
+  }
   f.get(ea);
   f.i32(d.bridged);
   f.op(I32_LT_U);
@@ -1653,13 +1819,26 @@ function readMem(k, ea, area, out) {
 }
 function writeMem(k, ea, area, value, selfModified) {
   const f = k.f;
-  k.writesMemory = true;
+  const at = k.tmp32(), v = k.tmp32();
   address(k, ea, area);
+  f.set(at);
   f.get(value);
   f.i32(16777215);
   f.op(I32_AND);
+  f.set(v);
+  f.get(at);
+  f.mem(LOAD32, 0);
+  f.get(v);
+  f.op(I32_NE);
+  f.get(k.wrote);
+  f.op(I32_OR);
+  f.set(k.wrote);
+  k.wroteAny = true;
+  f.get(at);
+  f.get(v);
   f.mem(STORE32, 0);
   if (k.d.bridged <= k.start + k.words) {
+    k.writesMemory = true;
     f.get(ea);
     f.i32(Math.max(k.start, k.d.bridged));
     f.op(I32_GE_U);
@@ -2050,36 +2229,9 @@ function aluOp(k, code, op) {
     }
     case 2:
     case 3:
-    case 5: {
-      const jj = byte >> 4 & 7, res = k.tmp64();
-      f.get(acc);
-      jjj(k, jj, d);
-      f.op(code === 2 ? I64_ADD : I64_SUB);
-      f.set(res);
-      f.get(res);
-      f.i64(MASK56);
-      f.op(I64_AND);
-      f.set(out);
-      if (code === 2) {
-        zero(k, out);
-        f.get(res);
-        f.i64(MASK56);
-        f.op(I64_GT_U);
-        putFlag(k, C);
-        f.i32(0);
-        putFlag(k, V);
-      } else {
-        f.get(res);
-        f.i64(MASK56);
-        f.op(I64_GT_U);
-        putFlag(k, C);
-        f.i32(0);
-        putFlag(k, V);
-        zero(k, out);
-      }
-      markDirty(k, E | U | N, out, d);
-      return code === 5 ? null : { d, value: out };
-    }
+    case 5:
+      return addSubCmp(k, code, d, () => jjj(k, byte >> 4 & 7, d));
+    // ADD, SUB, CMP
     case 4:
       jjj(k, byte >> 4 & 7, d);
       f.set(out);
@@ -2189,6 +2341,71 @@ function aluOp(k, code, op) {
     }
   }
   return false;
+}
+function addSubCmp(k, code, d, operand) {
+  const f = k.f, acc = d ? k.b : k.a, res = k.tmp64(), out = k.tmp64();
+  f.get(acc);
+  operand();
+  f.op(code === 2 ? I64_ADD : I64_SUB);
+  f.set(res);
+  f.get(res);
+  f.i64(MASK56);
+  f.op(I64_AND);
+  f.set(out);
+  if (code === 2) {
+    zero(k, out);
+    f.get(res);
+    f.i64(MASK56);
+    f.op(I64_GT_U);
+    putFlag(k, C);
+    f.i32(0);
+    putFlag(k, V);
+  } else {
+    f.get(res);
+    f.i64(MASK56);
+    f.op(I64_GT_U);
+    putFlag(k, C);
+    f.i32(0);
+    putFlag(k, V);
+    zero(k, out);
+  }
+  markDirty(k, E | U | N, out, d);
+  return code === 5 ? null : { d, value: out };
+}
+function immediateAlu(k, kind, op, ext) {
+  const code = kind < 24 ? 2 : kind < 26 ? 3 : 5, long = kind & 1, d = op >> 3 & 1;
+  if (long && ext === void 0) return false;
+  const iiiiii = BigInt(op >> 8 & 63);
+  const value = long ? BigInt.asUintN(56, BigInt(ext << 8 >> 8) << 24n) : iiiiii << 24n;
+  const r = addSubCmp(k, code, d, () => k.f.i64(value));
+  if (r) {
+    k.f.get(r.value);
+    k.f.set(r.d ? k.b : k.a);
+    k.writes[r.d ? "b" : "a"] = true;
+  }
+  return true;
+}
+function displacementMove(k, kind, op, ext, exit, selfModified) {
+  const f = k.f, long = kind >= 20, area = kind & 1 ? "y" : "x", rrr = op >> 8 & 7;
+  const disp = long ? ext === void 0 ? NaN : ext << 8 >> 8 : ((op >> 11 & 63) << 1 | op >> 6 & 1) << 25 >> 25;
+  const toMemory = long ? !(op >> 6 & 1) : !(op >> 4 & 1), id = long ? op & 63 : op & 15;
+  if (Number.isNaN(disp) || id < 4 || id >= 32 || !k.aguOf(rrr)) return false;
+  const step = k.tmp32(), ea = k.tmp32(), v = k.tmp32();
+  f.i32(Math.abs(disp));
+  f.set(step);
+  aguUpdate(k, rrr, disp > 0, step, ea);
+  inMemory(k, ea);
+  f.op(I32_EQZ, IF2, VOID2);
+  exit();
+  f.op(END2);
+  if (toMemory) {
+    if (!readReg(k, id, v)) return false;
+    writeMem(k, ea, area, v, selfModified);
+  } else {
+    readMem(k, ea, area, v);
+    if (!writeReg(k, id, v)) return false;
+  }
+  return true;
 }
 function shiftOp(k, left, dst, src, sh) {
   const f = k.f, t = k.tmp64(), out = k.tmp64(), shift = BigInt(sh);
@@ -2586,7 +2803,7 @@ function jumpOp(k, kind, op, ext, at, words) {
       const disp = (op >> 6 & 15) << 5 | op & 31, offset = disp << 23 >> 23;
       if (kind === 5) {
         cccc = op >> 12 & 15;
-        if (offset < 0) return false;
+        if (offset < 0 && k.backedgeHook < 0) return false;
       }
       target = at + offset;
       break;
@@ -2635,23 +2852,23 @@ function jumpTo(k, jsr, cccc, target, next) {
     f.set(k.sc);
     stackSlot(k);
     f.set(slot);
-    f.get(slot);
-    f.get(slot);
-    f.mem(LOAD64, 0);
-    f.i64(0xffffffn);
-    f.op(I64_AND);
-    f.i64(BigInt(next & 16777215) << 24n);
-    f.op(I64_OR);
-    f.mem(STORE64, 0);
     flushCcr(k);
-    f.get(slot);
-    f.get(slot);
-    f.mem(LOAD64, 0);
-    f.i64(0xffffff000000n);
-    f.op(I64_AND);
+    const v = k.tmp64();
+    f.i64(BigInt(next & 16777215) << 24n);
     f.get(k.sr);
     f.op(I64_EXTEND_U);
     f.op(I64_OR);
+    f.set(v);
+    f.get(slot);
+    f.mem(LOAD64, 0);
+    f.get(v);
+    f.op(I64_NE);
+    f.get(k.wrote);
+    f.op(I32_OR);
+    f.set(k.wrote);
+    k.wroteAny = true;
+    f.get(slot);
+    f.get(v);
     f.mem(STORE64, 0);
   }
   target();
@@ -2683,19 +2900,21 @@ function transferOp(k, kind, op) {
   }
   f.op(END2);
 }
-function scan(view, d, pc, classify, maxWords) {
+function scan(view, d, pc, classify, maxWords, volatile, first) {
   const list = [];
   const end = maxWords ? pc + maxWords : d.sizeP;
+  const word = (at) => first && at === pc ? first.op : first && at === pc + 1 && first.ext !== void 0 ? first.ext : view.getUint32(d.memP + 4 * at, true);
   for (let at = pc; at + 2 < d.sizeP && list.length < 48; ) {
-    const op = view.getUint32(d.memP + 4 * at, true);
+    if (at !== pc && volatile.has(at)) break;
+    const op = word(at);
     const kind = classify(op);
     if (kind === 65535) break;
     const jump = kind >> 16 ? kind & 255 : 0, move = jump ? 0 : kind >> 8, alu = jump ? 0 : kind & 255;
     const mmm6 = (op >> 11 & 7) === 6;
-    const long = jump ? jump === 7 || jump === 8 || [3, 4, 13].includes(jump) && mmm6 : [2, 3, 4, 5, 8].includes(move) && mmm6;
+    const long = jump ? EXTENDED.has(jump) || [3, 4, 13].includes(jump) && mmm6 : [2, 3, 4, 5, 8].includes(move) && mmm6;
     const words = long ? 2 : 1;
     if (at + words > end) break;
-    list.push({ op, ext: long ? view.getUint32(d.memP + 4 * (at + 1), true) : void 0, words, move, alu, jump });
+    list.push({ op, ext: long ? word(at + 1) : void 0, words, move, alu, jump });
     at += words;
     if (isJump(jump) || at === end) break;
   }
@@ -2730,7 +2949,10 @@ function readDesc(view, at) {
     ss: w(23),
     la: w(24),
     lc: w(25),
-    lf: w(26)
+    lf: w(26),
+    stale: w(28),
+    wrote: w(29),
+    dsp: w(30)
   };
 }
 function staticTarget(i, at) {
@@ -2762,23 +2984,31 @@ var Refused = class {
   block;
   index;
 };
-function discover(view, d, entry, classify, loop) {
+function discover(view, d, entry, classify, loop, covered, links, volatile) {
   const blocks = /* @__PURE__ */ new Map(), work = [entry];
   while (work.length && blocks.size < 24) {
     const s = work.shift();
-    if (blocks.has(s) || s < 0 || s + 2 >= d.sizeP) continue;
-    const list = scan(view, d, s, classify, loop && loop.la1 > s ? loop.la1 - s : 0);
-    if (!list.length) continue;
-    const words = list.reduce((n, i) => n + i.words, 0), next = s + words, last = list[list.length - 1];
-    blocks.set(s, { start: s, list, words, next });
-    const jump = isJump(last.jump) ? last.jump : 0;
-    if (!jump) {
-      work.push(loop && next === loop.la1 ? loop.start : next);
+    if (s !== entry && covered.has(s)) {
+      links.add(s);
       continue;
     }
-    const target = staticTarget(last, next - last.words);
-    if (target !== null) work.push(target);
-    if ([1, 3, 5, 7, 12, 13, 14].includes(jump)) work.push(next);
+    if (s < 0 || s + 2 >= d.sizeP) continue;
+    (volatile.get(s) ?? [void 0]).forEach((variant, k) => {
+      const key = variant ? `${s}/${k}` : `${s}`;
+      if (blocks.has(key)) return;
+      const list = scan(view, d, s, classify, loop && loop.la1 > s ? loop.la1 - s : 0, volatile, variant);
+      if (!list.length) return;
+      const words = list.reduce((n, i) => n + i.words, 0), next = s + words, last = list[list.length - 1];
+      blocks.set(key, { start: s, list, words, next, variant });
+      const jump = isJump(last.jump) ? last.jump : 0;
+      if (!jump) {
+        work.push(loop && next === loop.la1 ? loop.start : next);
+        return;
+      }
+      const target = staticTarget(last, next - last.words);
+      if (target !== null) work.push(target);
+      if ([1, 3, 5, 7, 12, 13, 14].includes(jump)) work.push(next);
+    });
   }
   return [...blocks.values()];
 }
@@ -2852,18 +3082,33 @@ function lowerInstruction(k, i, exitBefore, selfModified) {
   }
   return true;
 }
-function lowerRegion(view, d, blocks) {
+function lowerRegion(view, d, blocks, links, id, backedge) {
   const lo = Math.min(...blocks.map((b) => b.start)), hi = Math.max(...blocks.map((b) => b.next));
   const k = new Block(d, view, lo, hi - lo), f = k.f, n = blocks.length, BUDGET = 0;
-  const selfModified = f.local(I32), la1 = f.local(I32);
-  f.op(BLOCK, VOID2, LOOP, VOID2);
+  if (backedge) k.backedgeHook = links.length;
+  const selfModified = f.local(I32), la1 = f.local(I32), stop = f.local(I32), verified = f.local(I32);
+  f.op(BLOCK, VOID2, BLOCK, VOID2, LOOP, VOID2);
   for (let i = 0; i < n; i++) f.op(BLOCK, VOID2);
   for (let i = 0; i < n; i++) {
+    const { start, variant } = blocks[i];
     f.get(k.pcOut);
-    f.i32(blocks[i].start);
-    f.op(I32_EQ, BR_IF, i);
+    f.i32(start);
+    f.op(I32_EQ);
+    if (variant) {
+      f.i32(0);
+      f.mem(LOAD32, d.memP + 4 * start);
+      f.i32(variant.op);
+      f.op(I32_EQ, I32_AND);
+      if (variant.ext !== void 0) {
+        f.i32(0);
+        f.mem(LOAD32, d.memP + 4 * start + 4);
+        f.i32(variant.ext);
+        f.op(I32_EQ, I32_AND);
+      }
+    }
+    f.op(BR_IF, i);
   }
-  f.op(BR, n + 1);
+  f.op(BR, n + 2);
   const addDone = (count) => {
     if (count) {
       f.get(k.done);
@@ -2874,19 +3119,44 @@ function lowerRegion(view, d, blocks) {
   };
   for (let b = 0; b < n; b++) {
     f.op(END2);
-    const { start, list, next } = blocks[b], toExit = n - b, toDispatch = n - 1 - b;
+    const { start, list, next } = blocks[b], toExit = n - b + 1, toChanged = n - b, toDispatch = n - 1 - b;
     k.resetTemps();
     let at = start;
-    for (const i of list) for (const word of i.ext === void 0 ? [i.op] : [i.op, i.ext]) {
+    const once = b < 32;
+    if (once) {
+      f.get(verified);
+      f.i32(1 << b);
+      f.op(I32_AND, I32_EQZ, IF2, VOID2);
+    }
+    const words = list.flatMap((i) => i.ext === void 0 ? [i.op] : [i.op, i.ext]);
+    for (let w = 0; w < words.length; w += 2) {
       f.i32(0);
-      f.mem(LOAD32, d.memP + 4 * at++);
-      f.i32(word);
-      f.op(I32_NE, BR_IF, toExit);
+      if (w + 1 < words.length) {
+        f.mem(LOAD64, d.memP + 4 * at);
+        f.i64(BigInt(words[w]) | BigInt(words[w + 1]) << 32n);
+        f.op(I64_NE);
+        at += 2;
+      } else {
+        f.mem(LOAD32, d.memP + 4 * at);
+        f.i32(words[w]);
+        f.op(I32_NE);
+        at++;
+      }
+      f.op(BR_IF, toChanged + (once ? 1 : 0));
+    }
+    if (once) {
+      f.get(verified);
+      f.i32(1 << b);
+      f.op(I32_OR);
+      f.set(verified);
+      f.op(END2);
     }
     f.get(BUDGET);
     f.get(k.done);
     f.op(I32_SUB);
-    f.i32(list.length);
+    f.set(stop);
+    f.get(stop);
+    f.i32(1);
     f.op(I32_LT_S, BR_IF, toExit);
     if (next - start > 1) {
       f.get(la1);
@@ -2903,8 +3173,36 @@ function lowerRegion(view, d, blocks) {
       const i = list[j], here = at;
       at += i.words;
       k.resetTemps();
+      k.writesMemory = false;
+      const exitBefore = () => {
+        addDone(j);
+        f.i32(here);
+        f.set(k.pcOut);
+        f.op(BR, toExit + 1);
+      };
+      if (j) {
+        f.get(stop);
+        f.i32(j);
+        f.op(I32_LE_S, IF2, VOID2);
+        exitBefore();
+        f.op(END2);
+      }
       if (i.jump >= 9 && i.jump <= 11) {
         transferOp(k, i.jump, i.op);
+        continue;
+      }
+      if (i.jump >= 18 && i.jump <= 27) {
+        if (!(i.jump < 22 ? displacementMove(k, i.jump, i.op, i.ext, exitBefore, selfModified) : immediateAlu(k, i.jump, i.op, i.ext)))
+          throw new Refused(b, j);
+        if (k.writesMemory) {
+          f.get(selfModified);
+          f.op(IF2, VOID2);
+          addDone(j + 1);
+          f.i32(at);
+          f.set(k.pcOut);
+          f.op(BR, toExit + 1);
+          f.op(END2);
+        }
         continue;
       }
       if (i.jump === 16 || i.jump === 17) {
@@ -2915,17 +3213,24 @@ function lowerRegion(view, d, blocks) {
         k.writes[r.d ? "b" : "a"] = true;
         continue;
       }
+      if (i.jump === 5 && i.op >> 9 & 1 && k.backedgeHook >= 0 && j === list.length - 1) {
+        k.backedges.push(f.bytes.length);
+        f.i32(d.dsp);
+        f.get(k.done);
+        f.i32(j);
+        f.op(I32_ADD);
+        f.i32(here);
+        f.op(CALL);
+        unsigned32(f.bytes, k.backedgeHook);
+        f.get(k.done);
+        f.op(I32_ADD);
+        f.set(k.done);
+      }
       if (i.jump) {
         if (j !== list.length - 1 || !jumpOp(k, i.jump, i.op, i.ext, here, i.words)) throw new Refused(b, j);
         jumped = true;
         continue;
       }
-      const exitBefore = () => {
-        addDone(j);
-        f.i32(here);
-        f.set(k.pcOut);
-        f.op(BR, toExit + 1);
-      };
       if (!lowerInstruction(k, i, exitBefore, selfModified)) throw new Refused(b, j);
       if (k.writesMemory) {
         f.get(selfModified);
@@ -2967,16 +3272,71 @@ function lowerRegion(view, d, blocks) {
     f.op(BR, toDispatch);
   }
   f.op(END2, END2);
-  return assembleRegion(k, d, la1);
+  f.i32(1);
+  f.set(k.codeChanged);
+  f.op(END2);
+  for (const at of [...k.backedges].reverse()) {
+    const stores = new Fn(2);
+    storeRegisters(stores, k, d);
+    f.bytes.splice(at, 0, ...stores.bytes);
+  }
+  return assembleRegion(k, d, la1, links, id);
 }
-function assembleRegion(k, d, la1) {
-  const out = new Fn(1), regs = k, u = k.used, R = regs.regs;
+function storeRegisters(out, k, d) {
+  const R = k.regs, r = k.r, n = k.n;
+  const pairOut = (hi, lo, at) => {
+    out.i32(0);
+    out.get(hi);
+    out.op(I64_EXTEND_U);
+    out.i64(24n);
+    out.op(I64_SHL);
+    out.get(lo);
+    out.op(I64_EXTEND_U);
+    out.op(I64_OR);
+    out.mem(STORE64, at);
+  };
+  if (k.writes.x) pairOut(R.x1, R.x0, d.x);
+  if (k.writes.y) pairOut(R.y1, R.y0, d.y);
+  if (k.writes.a) out.store(STORE64, d.a, R.a);
+  if (k.writes.b) out.store(STORE64, d.b, R.b);
+  if (k.used.has("sr")) out.store(STORE32, d.sr, R.sr);
+  if (k.writes.ccr) {
+    out.store(STORE64, d.ccrAlu, R.alu);
+    out.store(STORE8, d.ccrAb, R.ab);
+    out.store(STORE32, d.ccrDirty, R.dirty);
+  }
+  if (k.writes.stack) {
+    out.store(STORE32, d.sp, R.sp);
+    out.store(STORE8, d.sc, R.sc);
+  }
+  if (k.writes.lc) out.store(STORE32, d.lc, R.lc);
+  for (const i of k.writes.r) out.store(STORE32, d.r + 4 * i, r[i]);
+  for (const i of k.writes.n) out.store(STORE32, d.n + 4 * i, n[i]);
+  if (k.wroteAny) {
+    out.get(k.wrote);
+    out.op(IF2, VOID2);
+    out.i32(0);
+    out.i32(1);
+    out.mem(STORE8, d.wrote);
+    out.i32(0);
+    out.set(k.wrote);
+    out.op(END2);
+  }
+}
+function assembleRegion(k, d, la1, links, id) {
+  const out = new Fn(2), regs = k, u = k.used, R = regs.regs;
   out.types.push(...k.f.types);
   const x = out.local(I64);
   const fail = () => {
+    out.get(1);
     out.i32(-1);
-    out.op(RETURN, END2);
+    out.get(1);
+    out.op(SELECT2, RETURN, END2);
   };
+  out.i32(0);
+  out.mem(LOAD8U, d.stale + id);
+  out.op(IF2, VOID2);
+  fail();
   out.i32(0);
   out.mem(LOAD32, d.sr);
   out.i32(d.modeMask);
@@ -3062,51 +3422,54 @@ function assembleRegion(k, d, la1) {
     if (u.has("n" + i)) out.load(LOAD32, d.n + 4 * i, n[i]);
   }
   out.load(LOAD32, d.pc, k.pcOut);
-  for (const b of k.f.bytes) out.bytes.push(b);
-  const pairOut = (hi, lo, at) => {
-    out.i32(0);
-    out.get(hi);
-    out.op(I64_EXTEND_U);
-    out.i64(24n);
-    out.op(I64_SHL);
-    out.get(lo);
-    out.op(I64_EXTEND_U);
-    out.op(I64_OR);
-    out.mem(STORE64, at);
-  };
-  if (k.writes.x) pairOut(R.x1, R.x0, d.x);
-  if (k.writes.y) pairOut(R.y1, R.y0, d.y);
-  if (k.writes.a) out.store(STORE64, d.a, R.a);
-  if (k.writes.b) out.store(STORE64, d.b, R.b);
-  if (u.has("sr")) out.store(STORE32, d.sr, R.sr);
-  if (k.writes.ccr) {
-    out.store(STORE64, d.ccrAlu, R.alu);
-    out.store(STORE8, d.ccrAb, R.ab);
-    out.store(STORE32, d.ccrDirty, R.dirty);
-  }
-  if (k.writes.stack) {
-    out.store(STORE32, d.sp, R.sp);
-    out.store(STORE8, d.sc, R.sc);
-  }
-  if (k.writes.lc) out.store(STORE32, d.lc, R.lc);
-  for (const i of k.writes.r) out.store(STORE32, d.r + 4 * i, r[i]);
-  for (const i of k.writes.n) out.store(STORE32, d.n + 4 * i, n[i]);
+  out.get(1);
+  out.set(k.done);
+  out.insertAt = out.bytes.length;
+  out.inserted = k.f.bytes;
+  storeRegisters(out, k, d);
   out.store(STORE32, d.pc, k.pcOut);
+  links.forEach((target, i) => {
+    out.get(k.pcOut);
+    out.i32(target);
+    out.op(I32_EQ);
+    out.get(k.pcOut);
+    out.get(la1);
+    out.op(I32_NE, I32_AND, IF2, VOID2);
+    out.get(0);
+    out.get(k.done);
+    out.bytes.push(RETURN_CALL);
+    unsigned32(out.bytes, i);
+    out.op(END2);
+  });
+  out.i32(-2);
   out.get(k.done);
+  out.get(k.codeChanged);
+  out.get(k.done);
+  out.op(I32_EQZ, I32_AND, SELECT2);
   return out;
 }
-function compileRegion(memory, descAt, pc, classify) {
+function compileRegion(memory, descAt, pc, classify, covered = /* @__PURE__ */ new Set(), volatile = /* @__PURE__ */ new Map(), id = 0, backedge = false) {
+  const found = /* @__PURE__ */ new Set();
   const view = new DataView(memory.buffer), d = readDesc(view, descAt);
   const sr = view.getUint32(d.sr, true);
   const loop = sr & d.lf ? {
     la1: view.getUint32(d.la, true) + 1,
     start: Number(view.getBigUint64(d.ss + 8 * (view.getUint32(d.sp, true) & 15), true) >> 24n & 0xffffffn)
   } : null;
-  let blocks = discover(view, d, pc, classify, loop);
+  let blocks = discover(view, d, pc, classify, loop, covered, found, volatile);
+  const links = [...found];
   for (let attempt = 0; attempt < 32 && blocks.length && blocks[0].start === pc; attempt++) {
     try {
-      const fn = lowerRegion(view, d, blocks);
-      return { fn, starts: blocks.map((b) => b.start) };
+      const fn = lowerRegion(view, d, blocks, links, id, backedge);
+      const code = [];
+      for (const b of blocks) {
+        let at = b.start;
+        for (const i of b.list) {
+          if (!(b.variant && at === b.start)) code.push([at, { op: i.op, ext: i.ext }]);
+          at += i.words;
+        }
+      }
+      return { fn, starts: blocks.map((b) => b.start), links, code };
     } catch (error) {
       if (!(error instanceof Refused)) throw error;
       const b = blocks[error.block];
@@ -3121,40 +3484,104 @@ function compileRegion(memory, descAt, pc, classify) {
   }
   return null;
 }
-function createDspJit() {
-  const stats = { compiled: 0, reused: 0, refused: 0, generatedBytes: 0, compileMs: 0 };
+var tailCalls = WebAssembly.validate(Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 6, 1, 4, 0, 18, 0, 11));
+var sameVariant = (a, b) => a.op === b.op && a.ext === b.ext;
+function createDspJit({ realtime = false } = {}) {
+  const stats = { compiled: 0, reused: 0, refused: 0, generatedBytes: 0, compileMs: 0, patched: 0, retired: 0, deferred: 0 };
+  let budget = 8, refilled = 0;
   const byEntry = /* @__PURE__ */ new Map(), regions = /* @__PURE__ */ new WeakMap();
+  const seen = /* @__PURE__ */ new Map(), volatile = /* @__PURE__ */ new Map(), live = /* @__PURE__ */ new Set();
+  let nextId = 1;
+  const drop = (entry) => {
+    for (const start of entry.starts) if (byEntry.get(start) === entry) byEntry.delete(start);
+    live.delete(entry);
+  };
+  const retire = (view, stale, entry) => {
+    view.setUint8(stale + entry.id, 1);
+    stats.retired++;
+    drop(entry);
+  };
+  function compileAt(memory, desc, pc, classify, backedge) {
+    const t = performance.now(), view = new DataView(memory.buffer), stale = view.getUint32(desc + 4 * 28, true);
+    const id = nextId;
+    nextId = nextId % 65535 + 1;
+    view.setUint8(stale + id, 0);
+    const compile2 = () => compileRegion(memory, desc, pc, classify, tailCalls ? byEntry : /* @__PURE__ */ new Set(), volatile, id, !!backedge);
+    let region = compile2();
+    if (!region) {
+      stats.refused++;
+      return null;
+    }
+    const changed = region.code.filter(([at, v]) => {
+      const was = seen.get(at);
+      return was !== void 0 && !sameVariant(was, v);
+    });
+    if (changed.length && changed.length <= 4) {
+      for (const [at, v] of changed) {
+        let versions = volatile.get(at);
+        if (!versions) {
+          volatile.set(at, versions = [seen.get(at)]);
+          stats.patched++;
+        }
+        if (versions.length < 4 && !versions.some((w) => sameVariant(w, v))) versions.push(v);
+        for (const holder of [...live].filter((r) => r.code.includes(at))) {
+          retire(view, stale, holder);
+          for (const linker of holder.linkers) retire(view, stale, linker);
+        }
+      }
+      region = compile2();
+      if (!region) {
+        stats.refused++;
+        return null;
+      }
+    }
+    for (const [at, v] of region.code) seen.set(at, v);
+    const bytes = moduleBytes(region.fn, memory.buffer instanceof SharedArrayBuffer, region.links.length, !!backedge);
+    const imports = { m: memory };
+    if (backedge) imports.b = backedge;
+    region.links.forEach((target, i) => {
+      imports["f" + i] = byEntry.get(target).run;
+    });
+    const instance = new WebAssembly.Instance(new WebAssembly.Module(bytes), { e: imports });
+    const entry = { run: instance.exports.run, starts: region.starts, id, code: region.code.map(([at]) => at), linkers: /* @__PURE__ */ new Set() };
+    regions.set(entry.run, entry);
+    for (const target of region.links) byEntry.get(target).linkers.add(entry);
+    for (const start of entry.starts) if (!byEntry.has(start)) byEntry.set(start, entry);
+    live.add(entry);
+    stats.compiled++;
+    stats.generatedBytes += bytes.length;
+    stats.compileMs += performance.now() - t;
+    return entry.run;
+  }
   return {
     stats,
     options: {
-      defussDspCompile(memory, desc, pc, classify) {
+      defussDspCompile(memory, desc, pc, classify, backedge) {
         const hit = byEntry.get(pc);
         if (hit) {
           stats.reused++;
           return hit.run;
         }
-        const t = performance.now();
-        const region = compileRegion(memory, desc, pc, classify);
-        if (!region) {
-          stats.refused++;
-          return null;
+        if (realtime) {
+          const now = performance.now();
+          budget = Math.min(8, budget + (now - refilled) / 4);
+          refilled = now;
+          if (budget < 0) {
+            stats.deferred++;
+            return false;
+          }
         }
-        const bytes = moduleBytes(region.fn, memory.buffer instanceof SharedArrayBuffer);
-        const instance = new WebAssembly.Instance(new WebAssembly.Module(bytes), { e: { m: memory } });
-        const entry = { run: instance.exports.run, starts: region.starts };
-        regions.set(entry.run, entry);
-        for (const start of entry.starts) if (!byEntry.has(start)) byEntry.set(start, entry);
-        stats.compiled++;
-        stats.generatedBytes += bytes.length;
-        stats.compileMs += performance.now() - t;
-        return entry.run;
+        const t = performance.now();
+        try {
+          return compileAt(memory, desc, pc, classify, backedge);
+        } finally {
+          if (realtime) budget -= performance.now() - t;
+        }
       },
       /** A holder dropped the region (changed code or modes): later compiles at its block starts start fresh. */
       defussDspRelease(run) {
         const entry = regions.get(run);
-        if (entry) {
-          for (const start of entry.starts) if (byEntry.get(start) === entry) byEntry.delete(start);
-        }
+        if (entry) drop(entry);
       }
     }
   };
@@ -3312,7 +3739,7 @@ async function identifyFirmware(bytes) {
   if (devices["virus-b"].hash === hex) return "virus-b";
   throw new Error(`Unrecognized firmware revision (${hex.slice(0, 12)}). See the supported firmware table.`);
 }
-async function openDevice(model, firmware, outputRate, assets, mode = "jit") {
+async function openDevice(model, firmware, outputRate, assets, mode = "jit", realtime = false) {
   if (model === "nord2x") throw new Error("Nord Lead 2X has no qualified JIT backend in this release");
   if (mode !== "jit" && mode !== "interpreter" && !(model === "jp8000" && mode === "desktop-jit")) throw new RangeError("Unsupported execution mode");
   if (!Number.isSafeInteger(outputRate) || outputRate < 8e3 || outputRate > 192e3) throw new RangeError("Unsupported output rate");
@@ -3324,7 +3751,7 @@ async function openDevice(model, firmware, outputRate, assets, mode = "jit") {
     readWasm(new URL(`${def.name}_engine.wasm`, assets))
   ]);
   const esp = model === "jp8000" && mode !== "interpreter" ? createEspJit(mode === "desktop-jit" ? "desktop" : "cycle") : void 0;
-  const dsp = model === "virus-b" && mode === "jit" ? createDspJit() : void 0;
+  const dsp = model === "virus-b" && mode === "jit" ? createDspJit({ realtime }) : void 0;
   const mod = await factory.default({ wasmBinary, noInitialRun: true, print() {
   }, ...esp?.options, ...dsp?.options });
   if (model === "virus-b") {

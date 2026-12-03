@@ -21,6 +21,8 @@ export PATH := $(PATH):$(HOME)/.local/bin:$(HOME)/.bun/bin:$(HOME)/.local/share/
 LOG   = var/log/$(NAME)
 PID   = tmp/$(NAME).pid
 ALIVE = [ -f $(PID) ] && kill -0 "$$(cat $(PID))" 2>/dev/null
+# The URL from the newest `listening … url=…` line the service logged (after line $$n when n is set).
+URL   = tail -n +$$(($${n:-0}+1)) $(LOG).stdout 2>/dev/null | sed -n 's/.* url=\([^ ]*\).*/\1/p' | tail -1
 
 .PHONY: help setup start stop restart status log metrics firmware bench test coverage lint e2e verify
 .DEFAULT_GOAL := help
@@ -39,12 +41,14 @@ setup: ## install locked dependencies and the Chromium integration driver
 # Own process group (setsid, else job control) so stop reaps children too; redirected stdio keeps agent shells from hanging.
 start: ## run RUN detached: pid in tmp/, stdout|stderr appended to var/log/
 	@mkdir -p var/log tmp
-	@if $(ALIVE); then echo "running pid=$$(cat $(PID))"; exit 0; fi; \
+	@if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$$($(URL))"; exit 0; fi; \
 	[ -n "$$RUN" ] || { echo "UNKNOWN[start] BC RUN unset"; exit 6; }; \
+	n=$$(cat $(LOG).stdout 2>/dev/null | wc -l | tr -d ' '); \
 	if command -v setsid >/dev/null 2>&1; then nohup setsid sh -c "$$RUN" >>$(LOG).stdout 2>>$(LOG).stderr </dev/null & \
 	else set -m; nohup sh -c "$$RUN" >>$(LOG).stdout 2>>$(LOG).stderr </dev/null & set +m; fi; \
-	echo $$! >$(PID); sleep 1; \
-	if $(ALIVE); then echo "running pid=$$(cat $(PID))"; else echo "dead; see: make log"; exit 1; fi
+	echo $$! >$(PID); i=0; u=; \
+	while $(ALIVE) && [ -z "$$u" ] && [ $$i -lt 50 ]; do sleep 0.1; i=$$((i+1)); u=$$($(URL)); done; \
+	if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$${u:-UNKNOWN (see: make log)}"; else echo "dead; see: make log"; exit 1; fi
 
 stop: ## SIGTERM the service group, SIGKILL after 5 s
 	@if $(ALIVE); then p=$$(cat $(PID)); kill -s TERM -- -$$p 2>/dev/null || kill -s TERM $$p; \
@@ -55,7 +59,7 @@ restart: stop start ## stop, then start
 
 # LSB codes (make prints them as Error N): 0 running, 1 dead with stale pid, 3 stopped.
 status: ## running | dead (stale pid) | stopped, as LSB exit codes
-	@if $(ALIVE); then echo "running pid=$$(cat $(PID))"; \
+	@if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$$($(URL))"; \
 	elif [ -f $(PID) ]; then echo "dead pid=$$(cat $(PID)); see: make log"; exit 1; \
 	else echo stopped; exit 3; fi
 

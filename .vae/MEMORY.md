@@ -15,3 +15,8 @@ Budget 4 KiB (`vae.py doctor --repo .`); entries are injected at session start. 
 - VERIFIED[src/jit/dsp563.ts] region entry guards: wrong SR mode/S1 → -1 (recompile ≤8×); hot DSP loops run with S1 set and switch M6 between modulus values, so guards must be per mode, not per value BC 2026-12-03 probe build.
 - VERIFIED[firmware] the Virus power-on program is transposed -12 (CC93=64 → 0); JP program 1 (PC 0) sounds an octave below MIDI pitch BC 2026-12-03 YIN on input/*.bin.
 - VERIFIED[demo/browser_check.py] needs tmp/venv (playwright); run as PATH="$PWD/tmp/venv/bin:$PATH" BC 2026-12-03 run.
+- VERIFIED[virus firmware] code is patched at run time (a9f, 2af0b jses<->nop; e3c, e20 jmp targets; d9b move #imm); dsp563.ts learns versions per address BC 2026-12-03 P-word probe + learned list.
+- VERIFIED[src/jit/dsp563.ts] lowering wasm-jit.inc's compile threshold (run.count >= 64) to 16 or 256 is a differential test: 256 exposed SUB #xx at bit 0 (interpreter: bit 24) BC 2026-12-03 digest mismatch.
+- VERIFIED[tmp/probe] rsync -a from vendor restores old mtimes and links stale probe objects; use rsync -r --checksum, copy synthLib/buildconfig.h and touch the sources BC 2026-12-03 wasm-ld undefined va_probe_*.
+- VERIFIED[src/jit/esp.ts] JP generated code is instruction-bound; ablate in a harness (capture segment modules, call via a Wasm dispatcher) before A/B: V8 already drops unused pure ops but never unused loads BC 2026-12-03 codegen runs.
+- VERIFIED[tests/esp/chip] oracle.wasm is prebuilt from tests/esp/oracle.cpp + vendor esp.hpp; rebuild with `sh tests/esp/build-oracle.sh vendor/gearmulator tests/esp/chip` after any esp.hpp change BC 2026-12-03 stale desc.

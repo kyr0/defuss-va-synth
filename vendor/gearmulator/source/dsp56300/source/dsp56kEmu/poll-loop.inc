@@ -9,7 +9,7 @@ void dsp56k::DSP::checkWasmPollLoop(TWord opcode) {
         const auto target = perif[0]->getTargetClock();
         if (loop.pc == pcCurrentInstruction && loop.active && loop.deadline == target
             && target > m_instructions + 1 && m_interruptFunc == m_execPeripheralsFunc
-            && !sr_test_noCache(SR_LF) && m_instructions > loop.start
+            && !sr_test_noCache(SR_LF) && m_instructions > loop.start && !m_wasmRegionWrote
             && std::memcmp(loop.regs.data(), &reg, sizeof(reg)) == 0
             && ccrCache.dirty == loop.dirty && ccrCache.alu.var == loop.alu
             && ccrCache.ab == loop.ab) {
@@ -38,6 +38,7 @@ void dsp56k::DSP::checkWasmPollLoop(TWord opcode) {
             loop.dirty = ccrCache.dirty;
             loop.alu = ccrCache.alu.var;
             loop.ab = ccrCache.ab;
+            m_wasmRegionWrote = 0;
         }
         return;
     }

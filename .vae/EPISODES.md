@@ -24,3 +24,15 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-03T12:51:34Z s=61830ff7 FINDING scripts/serve.mjs:log|SIGTERM learn=memory: CLI_GIST records make start|status|log|stop; observed clean stop in var/log
 2026-12-03T12:51:34Z s=61830ff7 FINDING Makefile:start learn=none: observed two runs appended after the fix
 2026-12-03T12:51:34Z s=61830ff7 FINDING .gitignore learn=verifier: .vae/VERIFY.py rule firmware.private
+2026-12-03T15:20:00Z s=61830ff7 FINDING src/jit/dsp563.ts:immediateAlu learn=test: tests/virus/regions.test.ts immediate ADD/SUB/CMP #xx at bit 24; found by a threshold-256 render
+2026-12-03T15:20:00Z s=61830ff7 FINDING src/jit/dsp563.ts:scan learn=test: tests/virus/regions.test.ts patched code; a one-word variant read P+1 as its extension
+2026-12-03T14:27:34Z s=61830ff7 DONE fp=3b92a2c5b880 cov=99.2% paths=.vscode/settings.json,ARCH.md,VERIFICATION.md,demo/app.js(+12)
+2026-12-03T14:27:34Z s=61830ff7 FINDING src/jit/dsp563.ts:immediateAlu learn=test: tests/virus/regions.test.ts 'immediate ADD, SUB and CMP #xx' fails on the old operand and passes on the fix
+2026-12-03T14:27:34Z s=61830ff7 FINDING src/jit/dsp563.ts:scan word() learn=test: tests/virus/regions.test.ts 'patched code' runs both versions against the reference interpreter
+2026-12-03T14:27:34Z s=61830ff7 FINDING src/jit/dsp563.ts:writeMem|lowerRegion learn=none: performance only; correctness unchanged and covered by the firmware digests
+2026-12-03T14:27:34Z s=61830ff7 FINDING tmp/probe rebuilds learn=memory: .vae/MEMORY.md [tmp/probe] line
+2026-12-03T16:45:00Z s=61830ff7 FINDING tests/esp/oracle.cpp:chip_set learn=test: seeds 24-bit IRAM/GRAM (reachable states); the compiler drops the operand se<24> since every writer stores 24-bit values
+2026-12-03T16:07:20Z s=61830ff7 DONE fp=7e84e3699f84 cov=97.8% paths=.vscode/settings.json,ARCH.md,Makefile,VERIFICATION.md(+23)
+2026-12-03T16:07:20Z s=61830ff7 FINDING src/jit/dsp563.ts:createDspJit realtime + wasm-jit.inc:wasmCompileBlock learn=test: demo/browser_check.py rack asserts zero underruns while held (make e2e)
+2026-12-03T16:07:20Z s=61830ff7 FINDING tests/esp/oracle.cpp:chip_set learn=test: tests/core.test.ts and tests/esp/differential.mjs compare against the interpreter on reachable seeds
+2026-12-03T16:07:20Z s=61830ff7 FINDING tests/esp/chip/oracle.wasm learn=memory: .vae/MEMORY.md [tests/esp/chip] line

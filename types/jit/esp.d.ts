@@ -35,10 +35,11 @@ type EramAt = {
     mask: number;
 };
 export declare function readEramControl(memory: WebAssembly.Memory, at: EramAt): EramControl;
+type Fn = () => void;
 export declare function createEspJit(timing?: 'cycle' | 'desktop'): {
     options: {
         defussEspDesktop: boolean;
-        defussEspCompile(memory: WebAssembly.Memory, address: number, tick: Tick): (() => void) | null;
+        defussEspCompile(memory: WebAssembly.Memory, address: number, tick: Tick): Fn | null;
         defussEspRelease(memory: WebAssembly.Memory, address: number): void;
     };
     readonly stats: {

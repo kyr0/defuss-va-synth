@@ -21,7 +21,8 @@ class Core {
   private readonly b: number;
   private readonly address: number;
   readonly words: Uint32Array;
-  constructor(private readonly emit: Body, private readonly core: Uint32Array, private readonly shared: Uint32Array, memory: WebAssembly.Memory, private readonly parameters=0) {
+  constructor(private readonly emit: Body, private readonly core: Uint32Array, private readonly shared: Uint32Array, memory: WebAssembly.Memory, private readonly parameters=0,
+    private readonly live?: Uint8Array) {
     const e = emit;
     this.words = new Uint32Array(memory.buffer,core[7],CYCLES);
     this.offset=e.local(); this.lastA=e.local(); this.lastB=e.local(); this.skip=e.local(); this.last30=e.local();
@@ -39,41 +40,65 @@ class Core {
     const e=this.emit;
     e.get(this.offset); e.constant(mem); e.op(ADD); e.constant(255); e.op(AND); e.constant(2); e.op(SHL);
   }
+  /** Push clamp(se30(local), 24 bits): accumulator locals hold values reduced mod 2^30 only where observed. */
   private sat(local:number) {
     const e=this.emit;
-    e.constant(-8388608); e.get(local); e.get(local); e.constant(-8388608); e.op(LT, SELECT); e.set(this.a);
+    e.get(local); e.sign(30); e.set(this.a);
+    e.constant(-8388608); e.get(this.a); e.get(this.a); e.constant(-8388608); e.op(LT, SELECT); e.set(this.a);
     e.constant(8388607); e.get(this.a); e.get(this.a); e.constant(8388607); e.op(GE,SELECT);
   }
   private storeIndexed(base:number, mem:number) {
     this.indexed(mem); this.emit.get(this.a); this.emit.memory(0x36,base);
+  }
+  // IRAM entries this segment has stored or loaded, by mem, and the local holding each value. Only this core's
+  // own steps write its IRAM while the segment runs (the ERAM call reaches ERAM state only), so a later read of
+  // the same entry reuses the local instead of loading again.
+  private readonly iramValues=new Map<number,number>();
+  /** Push IRAM entry mem. */
+  private readIram(mem:number) {
+    const e=this.emit, known=this.iramValues.get(mem);
+    if(known!==undefined){ e.get(known); return; }
+    const v=e.local(); this.indexed(mem); e.memory(0x28,this.core[0]); e.tee(v); this.iramValues.set(mem,v);
+  }
+  /** Store this.a to IRAM entry mem. */
+  private storeIram(mem:number) {
+    const e=this.emit, v=e.local();
+    this.storeIndexed(this.core[0],mem); e.get(this.a); e.set(v); this.iramValues.set(mem,v);
   }
   private skipValue() {
     const e=this.emit;
     if(this.stepsSinceCondition>=10) e.constant(0);
     else { e.get(this.skip); if(this.stepsSinceCondition){e.constant(this.stepsSinceCondition);e.op(SHR);} }
   }
-  step(pc:number) {
+  step(pc:number, lastAUsed=true) {
     const e=this.emit, w=this.words[pc], slot=pc%3;
     if(w) {
       const op=(w>>>16)&0x7c, mem=(w>>>10)&255, shifted=(w>>>8)&3, coef=w&255;
       const A=this.accumulators[0], B=this.accumulators[1];
       let dest=0, clear=false, shift=[7,6,5,3][shifted];
-      // Coefficients on ordinary operations are read from live program memory at execution.
-      // Other operations specialize on these bits and force a recompile on an edit.
-      const gain=()=>{ e.load(this.parameters?this.parameters+2*pc:this.core[7]+4*pc,0x2c,0); };
+      // A coefficient the guest has edited since boot is read from live program memory at execution; any other is
+      // a constant here, and the engine recompiles when it changes (ESP::programChanged). 0x30 operations
+      // specialize on all their bits and recompile on any edit.
+      const known=!!this.live && !this.live[pc], gainValue=(coef<<24)>>24;
+      const gain=()=>{ if(known)e.constant(gainValue); else e.load(this.parameters?this.parameters+2*pc:this.core[7]+4*pc,0x2c,0); };
+      // A zero constant coefficient makes the product zero: the multiply input then only matters for its side
+      // effects and for last_mulInputA_24, which the next double-precision step or the frame end reads.
+      const doublePrecision=op===0x34 && mem>=0xc0 && (mem&15)===6;
+      const zeroProduct=known && gainValue===0 && op!==0x30 && !doublePrecision;
+      const inputUnused=zeroProduct && !lastAUsed && (op<0x08 || op===0x10 || op===0x14 || op===0x20 || op===0x24 || (op>=0x60 && op<0x80 && !(op&8)));
       // Stores, GRAM reads and DMAC replace their operand before multiplying.
       // Omitting those redundant Wasm loads also eliminates their bounds checks.
       const readsRam=!REPLACES_IRAM_INPUT.has(op)
         && !(op===0x30 && (coef&4))
         && !(op===0x34 && ((mem>=0xa0 && mem<0xb0) || (mem>=0xc0 && ((mem&15)===6 || (mem&15)>=10))));
-      if(readsRam){
+      if(readsRam && !inputUnused){
         if(mem>=1&&mem<=4)e.constant([0,16,1024,65536,4194304][mem]);
-        else {this.indexed(mem);e.memory(0x28,this.core[0]);}
+        else this.readIram(mem);
         e.set(this.a);
       }
       const pipe=(acc:Registers)=>acc.history[slot];
       const saturated=(acc:Registers)=>{this.sat(pipe(acc));e.set(this.a);};
-      const iram=()=>this.storeIndexed(this.core[0],mem);
+      const iram=()=>this.storeIram(mem);
       let customGain=false;
       switch(op) {
       case 0x00: case 0x04: case 0x10: case 0x14:
@@ -83,7 +108,7 @@ class Core {
         clear=op<0x20; saturated((op&4)?B:A);iram();break;
       case 0x20: case 0x24:
         dest=shifted>>1;clear=op===0x24;shift=(shifted&1)?6:7;
-        this.indexed(mem);e.memory(0x28,this.shared[0]);e.set(this.a);break;
+        if(!inputUnused){this.indexed(mem);e.memory(0x28,this.shared[0]);e.set(this.a);}break;
       case 0x30: {
         dest=(coef>>1)&1;clear=!(coef&1); const special=(coef&28)===28;
         if(coef&4){saturated(this.accumulators[dest]);if(special){e.constant(8388607);e.constant(-8388608);e.get(this.a);e.constant(0);e.op(GE,SELECT);e.set(this.a);}iram();}
@@ -101,18 +126,18 @@ class Core {
       case 0x34: {
         if(mem>=0xa0&&mem<0xb0){e.constant(0);this.sat(pipe((mem&1)?B:A));e.memory(0x36,this.shared[2]+4*((mem>>1)&7));
           // sat uses a scratch local. This instruction leaves its original multiply input intact.
-          this.indexed(mem);e.memory(0x28,this.core[0]);e.set(this.a);
+          this.readIram(mem);e.set(this.a);
         }
         if(mem>=0xc0){dest=(mem>>5)&1;clear=(mem&16)!==0;const reg=this.accumulators[dest];
           switch(mem&15){
           case 6:
             e.get(this.lastA);e.constant(7);e.op(SHR);e.set(this.a);
             e.get(this.lastB);e.constant(9);e.op(SHR);e.constant(127);e.op(AND);gain();e.get(this.last30);e.op(SELECT);e.set(this.b);customGain=true;break;
-          case 7:e.save(this.shared[3],pipe(reg));break;
+          case 7:e.constant(0);e.get(pipe(reg));e.sign(30);e.memory(0x36,this.shared[3]);break;
           case 10:case 11:
             e.constant(0);this.sat(pipe(reg));e.memory(0x36,(mem&15)===10?this.shared[1]:this.shared[5]);
-            this.indexed(mem);e.memory(0x28,this.core[0]);e.set(this.a);break;
-          case 12:case 13:case 14:case 15:e.assign(this.a,this.shared[4]);this.storeIndexed(this.core[0],mem|0xf0);break;
+            this.readIram(mem);e.set(this.a);break;
+          case 12:case 13:case 14:case 15:e.assign(this.a,this.shared[4]);this.storeIram(mem|0xf0);break;
           }
         }
         break;
@@ -122,28 +147,48 @@ class Core {
       case 0x48:case 0x4c:saturated(A);e.constant(0);e.get(this.a);e.get(this.a);e.constant(0);e.op(LT,SELECT);e.set(this.a);iram();clear=op===0x4c;break;
       case 0x50:clear=true;break;
       case 0x60:case 0x64:case 0x70:case 0x74:
-        e.get(this.a);e.constant(-1);e.op(XOR);e.constant(0x7fffff);e.op(AND);e.set(this.a);clear=(op&4)!==0;break;
+        if(!inputUnused){e.get(this.a);e.constant(-1);e.op(XOR);e.constant(0x7fffff);e.op(AND);e.set(this.a);}clear=(op&4)!==0;break;
       case 0x68:case 0x6c:case 0x78:case 0x7c:
         saturated(A);iram();e.get(this.a);e.constant(-1);e.op(XOR);e.get(this.a);e.get(this.a);e.constant(0);e.op((op&16)?LT:GE,SELECT);e.constant(0x7fffff);e.op(AND);e.set(this.a);clear=(op&4)!==0;break;
       }
-      if(this.stepsSinceCondition<10){e.constant(0);e.get(this.a);this.skipValue();e.constant(1);e.op(AND,SELECT);e.set(this.a);}
-      e.get(this.a);e.set(this.lastA);e.constant(op===0x30?1:0);e.set(this.last30);
+      if(!inputUnused){
+        // skipfield bit n, n steps after the condition was set
+        if(this.stepsSinceCondition<10){e.constant(0);e.get(this.a);e.get(this.skip);e.constant(1<<this.stepsSinceCondition);e.op(AND,SELECT);e.set(this.a);}
+        e.get(this.a);e.set(this.lastA);
+      }
+      e.constant(op===0x30?1:0);e.set(this.last30);
       const acc=this.accumulators[dest];
       // Four scalar locals hold the current value and the three-cycle delayed versions.
       // Slots rotate at compile time. No per-instruction stores or pipeline indices survive.
       const old=acc.current;
       const next=acc.pool.find(x=>x!==acc.history[(slot+1)%3] && x!==acc.history[(slot+2)%3])!;
-      if(!clear)e.get(old);
-      e.get(this.a);e.sign(24);if(customGain)e.get(this.b);else gain();e.op(MUL);if(this.parameters)e.load(this.parameters+2*pc+1,0x2d,0);else e.constant(shift);e.op(SHR);
-      if(!clear)e.op(ADD);e.sign(30);e.set(next);acc.current=next;
-      if(op===0x50){this.skipValue();e.constant(1);e.op(SHR);e.constant(0x3c0);e.constant(0x30);e.get(next);e.constant(0);e.op(LT,SELECT,OR);e.set(this.skip);this.stepsSinceCondition=-1;}
+      if(zeroProduct){
+        // acc = se30(acc + 0) keeps the accumulator; a clearing step leaves zero.
+        if(clear){e.constant(0);e.set(next);acc.current=next;}
+      } else {
+        if(!clear)e.get(old);
+        // The interpreter's se<24> on the multiply input is the identity here: IRAM and GRAM only ever receive
+        // clamped, se<24> or masked 24-bit values (ESPCore::step), and inputs 1 to 4 are small constants.
+        e.get(this.a);
+        const k=Math.log2(gainValue);
+        if(known && !customGain && Number.isInteger(k) && !this.parameters){
+          // x * 2^k >> shift, exact for the 24-bit input: a shift either way.
+          if(k>shift){e.constant(k-shift);e.op(SHL);} else if(k<shift){e.constant(shift-k);e.op(SHR);}
+        } else {
+          if(customGain)e.get(this.b);else gain();e.op(MUL);if(this.parameters)e.load(this.parameters+2*pc+1,0x2d,0);else e.constant(shift);e.op(SHR);
+        }
+        // se30 composes with 32-bit addition, so the chain adds without it (sat, the condition and finish apply it).
+        if(!clear)e.op(ADD);e.set(next);acc.current=next;
+      }
+      if(op===0x50){this.skipValue();e.constant(1);e.op(SHR);e.constant(0x3c0);e.constant(0x30);e.get(next);e.sign(30);e.constant(0);e.op(LT,SELECT,OR);e.set(this.skip);this.stepsSinceCondition=-1;}
     }
     this.stepsSinceCondition++;
     for(const a of this.accumulators) a.history[slot]=a.current;
   }
   finish() {
     const e=this.emit;
-    for(const a of this.accumulators){e.save(a.accAt,a.current);for(let i=0;i<3;i++)e.save(a.histAt+4*i,a.history[i]);}
+    const store=(address:number,local:number)=>{e.constant(0);e.get(local);e.sign(30);e.memory(0x36,address);};
+    for(const a of this.accumulators){store(a.accAt,a.current);for(let i=0;i<3;i++)store(a.histAt+4*i,a.history[i]!);}
     this.skipValue();e.set(this.skip);e.save(this.core[3],this.skip);
     e.save(this.core[1],this.lastA);e.save(this.core[2],this.lastB);e.save(this.core[4],this.last30,0x3a,0);
     e.constant(0);e.constant(CYCLES);e.memory(0x36,this.core[5]);
@@ -255,7 +300,7 @@ class StaticEram {
   }
 }
 
-function compile(memory:WebAssembly.Memory, desc:Uint32Array, tick:Tick,start:number,end:number,entry:EramControl|undefined) {
+function compile(memory:WebAssembly.Memory, desc:Uint32Array, tick:Tick,start:number,end:number,entry:EramControl|undefined,live?:Uint8Array) {
   const shared=desc.subarray(24);
   const words=[desc.subarray(0,12),desc.subarray(12,24)].map(core=>new Uint32Array(memory.buffer,core[7],CYCLES));
   for(const program of words){
@@ -265,12 +310,25 @@ function compile(memory:WebAssembly.Memory, desc:Uint32Array, tick:Tick,start:nu
       if(op===0x34 && mem>=0xc0 && (mem&15)<4) return null;
     }
   }
+  // last_mulInputA_24 after a step is read by the next nonzero step only if that one is double precision; the
+  // segment end stores it.
+  const lastAUsed=words.map(program=>{
+    const used=Array.from({length:end},()=>true);
+    let next=true;
+    for(let pc=end-1;pc>=start;pc--){
+      used[pc]=next;
+      const w=program[pc]!;
+      if(w) next=((w>>>16)&0x7c)===0x34 && ((w>>>10)&255)>=0xc0 && ((w>>>10)&15)===6;
+    }
+    return used;
+  });
   const segment=(eram:(emit:Body,ctrl:number,pc:number)=>void,finish?:(emit:Body)=>void)=>{
     const emit=new Body();
-    const cores=[new Core(emit,desc.subarray(0,12),shared,memory,desc[35]),new Core(emit,desc.subarray(12,24),shared,memory,desc[36])];
+    const cores=[new Core(emit,desc.subarray(0,12),shared,memory,desc[35],live?.subarray(0,CYCLES)),
+      new Core(emit,desc.subarray(12,24),shared,memory,desc[36],live?.subarray(CYCLES))];
     for(let pc=start;pc<end;pc++){
       eram(emit,(cores[1].words[pc]>>>23)&31,pc);
-      cores[1].step(pc);cores[0].step(pc);
+      cores[1].step(pc,lastAUsed[1]![pc]);cores[0].step(pc,lastAUsed[0]![pc]);
     }
     cores[0].finish();cores[1].finish();finish?.(emit);
     return emit;
@@ -327,10 +385,14 @@ function structuralWord(w:number) {
   if(w===0 || ((w>>>16)&0x7c)===0x30)return w;
   return ((w & ~255)|0x80000000)>>>0;
 }
-// 96 is a multiple of the three-cycle accumulator delay. Each segment materializes
-// both cores' observable state before the next direct Wasm-to-Wasm call.
-// Measured on the JP score: 96 renders about 20% faster than 48 and 15% faster than one 384-cycle function.
-const SEGMENT=96;
+/** The word as compiled: with its coefficient when that is a constant. */
+function signatureWord(w:number, live:number) { return live ? structuralWord(w) : w; }
+// A segment is a multiple of the three-cycle accumulator delay and materializes both cores' observable state at
+// its end. VERIFIED: with constant coefficients, IRAM forwarding and a 32-frame compile delay, one 384-cycle
+// function per frame rendered the JP score about 10% faster than four 96-cycle segments (and 3% faster than 192);
+// before those changes 96 had measured 15% faster than 384. Fewer segment ends store and reload less state, and the
+// generated code per sample shrank, which the instruction cache rewards more than shorter recompiles.
+const SEGMENT=384;
 type Fn=()=>void;
 type Segment={signature:Uint32Array,run:Fn|null};
 type Entry={signature:Uint32Array,run:Fn|null,segments:Segment[]};
@@ -344,41 +406,47 @@ export function createEspJit(timing:'cycle'|'desktop'='cycle') {
     options:{
       defussEspDesktop:desktop,
       defussEspCompile(memory:WebAssembly.Memory, address:number, tick:Tick) {
-        const desc=new Uint32Array(memory.buffer,address,48);
+        const desc=new Uint32Array(memory.buffer,address,50);
         let chips=live.get(memory);
         if(!chips){chips=new Map();live.set(memory,chips);}
         const key=desc[32], previous=chips.get(key);
         const first=new Uint32Array(memory.buffer,desc[7],CYCLES);
         const second=new Uint32Array(memory.buffer,desc[19],CYCLES);
-        if(previous && first.every((v,i)=>structuralWord(v)===previous.signature[i])
-            && second.every((v,i)=>structuralWord(v)===previous.signature[CYCLES+i])){
-          cacheHits++;
-          return previous.run;
+        // Cycle timing: words without coefficient edits compile their coefficient as a constant (ESP::programChanged
+        // recompiles when one changes). The signature holds those coefficients and the live flags.
+        const edits=new Uint8Array(memory.buffer,desc[48],2*CYCLES), liveFlags=new Uint8Array(2*CYCLES);
+        for(let i=0;i<2*CYCLES;i++)liveFlags[i]=desktop||edits[i]?1:0;
+        const signature=new Uint32Array(4*CYCLES);
+        for(let i=0;i<CYCLES;i++){
+          signature[i]=signatureWord(first[i]!,liveFlags[i]!);signature[CYCLES+i]=signatureWord(second[i]!,liveFlags[CYCLES+i]!);
+          signature[2*CYCLES+i]=liveFlags[i]!;signature[3*CYCLES+i]=liveFlags[CYCLES+i]!;
         }
-        const start=performance.now();
-        const signature=new Uint32Array(2*CYCLES), segments:Segment[]=[];
-        for(let i=0;i<CYCLES;i++){signature[i]=structuralWord(first[i]);signature[CYCLES+i]=structuralWord(second[i]);}
+        const publish=(run:Fn|null)=>{ new Uint8Array(memory.buffer,desc[49],2*CYCLES).set(run?liveFlags:liveFlags.fill(1)); return run; };
+        if(previous && signature.every((v,i)=>v===previous.signature[i])){
+          cacheHits++;
+          return publish(previous.run);
+        }
+        const start=performance.now(), segments:Segment[]=[];
         const entries=desc[31]?predictEram(second,readEramControl(memory,eramAddresses(desc))):[];
         for(let offset=0;offset<CYCLES;offset+=SEGMENT){
           const entry=entries[offset/SEGMENT];
-          const words=new Uint32Array(2*SEGMENT+4);
-          words.set(signature.subarray(offset,offset+SEGMENT));
-          words.set(signature.subarray(CYCLES+offset,CYCLES+offset+SEGMENT),SEGMENT);
-          if(entry)words.set([+entry.activeNext,entry.activeNext?entry.start:0,+entry.activeCurrent,entry.activeCurrent?entry.commit:0],2*SEGMENT);
+          const words=new Uint32Array(4*SEGMENT+4);
+          for(let q=0;q<4;q++)words.set(signature.subarray(q*CYCLES+offset,q*CYCLES+offset+SEGMENT),q*SEGMENT);
+          if(entry)words.set([+entry.activeNext,entry.activeNext?entry.start:0,+entry.activeCurrent,entry.activeCurrent?entry.commit:0],4*SEGMENT);
           const old=previous?.segments[offset/SEGMENT];
           if(old && words.every((word,i)=>word===old.signature[i])){segments.push(old);continue;}
-          const result=compile(memory,desc,tick,offset,offset+SEGMENT,entry);
+          const result=compile(memory,desc,tick,offset,offset+SEGMENT,entry,desktop?undefined:liveFlags);
           if(result){compiled++;generatedBytes+=result.bytes;}
           segments.push({signature:words,run:result?.run??null});
         }
-        const run=segments.some(s=>!s.run)?null:dispatch(segments.map(s=>s.run!));
+        const run=segments.some(s=>!s.run)?null:segments.length===1?segments[0]!.run:dispatch(segments.map(s=>s.run!));
         if(!run){
           unsupported++;
           if(desktop)throw new Error('Desktop ESP execution does not support a program with delayed jumps');
         }
         chips.set(key,{signature,run,segments});
         compileMs+=performance.now()-start;
-        return run;
+        return publish(run);
       },
       defussEspRelease(memory:WebAssembly.Memory,address:number) {
         const chips=live.get(memory);
