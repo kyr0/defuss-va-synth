@@ -1,0 +1,143 @@
+{
+  "frames": 573300,
+  "sample_rate_hz": 88200,
+  "firmware_sha256": "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061",
+  "captures": {
+    "stock_x64": {
+      "sha256": "c86ebdc718de1183773b635db8803d010a23b76fa94711f2e0b8c2af8660b41c",
+      "vs_original": {
+        "first_differing_frame": null,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "vs_interpreter": {
+        "first_differing_frame": 133625,
+        "max_abs": 0.2091965675354004,
+        "rms": 0.032160806473723
+      }
+    },
+    "interpreter": {
+      "sha256": "9c4f21a3b2726735dbc75143bd1459728f28f4f6c955563eefb6b30f94b4f02d",
+      "vs_original": {
+        "first_differing_frame": 133625,
+        "max_abs": 0.2091965675354004,
+        "rms": 0.032160806473723
+      },
+      "vs_interpreter": {
+        "first_differing_frame": null,
+        "max_abs": 0.0,
+        "rms": 0.0
+      }
+    },
+    "x64_asic0": {
+      "sha256": "1e9a91befaf8f4b37a5424895b650ddcc47204a30c24717a9265361ddaf3cce0",
+      "vs_original": {
+        "first_differing_frame": 133625,
+        "max_abs": 0.20310258865356445,
+        "rms": 0.023770610144825472
+      },
+      "vs_interpreter": {
+        "first_differing_frame": 264915,
+        "max_abs": 0.15887975692749023,
+        "rms": 0.02161048376661912
+      }
+    },
+    "x64_asic1": {
+      "sha256": "34f7783b8f5a0e878970fc95cceae9358c2e6a814bf258376612db0ba12a53d4",
+      "vs_original": {
+        "first_differing_frame": 133625,
+        "max_abs": 0.15888404846191406,
+        "rms": 0.02161048484349408
+      },
+      "vs_interpreter": {
+        "first_differing_frame": 397212,
+        "max_abs": 0.20313262939453125,
+        "rms": 0.02377062713441309
+      }
+    },
+    "x64_asic2": {
+      "sha256": "9c4f21a3b2726735dbc75143bd1459728f28f4f6c955563eefb6b30f94b4f02d",
+      "vs_original": {
+        "first_differing_frame": 133625,
+        "max_abs": 0.2091965675354004,
+        "rms": 0.032160806473723
+      },
+      "vs_interpreter": {
+        "first_differing_frame": null,
+        "max_abs": 0.0,
+        "rms": 0.0
+      }
+    },
+    "x64_asic3": {
+      "sha256": "90a00276f5cd50a3519ee56cede2e4894c51a3381c4b60c7fe8582c4f770884e",
+      "vs_original": {
+        "first_differing_frame": 264915,
+        "max_abs": 0.20920372009277344,
+        "rms": 0.03216081263292048
+      },
+      "vs_interpreter": {
+        "first_differing_frame": 133625,
+        "max_abs": 3.719329833984375e-05,
+        "rms": 9.351648254187769e-06
+      }
+    },
+    "interpreter_768_cycles": {
+      "sha256": "9c4f21a3b2726735dbc75143bd1459728f28f4f6c955563eefb6b30f94b4f02d",
+      "vs_original": {
+        "first_differing_frame": 133625,
+        "max_abs": 0.2091965675354004,
+        "rms": 0.032160806473723
+      },
+      "vs_interpreter": {
+        "first_differing_frame": null,
+        "max_abs": 0.0,
+        "rms": 0.0
+      }
+    },
+    "interpreter_grouped_768": {
+      "sha256": "9c4f21a3b2726735dbc75143bd1459728f28f4f6c955563eefb6b30f94b4f02d",
+      "vs_original": {
+        "first_differing_frame": 133625,
+        "max_abs": 0.2091965675354004,
+        "rms": 0.032160806473723
+      },
+      "vs_interpreter": {
+        "first_differing_frame": null,
+        "max_abs": 0.0,
+        "rms": 0.0
+      }
+    },
+    "x64_immediate_activation": {
+      "sha256": "90a00276f5cd50a3519ee56cede2e4894c51a3381c4b60c7fe8582c4f770884e",
+      "vs_original": {
+        "first_differing_frame": 264915,
+        "max_abs": 0.20920372009277344,
+        "rms": 0.03216081263292048
+      },
+      "vs_interpreter": {
+        "first_differing_frame": 133625,
+        "max_abs": 3.719329833984375e-05,
+        "rms": 9.351648254187769e-06
+      }
+    },
+    "interpreter_raw_eram": {
+      "sha256": "90a00276f5cd50a3519ee56cede2e4894c51a3381c4b60c7fe8582c4f770884e",
+      "vs_original": {
+        "first_differing_frame": 264915,
+        "max_abs": 0.20920372009277344,
+        "rms": 0.03216081263292048
+      },
+      "vs_interpreter": {
+        "first_differing_frame": 133625,
+        "max_abs": 3.719329833984375e-05,
+        "rms": 9.351648254187769e-06
+      }
+    }
+  },
+  "checks": {
+    "instrumentation_preserves_stock_pcm": true,
+    "768_cycles_unchanged": true,
+    "grouping_unchanged": true,
+    "immediate_activation_and_raw_eram_paths_agree": true
+  }
+}

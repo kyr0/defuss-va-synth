@@ -1,0 +1,38 @@
+{
+  "version": "0.2.2",
+  "chromium": "158.0.8127.91",
+  "originalBpm": 136,
+  "stem": {
+    "sampleRate": 44100,
+    "frames": 254873,
+    "stereoPeaksPCM16": [
+      4837,
+      4856
+    ],
+    "tailFrames": 99226,
+    "tailPeakPCM16": 2206,
+    "sha256": "bb26460012c57c3444cd9f7c0425c1e7ac499e4818ba8f71fb467f305a2f665e"
+  },
+  "mix": {
+    "sampleRate": 44100,
+    "frames": 254873,
+    "stereoPeaksPCM16": [
+      20194,
+      20321
+    ],
+    "tailFrames": 99226,
+    "tailPeakPCM16": 4983,
+    "sha256": "406df129d905030cc5cf9e23657016e30cace3c1673ec38af8c3d4a4790a81a3"
+  },
+  "scheduledPlayback": true,
+  "alternateCutoffSha256": "a4ee7446f288dced434c78177efd9148791874d8ab720a84e5a8daf9af861481",
+  "portableTrackBytes": 5074,
+  "reopenSampleExact": true,
+  "firmwareRelinkChecked": true,
+  "livePreviewPeak": 0.08978855609893799,
+  "defaultDrum": {
+    "engine": "fluidsynth",
+    "peak": 0.5866902470588684
+  },
+  "pageErrors": []
+}

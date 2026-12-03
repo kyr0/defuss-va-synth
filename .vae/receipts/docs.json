@@ -1,0 +1,529 @@
+{
+  "schema": 1,
+  "status": "VERIFIED",
+  "code_fingerprint": "0cd9ab07eba1b7925a3cc987d66da3de65366e1a2fde87fb32b5b519d69d5885",
+  "files": [
+    {
+      "path": "demo/app.js",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated deployment bundles",
+      "why": "VERIFIED: The documented build produces this file from the audited source. Direct commentary in generated output would change its digest on the next equivalent rebuild. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "demo/app.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Generate every panel on each meter tick",
+      "why": "VERIFIED: The UI morphs discrete control state and draws the continuously updated scope in its canvas. Control labels and browser tests define interaction. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "demo/browser_check.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Simulate clicks without opening a browser",
+      "why": "VERIFIED: Playwright exercises imported ROMs, both timing settings and downloaded WAV data. The test names and run commands identify the checked controls. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "demo/firmware.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Expand every uploaded ZIP member",
+      "why": "VERIFIED: File selection filters member size and metadata and confirms local image identity before boot. Input requirements are visible in the demo and README. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "demo/render-worker.js",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated deployment bundles",
+      "why": "VERIFIED: The documented build produces this file from the audited source. Direct commentary in generated output would change its digest on the next equivalent rebuild. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "demo/render-worker.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Render on the UI event loop",
+      "why": "VERIFIED: The WAV exporter owns an offline emulator in a distinct worker, keeping interactive controls responsive. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "demo/score.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Use separate note tables for playback and export",
+      "why": "VERIFIED: Both paths obtain MIDI from the same score and check the same output layout in score.test.ts. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "engines/je8086_engine.mjs",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated deployment bundles",
+      "why": "VERIFIED: The documented build produces this file from the audited source. Direct commentary in generated output would change its digest on the next equivalent rebuild. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "engines/osirus_engine.mjs",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated deployment bundles",
+      "why": "VERIFIED: The documented build produces this file from the audited source. Direct commentary in generated output would change its digest on the next equivalent rebuild. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "integration/defuss-daw/apply.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Edit the user checkout in place",
+      "why": "VERIFIED: The installer validates the pinned archive or manifest, checks the patch and writes a new working copy. These boundaries are documented in the adapter README. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "integration/defuss-daw/assets/bridge.mjs",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Expose emulator internals to the tracker",
+      "why": "VERIFIED: The bridge loads the public root bundle and posts arranged scores to a dedicated freeze worker. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "integration/defuss-daw/assets/freeze.mjs",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Queue an entire unrestricted arrangement in one submission",
+      "why": "VERIFIED: The renderer schedules upcoming points in chunks before consuming their interval and transfers the resulting stereo buffers. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "integration/defuss-daw/check.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Assert only that the DAW downloaded a file",
+      "why": "VERIFIED: The end-to-end compares the full WAV and tail after restoring the portable track and verifies the unchanged FluidSynth route. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "integration/defuss-daw/track.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Store raw manufacturer firmware in each project",
+      "why": "VERIFIED: Versioned project state identifies the model and firmware digest, and keeps authored CC/program changes. Firmware relinks locally. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "native/esp/apply.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Use the native Intel executable-code generator inside the browser",
+      "why": "VERIFIED: The guarded source overlay hooks the existing ESP chip and supports both verified timing models. Native ablations document why the two modes exist. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "native/esp/esp-wasm-bridge.cpp",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Cross the JS boundary for every guest instruction",
+      "why": "VERIFIED: Functions are placed in the parent Wasm table and reused until invalidation. Slots are released on destruction. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "native/esp/esp-wasm-bridge.h",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Pass a mutable C++ object layout to TS by assumption",
+      "why": "VERIFIED: The boundary explicitly passes addresses to the compiler bridge. Its companion implementation manages the function table. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "native/host/apply.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Boot the original threaded board wrapper in a single-threaded module",
+      "why": "VERIFIED: The host overlay fixes stack allocation, synchronous job dispatch and MIDI ownership at the source. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "native/oracle/build.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Use the WebAssembly output as its own oracle",
+      "why": "VERIFIED: The native C++ build selects the original operating path and can change just the ESP execution implementation for the controlled reference. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "native/oracle/render.cpp",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Compare at a guessed host rate or allow unreported alignment",
+      "why": "VERIFIED: A native process consumes fixed-frame MIDI and writes exactly aligned stereo float32 samples. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "native/virus/patch.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Run hardware loops recursively until completion before yielding",
+      "why": "VERIFIED: The cooperative DSP overlay preserves the B model, allows sample production at deadlines and verifies enough output exists. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "native/virus/wasm-jit.js",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Dispatch all arithmetic through the generic interpreter",
+      "why": "VERIFIED: The binary emitter specializes register moves, branches and fractional multiply/accumulate instructions. Known-opcode and native-control tests check its output. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "scripts/archive.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Zip the entire working directory",
+      "why": "VERIFIED: The allowlisted archive manifest excludes private file formats and scratch directories and verifies CRC before naming the ZIP. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "scripts/build-engines.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Fetch an unpinned gearmulator checkout during each build",
+      "why": "VERIFIED: The build uses included source and exact overlays with revision-keyed outputs. The clean-build receipt records the binaries. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "scripts/check-release.mjs",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Accept an old result whenever the native binary still matches",
+      "why": "VERIFIED: The release check binds JS, Wasm, native comparator and every score fixture together. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "scripts/e2e.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Run browser assertions against raw TypeScript only",
+      "why": "VERIFIED: A clean package consumer imports exports, typechecks real declarations and runs built assets in Chromium. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "scripts/esbuild.mjs",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Ship browser-unresolved imports or new Function wrappers",
+      "why": "VERIFIED: Separate ES module bundles can be loaded by their respective execution environments under the documented CSP. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "scripts/qualify.mjs",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Estimate closeness using musical features alone",
+      "why": "VERIFIED: The output records exact PCM digests, first difference, peak error and throughput for the public API at the native clock. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Expose the entire checkout using a generic static server",
+      "why": "VERIFIED: Whitelisted paths give the demo its isolation and CSP headers while the firmware has no network route. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "scripts/vendor-source.py",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Refer users to a moving upstream archive for required source",
+      "why": "VERIFIED: The source pack verifies the upstream digest and includes the buildable native tree and licenses. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/device.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Pass through a mutable caller-owned ROM or assume every board runs at 48 kHz",
+      "why": "VERIFIED: The adapter owns the validated image, queries the board rate, keeps private heap allocations and publishes distinct backend counters. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/index.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Publish native implementation internals as default API",
+      "why": "VERIFIED: Only the documented host APIs and identity check are exported from the main entry. Its clean consumer is typechecked. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/jit/esp.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Reuse a program after an unchecked hash hit",
+      "why": "VERIFIED: The compiler compares structural signatures, binds shared state, segments guest programs and supports both native-reference modes. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/jit/wasm.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Run an external assembler while the instrument is playing",
+      "why": "VERIFIED: The small emitter writes code and module sections directly during runtime guest translation. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/rate.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Interpolate consecutive samples with a straight line",
+      "why": "VERIFIED: The measured streaming sinc converter preserves phase across block boundaries and attenuates folded high frequencies. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/events.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Sort and mutate the callers arrays during rendering",
+      "why": "VERIFIED: A byte-bounded stable queue validates and owns complete messages. Running-status assembly sits at ingress. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/index.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Force callers to deep-import the implementation",
+      "why": "VERIFIED: Both live and offline APIs and their common event types are public exports. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/live.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Start the deadline after module installation",
+      "why": "VERIFIED: Startup cancellation covers installation through boot. Buffer latency, the audio clock epoch and resource closure have Chromium checks. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/offline.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Drive off-line synthesis with a real-time AudioContext",
+      "why": "VERIFIED: The caller can render any requested block size through the production session. Differential partition tests use this interface. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/pipe.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Allocate and transfer one message per audio callback",
+      "why": "VERIFIED: The fixed shared FIFO publishes complete stereo pairs and uses atomic counters for queue depth and gaps. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/protocol.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Use untyped stringly messages or duplicate the transport interface",
+      "why": "VERIFIED: The command and response unions define ownership and lifecycle across the public renderer worker boundary. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/session.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Give live and offline independent schedulers",
+      "why": "VERIFIED: Both use the same event cuts, MIDI queue and frame counter, with explicit preroll defining musical frame zero. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/worker.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Run firmware boot and guest compilation on the worklet thread",
+      "why": "VERIFIED: A dedicated worker owns the device, primes the ring and yields to incoming commands. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "src/transport/worklet.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Block the audio callback until the producer catches up",
+      "why": "VERIFIED: The worklet drains real frames, zero-fills only the missing tail and advances the playback clock. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/device.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/index.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/jit/esp.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/jit/wasm.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/rate.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/events.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/index.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/live.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/offline.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/pipe.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/protocol.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/session.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/worker.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    },
+    {
+      "path": "types/transport/worklet.d.ts",
+      "status": "VERIFIED",
+      "file": "not-applicable",
+      "method": "not-applicable",
+      "inline": "not-applicable",
+      "alternative": "Hand-edit generated TypeScript declarations",
+      "why": "VERIFIED: TypeScript generates this declaration from its matching source. API descriptions live in that source and README. The packed consumer typechecks the emitted declarations. The existing source and linked project documentation cover this behavior."
+    }
+  ]
+}

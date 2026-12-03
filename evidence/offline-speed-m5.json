@@ -1,0 +1,45 @@
+{
+  "host": "Apple M5 Max (18 cores), macOS, Node v26.13.1; background load average about 5",
+  "method": "scripts/bench.mjs, best of 5 interleaved runs per build; every run hashed its PCM and matched the native digest",
+  "baseline": {
+    "hostSha256": "e4b5d2632ad8ac1da801f6c561a52a2f4ddb70398cb2b47fb71649ee38056ffe",
+    "je8086WasmSha256": "c25b371ab2966bef5f82e1818497505ef64e19dd0979ab29a3d23f37b5e99aaf"
+  },
+  "renderMs": {
+    "jp8000 jit": {
+      "baseline": [
+        1934,
+        2026
+      ],
+      "optimized": [
+        933,
+        884
+      ]
+    },
+    "jp8000 desktop-jit": {
+      "baseline": [
+        2409,
+        2293
+      ],
+      "optimized": [
+        1306,
+        1214
+      ]
+    },
+    "virus-b jit": {
+      "baseline": [
+        3094,
+        3182
+      ],
+      "optimized": [
+        1259,
+        1312
+      ]
+    }
+  },
+  "audioSeconds": {
+    "jp8000": 6.5,
+    "virus-b": 6.5
+  },
+  "virusMethod": "Interleaved A/B, 8 pairs, [best, median]: first-release osirus engine (wasm 4537f18f) against the region compiler (wasm 182881c8, host 336f94bb); every render bit-exact against the native digest on the supported Virus B firmware"
+}

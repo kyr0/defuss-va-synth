@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "session_id": "firmware-release",
+  "verified_fp": "0cd9ab07eba1b7925a3cc987d66da3de65366e1a2fde87fb32b5b519d69d5885",
+  "completed_fp": "0cd9ab07eba1b7925a3cc987d66da3de65366e1a2fde87fb32b5b519d69d5885",
+  "coverage": 90.48,
+  "last_fail": null,
+  "warns": {}
+}

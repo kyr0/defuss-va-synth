@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.15)
+
+set(ASMJIT_STATIC TRUE)
+set(ASMJIT_NO_INSTALL TRUE)
+set(BUILD_SHARED_LIBS OFF)
+
+add_subdirectory(dsp56300/source)
+add_subdirectory(baseLib)
+add_subdirectory(synthLib)
+add_subdirectory(libresample)
+add_subdirectory(mc68k EXCLUDE_FROM_ALL)
+add_subdirectory(hardwareLib EXCLUDE_FROM_ALL)
+add_subdirectory(virusLib EXCLUDE_FROM_ALL)
+add_subdirectory(ronaldo)
+add_subdirectory(wasmApi)

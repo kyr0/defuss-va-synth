@@ -1,0 +1,9 @@
+{
+  "method": "defuss-vae 0.10.0",
+  "milestones": [
+    {"checkpoint": 1, "verified": "Pinned upstream source, independent native build and first test harness"},
+    {"checkpoint": 2, "verified": "Both real ROMs boot, run dynamic Wasm guest code, play MIDI and yield reference PCM"},
+    {"checkpoint": 3, "verified": "Optimized ESP segmentation, DSP56300 fractional MPY/MAC emission, bounded idle-loop fast-forward"},
+    {"release": "0.1.0", "verified": "Both JP timing modes, final Virus B, native differential, built package, real worklet and DAW freeze"}
+  ]
+}

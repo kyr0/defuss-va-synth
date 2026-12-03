@@ -1,0 +1,26 @@
+# Episodes
+
+<!-- Newest last. The gate appends FAIL|DONE|FINDING; past 100 entries it trims only its own oldest DONE|FAIL|learned
+FINDING (git keeps them). Leads (LESSON, FINDING learn=none) stay until wrap settles them; doctor fails above 30.
+Agents append `<UTC ISO> s=<session> LESSON <VAE-DIALECT>` only for a falsified HYPOTHESIS, a dead end, or a root cause.
+Session start injects the 3 newest open entries: LESSON, FINDING learn=none, FAIL without a later DONE.
+Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC, then delete; OR delete BC evidence. -->
+
+2026-12-02T11:53:40Z s=firmware FAIL prose,gitignore,package
+2026-12-02T11:58:05Z s=firmware FAIL prose
+2026-12-02T12:12:37Z s=firmware DONE fp=0cd9ab07eba1 cov=90.5% paths=AGENTS.md,ARCH.md,Makefile,README.md(+133)
+2026-12-02T12:12:37Z s=firmware FINDING native/host/apply.py learn=test: Real JP firmware plus the independent native trace cover cold boot and the first notes.
+2026-12-02T12:12:37Z s=firmware FINDING native/virus/patch.py learn=test: Three stereo traces compare every sample against the native Virus B executable.
+2026-12-02T12:12:37Z s=firmware FINDING native/esp/apply.py learn=test: The ESP changes have synthetic state tests and full native audio controls in both modes.
+2026-12-02T12:12:37Z s=firmware FINDING src/transport/live.ts learn=test: Chromium holds the worklet response and verifies the deadline and independent cancellation for two opens.
+2026-12-02T12:12:37Z s=firmware FINDING scripts/check-release.mjs learn=verifier: The release.native-audio rule checks both runtime compilation paths against the exact hosted assets.
+2026-12-03T01:30:00Z s=61830ff7 LESSON HYPOTHESIS[virus handler-threaded Wasm blocks beat per-instruction dispatch] falsified BC bit-exact blocks rendered 3950-4016 ms vs 3247 ms; per-instruction translations also gave no gain; gains REQUIRES inline instruction semantics
+2026-12-03T12:30:00Z s=61830ff7 LESSON VERIFIED[src/jit/dsp563.ts] regions (24 blocks, locals across calls, budgeted dispatch) beat per-PC blocks 1259 vs 1950 ms; guarding M by value thrashed loops that switch M6, guard by mode BC interleaved A/B 1.69→2.13×
+2026-12-03T12:30:00Z s=61830ff7 LESSON VERIFIED[toolchain] wasm-opt -O3, -mtail-call, emcc 7.0.0-git, -pthread stayed within ±2.5% of the shipped build; wasm64 interpreter 15-20% slower and blocks both runtime compilers BC evidence/toolchain-m5.json
+2026-12-03T12:51:34Z s=61830ff7 DONE fp=f451ab4f757f cov=99.2% paths=.vscode/settings.json,AGENTS.md,ARCH.md,Makefile(+138)
+2026-12-03T12:51:34Z s=61830ff7 FINDING src/jit/dsp563.ts:aguOf|assembleRegion learn=test: tests/virus/regions.test.ts reuses one region across two moduli and rejects linear mode
+2026-12-03T12:51:34Z s=61830ff7 FINDING src/jit/dsp563.ts:Block.s1|limited|flushCcr|alu_rnd learn=test: tests/firmware.test.ts: every Virus control digest equals the native build with S1 regions active
+2026-12-03T12:51:34Z s=61830ff7 FINDING demo/app.ts:power learn=none: UNKNOWN: no browser fault injection for a partial boot; the error path now closes every opened module
+2026-12-03T12:51:34Z s=61830ff7 FINDING scripts/serve.mjs:log|SIGTERM learn=memory: CLI_GIST records make start|status|log|stop; observed clean stop in var/log
+2026-12-03T12:51:34Z s=61830ff7 FINDING Makefile:start learn=none: observed two runs appended after the fix
+2026-12-03T12:51:34Z s=61830ff7 FINDING .gitignore learn=verifier: .vae/VERIFY.py rule firmware.private

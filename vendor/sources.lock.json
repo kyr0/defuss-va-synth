@@ -1,0 +1,15 @@
+{
+  "source": "https://ucor.net/licenses/gearmulator/ucor-gearmulator-src-2026-10-07.tar.xz",
+  "upstreamSha256": "bef905c648db1f669b77f7e839af5cef4d8e1cc691c2866daa619611a281402b",
+  "gearmulatorTag": "2.2.2",
+  "gearmulator": "8bb6b45151027df80c050ba19f6af1e37502987a",
+  "dsp56300": "5e34719880bb151a4a7fef44af1a0f20f14c90e4",
+  "mc68k": "d6e14bdb5858a859924e6de3f9eaa30acc1e4c2b",
+  "asmjit": "3577608cab0bc509f856ebf6e41b2f9d9f71acc4",
+  "emscripten": "5.0.4",
+  "defussVae": "0.10.0",
+  "archivesSha256": {
+    "ringbuf-js-0.4.0-source.tar.gz": "ab8b409bf74a1dda1f0035f84d8fcebb42ee8b9343d7c4c40bd3443510625991",
+    "gearmulator-2.2.2-ucor-source.tar.xz": "75f083657ee04fc81720b0ea31bb91a397cbc9f909c5007c7407732e767db12e"
+  }
+}

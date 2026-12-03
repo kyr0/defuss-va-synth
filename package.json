@@ -1,0 +1,62 @@
+{
+  "name": "defuss-va-synth",
+  "version": "0.1.0",
+  "description": "Firmware-backed virtual analog synthesis with a WebAssembly recompiler and a shared-memory audio worklet",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "Aron Homberg and contributors",
+  "packageManager": "bun@1.3.10",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./offline": {
+      "types": "./types/transport/offline.d.ts",
+      "import": "./dist/offline.js"
+    }
+  },
+  "files": [
+    "dist",
+    "types",
+    "src",
+    "native",
+    "scripts",
+    "vendor",
+    "LICENSE",
+    "THIRD_PARTY.txt",
+    "README.md",
+    "ARCH.md",
+    "demo",
+    "engines",
+    "integration",
+    "tests",
+    "evidence",
+    "Makefile",
+    "mise.toml",
+    "tsconfig*.json",
+    "VERIFICATION.md",
+    "bun.lock"
+  ],
+  "scripts": {
+    "build": "node scripts/esbuild.mjs",
+    "test": "bun test tests demo/score.test.ts && bun tests/esp/differential.mjs tests/esp/chip/oracle.mjs",
+    "lint": "oxlint --deny-warnings src tests/*.ts tests/transport/*.ts tests/virus/*.ts demo/*.ts && tsc --noEmit",
+    "dev": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "ringbuf.js": "0.4.0"
+  },
+  "devDependencies": {
+    "defuss": "3.4.9",
+    "defuss-morph": "0.3.1",
+    "defuss-query": "0.2.1",
+    "defuss-shadcn": "0.10.2",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1",
+    "oxlint": "1.26.0",
+    "@types/bun": "1.3.10",
+    "fflate": "0.8.2"
+  }
+}

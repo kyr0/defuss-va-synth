@@ -1,0 +1,27 @@
+{
+  "chromium": "158.0.8127.91",
+  "runs": [
+    {
+      "checkedStereoFrames": 2304,
+      "armed": false,
+      "rendered": 0,
+      "contextFrameOffset": null,
+      "underruns": 0,
+      "missing": 0,
+      "timedWorkletQuanta": 0
+    },
+    {
+      "checkedStereoFrames": 2304,
+      "armed": true,
+      "rendered": 2304,
+      "contextFrameOffset": 254,
+      "underruns": 2,
+      "missing": 254,
+      "timedWorkletQuanta": 0
+    }
+  ],
+  "stalledModule": [
+    "AbortError",
+    "Firmware boot timed out"
+  ]
+}

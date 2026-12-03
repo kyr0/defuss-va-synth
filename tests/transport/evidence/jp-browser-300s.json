@@ -1,0 +1,1902 @@
+{
+  "model": "jp8000",
+  "rate": 48000,
+  "seconds": 300,
+  "leadFrames": 2048,
+  "sustainedEvents": 2368,
+  "bootMs": 2327.5049999998882,
+  "wallElapsedMs": 302014.0049999999,
+  "armed": {
+    "nativeRate": 88200,
+    "nativeFrames": 180163,
+    "outputRate": 48000,
+    "srcDelaySeconds": 0.0005385487528344671,
+    "jitEnabled": 1,
+    "jitModules": 427,
+    "jitCompiledFrames": 714878,
+    "jitFallbackFrames": 5774,
+    "jitCompiledInstructions": 0,
+    "jitIdleInstructions": 0,
+    "jitInterpreterInstructions": 0,
+    "jitUnsupported": 0,
+    "jitBytes": 1973000,
+    "jitCompileMs": 86.81999999796972,
+    "prerollFrames": 96000,
+    "prerollMs": 1048.589999999851,
+    "frame": 2048,
+    "queuedEvents": 0,
+    "lateEvents": 0,
+    "droppedBatches": 0,
+    "producerBlocks": 16,
+    "producerP99UpperUs": 1660,
+    "producerMaxUs": 1660,
+    "timedWorkletQuanta": 0,
+    "workletP99UpperUs": 0,
+    "workletMaxUs": 0,
+    "bufferedFrames": 2048,
+    "contextFrameOffset": 6784,
+    "underruns": 0,
+    "underrunFrames": 0,
+    "outputFrames": 0
+  },
+  "final": {
+    "nativeRate": 88200,
+    "nativeFrames": 26479992,
+    "outputRate": 48000,
+    "srcDelaySeconds": 0.0005385487528344671,
+    "jitEnabled": 1,
+    "jitModules": 433,
+    "jitCompiledFrames": 105914182,
+    "jitFallbackFrames": 5786,
+    "jitCompiledInstructions": 0,
+    "jitIdleInstructions": 0,
+    "jitInterpreterInstructions": 0,
+    "jitUnsupported": 0,
+    "jitBytes": 2023029,
+    "jitCompileMs": 88.90499999839813,
+    "prerollFrames": 96000,
+    "prerollMs": 1048.589999999851,
+    "frame": 14325632,
+    "queuedEvents": 12,
+    "lateEvents": 0,
+    "droppedBatches": 1,
+    "producerBlocks": 111919,
+    "producerP99UpperUs": 4864,
+    "producerMaxUs": 86351,
+    "timedWorkletQuanta": 0,
+    "workletP99UpperUs": 0,
+    "workletMaxUs": 0,
+    "bufferedFrames": 1664,
+    "contextFrameOffset": 82944,
+    "underruns": 595,
+    "underrunFrames": 76160,
+    "outputFrames": 14400128
+  },
+  "invalidBatchRejected": true,
+  "afterCloseRejected": true,
+  "workerFailure": null,
+  "meter": [
+    {
+      "ms": 3342,
+      "frame": 50560,
+      "depth": 1920,
+      "underruns": 0
+    },
+    {
+      "ms": 4342,
+      "frame": 98304,
+      "depth": 2048,
+      "underruns": 0
+    },
+    {
+      "ms": 5345,
+      "frame": 146176,
+      "depth": 1920,
+      "underruns": 0
+    },
+    {
+      "ms": 6342,
+      "frame": 193920,
+      "depth": 2048,
+      "underruns": 0
+    },
+    {
+      "ms": 7342,
+      "frame": 242048,
+      "depth": 2048,
+      "underruns": 0
+    },
+    {
+      "ms": 8342,
+      "frame": 289920,
+      "depth": 1792,
+      "underruns": 0
+    },
+    {
+      "ms": 9342,
+      "frame": 337792,
+      "depth": 1536,
+      "underruns": 0
+    },
+    {
+      "ms": 10342,
+      "frame": 385920,
+      "depth": 2048,
+      "underruns": 0
+    },
+    {
+      "ms": 11342,
+      "frame": 433792,
+      "depth": 1792,
+      "underruns": 0
+    },
+    {
+      "ms": 12342,
+      "frame": 482048,
+      "depth": 2048,
+      "underruns": 0
+    },
+    {
+      "ms": 13342,
+      "frame": 529792,
+      "depth": 1664,
+      "underruns": 0
+    },
+    {
+      "ms": 14342,
+      "frame": 575488,
+      "depth": 0,
+      "underruns": 6
+    },
+    {
+      "ms": 15360,
+      "frame": 621696,
+      "depth": 512,
+      "underruns": 13
+    },
+    {
+      "ms": 16342,
+      "frame": 668416,
+      "depth": 2048,
+      "underruns": 32
+    },
+    {
+      "ms": 17342,
+      "frame": 716544,
+      "depth": 2048,
+      "underruns": 32
+    },
+    {
+      "ms": 18342,
+      "frame": 759936,
+      "depth": 384,
+      "underruns": 45
+    },
+    {
+      "ms": 19348,
+      "frame": 809600,
+      "depth": 2048,
+      "underruns": 46
+    },
+    {
+      "ms": 20342,
+      "frame": 856448,
+      "depth": 1792,
+      "underruns": 46
+    },
+    {
+      "ms": 21342,
+      "frame": 900864,
+      "depth": 1280,
+      "underruns": 52
+    },
+    {
+      "ms": 22342,
+      "frame": 943744,
+      "depth": 1792,
+      "underruns": 67
+    },
+    {
+      "ms": 23342,
+      "frame": 990336,
+      "depth": 1280,
+      "underruns": 67
+    },
+    {
+      "ms": 24342,
+      "frame": 1035520,
+      "depth": 1536,
+      "underruns": 69
+    },
+    {
+      "ms": 25343,
+      "frame": 1083136,
+      "depth": 2048,
+      "underruns": 69
+    },
+    {
+      "ms": 26345,
+      "frame": 1129344,
+      "depth": 2048,
+      "underruns": 73
+    },
+    {
+      "ms": 27342,
+      "frame": 1177216,
+      "depth": 1792,
+      "underruns": 73
+    },
+    {
+      "ms": 28342,
+      "frame": 1225216,
+      "depth": 1792,
+      "underruns": 73
+    },
+    {
+      "ms": 29342,
+      "frame": 1273088,
+      "depth": 2048,
+      "underruns": 73
+    },
+    {
+      "ms": 30342,
+      "frame": 1321216,
+      "depth": 2048,
+      "underruns": 73
+    },
+    {
+      "ms": 31342,
+      "frame": 1369216,
+      "depth": 1920,
+      "underruns": 73
+    },
+    {
+      "ms": 32342,
+      "frame": 1417344,
+      "depth": 1920,
+      "underruns": 73
+    },
+    {
+      "ms": 33342,
+      "frame": 1465600,
+      "depth": 1664,
+      "underruns": 73
+    },
+    {
+      "ms": 34344,
+      "frame": 1513600,
+      "depth": 2048,
+      "underruns": 73
+    },
+    {
+      "ms": 35342,
+      "frame": 1559296,
+      "depth": 2048,
+      "underruns": 92
+    },
+    {
+      "ms": 36342,
+      "frame": 1604608,
+      "depth": 1664,
+      "underruns": 111
+    },
+    {
+      "ms": 37342,
+      "frame": 1652736,
+      "depth": 1664,
+      "underruns": 111
+    },
+    {
+      "ms": 38342,
+      "frame": 1699584,
+      "depth": 1280,
+      "underruns": 114
+    },
+    {
+      "ms": 39342,
+      "frame": 1741312,
+      "depth": 2048,
+      "underruns": 151
+    },
+    {
+      "ms": 40342,
+      "frame": 1789312,
+      "depth": 2048,
+      "underruns": 151
+    },
+    {
+      "ms": 41342,
+      "frame": 1837056,
+      "depth": 1792,
+      "underruns": 152
+    },
+    {
+      "ms": 42342,
+      "frame": 1885056,
+      "depth": 1664,
+      "underruns": 152
+    },
+    {
+      "ms": 43342,
+      "frame": 1931648,
+      "depth": 2048,
+      "underruns": 152
+    },
+    {
+      "ms": 44342,
+      "frame": 1979648,
+      "depth": 1920,
+      "underruns": 152
+    },
+    {
+      "ms": 45342,
+      "frame": 2027776,
+      "depth": 2048,
+      "underruns": 152
+    },
+    {
+      "ms": 46342,
+      "frame": 2075648,
+      "depth": 1792,
+      "underruns": 152
+    },
+    {
+      "ms": 47342,
+      "frame": 2123648,
+      "depth": 1664,
+      "underruns": 152
+    },
+    {
+      "ms": 48342,
+      "frame": 2171648,
+      "depth": 2048,
+      "underruns": 152
+    },
+    {
+      "ms": 49345,
+      "frame": 2218240,
+      "depth": 1024,
+      "underruns": 152
+    },
+    {
+      "ms": 50343,
+      "frame": 2263936,
+      "depth": 1664,
+      "underruns": 157
+    },
+    {
+      "ms": 51342,
+      "frame": 2311552,
+      "depth": 1664,
+      "underruns": 157
+    },
+    {
+      "ms": 52342,
+      "frame": 2358272,
+      "depth": 1792,
+      "underruns": 157
+    },
+    {
+      "ms": 53342,
+      "frame": 2406144,
+      "depth": 2048,
+      "underruns": 157
+    },
+    {
+      "ms": 54342,
+      "frame": 2446592,
+      "depth": 2048,
+      "underruns": 180
+    },
+    {
+      "ms": 55342,
+      "frame": 2494464,
+      "depth": 1920,
+      "underruns": 180
+    },
+    {
+      "ms": 56343,
+      "frame": 2536576,
+      "depth": 256,
+      "underruns": 180
+    },
+    {
+      "ms": 57342,
+      "frame": 2585216,
+      "depth": 1536,
+      "underruns": 186
+    },
+    {
+      "ms": 58352,
+      "frame": 2629376,
+      "depth": 384,
+      "underruns": 197
+    },
+    {
+      "ms": 59343,
+      "frame": 2675840,
+      "depth": 2048,
+      "underruns": 207
+    },
+    {
+      "ms": 60342,
+      "frame": 2723840,
+      "depth": 1920,
+      "underruns": 207
+    },
+    {
+      "ms": 61343,
+      "frame": 2771328,
+      "depth": 1920,
+      "underruns": 207
+    },
+    {
+      "ms": 62342,
+      "frame": 2819200,
+      "depth": 2048,
+      "underruns": 207
+    },
+    {
+      "ms": 63343,
+      "frame": 2866048,
+      "depth": 2048,
+      "underruns": 213
+    },
+    {
+      "ms": 64342,
+      "frame": 2914048,
+      "depth": 1920,
+      "underruns": 213
+    },
+    {
+      "ms": 65343,
+      "frame": 2958848,
+      "depth": 1920,
+      "underruns": 228
+    },
+    {
+      "ms": 66342,
+      "frame": 3006720,
+      "depth": 1792,
+      "underruns": 228
+    },
+    {
+      "ms": 67343,
+      "frame": 3052288,
+      "depth": 1536,
+      "underruns": 246
+    },
+    {
+      "ms": 68342,
+      "frame": 3100416,
+      "depth": 2048,
+      "underruns": 246
+    },
+    {
+      "ms": 69346,
+      "frame": 3144832,
+      "depth": 384,
+      "underruns": 258
+    },
+    {
+      "ms": 70342,
+      "frame": 3190528,
+      "depth": 1792,
+      "underruns": 277
+    },
+    {
+      "ms": 71342,
+      "frame": 3237888,
+      "depth": 2048,
+      "underruns": 281
+    },
+    {
+      "ms": 72342,
+      "frame": 3284480,
+      "depth": 2048,
+      "underruns": 281
+    },
+    {
+      "ms": 73342,
+      "frame": 3332608,
+      "depth": 2048,
+      "underruns": 281
+    },
+    {
+      "ms": 74342,
+      "frame": 3380736,
+      "depth": 2048,
+      "underruns": 281
+    },
+    {
+      "ms": 75342,
+      "frame": 3428608,
+      "depth": 1792,
+      "underruns": 281
+    },
+    {
+      "ms": 76342,
+      "frame": 3469568,
+      "depth": 1664,
+      "underruns": 298
+    },
+    {
+      "ms": 77342,
+      "frame": 3517568,
+      "depth": 2048,
+      "underruns": 298
+    },
+    {
+      "ms": 78342,
+      "frame": 3565056,
+      "depth": 2048,
+      "underruns": 299
+    },
+    {
+      "ms": 79342,
+      "frame": 3613056,
+      "depth": 1920,
+      "underruns": 299
+    },
+    {
+      "ms": 80342,
+      "frame": 3659904,
+      "depth": 1792,
+      "underruns": 299
+    },
+    {
+      "ms": 81342,
+      "frame": 3707904,
+      "depth": 1536,
+      "underruns": 299
+    },
+    {
+      "ms": 82353,
+      "frame": 3753728,
+      "depth": 0,
+      "underruns": 301
+    },
+    {
+      "ms": 83342,
+      "frame": 3802112,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 84342,
+      "frame": 3850240,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 85342,
+      "frame": 3897984,
+      "depth": 1792,
+      "underruns": 311
+    },
+    {
+      "ms": 86342,
+      "frame": 3945856,
+      "depth": 1536,
+      "underruns": 311
+    },
+    {
+      "ms": 87342,
+      "frame": 3993472,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 88342,
+      "frame": 4041600,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 89342,
+      "frame": 4089728,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 90342,
+      "frame": 4137472,
+      "depth": 1664,
+      "underruns": 311
+    },
+    {
+      "ms": 91342,
+      "frame": 4185472,
+      "depth": 1664,
+      "underruns": 311
+    },
+    {
+      "ms": 92342,
+      "frame": 4232192,
+      "depth": 768,
+      "underruns": 311
+    },
+    {
+      "ms": 93342,
+      "frame": 4281600,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 94342,
+      "frame": 4329600,
+      "depth": 1920,
+      "underruns": 311
+    },
+    {
+      "ms": 95342,
+      "frame": 4376576,
+      "depth": 1792,
+      "underruns": 311
+    },
+    {
+      "ms": 96342,
+      "frame": 4424448,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 97342,
+      "frame": 4472448,
+      "depth": 1920,
+      "underruns": 311
+    },
+    {
+      "ms": 98342,
+      "frame": 4520576,
+      "depth": 1920,
+      "underruns": 311
+    },
+    {
+      "ms": 99345,
+      "frame": 4568576,
+      "depth": 1792,
+      "underruns": 311
+    },
+    {
+      "ms": 100342,
+      "frame": 4616576,
+      "depth": 1792,
+      "underruns": 311
+    },
+    {
+      "ms": 101342,
+      "frame": 4664448,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 102342,
+      "frame": 4712576,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 103345,
+      "frame": 4760704,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 104342,
+      "frame": 4808576,
+      "depth": 1792,
+      "underruns": 311
+    },
+    {
+      "ms": 105342,
+      "frame": 4856448,
+      "depth": 1536,
+      "underruns": 311
+    },
+    {
+      "ms": 106342,
+      "frame": 4904576,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 107342,
+      "frame": 4952576,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 108342,
+      "frame": 5000576,
+      "depth": 1920,
+      "underruns": 311
+    },
+    {
+      "ms": 109342,
+      "frame": 5048576,
+      "depth": 1792,
+      "underruns": 311
+    },
+    {
+      "ms": 110342,
+      "frame": 5096448,
+      "depth": 1536,
+      "underruns": 311
+    },
+    {
+      "ms": 111342,
+      "frame": 5144576,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 112345,
+      "frame": 5192192,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 113342,
+      "frame": 5240192,
+      "depth": 1920,
+      "underruns": 311
+    },
+    {
+      "ms": 114345,
+      "frame": 5287936,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 115342,
+      "frame": 5335552,
+      "depth": 1664,
+      "underruns": 311
+    },
+    {
+      "ms": 116342,
+      "frame": 5383552,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 117342,
+      "frame": 5431680,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 118345,
+      "frame": 5479040,
+      "depth": 1792,
+      "underruns": 311
+    },
+    {
+      "ms": 119342,
+      "frame": 5526912,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 120342,
+      "frame": 5574528,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 121342,
+      "frame": 5622656,
+      "depth": 2048,
+      "underruns": 311
+    },
+    {
+      "ms": 122343,
+      "frame": 5670528,
+      "depth": 1792,
+      "underruns": 311
+    },
+    {
+      "ms": 123342,
+      "frame": 5718016,
+      "depth": 1664,
+      "underruns": 311
+    },
+    {
+      "ms": 124342,
+      "frame": 5766016,
+      "depth": 1536,
+      "underruns": 311
+    },
+    {
+      "ms": 125342,
+      "frame": 5813760,
+      "depth": 2048,
+      "underruns": 314
+    },
+    {
+      "ms": 126342,
+      "frame": 5861760,
+      "depth": 2048,
+      "underruns": 314
+    },
+    {
+      "ms": 127342,
+      "frame": 5908480,
+      "depth": 2048,
+      "underruns": 314
+    },
+    {
+      "ms": 128342,
+      "frame": 5956352,
+      "depth": 1792,
+      "underruns": 314
+    },
+    {
+      "ms": 129345,
+      "frame": 6003840,
+      "depth": 2048,
+      "underruns": 317
+    },
+    {
+      "ms": 130342,
+      "frame": 6050048,
+      "depth": 2048,
+      "underruns": 332
+    },
+    {
+      "ms": 131342,
+      "frame": 6097536,
+      "depth": 2048,
+      "underruns": 333
+    },
+    {
+      "ms": 132342,
+      "frame": 6145408,
+      "depth": 1920,
+      "underruns": 333
+    },
+    {
+      "ms": 133343,
+      "frame": 6192640,
+      "depth": 1792,
+      "underruns": 339
+    },
+    {
+      "ms": 134343,
+      "frame": 6240512,
+      "depth": 1536,
+      "underruns": 339
+    },
+    {
+      "ms": 135345,
+      "frame": 6287360,
+      "depth": 256,
+      "underruns": 339
+    },
+    {
+      "ms": 136342,
+      "frame": 6336640,
+      "depth": 2048,
+      "underruns": 340
+    },
+    {
+      "ms": 137342,
+      "frame": 6384640,
+      "depth": 2048,
+      "underruns": 340
+    },
+    {
+      "ms": 138342,
+      "frame": 6432640,
+      "depth": 1920,
+      "underruns": 340
+    },
+    {
+      "ms": 139342,
+      "frame": 6480384,
+      "depth": 1536,
+      "underruns": 340
+    },
+    {
+      "ms": 140342,
+      "frame": 6527616,
+      "depth": 2048,
+      "underruns": 340
+    },
+    {
+      "ms": 141342,
+      "frame": 6575616,
+      "depth": 2048,
+      "underruns": 340
+    },
+    {
+      "ms": 142342,
+      "frame": 6623104,
+      "depth": 1792,
+      "underruns": 343
+    },
+    {
+      "ms": 143342,
+      "frame": 6671104,
+      "depth": 1664,
+      "underruns": 343
+    },
+    {
+      "ms": 144343,
+      "frame": 6719104,
+      "depth": 1536,
+      "underruns": 343
+    },
+    {
+      "ms": 145344,
+      "frame": 6767232,
+      "depth": 2048,
+      "underruns": 343
+    },
+    {
+      "ms": 146343,
+      "frame": 6812928,
+      "depth": 1920,
+      "underruns": 353
+    },
+    {
+      "ms": 147345,
+      "frame": 6860672,
+      "depth": 2048,
+      "underruns": 353
+    },
+    {
+      "ms": 148342,
+      "frame": 6908800,
+      "depth": 1536,
+      "underruns": 353
+    },
+    {
+      "ms": 149342,
+      "frame": 6951808,
+      "depth": 2048,
+      "underruns": 355
+    },
+    {
+      "ms": 150342,
+      "frame": 6999936,
+      "depth": 2048,
+      "underruns": 355
+    },
+    {
+      "ms": 151342,
+      "frame": 7047936,
+      "depth": 1920,
+      "underruns": 355
+    },
+    {
+      "ms": 152342,
+      "frame": 7095936,
+      "depth": 1920,
+      "underruns": 355
+    },
+    {
+      "ms": 153342,
+      "frame": 7143680,
+      "depth": 1536,
+      "underruns": 355
+    },
+    {
+      "ms": 154342,
+      "frame": 7191680,
+      "depth": 1920,
+      "underruns": 355
+    },
+    {
+      "ms": 155342,
+      "frame": 7236736,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 156342,
+      "frame": 7284864,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 157342,
+      "frame": 7332736,
+      "depth": 1920,
+      "underruns": 365
+    },
+    {
+      "ms": 158342,
+      "frame": 7380480,
+      "depth": 1536,
+      "underruns": 365
+    },
+    {
+      "ms": 159342,
+      "frame": 7428608,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 160342,
+      "frame": 7476736,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 161342,
+      "frame": 7524864,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 162342,
+      "frame": 7572608,
+      "depth": 1664,
+      "underruns": 365
+    },
+    {
+      "ms": 163343,
+      "frame": 7620608,
+      "depth": 1664,
+      "underruns": 365
+    },
+    {
+      "ms": 164342,
+      "frame": 7668608,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 165342,
+      "frame": 7716736,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 166342,
+      "frame": 7764608,
+      "depth": 1792,
+      "underruns": 365
+    },
+    {
+      "ms": 167342,
+      "frame": 7812608,
+      "depth": 1664,
+      "underruns": 365
+    },
+    {
+      "ms": 168342,
+      "frame": 7860096,
+      "depth": 1536,
+      "underruns": 365
+    },
+    {
+      "ms": 169342,
+      "frame": 7908224,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 170342,
+      "frame": 7956352,
+      "depth": 2048,
+      "underruns": 365
+    },
+    {
+      "ms": 171342,
+      "frame": 8004224,
+      "depth": 1920,
+      "underruns": 365
+    },
+    {
+      "ms": 172344,
+      "frame": 8046208,
+      "depth": 128,
+      "underruns": 384
+    },
+    {
+      "ms": 173342,
+      "frame": 8095488,
+      "depth": 2048,
+      "underruns": 386
+    },
+    {
+      "ms": 174342,
+      "frame": 8143616,
+      "depth": 2048,
+      "underruns": 386
+    },
+    {
+      "ms": 175342,
+      "frame": 8190464,
+      "depth": 2048,
+      "underruns": 388
+    },
+    {
+      "ms": 176342,
+      "frame": 8238208,
+      "depth": 1664,
+      "underruns": 388
+    },
+    {
+      "ms": 177343,
+      "frame": 8283648,
+      "depth": 1792,
+      "underruns": 405
+    },
+    {
+      "ms": 178342,
+      "frame": 8331648,
+      "depth": 2048,
+      "underruns": 405
+    },
+    {
+      "ms": 179342,
+      "frame": 8379776,
+      "depth": 2048,
+      "underruns": 405
+    },
+    {
+      "ms": 180342,
+      "frame": 8427904,
+      "depth": 2048,
+      "underruns": 405
+    },
+    {
+      "ms": 181342,
+      "frame": 8474752,
+      "depth": 1280,
+      "underruns": 405
+    },
+    {
+      "ms": 182342,
+      "frame": 8523136,
+      "depth": 1664,
+      "underruns": 405
+    },
+    {
+      "ms": 183344,
+      "frame": 8571008,
+      "depth": 1920,
+      "underruns": 405
+    },
+    {
+      "ms": 184345,
+      "frame": 8619264,
+      "depth": 1536,
+      "underruns": 405
+    },
+    {
+      "ms": 185342,
+      "frame": 8667264,
+      "depth": 1920,
+      "underruns": 405
+    },
+    {
+      "ms": 186342,
+      "frame": 8715136,
+      "depth": 1664,
+      "underruns": 405
+    },
+    {
+      "ms": 187342,
+      "frame": 8763136,
+      "depth": 1536,
+      "underruns": 405
+    },
+    {
+      "ms": 188342,
+      "frame": 8811264,
+      "depth": 2048,
+      "underruns": 405
+    },
+    {
+      "ms": 189342,
+      "frame": 8858880,
+      "depth": 2048,
+      "underruns": 405
+    },
+    {
+      "ms": 190342,
+      "frame": 8906752,
+      "depth": 1920,
+      "underruns": 405
+    },
+    {
+      "ms": 191342,
+      "frame": 8952448,
+      "depth": 1664,
+      "underruns": 411
+    },
+    {
+      "ms": 192342,
+      "frame": 9000448,
+      "depth": 2048,
+      "underruns": 411
+    },
+    {
+      "ms": 193344,
+      "frame": 9045376,
+      "depth": 1920,
+      "underruns": 431
+    },
+    {
+      "ms": 194342,
+      "frame": 9093632,
+      "depth": 2048,
+      "underruns": 431
+    },
+    {
+      "ms": 195348,
+      "frame": 9134080,
+      "depth": 384,
+      "underruns": 458
+    },
+    {
+      "ms": 196344,
+      "frame": 9181952,
+      "depth": 1792,
+      "underruns": 464
+    },
+    {
+      "ms": 197342,
+      "frame": 9229824,
+      "depth": 2048,
+      "underruns": 464
+    },
+    {
+      "ms": 198343,
+      "frame": 9276416,
+      "depth": 2048,
+      "underruns": 464
+    },
+    {
+      "ms": 199342,
+      "frame": 9324544,
+      "depth": 2048,
+      "underruns": 464
+    },
+    {
+      "ms": 200344,
+      "frame": 9370752,
+      "depth": 2048,
+      "underruns": 475
+    },
+    {
+      "ms": 201342,
+      "frame": 9418496,
+      "depth": 1664,
+      "underruns": 475
+    },
+    {
+      "ms": 202343,
+      "frame": 9465088,
+      "depth": 1536,
+      "underruns": 475
+    },
+    {
+      "ms": 203342,
+      "frame": 9513216,
+      "depth": 2048,
+      "underruns": 475
+    },
+    {
+      "ms": 204344,
+      "frame": 9561216,
+      "depth": 2048,
+      "underruns": 475
+    },
+    {
+      "ms": 205342,
+      "frame": 9609088,
+      "depth": 1792,
+      "underruns": 475
+    },
+    {
+      "ms": 206346,
+      "frame": 9656960,
+      "depth": 1536,
+      "underruns": 475
+    },
+    {
+      "ms": 207343,
+      "frame": 9705088,
+      "depth": 2048,
+      "underruns": 475
+    },
+    {
+      "ms": 208342,
+      "frame": 9753216,
+      "depth": 2048,
+      "underruns": 475
+    },
+    {
+      "ms": 209344,
+      "frame": 9799552,
+      "depth": 2048,
+      "underruns": 485
+    },
+    {
+      "ms": 210342,
+      "frame": 9847424,
+      "depth": 1792,
+      "underruns": 485
+    },
+    {
+      "ms": 211342,
+      "frame": 9895296,
+      "depth": 1664,
+      "underruns": 485
+    },
+    {
+      "ms": 212342,
+      "frame": 9943296,
+      "depth": 2048,
+      "underruns": 485
+    },
+    {
+      "ms": 213343,
+      "frame": 9990912,
+      "depth": 2048,
+      "underruns": 485
+    },
+    {
+      "ms": 214342,
+      "frame": 10038912,
+      "depth": 1920,
+      "underruns": 485
+    },
+    {
+      "ms": 215346,
+      "frame": 10086656,
+      "depth": 2048,
+      "underruns": 485
+    },
+    {
+      "ms": 216342,
+      "frame": 10134272,
+      "depth": 2048,
+      "underruns": 485
+    },
+    {
+      "ms": 217349,
+      "frame": 10181120,
+      "depth": 768,
+      "underruns": 485
+    },
+    {
+      "ms": 218342,
+      "frame": 10230528,
+      "depth": 2048,
+      "underruns": 485
+    },
+    {
+      "ms": 219342,
+      "frame": 10278528,
+      "depth": 1920,
+      "underruns": 485
+    },
+    {
+      "ms": 220343,
+      "frame": 10326528,
+      "depth": 1920,
+      "underruns": 485
+    },
+    {
+      "ms": 221342,
+      "frame": 10374272,
+      "depth": 1536,
+      "underruns": 485
+    },
+    {
+      "ms": 222342,
+      "frame": 10422400,
+      "depth": 2048,
+      "underruns": 485
+    },
+    {
+      "ms": 223342,
+      "frame": 10470528,
+      "depth": 2048,
+      "underruns": 485
+    },
+    {
+      "ms": 224343,
+      "frame": 10518272,
+      "depth": 1920,
+      "underruns": 487
+    },
+    {
+      "ms": 225342,
+      "frame": 10566144,
+      "depth": 1792,
+      "underruns": 487
+    },
+    {
+      "ms": 226344,
+      "frame": 10614016,
+      "depth": 1536,
+      "underruns": 487
+    },
+    {
+      "ms": 227342,
+      "frame": 10662144,
+      "depth": 2048,
+      "underruns": 487
+    },
+    {
+      "ms": 228344,
+      "frame": 10710272,
+      "depth": 2048,
+      "underruns": 487
+    },
+    {
+      "ms": 229342,
+      "frame": 10758144,
+      "depth": 1792,
+      "underruns": 487
+    },
+    {
+      "ms": 230347,
+      "frame": 10806016,
+      "depth": 2048,
+      "underruns": 487
+    },
+    {
+      "ms": 231342,
+      "frame": 10853632,
+      "depth": 2048,
+      "underruns": 487
+    },
+    {
+      "ms": 232346,
+      "frame": 10900736,
+      "depth": 1152,
+      "underruns": 487
+    },
+    {
+      "ms": 233342,
+      "frame": 10949760,
+      "depth": 2048,
+      "underruns": 487
+    },
+    {
+      "ms": 234342,
+      "frame": 10997632,
+      "depth": 1792,
+      "underruns": 487
+    },
+    {
+      "ms": 235343,
+      "frame": 11045632,
+      "depth": 1664,
+      "underruns": 487
+    },
+    {
+      "ms": 236342,
+      "frame": 11093632,
+      "depth": 2048,
+      "underruns": 487
+    },
+    {
+      "ms": 237342,
+      "frame": 11141248,
+      "depth": 1920,
+      "underruns": 490
+    },
+    {
+      "ms": 238342,
+      "frame": 11189376,
+      "depth": 1920,
+      "underruns": 490
+    },
+    {
+      "ms": 239342,
+      "frame": 11237248,
+      "depth": 1792,
+      "underruns": 490
+    },
+    {
+      "ms": 240342,
+      "frame": 11285120,
+      "depth": 1536,
+      "underruns": 490
+    },
+    {
+      "ms": 241342,
+      "frame": 11333248,
+      "depth": 2048,
+      "underruns": 490
+    },
+    {
+      "ms": 242342,
+      "frame": 11381376,
+      "depth": 2048,
+      "underruns": 490
+    },
+    {
+      "ms": 243342,
+      "frame": 11429376,
+      "depth": 1920,
+      "underruns": 490
+    },
+    {
+      "ms": 244342,
+      "frame": 11477120,
+      "depth": 1536,
+      "underruns": 490
+    },
+    {
+      "ms": 245342,
+      "frame": 11525248,
+      "depth": 2048,
+      "underruns": 490
+    },
+    {
+      "ms": 246342,
+      "frame": 11573248,
+      "depth": 2048,
+      "underruns": 490
+    },
+    {
+      "ms": 247342,
+      "frame": 11621376,
+      "depth": 2048,
+      "underruns": 490
+    },
+    {
+      "ms": 248342,
+      "frame": 11669248,
+      "depth": 1792,
+      "underruns": 490
+    },
+    {
+      "ms": 249342,
+      "frame": 11713920,
+      "depth": 1664,
+      "underruns": 504
+    },
+    {
+      "ms": 250342,
+      "frame": 11761920,
+      "depth": 2048,
+      "underruns": 504
+    },
+    {
+      "ms": 251342,
+      "frame": 11810048,
+      "depth": 2048,
+      "underruns": 504
+    },
+    {
+      "ms": 252342,
+      "frame": 11858176,
+      "depth": 2048,
+      "underruns": 504
+    },
+    {
+      "ms": 253348,
+      "frame": 11905408,
+      "depth": 1792,
+      "underruns": 504
+    },
+    {
+      "ms": 254342,
+      "frame": 11953408,
+      "depth": 1536,
+      "underruns": 504
+    },
+    {
+      "ms": 255342,
+      "frame": 12001536,
+      "depth": 2048,
+      "underruns": 504
+    },
+    {
+      "ms": 256342,
+      "frame": 12049664,
+      "depth": 2048,
+      "underruns": 504
+    },
+    {
+      "ms": 257342,
+      "frame": 12097664,
+      "depth": 2048,
+      "underruns": 504
+    },
+    {
+      "ms": 258342,
+      "frame": 12145152,
+      "depth": 1920,
+      "underruns": 504
+    },
+    {
+      "ms": 259342,
+      "frame": 12191360,
+      "depth": 1536,
+      "underruns": 516
+    },
+    {
+      "ms": 260342,
+      "frame": 12238720,
+      "depth": 2048,
+      "underruns": 522
+    },
+    {
+      "ms": 261342,
+      "frame": 12286848,
+      "depth": 2048,
+      "underruns": 522
+    },
+    {
+      "ms": 262344,
+      "frame": 12331136,
+      "depth": 1792,
+      "underruns": 542
+    },
+    {
+      "ms": 263342,
+      "frame": 12379136,
+      "depth": 1664,
+      "underruns": 542
+    },
+    {
+      "ms": 264346,
+      "frame": 12423680,
+      "depth": 1792,
+      "underruns": 548
+    },
+    {
+      "ms": 265342,
+      "frame": 12471552,
+      "depth": 2048,
+      "underruns": 548
+    },
+    {
+      "ms": 266372,
+      "frame": 12519424,
+      "depth": 1792,
+      "underruns": 548
+    },
+    {
+      "ms": 267342,
+      "frame": 12567168,
+      "depth": 1920,
+      "underruns": 548
+    },
+    {
+      "ms": 268342,
+      "frame": 12614912,
+      "depth": 1536,
+      "underruns": 548
+    },
+    {
+      "ms": 269342,
+      "frame": 12662016,
+      "depth": 1536,
+      "underruns": 548
+    },
+    {
+      "ms": 270342,
+      "frame": 12710144,
+      "depth": 2048,
+      "underruns": 548
+    },
+    {
+      "ms": 271345,
+      "frame": 12753792,
+      "depth": 1920,
+      "underruns": 548
+    },
+    {
+      "ms": 272342,
+      "frame": 12801792,
+      "depth": 1792,
+      "underruns": 548
+    },
+    {
+      "ms": 273346,
+      "frame": 12849664,
+      "depth": 1536,
+      "underruns": 548
+    },
+    {
+      "ms": 274342,
+      "frame": 12897792,
+      "depth": 2048,
+      "underruns": 548
+    },
+    {
+      "ms": 275345,
+      "frame": 12945792,
+      "depth": 2048,
+      "underruns": 548
+    },
+    {
+      "ms": 276343,
+      "frame": 12993024,
+      "depth": 2048,
+      "underruns": 548
+    },
+    {
+      "ms": 277342,
+      "frame": 13040896,
+      "depth": 1792,
+      "underruns": 548
+    },
+    {
+      "ms": 278343,
+      "frame": 13088640,
+      "depth": 1920,
+      "underruns": 550
+    },
+    {
+      "ms": 279342,
+      "frame": 13136512,
+      "depth": 2048,
+      "underruns": 550
+    },
+    {
+      "ms": 280343,
+      "frame": 13180416,
+      "depth": 768,
+      "underruns": 573
+    },
+    {
+      "ms": 281342,
+      "frame": 13229696,
+      "depth": 1920,
+      "underruns": 573
+    },
+    {
+      "ms": 282344,
+      "frame": 13276672,
+      "depth": 1792,
+      "underruns": 573
+    },
+    {
+      "ms": 283342,
+      "frame": 13324544,
+      "depth": 1536,
+      "underruns": 573
+    },
+    {
+      "ms": 284344,
+      "frame": 13367552,
+      "depth": 1280,
+      "underruns": 592
+    },
+    {
+      "ms": 285342,
+      "frame": 13416448,
+      "depth": 2048,
+      "underruns": 592
+    },
+    {
+      "ms": 286342,
+      "frame": 13464192,
+      "depth": 1792,
+      "underruns": 592
+    },
+    {
+      "ms": 287342,
+      "frame": 13510272,
+      "depth": 1664,
+      "underruns": 592
+    },
+    {
+      "ms": 288342,
+      "frame": 13558272,
+      "depth": 1536,
+      "underruns": 592
+    },
+    {
+      "ms": 289342,
+      "frame": 13606400,
+      "depth": 2048,
+      "underruns": 592
+    },
+    {
+      "ms": 290342,
+      "frame": 13654528,
+      "depth": 2048,
+      "underruns": 592
+    },
+    {
+      "ms": 291342,
+      "frame": 13701888,
+      "depth": 1920,
+      "underruns": 593
+    },
+    {
+      "ms": 292342,
+      "frame": 13749760,
+      "depth": 1664,
+      "underruns": 593
+    },
+    {
+      "ms": 293344,
+      "frame": 13797888,
+      "depth": 1792,
+      "underruns": 593
+    },
+    {
+      "ms": 294342,
+      "frame": 13845760,
+      "depth": 2048,
+      "underruns": 593
+    },
+    {
+      "ms": 295344,
+      "frame": 13893376,
+      "depth": 2048,
+      "underruns": 593
+    },
+    {
+      "ms": 296342,
+      "frame": 13941376,
+      "depth": 1920,
+      "underruns": 593
+    },
+    {
+      "ms": 297342,
+      "frame": 13989248,
+      "depth": 1664,
+      "underruns": 593
+    },
+    {
+      "ms": 298342,
+      "frame": 14037248,
+      "depth": 1536,
+      "underruns": 593
+    },
+    {
+      "ms": 299342,
+      "frame": 14085376,
+      "depth": 2048,
+      "underruns": 593
+    },
+    {
+      "ms": 300342,
+      "frame": 14133504,
+      "depth": 2048,
+      "underruns": 593
+    },
+    {
+      "ms": 301342,
+      "frame": 14181504,
+      "depth": 2048,
+      "underruns": 593
+    },
+    {
+      "ms": 302342,
+      "frame": 14229248,
+      "depth": 1664,
+      "underruns": 593
+    },
+    {
+      "ms": 303342,
+      "frame": 14277248,
+      "depth": 2048,
+      "underruns": 593
+    },
+    {
+      "ms": 304342,
+      "frame": 14325120,
+      "depth": 2048,
+      "underruns": 595
+    }
+  ],
+  "chromium": "158.0.8127.91",
+  "distHashes": {
+    "index.js": "bc55820d7ec3322365dabd5f37d4d1d7c4e0064dc99fde3c15b12e8b4a54445b",
+    "worker.js": "d8875a2c71fe918ade38f234423de652413f13e1c7e6afeee6cd1e3a2436a4ab",
+    "worklet.js": "2998ff1a806d58a9c30d0ba511eda4ed23f86ff7d4354390ca1af18778c31c9e",
+    "je8086_engine.mjs": "88c5ca05e42b884bc64d496d3a5f8258b73674898add9f953828b43039ae530e",
+    "je8086_engine.wasm": "009bd30063d8fdbe55302f52b4e471f272ae5c48c051ad7f80e740eedc97c07e"
+  },
+  "firmwareSha256": "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061",
+  "headless": true
+}

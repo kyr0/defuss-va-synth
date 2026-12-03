@@ -1,0 +1,49 @@
+{
+  "model": "virus-b",
+  "rate_hz": 46875,
+  "frames": 304688,
+  "format": "stereo interleaved float32 little-endian",
+  "firmware_sha256": "7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f",
+  "score_tsv_sha256": "53ce085d67494102af594ed94bd21b61b9c241df1c0197dc9fe3c86ed5c4c62b",
+  "pcm_sha256": "8ba7fab567bff3df6486e3c6c36ae15f1d394e07c581ecd9bdf1570f68f5aa29",
+  "score_peak": 0.6627629995346069,
+  "blank_score_peak": 0.0001506805419921875,
+  "dominant_hz_by_note": [
+    108.7188720703125,
+    221.37165069580078
+  ],
+  "control_threshold_full_scale": 0.0001,
+  "control_differences": {
+    "mute": {
+      "first_frame_above_threshold": 140919,
+      "max_abs": 0.6627593040466309,
+      "rms": 0.11038601295562335
+    },
+    "held": {
+      "first_frame_above_threshold": 246395,
+      "max_abs": 0.44747138023376465,
+      "rms": 0.05886499314308953
+    },
+    "cutoff": {
+      "first_frame_above_threshold": 157303,
+      "max_abs": 1.5000048875808716,
+      "rms": 0.12462236953837837
+    }
+  },
+  "candidate": {
+    "pcm_sha256": "8ba7fab567bff3df6486e3c6c36ae15f1d394e07c581ecd9bdf1570f68f5aa29",
+    "byte_exact": true,
+    "first_frame_above_threshold": null,
+    "max_abs": 0.0,
+    "rms": 0.0
+  },
+  "checks": {
+    "repeat_byte_exact": true,
+    "peak_exceeds_blank_score_20dB": true,
+    "octave_ratio": true,
+    "mute_causally_changes_pcm": true,
+    "held_causally_changes_pcm": true,
+    "cutoff_causally_changes_pcm": true,
+    "candidate_byte_exact": true
+  }
+}

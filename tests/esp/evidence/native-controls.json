@@ -1,0 +1,63 @@
+{
+  "engineSha256": "c25b371ab2966bef5f82e1818497505ef64e19dd0979ab29a3d23f37b5e99aaf",
+  "firmwareSha256": "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061",
+  "sampleRate": 88200,
+  "sampleFormat": "interleaved stereo float32 little-endian",
+  "runs": [
+    {
+      "test": "scored",
+      "mode": "desktop-jit",
+      "reference": "Gearmulator 2.2.2 stock native x86-64 ESP optimizer",
+      "traceSha256": "72f5313b25a298d4175b9c00d2fa89e6c40fdbfbd418f6cecf53f63b2b147dfd",
+      "frames": 573300,
+      "channels": 2,
+      "pcmSha256": "c86ebdc718de1183773b635db8803d010a23b76fa94711f2e0b8c2af8660b41c",
+      "referenceSha256": "c86ebdc718de1183773b635db8803d010a23b76fa94711f2e0b8c2af8660b41c",
+      "mismatchedBytes": 0
+    },
+    {
+      "test": "cutoff",
+      "mode": "desktop-jit",
+      "reference": "Gearmulator 2.2.2 stock native x86-64 ESP optimizer",
+      "traceSha256": "358fabfbed1acfa7388f712e17087a404a8e4eaf511d21da19db99b54c8b086f",
+      "frames": 573300,
+      "channels": 2,
+      "pcmSha256": "d30f9348651441c3427a71ddffcf518c8bd5ea799a99f391c36a942b7801e619",
+      "referenceSha256": "d30f9348651441c3427a71ddffcf518c8bd5ea799a99f391c36a942b7801e619",
+      "mismatchedBytes": 0
+    },
+    {
+      "test": "held",
+      "mode": "desktop-jit",
+      "reference": "Gearmulator 2.2.2 stock native x86-64 ESP optimizer",
+      "traceSha256": "57bf148a602ca5cbc2de880593c7ec98a5905f1c621c18c8ec55e058f7002754",
+      "frames": 573300,
+      "channels": 2,
+      "pcmSha256": "bc3617ad2299b3df4f0343e9e1d506857e5e422d7d862e26fef9b5a9b5b20f2f",
+      "referenceSha256": "bc3617ad2299b3df4f0343e9e1d506857e5e422d7d862e26fef9b5a9b5b20f2f",
+      "mismatchedBytes": 0
+    },
+    {
+      "test": "no-midi",
+      "mode": "desktop-jit",
+      "reference": "Gearmulator 2.2.2 stock native x86-64 ESP optimizer",
+      "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frames": 573300,
+      "channels": 2,
+      "pcmSha256": "35a83755331a43e2585ef1a4de2247b8bfdd244234894bce2cb514fbb85c1938",
+      "referenceSha256": "35a83755331a43e2585ef1a4de2247b8bfdd244234894bce2cb514fbb85c1938",
+      "mismatchedBytes": 0
+    },
+    {
+      "test": "cycle-default",
+      "mode": "jit",
+      "reference": "Gearmulator 2.2.2 native cycle interpreter",
+      "traceSha256": "72f5313b25a298d4175b9c00d2fa89e6c40fdbfbd418f6cecf53f63b2b147dfd",
+      "frames": 573300,
+      "channels": 2,
+      "pcmSha256": "9c4f21a3b2726735dbc75143bd1459728f28f4f6c955563eefb6b30f94b4f02d",
+      "referenceSha256": "9c4f21a3b2726735dbc75143bd1459728f28f4f6c955563eefb6b30f94b4f02d",
+      "mismatchedBytes": 0
+    }
+  ]
+}

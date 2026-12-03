@@ -1,0 +1,70 @@
+{
+  "host": "Apple M5 Max (18 cores), macOS, Node v26.13.1; another project's perf job ran during part of the matrix",
+  "method": "Each variant built both engines from a private copy of vendor/gearmulator; interleaved A/B against the shipped build, 5 pairs per model in JIT mode (2 pairs in interpreter mode for wasm64), one render per invocation; every render matched the native digest on the supported firmware",
+  "ratioIsShippedOverVariant": "above 1 means the variant was faster",
+  "results": {
+    "wasm-opt -O3 (link)": {
+      "virus-b jit": {
+        "best": 0.99,
+        "median": 0.985
+      },
+      "jp8000 jit": {
+        "best": 1.008,
+        "median": 1.002
+      }
+    },
+    "-mtail-call": {
+      "virus-b jit": {
+        "best": 0.976,
+        "median": 1.001
+      },
+      "jp8000 jit": {
+        "best": 0.982,
+        "median": 0.999
+      },
+      "returnCallInstructions": {
+        "osirus": 59,
+        "je8086": 8
+      }
+    },
+    "Emscripten 7.0.0-git (Homebrew)": {
+      "virus-b jit": {
+        "best": 1.015,
+        "median": 1.013
+      },
+      "jp8000 jit": {
+        "best": 1.014,
+        "median": 1.014
+      },
+      "sourceChange": "baseLib/propertyMap.cpp needs #include <cstdlib> with its libc++"
+    },
+    "-pthread (shared memory, atomics)": {
+      "virus-b jit": {
+        "best": 0.989,
+        "median": 0.989
+      },
+      "jp8000 jit": {
+        "best": 0.993,
+        "median": 0.993
+      },
+      "sourceChange": "virus-jit.js must import the memory as shared"
+    },
+    "MEMORY64 (wasm64)": {
+      "virus-b interpreter": {
+        "best": 0.849,
+        "median": 0.836
+      },
+      "jp8000 interpreter": {
+        "best": 0.796,
+        "median": 0.798
+      },
+      "note": "both runtime compilers emit wasm32 code against the engine memory, so JIT mode cannot run; the host needs BigInt pointers"
+    },
+    "OpenMP": {
+      "emscripten 5.0.4": "omp.h not found",
+      "emscripten 7.0.0-git": "a parallel-for probe built with -fopenmp -pthread ran with 18 threads",
+      "engines": "not applied: the Virus has one sequential DSP; the JP runs four ESP frames per 88.2 kHz sample at about 1.6 microseconds per sample for the whole board"
+    }
+  },
+  "kept": "wasm32, link -O2, no tail calls, no pthreads, Emscripten 5.0.4"
+}

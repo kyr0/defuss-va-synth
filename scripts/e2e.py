@@ -1,0 +1,68 @@
+"""Pack the published library, install it in a fresh consumer and run the actual browser bundles."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+root=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--chromium')
+args=parser.parse_args()
+browser=['--chromium',args.chromium] if args.chromium else []
+out=root/'output'
+out.mkdir(exist_ok=True)
+# VERIFIED: the user's own flash images (`make firmware`); without them the firmware-backed checks report "absent".
+firmware={m:root/'input'/f'{m}.bin' for m in ('jp8000','virus-b') if (root/'input'/f'{m}.bin').exists()}
+def capture(cmd, cwd=root):
+    return subprocess.check_output(cmd,cwd=cwd,text=True)
+subprocess.run(['node','scripts/esbuild.mjs'],cwd=root,check=True)
+with tempfile.TemporaryDirectory() as work:
+    folder=Path(work)
+    subprocess.run(['bun','pm','pack','--destination',str(folder),'--quiet'],cwd=root,check=True)
+    package,=folder.glob('*.tgz')
+    consumer=folder/'consumer'
+    consumer.mkdir()
+    (consumer/'package.json').write_text('{"name":"consumer","private":true,"type":"module"}')
+    subprocess.run(['bun','add','--prefer-offline',str(package)],cwd=consumer,check=True)
+    (consumer/'check.mjs').write_text("""
+import { strict as assert } from 'node:assert';
+import { readFile } from 'node:fs/promises';
+import { VaSynth, OfflineVaSynth, identifyFirmware } from 'defuss-va-synth';
+const base=new URL('./',import.meta.resolve('defuss-va-synth'));
+await assert.rejects(identifyFirmware(new Uint8Array(8)),/512 KiB/);
+await assert.rejects(OfflineVaSynth.open({model:'virus-b',firmware:new Uint8Array(524288),sampleRate:48000}),/Unrecognized firmware/);
+await assert.rejects(VaSynth.open({context:{},model:'jp8000',firmware:new Uint8Array(0)}),/cross-origin-isolated/);
+for (const name of ['osirus','je8086']) {
+  const wasmBinary=await readFile(new URL(name+'_engine.wasm',base));
+  const module=await (await import(new URL(name+'_engine.mjs',base))).default({wasmBinary});
+  const handle=module._gmr_create(name==='je8086'?4:0,48000);
+  assert.ok(handle);
+  assert.equal(module._gmr_is_valid(handle),0);
+  assert.notEqual(module._gmr_load_rom(handle,0,0),0);
+  module._gmr_destroy(handle);
+}
+console.log(JSON.stringify({packagedEngines:2,bothHandlesDestroyed:true,invalidInputsRejected:true}));
+""")
+    (consumer/'check.ts').write_text('''
+import { VaSynth, type LiveOptions, type TimedMidi } from 'defuss-va-synth';
+import { OfflineVaSynth } from 'defuss-va-synth/offline';
+export async function play(options:LiveOptions, score:TimedMidi[]) {
+    const s=await VaSynth.open(options);
+    try { await s.scheduleTimed(score); } finally { await s.close(); }
+}
+export const offline = OfflineVaSynth.open;
+''')
+    subprocess.run(['node',root/'node_modules/typescript/bin/tsc','--strict','--noEmit',
+                    '--module','NodeNext','--target','ES2022','check.ts'],cwd=consumer,check=True)
+    text=capture(['node','check.mjs'],consumer)
+    package_result=json.loads(text.strip().splitlines()[-1])
+    for name in ('yin.mjs','pitch.mjs'):
+        shutil.copy(root/'tests/e2e'/name,consumer/name)
+    pitch=json.loads(capture(['node','pitch.mjs',*[f'{m}={p}' for m,p in firmware.items()]],consumer).strip().splitlines()[-1]) if firmware else {'firmware':'absent'}
+live=[a for m,p in firmware.items() for a in ('--firmware',str(p),'--expect',f"{m}={pitch['live'][m]['f0']},{pitch['live'][m]['rmsDbfs']}")]
+demo=json.loads(capture(['python3','demo/browser_check.py',*browser,*live]).strip().splitlines()[-1])
+ring=json.loads(capture(['python3','tests/transport/browser_check.py','--worklet',str(root/'dist/worklet.js'),*browser]))
+(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring},indent=2)+'\n')
+print(out/'consumer.json')

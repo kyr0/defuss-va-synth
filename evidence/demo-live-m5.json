@@ -1,0 +1,58 @@
+{
+  "chromium": "151.0.7922.34",
+  "baselinePassed": true,
+  "instrumentRuns": [
+    {
+      "model": "jp8000",
+      "lookaheadFrames": 2048,
+      "liveStats": {
+        "JIT enabled": 1,
+        "JIT modules compiled": 721,
+        "Desktop timing enabled": 0,
+        "JIT frames": 2127376,
+        "Interpreter fallback frames": 9180,
+        "Production frame": 196608,
+        "Producer p99 upper bound (\u00b5s)": 2944,
+        "Timed worklet quanta": 0,
+        "Worklet p99 upper bound (\u00b5s)": null,
+        "Buffered frames": 2048,
+        "Queued events": 0,
+        "Late events": 0,
+        "Underruns": 0,
+        "Underrun frames": 0,
+        "Worklet output frames": 194560
+      },
+      "wavFrames": 270212,
+      "wavPcm16Peak": 9729,
+      "wavRate": 48000,
+      "wavChannels": 2,
+      "wavSha256": "3cb1869327cd6291684f6696645d8efa3c23d1be468642ed73d05ed2031fcb80"
+    },
+    {
+      "model": "virus-b",
+      "lookaheadFrames": 2048,
+      "liveStats": {
+        "JIT enabled": 1,
+        "JIT modules compiled": 306,
+        "JIT guest instructions": 52251186,
+        "Interpreter guest instructions": 134950950,
+        "Production frame": 190080,
+        "Producer p99 upper bound (\u00b5s)": 2944,
+        "Timed worklet quanta": 0,
+        "Worklet p99 upper bound (\u00b5s)": null,
+        "Buffered frames": 1792,
+        "Queued events": 0,
+        "Late events": 0,
+        "Underruns": 0,
+        "Underrun frames": 0,
+        "Worklet output frames": 188288
+      },
+      "wavFrames": 270212,
+      "wavPcm16Peak": 9097,
+      "wavRate": 48000,
+      "wavChannels": 2,
+      "wavSha256": "410705d7ae9355e07534e5566266e513fb0f44b720ebf37147f5b95263e7d830"
+    }
+  ],
+  "host": "Apple M5 Max, macOS, headless Chromium, 48 kHz"
+}

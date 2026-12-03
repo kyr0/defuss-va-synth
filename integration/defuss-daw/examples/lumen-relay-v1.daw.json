@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "name": "Lumen Relay · v1",
+  "bpm": 136,
+  "tonic": 5,
+  "mode": "minor",
+  "bars": 2,
+  "chords": [
+    {
+      "root": 5,
+      "quality": "minor"
+    },
+    {
+      "root": 1,
+      "quality": "major"
+    }
+  ],
+  "energy": [
+    0.62,
+    0.8
+  ],
+  "tracks": [
+    {
+      "id": "lumen-lead-v1",
+      "name": "Lumen Lead",
+      "role": "Lead",
+      "key": 0,
+      "group": "Melody",
+      "octave": 4,
+      "engine": "va",
+      "gain": 0.22,
+      "attack": 0.02,
+      "release": 0.13,
+      "mute": false,
+      "solo": false,
+      "notes": [
+        {
+          "id": "l0",
+          "at": 0,
+          "len": 2,
+          "pitch": 65,
+          "velocity": 0.85,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l1",
+          "at": 3,
+          "len": 1,
+          "pitch": 72,
+          "velocity": 0.7,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l2",
+          "at": 5,
+          "len": 2,
+          "pitch": 68,
+          "velocity": 0.7,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l3",
+          "at": 8,
+          "len": 3,
+          "pitch": 77,
+          "velocity": 0.85,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l4",
+          "at": 12,
+          "len": 1,
+          "pitch": 75,
+          "velocity": 0.7,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l5",
+          "at": 14,
+          "len": 2,
+          "pitch": 72,
+          "velocity": 0.7,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l6",
+          "at": 16,
+          "len": 3,
+          "pitch": 73,
+          "velocity": 0.85,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l7",
+          "at": 20,
+          "len": 1,
+          "pitch": 68,
+          "velocity": 0.7,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l8",
+          "at": 22,
+          "len": 2,
+          "pitch": 77,
+          "velocity": 0.7,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l9",
+          "at": 25,
+          "len": 2,
+          "pitch": 75,
+          "velocity": 0.85,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "l10",
+          "at": 28,
+          "len": 4,
+          "pitch": 72,
+          "velocity": 0.7,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        }
+      ],
+      "va": {
+        "version": 1,
+        "model": "jp8000",
+        "firmwareSha256": "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061",
+        "program": 0,
+        "automation": [
+          {
+            "step": 0,
+            "cc": 74,
+            "value": 58
+          },
+          {
+            "step": 0,
+            "cc": 4,
+            "value": 36
+          },
+          {
+            "step": 0,
+            "cc": 76,
+            "value": 85
+          },
+          {
+            "step": 0,
+            "cc": 73,
+            "value": 4
+          },
+          {
+            "step": 0,
+            "cc": 72,
+            "value": 48
+          },
+          {
+            "step": 4,
+            "cc": 74,
+            "value": 69
+          },
+          {
+            "step": 8,
+            "cc": 74,
+            "value": 85
+          },
+          {
+            "step": 12,
+            "cc": 74,
+            "value": 99
+          },
+          {
+            "step": 16,
+            "program": 0
+          },
+          {
+            "step": 16,
+            "cc": 74,
+            "value": 63
+          },
+          {
+            "step": 20,
+            "cc": 74,
+            "value": 82
+          },
+          {
+            "step": 24,
+            "cc": 74,
+            "value": 96
+          },
+          {
+            "step": 30,
+            "cc": 74,
+            "value": 110
+          }
+        ],
+        "tailSeconds": 2.25
+      }
+    },
+    {
+      "id": "lumen-pad-v1",
+      "name": "Lumen Pad",
+      "role": "Pad",
+      "key": 0,
+      "group": "Melody",
+      "octave": 3,
+      "engine": "va",
+      "gain": 0.24,
+      "attack": 0.32,
+      "release": 0.45,
+      "mute": false,
+      "solo": false,
+      "notes": [
+        {
+          "id": "p0",
+          "at": 0,
+          "len": 16,
+          "pitch": 53,
+          "velocity": 0.57,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "p1",
+          "at": 0,
+          "len": 16,
+          "pitch": 56,
+          "velocity": 0.57,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "p2",
+          "at": 0,
+          "len": 16,
+          "pitch": 60,
+          "velocity": 0.57,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "p3",
+          "at": 16,
+          "len": 16,
+          "pitch": 49,
+          "velocity": 0.57,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "p4",
+          "at": 16,
+          "len": 16,
+          "pitch": 53,
+          "velocity": 0.57,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "p5",
+          "at": 16,
+          "len": 16,
+          "pitch": 56,
+          "velocity": 0.57,
+          "binding": "scale",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        }
+      ],
+      "va": {
+        "version": 1,
+        "model": "jp8000",
+        "firmwareSha256": "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061",
+        "program": 1,
+        "automation": [
+          {
+            "step": 0,
+            "cc": 73,
+            "value": 43
+          },
+          {
+            "step": 0,
+            "cc": 72,
+            "value": 68
+          },
+          {
+            "step": 0,
+            "cc": 74,
+            "value": 54
+          },
+          {
+            "step": 8,
+            "cc": 74,
+            "value": 66
+          },
+          {
+            "step": 16,
+            "cc": 74,
+            "value": 59
+          },
+          {
+            "step": 28,
+            "cc": 74,
+            "value": 83
+          }
+        ],
+        "tailSeconds": 2.25
+      }
+    },
+    {
+      "id": "lumen-kick-v1",
+      "name": "FluidSynth Kick",
+      "role": "Kick",
+      "key": 0,
+      "group": "Percussion",
+      "octave": 2,
+      "engine": "fluidsynth",
+      "gain": 0.83,
+      "attack": 0.001,
+      "release": 0.17,
+      "mute": false,
+      "solo": false,
+      "notes": [
+        {
+          "id": "k0",
+          "at": 0,
+          "len": 1,
+          "pitch": 36,
+          "velocity": 0.96,
+          "binding": "percussion",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "k1",
+          "at": 4,
+          "len": 1,
+          "pitch": 36,
+          "velocity": 0.81,
+          "binding": "percussion",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "k2",
+          "at": 8,
+          "len": 1,
+          "pitch": 36,
+          "velocity": 0.96,
+          "binding": "percussion",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "k3",
+          "at": 12,
+          "len": 1,
+          "pitch": 36,
+          "velocity": 0.81,
+          "binding": "percussion",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "k4",
+          "at": 16,
+          "len": 1,
+          "pitch": 36,
+          "velocity": 0.96,
+          "binding": "percussion",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "k5",
+          "at": 20,
+          "len": 1,
+          "pitch": 36,
+          "velocity": 0.81,
+          "binding": "percussion",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "k6",
+          "at": 24,
+          "len": 1,
+          "pitch": 36,
+          "velocity": 0.96,
+          "binding": "percussion",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        },
+        {
+          "id": "k7",
+          "at": 28,
+          "len": 1,
+          "pitch": 36,
+          "velocity": 0.81,
+          "binding": "percussion",
+          "offset": 0,
+          "pan": 0,
+          "cutoff": 1,
+          "bend": 0
+        }
+      ]
+    }
+  ],
+  "groupGain": {
+    "Percussion": 0.85,
+    "Bass": 0.9,
+    "Melody": 0.8,
+    "Vocal": 0.8
+  },
+  "groupComp": {
+    "Percussion": true,
+    "Bass": true,
+    "Melody": true,
+    "Vocal": true
+  },
+  "patterns": [],
+  "placements": [],
+  "seed": 731,
+  "autoMix": true
+}

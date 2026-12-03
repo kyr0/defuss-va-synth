@@ -1,0 +1,48 @@
+{
+  "model": "virus-b",
+  "sampleRate": 46875,
+  "frames": 304688,
+  "mode": "jit",
+  "firmwareSha256": "7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f",
+  "node": "v26.13.1",
+  "javascriptSha256": "2889fb6db9b2b52f542385879012e885e396e73584358080ee3b994970240564",
+  "controls": {
+    "score": {
+      "scoreSha256": "53ce085d67494102af594ed94bd21b61b9c241df1c0197dc9fe3c86ed5c4c62b",
+      "wasmSha256": "8ba7fab567bff3df6486e3c6c36ae15f1d394e07c581ecd9bdf1570f68f5aa29",
+      "nativeSha256": "8ba7fab567bff3df6486e3c6c36ae15f1d394e07c581ecd9bdf1570f68f5aa29",
+      "compiled": true,
+      "byteExact": true
+    },
+    "repeat": {
+      "scoreSha256": "53ce085d67494102af594ed94bd21b61b9c241df1c0197dc9fe3c86ed5c4c62b",
+      "wasmSha256": "8ba7fab567bff3df6486e3c6c36ae15f1d394e07c581ecd9bdf1570f68f5aa29",
+      "nativeSha256": "8ba7fab567bff3df6486e3c6c36ae15f1d394e07c581ecd9bdf1570f68f5aa29",
+      "compiled": true,
+      "byteExact": true
+    },
+    "mute": {
+      "scoreSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wasmSha256": "1ab68e653c4fe33c9436b5f8eb134a7966bf362dbeb8061254d1ac4d5858eb67",
+      "nativeSha256": "1ab68e653c4fe33c9436b5f8eb134a7966bf362dbeb8061254d1ac4d5858eb67",
+      "compiled": true,
+      "byteExact": true
+    },
+    "held": {
+      "scoreSha256": "a8607a7d693303b847e8a44a2bec83b11dab0553a641a010e6376ae313c9e91d",
+      "wasmSha256": "1b2c57d8b2b2a3d32ab0637e7c0030dc9d8a906aba485f4d1ebcb7f4a6ed8dec",
+      "nativeSha256": "1b2c57d8b2b2a3d32ab0637e7c0030dc9d8a906aba485f4d1ebcb7f4a6ed8dec",
+      "compiled": true,
+      "byteExact": true
+    },
+    "cutoff": {
+      "scoreSha256": "736b55adf5d6d6a8b7f56501c8d2c1789ea8c3ec4fae5456654515a1fcb2b09c",
+      "wasmSha256": "af0c52796577567324eb0e0dcc7754c5543bf7067aa375ee844ae89a37ec6554",
+      "nativeSha256": "af0c52796577567324eb0e0dcc7754c5543bf7067aa375ee844ae89a37ec6554",
+      "compiled": true,
+      "byteExact": true
+    }
+  },
+  "wasmSha256": "182881c8db6cbc282a8210c20c84e68c3a0c597299a3d1bee8e633920652c35c",
+  "factorySha256": "ae08f1a74aa07983bfafc340240d33fe7178b8353f877f20e3bcfc50640b8ee9"
+}

@@ -1,0 +1,142 @@
+{
+  "node": "v24.22.3",
+  "mode": "desktop-jit",
+  "nativeRate": 88200,
+  "blockSize": 235,
+  "duration": 6.5,
+  "repeatSeconds": 0,
+  "bootMs": 1234.263436,
+  "firmwareSha256": "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061",
+  "engineSha256": "c25b371ab2966bef5f82e1818497505ef64e19dd0979ab29a3d23f37b5e99aaf",
+  "traceSha256": "72f5313b25a298d4175b9c00d2fa89e6c40fdbfbd418f6cecf53f63b2b147dfd",
+  "oracleSha256": "c86ebdc718de1183773b635db8803d010a23b76fa94711f2e0b8c2af8660b41c",
+  "byteExact": true,
+  "pcmSha256": "c86ebdc718de1183773b635db8803d010a23b76fa94711f2e0b8c2af8660b41c",
+  "peak": 0.1440882682800293,
+  "all": {
+    "count": 2442,
+    "p50Ms": 1.175680999999713,
+    "p99Ms": 3.575364000000036,
+    "p999Ms": 10.879660999999942,
+    "maxMs": 12.276239999999916,
+    "overBudget": 36,
+    "ms": 3072.6993959999945,
+    "frames": 573300,
+    "speed": 2.1154038069788497,
+    "maxContiguousExcessMs": 36.38711679138337
+  },
+  "afterThreeSeconds": {
+    "count": 1316,
+    "p50Ms": 1.168721000000005,
+    "p99Ms": 1.5223369999998795,
+    "p999Ms": 1.726430999999593,
+    "maxMs": 2.4614660000002004,
+    "overBudget": 0,
+    "ms": 1558.1691519999968,
+    "frames": 308700,
+    "speed": 2.2462259604533665,
+    "maxContiguousExcessMs": 0
+  },
+  "firstSeconds": [
+    {
+      "count": 376,
+      "p50Ms": 1.2247240000001511,
+      "p99Ms": 8.50295200000005,
+      "p999Ms": 12.276239999999916,
+      "maxMs": 12.276239999999916,
+      "overBudget": 36,
+      "ms": 616.2730949999961,
+      "frames": 88360,
+      "speed": 1.6256008368447796,
+      "maxContiguousExcessMs": 36.38711679138337
+    },
+    {
+      "count": 375,
+      "p50Ms": 1.1819299999997384,
+      "p99Ms": 1.6581889999997657,
+      "p999Ms": 1.8352139999999508,
+      "maxMs": 1.8352139999999508,
+      "overBudget": 0,
+      "ms": 451.7018170000026,
+      "frames": 88125,
+      "speed": 2.2119673250372154,
+      "maxContiguousExcessMs": 0
+    },
+    {
+      "count": 375,
+      "p50Ms": 1.1675780000000486,
+      "p99Ms": 1.6213749999997162,
+      "p999Ms": 2.2277970000000096,
+      "maxMs": 2.2277970000000096,
+      "overBudget": 0,
+      "ms": 446.555331999999,
+      "frames": 88115,
+      "speed": 2.237206029328389,
+      "maxContiguousExcessMs": 0
+    },
+    {
+      "count": 376,
+      "p50Ms": 1.1691610000002584,
+      "p99Ms": 1.5500879999999597,
+      "p999Ms": 1.726430999999593,
+      "maxMs": 1.726430999999593,
+      "overBudget": 0,
+      "ms": 445.75659000000405,
+      "frames": 88240,
+      "speed": 2.244394221382616,
+      "maxContiguousExcessMs": 0
+    },
+    {
+      "count": 376,
+      "p50Ms": 1.1814600000002429,
+      "p99Ms": 1.5437090000000353,
+      "p999Ms": 1.6761860000001434,
+      "maxMs": 1.6761860000001434,
+      "overBudget": 0,
+      "ms": 449.8122059999946,
+      "frames": 88240,
+      "speed": 2.2241582184615973,
+      "maxContiguousExcessMs": 0
+    },
+    {
+      "count": 376,
+      "p50Ms": 1.1616500000000087,
+      "p99Ms": 1.5742549999999937,
+      "p999Ms": 2.4614660000002004,
+      "maxMs": 2.4614660000002004,
+      "overBudget": 0,
+      "ms": 443.9497740000006,
+      "frames": 88240,
+      "speed": 2.2535286046552363,
+      "maxContiguousExcessMs": 0
+    },
+    {
+      "count": 188,
+      "p50Ms": 1.1592360000004192,
+      "p99Ms": 1.3585830000001806,
+      "p999Ms": 1.3948780000000625,
+      "maxMs": 1.3948780000000625,
+      "overBudget": 0,
+      "ms": 218.65058199999748,
+      "frames": 43980,
+      "speed": 2.280531115999127,
+      "maxContiguousExcessMs": 0
+    }
+  ],
+  "relinks": {
+    "count": 307,
+    "p50Ms": 0.1743490000001202,
+    "p99Ms": 2.420024000000012,
+    "p999Ms": 8.381921000000148,
+    "maxMs": 8.381921000000148
+  },
+  "jit": {
+    "compiled": 414,
+    "unsupported": 0,
+    "generatedBytes": 2000281,
+    "compileMs": 95.30753100000084,
+    "cacheHits": 0,
+    "compiledFrames": 2247489,
+    "interpretedFrames": 0
+  }
+}

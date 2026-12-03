@@ -1,0 +1,112 @@
+import { createEspJit } from './jit/esp.ts';
+import { createDspJit } from './jit/dsp563.ts';
+import { RateConverter } from './rate.ts';
+
+export type Model = 'jp8000' | 'virus-b' | 'nord2x';
+export type Execution = 'jit' | 'interpreter' | 'desktop-jit';
+export interface Device {
+  render(left: Float32Array, right: Float32Array, offset: number, count: number): void;
+  midi(packet: Uint8Array): void;
+  stats(): Record<string, number>;
+  close(): void;
+}
+interface Module {
+  HEAPU8: Uint8Array; HEAPF32: Float32Array;
+  _malloc(bytes: number): number; _free(ptr: number): void;
+  _gmr_create(model: number, rate: number): number; _gmr_load_rom(handle: number, ptr: number, size: number): number;
+  _gmr_is_valid(handle: number): number; _gmr_get_samplerate(handle: number): number; _gmr_destroy(handle: number): void;
+  _gmr_process(handle: number, input: number, output: number, count: number, midi: number, size: number, midiOut: number, cap: number, sizeOut: number): number;
+  _va_virus_jit_mode?(mode: number): void; _va_virus_jit_stat?(index:number): number;
+}
+const devices = {
+  jp8000: {id: 4, name: 'je8086', hash: 'd2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061'},
+  'virus-b': {id: 0, name: 'osirus', hash: '7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f'}
+};
+async function readWasm(url: URL): Promise<Uint8Array> {
+  if (url.protocol === 'file:' && typeof process !== 'undefined' && process.versions.node) {
+    const fs = await import('node:fs/promises');
+    return fs.readFile(url);
+  }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Could not load engine (${res.status})`);
+  return new Uint8Array(await res.arrayBuffer());
+}
+/** Local-only identity check before giving a full ROM to the board emulator. */
+export async function identifyFirmware(bytes: Uint8Array): Promise<'jp8000' | 'virus-b'> {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error('Expected a 512 KiB JP-8000 or Virus B flash image');
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes)));
+  const hex = Array.from(hash, n => n.toString(16).padStart(2, '0')).join('');
+  if (devices.jp8000.hash === hex) return 'jp8000';
+  if (devices['virus-b'].hash === hex) return 'virus-b';
+  throw new Error(`Unrecognized firmware revision (${hex.slice(0,12)}). See the supported firmware table.`);
+}
+export async function openDevice(model: Model, firmware: Uint8Array, outputRate: number, assets: URL, mode: Execution = 'jit'): Promise<Device> {
+  if (model === 'nord2x') throw new Error('Nord Lead 2X has no qualified JIT backend in this release');
+  if (mode !== 'jit' && mode !== 'interpreter' && !(model==='jp8000' && mode==='desktop-jit')) throw new RangeError('Unsupported execution mode');
+  if (!Number.isSafeInteger(outputRate) || outputRate < 8000 || outputRate > 192000) throw new RangeError('Unsupported output rate');
+  // Capture before the first await so an in-flight call cannot swap in different bytes after validation.
+  const owned = new Uint8Array(firmware);
+  if (await identifyFirmware(owned) !== model) throw new Error('Firmware belongs to a different instrument');
+  const def = devices[model];
+  const [factory, wasmBinary] = await Promise.all([
+    import(new URL(`${def.name}_engine.mjs`, assets).href), readWasm(new URL(`${def.name}_engine.wasm`, assets))
+  ]);
+  const esp = model === 'jp8000' && mode !== 'interpreter' ? createEspJit(mode==='desktop-jit'?'desktop':'cycle') : undefined;
+  const dsp = model === 'virus-b' && mode === 'jit' ? createDspJit() : undefined;
+  const mod: Module = await factory.default({ wasmBinary, noInitialRun: true, print(){}, ...esp?.options, ...dsp?.options });
+  if (model === 'virus-b') {
+    if (mode === 'jit' && !mod._va_virus_jit_mode) throw new Error('Virus engine lacks its JIT entry point');
+    mod._va_virus_jit_mode?.(mode === 'jit' ? 1 : 0);
+  }
+  const handle = mod._gmr_create(def.id, outputRate);
+  if (!handle) throw new Error('Device allocation failed');
+  const pointers: number[] = [];
+  function alloc(size: number) { const ptr = mod._malloc(size); if (!ptr) throw new Error('Wasm allocation failed'); pointers.push(ptr); return ptr; }
+  let closed = false;
+  function close() {
+    if (closed) return;
+    closed = true;
+    for (const ptr of pointers) mod._free(ptr);
+    mod._gmr_destroy(handle);
+  }
+  try {
+    const rom = alloc(owned.length);
+    mod.HEAPU8.set(owned, rom);
+    const code = mod._gmr_load_rom(handle, rom, owned.length);
+    mod._free(rom); pointers.pop();
+    if (code !== 0 || !mod._gmr_is_valid(handle)) throw new Error(`Device boot failed (${code})`);
+    const nativeRate = mod._gmr_get_samplerate(handle);
+    const rate = new RateConverter(nativeRate, outputRate);
+    const midiCapacity = 1024 * 1024;
+    const midiAt = alloc(midiCapacity), pcmAt = alloc(2048 * 2 * 4);
+    let pending = 0, nativeFrames = 0, outView: Float32Array | undefined;
+    function pull(count:number) {
+      const code = mod._gmr_process(handle, 0, pcmAt, count, midiAt, pending, 0, 0, 0);
+      if (code !== 0) throw new Error(`Device render failed (${code})`);
+      pending = 0; nativeFrames += count;
+      if (!outView || outView.buffer !== mod.HEAPF32.buffer) outView = new Float32Array(mod.HEAPF32.buffer, pcmAt, 4096);
+      return outView;
+    }
+    return {
+      midi(packet) {
+        if (closed) throw new Error('Device closed');
+        if (packet.byteLength > midiCapacity - pending) throw new RangeError('Native MIDI queue full');
+        mod.HEAPU8.set(packet, midiAt + pending); pending += packet.byteLength;
+      },
+      render(left, right, offset, count) {
+        if (closed) throw new Error('Device closed');
+        if (!Number.isSafeInteger(offset) || !Number.isSafeInteger(count) || offset<0 || count<0 || offset+count > Math.min(left.length,right.length)) throw new RangeError('Invalid stereo render range');
+        rate.render(left, right, offset, count, pull);
+      },
+      stats() {
+        const e = esp?.stats;
+        return { nativeRate, nativeFrames, outputRate, srcDelaySeconds:rate.groupDelaySeconds, desktopTiming:mode==='desktop-jit'?1:0, jitEnabled: mode==='interpreter'?0:1,
+          jitCacheHits:e?.cacheHits ?? 0, jitModules: e?.compiled ?? mod._va_virus_jit_stat?.(0) ?? 0, jitCompiledFrames:e?.compiledFrames ?? 0,
+          jitFallbackFrames:e?.interpretedFrames ?? 0, jitCompiledInstructions:mod._va_virus_jit_stat?.(1) ?? 0,
+          jitMultiplyInstructions:mod._va_virus_jit_stat?.(4) ?? 0, jitIdleInstructions:mod._va_virus_jit_stat?.(3) ?? 0, jitInterpreterInstructions:mod._va_virus_jit_stat?.(2) ?? 0, jitUnsupported:e?.unsupported ?? 0, jitBytes:e?.generatedBytes ?? mod._va_virus_jit_stat?.(5) ?? 0, jitCompileMs:e?.compileMs ?? mod._va_virus_jit_stat?.(6) ?? 0,
+          // VERIFIED: jitRegion* count the DSP56300 region compiler (src/jit/dsp563.ts); the counters above keep the per-instruction translator's.
+          jitRegions:dsp?.stats.compiled ?? 0, jitRegionInstructions:mod._va_virus_jit_stat?.(8) ?? 0, jitRegionBytes:dsp?.stats.generatedBytes ?? 0, jitRegionCompileMs:dsp?.stats.compileMs ?? 0 };
+      }, close
+    };
+  } catch (error) { close(); throw error; }
+}

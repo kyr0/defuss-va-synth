@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#252b29" />
+    <title>defuss VA Synth</title>
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="topline">
+        <h1>
+          <span class="brand-symbol" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i></span
+          >defuss<span class="brand-slash">/</span
+          ><span class="app-title">VA Synth</span>
+        </h1>
+        <a href="#keyboard"
+          >Performance keyboard <span aria-hidden="true">↘</span></a
+        >
+      </header>
+      <section class="instrument" aria-label="Synthesizer control panel">
+        <div class="face">
+          <div class="identity">
+            <label for="model" class="engraving">Instrument</label>
+            <div class="model-select">
+              <select id="model" aria-label="Instrument">
+                <option value="jp8000">JP-8000</option>
+                <option value="virus-b">Virus B</option></select
+              ><span aria-hidden="true">⌄</span>
+            </div>
+            <p id="model-info">Roland <span> / </span> JE-8086</p>
+          </div>
+          <div class="screen">
+            <div class="screen-meta">
+              <span><i class="screen-dot"></i> Oscilloscope</span
+              ><output id="level">−∞ dBFS</output>
+            </div>
+            <canvas
+              id="scope"
+              aria-label="Output waveform, monitored in mono"
+            ></canvas>
+            <div class="screen-meta screen-footer">
+              <span id="scope-state">Standby</span><span id="rate">— kHz</span>
+            </div>
+          </div>
+        </div>
+        <div class="connection" id="dropzone">
+          <div class="connection-text">
+            <h2>
+              <i class="status-led" id="status-led"></i
+              ><span id="connection-title">Load firmware</span>
+            </h2>
+            <p id="status" role="status">
+              Choose or drop a local 512 KiB BIN or its ZIP archive.
+            </p>
+          </div>
+          <div class="actions">
+            <input
+              id="firmware"
+              type="file"
+              accept=".bin,.rom,.zip,application/zip"
+              hidden
+            /><button
+              type="button"
+              class="btn"
+              data-variant="outline"
+              id="browse"
+            >
+              <span aria-hidden="true">↑</span> Choose file</button
+            ><button type="button" id="power" class="btn power" disabled>
+              <span aria-hidden="true">⏻</span
+              ><span id="power-label">Start audio</span>
+            </button>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="control patch">
+            <label class="engraving" for="program">Program</label>
+            <div class="parameter">
+              <button
+                class="mini"
+                type="button"
+                id="program-down"
+                aria-label="Previous program"
+                disabled
+              >
+                −</button
+              ><output for="program" class="digits" id="patch-number"
+                >001</output
+              ><button
+                type="button"
+                class="mini"
+                id="program-up"
+                aria-label="Next program"
+                disabled
+              >
+                +
+              </button>
+            </div>
+            <input
+              id="program"
+              class="range"
+              type="range"
+              min="1"
+              max="128"
+              value="1"
+              step="1"
+              aria-label="MIDI program"
+              disabled
+            />
+          </div>
+          <div class="control">
+            <label class="engraving" for="modulation">Modulation</label>
+            <div class="parameter">
+              <output class="digits" id="mod-value" for="modulation">000</output
+              ><small>CC 01</small>
+            </div>
+            <input
+              type="range"
+              class="range"
+              id="modulation"
+              min="0"
+              max="127"
+              value="0"
+              disabled
+            />
+          </div>
+          <div class="control">
+            <label class="engraving" for="velocity">Velocity</label>
+            <div class="parameter">
+              <output class="digits" id="velocity-value" for="velocity"
+                >096</output
+              ><small>MIDI</small>
+            </div>
+            <input
+              type="range"
+              class="range"
+              id="velocity"
+              min="1"
+              max="127"
+              value="96"
+            />
+          </div>
+          <div class="control">
+            <label class="engraving" for="gain">Master</label>
+            <div class="parameter">
+              <output class="digits" id="gain-value" for="gain">−6</output
+              ><small>dB</small>
+            </div>
+            <input
+              type="range"
+              class="range"
+              id="gain"
+              min="-48"
+              max="0"
+              value="-6"
+            />
+          </div>
+        </div>
+        <div class="playing">
+          <div class="section-line">
+            <h2 id="keyboard">Performance keyboard</h2>
+            <div class="octave">
+              <button
+                type="button"
+                class="mini"
+                id="oct-down"
+                aria-label="Octave down"
+              >
+                −</button
+              ><output id="octave-range">C4 – C6</output
+              ><button
+                type="button"
+                class="mini"
+                id="oct-up"
+                aria-label="Octave up"
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <div class="key-window">
+            <div
+              id="keys"
+              role="group"
+              aria-label="Two-octave piano keyboard"
+            ></div>
+          </div>
+          <p class="touch-help">Scroll the keyboard for the upper octave.</p>
+          <p class="key-help">
+            <span
+              ><kbd class="kbd">A</kbd>–<kbd class="kbd">L</kbd> white keys ·
+              <kbd class="kbd">W</kbd> <kbd class="kbd">E</kbd>
+              <kbd class="kbd">T</kbd> <kbd class="kbd">Y</kbd>
+              <kbd class="kbd">U</kbd> <kbd class="kbd">O</kbd> black keys</span
+            ><span
+              ><kbd class="kbd">Z</kbd> / <kbd class="kbd">X</kbd> octave</span
+            >
+          </p>
+        </div>
+      </section>
+      <section class="sequence" aria-labelledby="phrase-title">
+        <header>
+          <div>
+            <div class="engraving">Test phrase</div>
+            <h2 id="phrase-title">Night Transit</h2>
+          </div>
+          <label class="tempo"
+            >Tempo
+            <input
+              type="number"
+              class="input"
+              id="tempo"
+              min="60"
+              max="200"
+              value="136"
+            />
+            BPM</label
+          >
+        </header>
+        <div
+          id="steps"
+          role="img"
+          aria-label="Two-bar F minor test phrase in sixteenth notes"
+        ></div>
+        <div class="sequence-actions">
+          <button class="btn" type="button" id="phrase-play" disabled>
+            ▶ &nbsp; Play phrase</button
+          ><button
+            class="btn"
+            type="button"
+            data-variant="outline"
+            id="export"
+            disabled
+          >
+            Export WAV</button
+          ><button
+            class="btn"
+            type="button"
+            data-variant="outline"
+            id="panic"
+            disabled
+          >
+            All notes off
+          </button>
+        </div>
+        <output id="phrase-status" aria-live="polite"></output>
+      </section>
+      <details class="telemetry">
+        <summary>
+          Audio engine <span id="runtime-summary">Offline</span>
+        </summary>
+        <label class="lookahead" for="lookahead"
+          >Render lookahead
+          <select id="lookahead">
+            <option value="512">512 frames</option>
+            <option value="1024">1,024 frames</option>
+            <option value="2048" selected>2,048 frames</option>
+            <option value="4096">4,096 frames</option>
+            <option value="8192">8,192 frames</option>
+          </select>
+        </label>
+        <label class="lookahead" for="rack"
+          >Rack
+          <select id="rack">
+            <option value="1" selected>1 module</option>
+            <option value="2">2 modules</option>
+            <option value="4">4 modules</option>
+            <option value="8">8 modules</option>
+          </select>
+          <output id="rack-info" aria-live="polite"></output>
+        </label>
+        <label class="lookahead" for="jp-timing" id="jp-timing-control"
+          >JP-8000 JIT timing
+          <select id="jp-timing">
+            <option value="jit">Cycle timing</option>
+            <option value="desktop-jit">Gearmulator x64 JIT timing</option>
+          </select>
+        </label>
+        <dl id="metrics"></dl>
+      </details>
+    </main>
+  </body>
+</html>

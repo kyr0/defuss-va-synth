@@ -1,0 +1,219 @@
+--- a/src/core.ts
++++ b/src/core.ts
+@@ -28,7 +28,7 @@
+     | "Arp"
+     | "Vocal"
+     | "Sampler";
+-  export type Engine = "fluidsynth" | "drum" | "fm" | "analog" | "gm" | "sample";
++  export type Engine = "va" | "fluidsynth" | "drum" | "fm" | "analog" | "gm" | "sample";
+   export type Binding = "chord" | "scale" | "chromatic" | "percussion";
+   export interface Note {
+     id: string;
+@@ -53,6 +53,7 @@
+     octave: number;
+     key: number;
+     engine: Engine;
++    va?: VA.State;
+     gain: number;
+     mute: boolean;
+     solo: boolean;
+@@ -751,7 +752,8 @@
+           typeof t.name === "string" &&
+           roles.includes(t.role) &&
+           GROUPS.includes(t.group) &&
+-          ["fluidsynth", "drum", "fm", "analog", "gm", "sample"].includes(t.engine) &&
++          ["fluidsynth", "drum", "fm", "analog", "gm", "sample", "va"].includes(t.engine) &&
++          (t.engine === "va" ? VA.valid(t.va,end) : t.va === undefined) &&
+           finite(t.octave, 0, 8) &&
+           finite(t.key, 0, 11) &&
+           finite(t.gain, 0, 1.5) &&
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -20,6 +20,7 @@
+     "src/sf3/convert.ts",
+     "src/sampler/sampler.ts",
+     "src/sampler/track.ts",
++    "src/va-synth/track.ts",
+     "src/sampler/inspector.ts",
+     "src/audio.ts",
+     "src/notation/model.ts",
+--- a/serve.mjs
++++ b/serve.mjs
+@@ -39,6 +39,8 @@
+       "Content-Type": mime[path.extname(file)] ?? "application/octet-stream",
+       "Content-Length": info.size,
+       "X-Content-Type-Options": "nosniff",
++      "Cross-Origin-Opener-Policy": "same-origin",
++      "Cross-Origin-Embedder-Policy": "require-corp",
+       "Cache-Control": "no-cache",
+       "Permissions-Policy": "microphone=(self), midi=(self)",
+     });
+--- a/scripts/build.mjs
++++ b/scripts/build.mjs
+@@ -88,7 +88,9 @@
+ await cp(assets+"/TimGM6mb.LICENSE.txt","dist/sampler/TimGM6mb.LICENSE.txt");
+ const vendor =
+   '<link rel="stylesheet" href="./vendor/shadcn.css"><link rel="stylesheet" href="./studio.css">';
++await cp('src/va-synth/runtime','dist/va-synth',{recursive:true});
+ const startup = `
++import './va-synth/bridge.mjs';
+ import './vendor/core.js';
+ import * as shell from './shell.js';
+ import './storage/entry.js';
+--- a/src/audio.ts
++++ b/src/audio.ts
+@@ -4,12 +4,13 @@
+     buses = new Map<Group, GainNode>();
+     inputs = new Map<string, GainNode>();
+     sources = new Set<AudioScheduledSourceNode>();
++    va = new Map<string,VA.Instrument>();
+     noise: AudioBuffer;
+     samplers = new Map<string, Awaited<ReturnType<typeof Sampler.create>>>();
+     constructor(
+       public ctx: BaseAudioContext,
+       public p: Project,
+-      only?: string,
++      private only?: string,
+     ) {
+       this.master = ctx.createGain();
+       this.master.gain.value = 0.78;
+@@ -70,6 +71,11 @@
+     async load(onlySounding = false) {
+       try {
+         for (const t of this.p.tracks) {
++          if (t.engine === "va") {
++            if ((this.only && this.only !== t.id && this.only !== t.group) || t.mute || (this.p.tracks.some(track=>track.solo) && !t.solo) || (onlySounding && !t.notes.length)) continue;
++            this.va.set(t.id,await VA.Instrument.open(this.ctx,t.va!,this.inputs.get(t.id)!));
++            continue;
++          }
+           if (t.engine !== "sample" && t.engine !== "fluidsynth") continue;
+           if (onlySounding && !t.notes.length) continue;
+           const instrument = await Sampler.prepareTrack(this.ctx, t);
+@@ -85,10 +91,17 @@
+       this.sources.add(s);
+       s.onended = () => this.sources.delete(s);
+     }
+-    play(t: Track, n: Note, when: number, duration: number) {
++    play(t: Track, n: Note, when: number, duration: number, preview=true) {
+       let ctx = this.ctx,
+         input = this.inputs.get(t.id);
+       if (!input || n.velocity <= 0) return;
++      if (t.engine === "va") {
++        const instrument = this.va.get(t.id);
++        if (!instrument) return;
++        if(preview) instrument.automation(clockOf(this.p), n.at, n.at+Math.max(1e-8,n.len), when);
++        instrument.note(resolve(this.p,t,n),n.velocity,when,duration);
++        return;
++      }
+       if (t.engine === "sample" || t.engine === "fluidsynth") {
+         this.samplers
+           .get(t.id)
+@@ -194,6 +207,7 @@
+     schedule(from: number, to: number, start: number, offset = from) {
+       const clock = clockOf(this.p),
+         origin = clock.stepToSeconds(offset);
++      for(const instrument of this.va.values()) instrument.automation(clock,from,to,start,offset);
+       for (const t of this.p.tracks)
+         for (const n of t.notes) {
+           if (n.at >= to || n.at + n.len <= from) continue;
+@@ -204,11 +218,14 @@
+               t,
+               n,
+               start + clock.stepToSeconds(at) - origin,
+-              clock.stepToSeconds(end) - clock.stepToSeconds(at),
++              clock.stepToSeconds(end) - clock.stepToSeconds(at), false,
+             );
+         }
+     }
++    async flushVA() { for(const instrument of this.va.values()) await instrument.flush(); }
+     stop() {
++      for(const instrument of this.va.values()) instrument.dispose();
++      this.va.clear();
+       for (const instrument of this.samplers.values()) instrument.dispose();
+       this.samplers.clear();
+       for (let s of this.sources)
+@@ -263,7 +280,7 @@
+   ) {
+     const clock = clockOf(p),
+       duration = clock.stepToSeconds(clock.endStep),
+-      tail = Math.max(1.4, ...p.tracks.map((t) => t.release + 0.05));
++      tail = Math.max(1.4, ...p.tracks.filter(t=>!only || t.id===only || t.group===only).map((t) => t.engine==="va" ? t.va!.tailSeconds : t.release + 0.05));
+     const ctx = new OfflineAudioContext(
+         2,
+         stereoFrameCount(duration + tail, sampleRate),
+@@ -273,6 +290,7 @@
+     try {
+       await graph.load(true);
+       graph.schedule(0, clock.endStep, 0);
++      await graph.flushVA();
+       await Sampler.flush(ctx);
+       return await ctx.startRendering();
+     } finally {
+--- a/src/app.ts
++++ b/src/app.ts
+@@ -1024,7 +1024,7 @@
+         <option value="" disabled ${scale.includes(DAW.pc(shownPitch)) ? "" : "selected"}>—</option>
+         ${scale.map((pc, d) => `<option value="${d}" ${pc === DAW.pc(shownPitch) ? "selected" : ""}>${d + 1} · ${DAW.degreeName(project, d)}</option>`).join("")}
+       </select></label>`;
+-    node.innerHTML = `<div class="inspector-card"><span class="tag">INSTRUMENT</span><h3>${esc(t.name)}</h3><label>Name<input id="track-name" value="${esc(t.name)}"></label><div class="line"><label>Rolle<select id="track-role">${opts(DAW.roles, t.role)}</select></label><label>Gruppe<select id="track-group">${opts(DAW.GROUPS, t.group)}</select></label></div><label>Klangerzeugung<select id="track-engine">${opts(["fluidsynth", "sample", "drum", "fm", "analog", "gm"], t.engine)}</select></label>${t.engine === "fluidsynth" && !DAW.isDrum(t) ? `<label>${tr("GM program (0–127)", "GM-Programm (0–127)")}${num("gm-program", DAW.gmProgram(t),0,127)}</label>` : ""}<div class="line"><label>Referenzton<select id="track-key">${DAW.PITCH.map((p, i) => `<option value="${i}" ${t.key === i ? "selected" : ""}>${p}</option>`).join("")}</select></label><label>Oktave${num("track-oct", t.octave, 0, 8)}</label></div><label>Attack (s)${num("track-attack", t.attack, 0, 3, 0.001)}</label><label>Release (s)${num("track-release", t.release, 0, 5, 0.01)}</label>${t.engine === "sample" ? '<div id="sample-editor"></div>' : ""}<div class="line"><button id="track-mute" aria-pressed="${t.mute}">Mute</button><button id="track-solo" aria-pressed="${t.solo}">Solo</button></div><button id="remove-track">Spur löschen</button></div>
++    node.innerHTML = `<div class="inspector-card"><span class="tag">INSTRUMENT</span><h3>${esc(t.name)}</h3><label>Name<input id="track-name" value="${esc(t.name)}"></label><div class="line"><label>Rolle<select id="track-role">${opts(DAW.roles, t.role)}</select></label><label>Gruppe<select id="track-group">${opts(DAW.GROUPS, t.group)}</select></label></div><label>Klangerzeugung<select id="track-engine">${opts(["fluidsynth", "sample", "drum", "fm", "analog", "gm", "va"], t.engine)}</select></label>${t.engine === "va" ? '<div id="va-inspector"></div>' : ""}${t.engine === "fluidsynth" && !DAW.isDrum(t) ? `<label>${tr("GM program (0–127)", "GM-Programm (0–127)")}${num("gm-program", DAW.gmProgram(t),0,127)}</label>` : ""}<div class="line"><label>Referenzton<select id="track-key">${DAW.PITCH.map((p, i) => `<option value="${i}" ${t.key === i ? "selected" : ""}>${p}</option>`).join("")}</select></label><label>Oktave${num("track-oct", t.octave, 0, 8)}</label></div><label>Attack (s)${num("track-attack", t.attack, 0, 3, 0.001)}</label><label>Release (s)${num("track-release", t.release, 0, 5, 0.01)}</label>${t.engine === "sample" ? '<div id="sample-editor"></div>' : ""}<div class="line"><button id="track-mute" aria-pressed="${t.mute}">Mute</button><button id="track-solo" aria-pressed="${t.solo}">Solo</button></div><button id="remove-track">Spur löschen</button></div>
+  <div class="inspector-card"><span class="tag">${ns.length ? `${ns.length} NOTEN SELEKTIERT` : "NOTENEINGABE"}</span><h3>Pitch & Ausdruck</h3>${degreePicker}<label>Harmonie<select id="note-binding">${opts(["chord", "scale", "chromatic", "percussion"], n?.binding ?? rootSnap)}</select></label><div class="line"><label>MIDI-Pitch${num("note-pitch", n ? DAW.resolve(project, ns[0].t, n) : nextPitch, 0, 127)}</label><label>${tr("Length", "Länge")} · ${Timeline.durationLabel(n?.len ?? nextLen)}${num("note-len", n?.len ?? nextLen, 0.25, 256, 0.25)}</label></div><label>Velocity ${range("note-velocity", n?.velocity ?? nextVelocity, 0, 1)}</label><button id="apply-note">${ns.length ? "Auswahl aktualisieren" : "Noteneingabe einstellen"}</button><button id="add-note">Note am Cursor setzen</button></div>
+  <div class="inspector-card"><span class="tag">SLOPE TRANSFORMATION</span><h3>Verlauf über Auswahl</h3><label>Parameter<select id="slope-param">${opts(["velocity", "pan", "cutoff", "bend", "pitch"], "velocity")}</select></label><div class="line"><label>Start${num("slope-start", 0.25, -127, 127, 0.01)}</label><label>Ende${num("slope-end", 0.95, -127, 127, 0.01)}</label></div><div class="line"><label>Kurve<select id="slope-curve">${opts(["linear", "exp", "s", "log"], "linear")}</select></label><label>Operation<select id="slope-mode">${opts(["set", "add", "multiply"], "set")}</select></label></div><button id="slope" class="primary">Verlauf anwenden</button><button id="save-custom">Als Stempel speichern</button><button id="unfreeze">Stempel dieser Spur reaktivieren</button><p>Pitch: MIDI-Notennummer. Bend: Halbtöne. Pan: −1 bis +1. Velocity/Cutoff: 0 bis 1.</p></div>`;
+     bindChange("track-name", (v) =>
+@@ -1042,8 +1042,38 @@
+     bindChange("track-group", (v) => commit(() => (t.group = v as DAW.Group)));
+     bindChange("gm-program", (v) => commit(()=>{ t.programNumber = DAW.clamp(Math.round(+v)||0,0,127); }));
+     bindChange("track-engine", (v) =>
+-      commit(() => (t.engine = v as DAW.Engine)),
+-    );
++      commit(() => {
++        t.engine = v as DAW.Engine;
++        if(t.engine==="va") t.va ??= DAW.VA.defaults(); else delete t.va;
++      }),
++    );
++    if(t.engine==="va" && t.va){
++      const settings=t.va, panel=$("va-inspector");
++      panel.innerHTML=`<label>VA model<select id="va-model">${opts(["jp8000","virus-b"],settings.model)}</select></label>
++        <label>Firmware · ${DAW.VA.has(settings.model)?"linked":"relink required"}<input id="va-firmware" type="file" accept=".bin,.rom"></label>
++        <label>Program (0–127)${num("va-program",settings.program,0,127)}</label>
++        <label>Release tail (s)${num("va-tail",settings.tailSeconds,.25,10,.05)}</label>
++        <label>Automation · step / program or step / cc / value<textarea id="va-automation"></textarea></label>
++        <button id="va-save-track">Export track project</button><button id="va-freeze">Freeze stereo WAV</button>`;
++      $<HTMLTextAreaElement>("va-automation").value=JSON.stringify(settings.automation,null,2);
++      input("va-firmware").onchange=async()=>{
++        const file=input("va-firmware").files?.[0];
++        if(!file)return;
++        try{await DAW.VA.relink(settings,file);renderInspector();status("Firmware linked for this session.");}
++        catch(error){status(String(error),true);}
++      };
++      bindChange("va-model",v=>commit(()=>{t.va=DAW.VA.defaults(v as DAW.VA.State["model"]);}));
++      const update=(patch:Partial<DAW.VA.State>)=>{
++        const next={...settings,...patch};
++        if(!DAW.VA.valid(next,clock.endStep)){status("Invalid VA settings or automation order.",true);return;}
++        commit(()=>{t.va=next;});
++      };
++      bindChange("va-program",v=>update({program:Number(v)}));
++      bindChange("va-tail",v=>update({tailSeconds:Number(v)}));
++      bindChange("va-automation",v=>{try{update({automation:JSON.parse(v)});}catch(error){status(String(error),true);}});
++      bindClick("va-save-track",()=>download(new Blob([JSON.stringify(DAW.VA.portable(project,t),null,2)],{type:"application/json"}),slug(t.name)+".daw.json"));
++      bindClick("va-freeze",()=>void exportWav(t.id));
++    }
+     bindChange("track-key", (v) =>
+       commit(() => {
+         t.key = +v;
+@@ -1227,6 +1257,7 @@
+           clock.stepToSeconds(n.at + n.len) - clock.stepToSeconds(n.at),
+         ),
+       );
++      await g.flushVA();
+       setTimeout(() => {
+         if (previewGraph === g) stopPreview();
+       }, 2300);
+@@ -1274,6 +1305,7 @@
+       }
+       previewGraph = g;
+       g.schedule(pl.at, pl.at + pl.len, ac.currentTime + 0.05);
++      await g.flushVA();
+       status(
+         tr("Preview · variation ", "Vorschau · Variante ") + (variantId + 1),
+       );

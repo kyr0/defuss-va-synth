@@ -1,0 +1,48 @@
+{
+  "model": "jp8000",
+  "rate_hz": 88200,
+  "frames": 573300,
+  "format": "stereo interleaved float32 little-endian",
+  "firmware_sha256": "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061",
+  "score_tsv_sha256": "72f5313b25a298d4175b9c00d2fa89e6c40fdbfbd418f6cecf53f63b2b147dfd",
+  "pcm_sha256": "c86ebdc718de1183773b635db8803d010a23b76fa94711f2e0b8c2af8660b41c",
+  "score_peak": 0.1440882682800293,
+  "blank_score_peak": 0.0002961158752441406,
+  "dominant_hz_by_note": [
+    219.3695068359375,
+    440.0848388671875
+  ],
+  "control_threshold_full_scale": 0.0001,
+  "control_differences": {
+    "mute": {
+      "first_frame_above_threshold": 264977,
+      "max_abs": 0.14402389526367188,
+      "rms": 0.027411272996519142
+    },
+    "held": {
+      "first_frame_above_threshold": 463849,
+      "max_abs": 0.10859298706054688,
+      "rms": 0.0116970288858929
+    },
+    "cutoff": {
+      "first_frame_above_threshold": 400993,
+      "max_abs": 0.0055103302001953125,
+      "rms": 0.00038567027039757777
+    }
+  },
+  "candidate": {
+    "pcm_sha256": "9c4f21a3b2726735dbc75143bd1459728f28f4f6c955563eefb6b30f94b4f02d",
+    "byte_exact": false,
+    "first_frame_above_threshold": 133625,
+    "max_abs": 0.2091965675354004,
+    "rms": 0.032160806473723
+  },
+  "checks": {
+    "repeat_byte_exact": true,
+    "peak_exceeds_blank_score_20dB": true,
+    "octave_ratio": true,
+    "mute_causally_changes_pcm": true,
+    "held_causally_changes_pcm": true,
+    "cutoff_causally_changes_pcm": true
+  }
+}
