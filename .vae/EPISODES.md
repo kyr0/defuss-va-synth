@@ -36,3 +36,25 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-03T16:07:20Z s=61830ff7 FINDING src/jit/dsp563.ts:createDspJit realtime + wasm-jit.inc:wasmCompileBlock learn=test: demo/browser_check.py rack asserts zero underruns while held (make e2e)
 2026-12-03T16:07:20Z s=61830ff7 FINDING tests/esp/oracle.cpp:chip_set learn=test: tests/core.test.ts and tests/esp/differential.mjs compare against the interpreter on reachable seeds
 2026-12-03T16:07:20Z s=61830ff7 FINDING tests/esp/chip/oracle.wasm learn=memory: .vae/MEMORY.md [tests/esp/chip] line
+2026-12-03T16:17:46Z s=61830ff7 FAIL tests.e2e.1
+2026-12-03T16:26:55Z s=61830ff7 FAIL tests.e2e.1
+2026-12-03T16:43:46Z s=9f4de30b FAIL tests.e2e.1
+2026-12-03T16:54:22Z s=9f4de30b FAIL tests.e2e.1
+2026-12-03T17:04:48Z s=9f4de30b DONE fp=33426a8e954d cov=98.0% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
+2026-12-03T17:04:48Z s=9f4de30b FINDING demo/app.ts:envelope-change handler learn=none: code-path defect; no browser observation of a rounded neighbour value, so no regression test
+2026-12-03T17:04:48Z s=9f4de30b FINDING demo/app.ts:showProgram learn=none: no e2e drag-preview fault injection; logic covered by reading and the program-button e2e
+2026-12-03T17:04:48Z s=9f4de30b FINDING demo/app.ts:power learn=memory: engine timing fact recorded for later work; a live test would need a power cycle with edited envelopes
+2026-12-03T17:04:48Z s=9f4de30b FINDING demo/app.ts:send learn=none: no mixed-rack envelope-edit e2e; consistency with edits() checked by reading
+2026-12-03T17:04:48Z s=9f4de30b FINDING demo/browser_check.py:split learn=test: e2e covers every new component
+2026-12-03T17:04:48Z s=9f4de30b FINDING ARCH.md:69 B01/P07 learn=none: doc fix
+2026-12-03T17:04:48Z s=9f4de30b FINDING ARCH.md:71 B04 learn=none: doc fix
+2026-12-03T17:04:48Z s=9f4de30b FINDING ARCH.md:67 B01 + demo/presets.ts:readPrograms learn=none: doc fix
+2026-12-03T17:04:48Z s=9f4de30b FINDING VERIFICATION.md:13 P09/B09 learn=none: doc fix
+2026-12-03T17:04:48Z s=9f4de30b FINDING src/jit/*, tests/*, types/*, evidence/*, engines/osirus_engine.mjs learn=none: cross-session ownership; reviewed by the engine session's gate
+2026-12-03T17:04:48Z s=9f4de30b FINDING demo/browser_check.py:instrument learn=test: the e2e itself enforces the reference conditions; a reordering regression fails its pitch/level assertion
+2026-12-03T17:08:03Z s=61830ff7 DONE fp=f19d57d35061 cov=98.0% paths=.vscode/settings.json,ARCH.md,Makefile,README.md(+13)
+2026-12-03T17:08:03Z s=61830ff7 FINDING Makefile:PATH + setup learn=memory: .vae/MEMORY.md [demo/browser_check.py] line
+2026-12-03T17:08:03Z s=61830ff7 FINDING demo/app.ts:masterGain learn=test: demo/browser_check.py rack asserts 0 < peak < 1
+2026-12-03T17:08:03Z s=61830ff7 FINDING demo/app.ts:power edits learn=memory: .vae/MEMORY.md [engines] line; no browser-observable signal short of an envelope render, so no e2e assertion
+2026-12-03T17:08:03Z s=61830ff7 FINDING demo/app.ts:envelope-change → send learn=none: Deterministic code path; the e2e rack does not drag envelopes in a mixed rack.
+2026-12-03T17:08:03Z s=61830ff7 FINDING demo/browser_check.py:split learn=test: make e2e covers #model-2

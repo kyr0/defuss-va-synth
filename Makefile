@@ -17,7 +17,8 @@ export $(ENV_KEYS)
 endif
 # Installer default dirs as a fallback (uv, bun, mise shims, rustup, go install, dotnet tools): shell recipes find tools
 # setup just installed, while tools already on PATH keep precedence.
-export PATH := $(PATH):$(HOME)/.local/bin:$(HOME)/.bun/bin:$(HOME)/.local/share/mise/shims:$(HOME)/.cargo/bin:$(HOME)/go/bin:$(HOME)/.dotnet/tools
+# The project venv (Playwright for the browser checks) comes first, so `make e2e` works from any shell.
+export PATH := $(CURDIR)/tmp/venv/bin:$(PATH):$(HOME)/.local/bin:$(HOME)/.bun/bin:$(HOME)/.local/share/mise/shims:$(HOME)/.cargo/bin:$(HOME)/go/bin:$(HOME)/.dotnet/tools
 LOG   = var/log/$(NAME)
 PID   = tmp/$(NAME).pid
 ALIVE = [ -f $(PID) ] && kill -0 "$$(cat $(PID))" 2>/dev/null
@@ -34,8 +35,9 @@ help: ## list the verbs with their usage (default goal)
 # locked deps. Only declared toolchains are touched, so an existing npm/poetry project is never migrated silently.
 setup: ## install locked dependencies and the Chromium integration driver
 	bun install --frozen-lockfile
-	python3 -m pip install playwright==1.62.0
-	python3 -m playwright install chromium
+	uv venv --allow-existing --python 3.12 tmp/venv
+	uv pip install --python tmp/venv playwright==1.62.0
+	tmp/venv/bin/python -m playwright install chromium
 
 # No service (library)? Replace start..log with one line: start stop restart status log: ; @echo "∅ $@: no service"
 # Own process group (setsid, else job control) so stop reaps children too; redirected stdio keeps agent shells from hanging.
