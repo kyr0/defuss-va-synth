@@ -2,6 +2,9 @@
 @import 'defuss-shadcn/dist/components/button/button.css';
 @import 'defuss-shadcn/dist/components/input/input.css';
 @import 'defuss-shadcn/dist/components/kbd/kbd.css';
+@import 'defuss-shadcn/dist/components/number-input/number-input.css';
+@import 'defuss-shadcn/dist/components/knob/knob.css';
+@import 'defuss-shadcn/dist/components/envelope/envelope.css';
 @font-face {
   font-family: Barlow Condensed;
   src: url('./assets/barlow-condensed.woff2') format('woff2');
@@ -344,13 +347,6 @@ main {
   font-size: 10px;
   color: #555f53;
 }
-.parameter {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-}
 .digits,
 .sequence h2 {
   font-family: 'Barlow Condensed', sans-serif;
@@ -382,44 +378,6 @@ main {
 }
 .mini:disabled {
   opacity: 0.45;
-}
-.range {
-  appearance: none;
-  display: block;
-  margin: 4px 0;
-  width: 100%;
-  height: 14px;
-  background: transparent;
-  accent-color: #ca5a34;
-  cursor: pointer;
-}
-.range::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 2px;
-  background: #747d70;
-  box-shadow: inset 0 1px 2px #1723185a;
-}
-.range::-webkit-slider-thumb {
-  appearance: none;
-  background: #d9653c;
-  height: 15px;
-  width: 9px;
-  margin-top: -5px;
-  border: 1px solid #915035;
-  border-radius: 2px;
-}
-.range::-moz-range-track {
-  height: 4px;
-  background: #747d70;
-}
-.range::-moz-range-thumb {
-  height: 14px;
-  width: 8px;
-  background: #d9653c;
-  border-radius: 1px;
-}
-.range:disabled {
-  opacity: 0.5;
 }
 .playing {
   background: #252d28;
@@ -571,6 +529,39 @@ main {
 .sequence h2 {
   font-size: 32px;
   margin: 3px 0 0;
+}
+.song-select {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.song-select select {
+  field-sizing: content;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0 4px 1px 0;
+  max-width: 100%;
+}
+.song-select select:hover {
+  border-color: var(--accent);
+}
+.song-select option {
+  font: 500 16px var(--font-sans);
+}
+.song-select span {
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 0.6;
+  pointer-events: none;
+}
+.song-info {
+  margin: 2px 0 0;
+  font: 500 11px/1.3 var(--font-mono);
+  color: #687065;
 }
 .tempo {
   font-size: 10px;
@@ -746,9 +737,6 @@ main {
   .controls {
     padding: 12px 3px;
   }
-  .parameter {
-    min-height: 35px;
-  }
   .digits {
     font-size: 28px;
   }
@@ -830,4 +818,267 @@ main {
 
 .lookahead[hidden] {
   display: none;
+}
+
+/* Knobs: defuss-shadcn's dial over the native range input, in the panel's orange. */
+.controls,
+.layers {
+  --knob-color: #d9653c;
+  --knob-track-color: #b9bfb1;
+  --card: #eef0e8;
+  --muted: #c3c9bb;
+  --muted-foreground: #4f5b4d;
+  --chart-2: #2f8a6d;
+  --chart-4: #c9562f;
+  --border: #b5bcad;
+}
+.control {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+}
+.control .knob-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #465344;
+}
+.control .knob-value,
+.layer .knob-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.control.mode {
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 14px;
+}
+.control.mode .engraving {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.segmented {
+  display: grid;
+  border: 1px solid #9fa696;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.segmented label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #e6e8df;
+  cursor: pointer;
+}
+.segmented label + label {
+  border-top: 1px solid #9fa696;
+}
+.segmented label:has(input:checked) {
+  background: #273029;
+  color: #f7f3e7;
+}
+.segmented label:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.segmented input {
+  accent-color: #d9653c;
+  margin: 0;
+}
+
+/* Layers: one card per instrument part, each with its program, level and amp envelope. */
+.layers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 14px 16px;
+  background: #cfd3c8;
+}
+.layer {
+  min-width: 0;
+  border: 1px solid #a7afa1;
+  border-radius: 7px;
+  background: #e4e7de;
+  padding: 10px 14px 12px;
+}
+.layer header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.layer h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.layer-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--chart-2);
+}
+#layer-2 .layer-dot {
+  background: var(--chart-4);
+}
+.layer-role {
+  font-size: 11px;
+  color: #556052;
+}
+.layer-model {
+  margin-left: auto;
+  font: 600 12px/1 var(--font-sans);
+  color: #253024;
+}
+.layer-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'patch patch'
+    'level env';
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 10px;
+}
+.patch {
+  grid-area: patch;
+  display: grid;
+  gap: 5px;
+}
+.patch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.patch select {
+  flex: 1;
+  min-width: 0;
+  height: 25px;
+  border: 1px solid #9fa696;
+  border-radius: 3px;
+  background: #eef0e8;
+  padding: 0 6px;
+  font: 500 12px/1 var(--font-mono);
+  color: #253024;
+}
+.mini.caret svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.layer-body > .knob {
+  grid-area: level;
+}
+.layer .knob-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #465344;
+}
+.envelope-cell {
+  grid-area: env;
+  min-width: 0;
+}
+.envelope-cell .engraving {
+  color: #465344;
+  margin-bottom: 3px;
+}
+.envelope {
+  --envelope-height: 5.25rem;
+}
+.layers[data-mode='single'] #layer-2 {
+  opacity: 0.55;
+}
+
+/* MIDI input in the keyboard header */
+.midi {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 10px;
+  color: #c9d1c6;
+}
+.midi select {
+  font: inherit;
+  color: #f7f3e7;
+  background: #303a33;
+  border: 1px solid #5a665a;
+  border-radius: 3px;
+  padding: 2px 4px;
+  max-width: 150px;
+}
+.midi-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4a554b;
+}
+.midi-led[data-on] {
+  background: #b8e986;
+  box-shadow: 0 0 6px #b8e986;
+}
+
+/* Split keyboard: the bass keys below the split point take the first layer's colour. */
+.key.white[data-lower] {
+  background: linear-gradient(180deg, #e7f1ea, #cfe3d8);
+}
+.key.black[data-lower] {
+  background: #1e4a3c;
+}
+.key[data-split] {
+  box-shadow: inset 3px 0 0 #c9562f;
+}
+.key[data-lower][data-active] {
+  background: #2f8a6d;
+}
+
+#bass-steps {
+  display: grid;
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 4px;
+}
+#bass-steps[hidden] {
+  display: none;
+}
+#bass-steps .step i {
+  background: #5f8f7d;
+}
+
+@media (max-width: 700px) {
+  .layers {
+    grid-template-columns: 1fr;
+  }
+  .midi label[for='midi-input'] {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  .layer-body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'patch'
+      'level'
+      'env';
+  }
+  .midi select {
+    max-width: 90px;
+  }
+  #bass-steps {
+    gap: 2px;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
 }

@@ -6,7 +6,7 @@ Play a JP-8000 or Virus B from its own firmware in a browser. The TypeScript hos
 
 1. Unzip the project. From the directory containing this file run `node scripts/serve.mjs` with Node 24.
 2. Open `http://127.0.0.1:4173/demo/`. Choose a raw flash image or its ZIP, then enable audio.
-3. Play the on-screen keys, use the computer keyboard, or play the two-bar phrase. Adjust the instrument program and controls. Export WAV renders stereo PCM in a separate worker and includes the release tail.
+3. Play the on-screen keys, the computer keyboard, a MIDI keyboard or a two-bar test phrase. Choose the phrase above its steps: Night Transit, an original trance phrase and an original Eurodance phrase, or Beethoven's Ode to Joy as trance and Grieg's In the Hall of the Mountain King as Eurodance. A phrase sets its tempo and loads presets that suit it on the selected instrument. Start audio asks the browser for MIDI access; then choose the input and its channel, or Omni. Each layer's Program dropdown lists the 128 program names read from the loaded image; the caret buttons step through them, before or after Start audio. Knobs set modulation, velocity and levels. The envelope view shows the program's amp envelope, and dragging it edits the playing sound. Single, Split and the rack size can change while audio runs; the instruments then restart in the new setup. Export WAV renders stereo PCM in a separate worker and includes the release tail.
 
 The JP-8000 timing selector offers the cycle interpreter reference and the stock Gearmulator desktop optimizer reference. Both settings execute generated Wasm.
 
@@ -17,7 +17,7 @@ The demo recognizes these exact flash revisions locally. Each decompressed image
 | Roland JP-8000 v1.05 | `d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061` | 88,200 Hz |
 | Access Virus B 4v9 | `7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f` | 46,875 Hz |
 
-Several instruments can play at once: open one `VaSynth` per instrument on the same AudioContext and connect their outputs. Each instance renders in its own worker thread. The demo's Rack setting does this for up to eight modules of the loaded instruments.
+Several instruments can play at once: open one `VaSynth` per instrument on the same AudioContext and connect their outputs. Each instance renders in its own worker thread. The demo's Rack setting does this for up to eight modules of the loaded instruments. Its Split mode, the default, plays two modules of the selected instrument from one keyboard, each with its own preset: a bass below the split point and a lead above it. The test phrase then plays its bass line on the lower layer and its melody over pad chords on the upper layer.
 
 Lookahead controls how many rendered frames can wait in shared memory. At 48 kHz, 2,048 frames hold 42.7 ms of audio. The diagnostics count lost output frames. A WAV export is independent of playback deadlines. See [measurements and limitations](VERIFICATION.md).
 

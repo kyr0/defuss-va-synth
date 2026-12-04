@@ -77,92 +77,119 @@
           </div>
         </div>
         <div class="controls">
-          <div class="control patch">
-            <label class="engraving" for="program">Program</label>
-            <div class="parameter">
-              <button
-                class="mini"
-                type="button"
-                id="program-down"
-                aria-label="Previous program"
-                disabled
-              >
-                −</button
-              ><output for="program" class="digits" id="patch-number"
-                >001</output
-              ><button
-                type="button"
-                class="mini"
-                id="program-up"
-                aria-label="Next program"
-                disabled
-              >
-                +
-              </button>
+          <div class="control mode">
+            <span class="engraving" id="mode-label">Keyboard</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="mode-label">
+              <label><input type="radio" name="mode" value="single" id="mode-single" /> Single</label>
+              <label><input type="radio" name="mode" value="split" id="mode-split" checked /> Split</label>
             </div>
-            <input
-              id="program"
-              class="range"
-              type="range"
-              min="1"
-              max="128"
-              value="1"
-              step="1"
-              aria-label="MIDI program"
-              disabled
-            />
+            <div class="knob" data-size="sm" data-format="note">
+              <input class="knob-input" type="range" id="split" min="36" max="84" step="1" value="60" />
+              <label class="knob-label" for="split">Split</label>
+              <output class="knob-value" for="split" id="split-value"></output>
+            </div>
           </div>
           <div class="control">
-            <label class="engraving" for="modulation">Modulation</label>
-            <div class="parameter">
-              <output class="digits" id="mod-value" for="modulation">000</output
-              ><small>CC 01</small>
+            <div class="knob" data-format="digits">
+              <input class="knob-input" type="range" id="modulation" min="0" max="127" step="1" value="0" disabled />
+              <label class="knob-label" for="modulation">Modulation</label>
+              <output class="knob-value" for="modulation" id="mod-value"></output>
             </div>
-            <input
-              type="range"
-              class="range"
-              id="modulation"
-              min="0"
-              max="127"
-              value="0"
-              disabled
-            />
+            <small>CC 01</small>
           </div>
           <div class="control">
-            <label class="engraving" for="velocity">Velocity</label>
-            <div class="parameter">
-              <output class="digits" id="velocity-value" for="velocity"
-                >096</output
-              ><small>MIDI</small>
+            <div class="knob" data-format="digits">
+              <input class="knob-input" type="range" id="velocity" min="1" max="127" step="1" value="96" />
+              <label class="knob-label" for="velocity">Velocity</label>
+              <output class="knob-value" for="velocity" id="velocity-value"></output>
             </div>
-            <input
-              type="range"
-              class="range"
-              id="velocity"
-              min="1"
-              max="127"
-              value="96"
-            />
+            <small>MIDI</small>
           </div>
           <div class="control">
-            <label class="engraving" for="gain">Master</label>
-            <div class="parameter">
-              <output class="digits" id="gain-value" for="gain">−6</output
-              ><small>dB</small>
+            <div class="knob" data-format="db" data-scale="decibel">
+              <input class="knob-input" type="range" id="gain" min="-48" max="0" step="1" value="-6" />
+              <label class="knob-label" for="gain">Master</label>
+              <output class="knob-value" for="gain" id="gain-value"></output>
             </div>
-            <input
-              type="range"
-              class="range"
-              id="gain"
-              min="-48"
-              max="0"
-              value="-6"
-            />
+            <small>dB</small>
           </div>
+        </div>
+        <div class="layers" id="layers" data-mode="single">
+        <article class="layer" id="layer-1" aria-labelledby="layer-1-title">
+          <header>
+            <h3 id="layer-1-title"><i class="layer-dot"></i>Layer 1</h3>
+            <span class="layer-role" id="layer-1-role">Whole keyboard</span>
+            <span class="layer-model" id="layer-model">JP-8000</span>
+          </header>
+          <div class="layer-body">
+            <div class="patch">
+              <label class="engraving" for="program">Program</label>
+              <div class="patch-row">
+                <button class="mini caret" type="button" id="program-down" aria-label="Previous program" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+                <select id="program" disabled><option value="1">001</option></select>
+                <button class="mini caret" type="button" id="program-up" aria-label="Next program" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+              </div>
+            </div>
+            <div class="knob" data-size="sm" data-format="db" data-scale="decibel">
+              <input class="knob-input" type="range" id="layer-level" min="-24" max="0" step="1" value="0" />
+              <label class="knob-label" for="layer-level">Level</label>
+              <output class="knob-value" for="layer-level" id="layer-level-value"></output>
+            </div>
+            <div class="envelope-cell">
+              <span class="engraving" id="env-title">Amp envelope</span>
+              <div class="envelope" id="env" data-size="sm" data-length="1" data-color="chart-2" aria-labelledby="env-title" aria-disabled="true">
+                <script type="application/json" class="envelope-source">
+                  { "attack": 0.005, "decay": 0.4, "sustain": 0.7, "release": 0.3, "decayCurve": 0.7, "releaseCurve": 0.7 }
+                </script>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="layer" id="layer-2" aria-labelledby="layer-2-title">
+          <header>
+            <h3 id="layer-2-title"><i class="layer-dot"></i>Layer 2</h3>
+            <span class="layer-role" id="layer-2-role">Off · choose Split</span>
+            <span class="layer-model" id="layer-model-2">JP-8000</span>
+          </header>
+          <div class="layer-body">
+            <div class="patch">
+              <label class="engraving" for="program-2">Program</label>
+              <div class="patch-row">
+                <button class="mini caret" type="button" id="program-down-2" aria-label="Previous program, layer 2" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+                <select id="program-2" disabled><option value="1">001</option></select>
+                <button class="mini caret" type="button" id="program-up-2" aria-label="Next program, layer 2" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+              </div>
+            </div>
+            <div class="knob" data-size="sm" data-format="db" data-scale="decibel">
+              <input class="knob-input" type="range" id="layer-level-2" min="-24" max="0" step="1" value="0" />
+              <label class="knob-label" for="layer-level-2">Level</label>
+              <output class="knob-value" for="layer-level-2" id="layer-level-value-2"></output>
+            </div>
+            <div class="envelope-cell">
+              <span class="engraving" id="env-2-title">Amp envelope</span>
+              <div class="envelope" id="env-2" data-size="sm" data-length="1" data-color="chart-4" aria-labelledby="env-2-title" aria-disabled="true">
+                <script type="application/json" class="envelope-source">
+                  { "attack": 0.005, "decay": 0.4, "sustain": 0.7, "release": 0.3, "decayCurve": 0.7, "releaseCurve": 0.7 }
+                </script>
+              </div>
+            </div>
+          </div>
+        </article>
         </div>
         <div class="playing">
           <div class="section-line">
             <h2 id="keyboard">Performance keyboard</h2>
+            <div class="midi" role="group" aria-label="MIDI input">
+              <i class="midi-led" id="midi-led" aria-hidden="true"></i>
+              <label for="midi-input">MIDI in</label>
+              <select id="midi-input" disabled>
+                <option value="">Asked at power on</option>
+              </select>
+              <label for="midi-channel">Ch</label>
+              <select id="midi-channel">
+                <option value="0">Omni</option>
+              </select>
+            </div>
             <div class="octave">
               <button
                 type="button"
@@ -205,8 +232,11 @@
       <section class="sequence" aria-labelledby="phrase-title">
         <header>
           <div>
-            <div class="engraving">Test phrase</div>
-            <h2 id="phrase-title">Night Transit</h2>
+            <label class="engraving" for="song">Test phrase</label>
+            <h2 id="phrase-title" class="song-select">
+              <select id="song"></select><span aria-hidden="true">⌄</span>
+            </h2>
+            <p class="song-info" id="song-info"></p>
           </div>
           <label class="tempo"
             >Tempo
@@ -225,6 +255,12 @@
           id="steps"
           role="img"
           aria-label="Two-bar F minor test phrase in sixteenth notes"
+        ></div>
+        <div
+          id="bass-steps"
+          role="img"
+          aria-label="The split arrangement's bass line in eighth notes"
+          hidden
         ></div>
         <div class="sequence-actions">
           <button class="btn" type="button" id="phrase-play" disabled>

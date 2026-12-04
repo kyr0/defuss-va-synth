@@ -3909,6 +3909,287 @@ var phrase = [
   67,
   0
 ];
+var bassline = [
+  53,
+  0,
+  65,
+  0,
+  53,
+  0,
+  65,
+  0,
+  53,
+  0,
+  65,
+  0,
+  63,
+  0,
+  60,
+  0,
+  49,
+  0,
+  61,
+  0,
+  49,
+  0,
+  61,
+  0,
+  51,
+  0,
+  63,
+  0,
+  58,
+  0,
+  63,
+  0
+];
+var pads = [
+  [0, [53, 56, 60]],
+  [8, [53, 56, 60, 63]],
+  [16, [49, 53, 56]],
+  [24, [51, 55, 58]]
+];
+var parts = ["melody", "bass", "lead"];
+var offbeat = (roots) => roots.flatMap((r) => [0, 0, r, 0, 0, 0, r, 0]);
+var octaves = (roots) => roots.flatMap((r) => [r, 0, r + 12, 0, r, 0, r + 12, 0]);
+var halves = (chords) => chords.map((notes, i) => [i * 8, notes]);
+var songs = [
+  {
+    id: "night-transit",
+    title: "Night Transit",
+    style: "Synthwave",
+    key: "F minor",
+    bpm: 136,
+    melody: phrase,
+    bass: bassline,
+    pads,
+    presets: {
+      jp8000: { bass: 6, lead: 30, bassDb: -14.8, leadDb: -17.8 },
+      // Big & Dark, Bread'n Butter
+      "virus-b": { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 }
+      // SmoothBs, Calliope
+    }
+  },
+  {
+    id: "ode-to-joy",
+    title: "Ode to Joy",
+    style: "Trance \xB7 after Beethoven",
+    key: "G major",
+    bpm: 138,
+    // The theme's first four bars in eighths, so its I-V-I-V harmony falls on half bars (here G, D, Em, D).
+    melody: [
+      71,
+      0,
+      71,
+      0,
+      72,
+      0,
+      74,
+      0,
+      74,
+      0,
+      72,
+      0,
+      71,
+      0,
+      69,
+      0,
+      67,
+      0,
+      67,
+      0,
+      69,
+      0,
+      71,
+      0,
+      71,
+      0,
+      0,
+      69,
+      69,
+      0,
+      0,
+      0
+    ],
+    bass: offbeat([55, 50, 52, 50]),
+    pads: halves([
+      [55, 59, 62],
+      [54, 57, 62],
+      [52, 55, 59],
+      [54, 57, 62]
+    ]),
+    presets: {
+      jp8000: { bass: 4, lead: 39, bassDb: -13.4, leadDb: -20.4 },
+      // Juno Sub Bass, Euro SAW
+      "virus-b": { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 }
+      // SmoothBs, Rough
+    }
+  },
+  {
+    id: "polar-signal",
+    title: "Polar Signal",
+    style: "Trance",
+    key: "A minor",
+    bpm: 138,
+    melody: [
+      76,
+      0,
+      74,
+      76,
+      0,
+      72,
+      0,
+      69,
+      72,
+      0,
+      72,
+      69,
+      0,
+      65,
+      0,
+      69,
+      72,
+      0,
+      76,
+      79,
+      0,
+      76,
+      0,
+      72,
+      74,
+      0,
+      71,
+      74,
+      0,
+      79,
+      0,
+      76
+    ],
+    bass: offbeat([57, 53, 48, 55]),
+    pads: halves([
+      [57, 60, 64],
+      [53, 57, 60],
+      [52, 55, 60],
+      [55, 59, 62]
+    ]),
+    presets: {
+      // Not Sup-Jup Lead (60): its mono switch is on, so the split's pad chords would steal the melody's voice.
+      jp8000: { bass: 19, lead: 38, bassDb: -18.2, leadDb: -17.3 },
+      // JP-303, Waspy Synth
+      "virus-b": { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 }
+      // Hybrid, Anabolic
+    }
+  },
+  {
+    id: "mountain-king",
+    title: "In the Hall of the Mountain King",
+    style: "Eurodance \xB7 after Grieg",
+    key: "B minor",
+    bpm: 132,
+    // The theme's opening two bars in eighths: the B minor run, then the chromatic E♯-C♯ and E-C answers.
+    melody: [
+      71,
+      0,
+      73,
+      0,
+      74,
+      0,
+      76,
+      0,
+      78,
+      0,
+      74,
+      0,
+      78,
+      0,
+      0,
+      0,
+      77,
+      0,
+      73,
+      0,
+      77,
+      0,
+      0,
+      0,
+      76,
+      0,
+      72,
+      0,
+      76,
+      0,
+      0,
+      0
+    ],
+    bass: octaves([47, 47, 49, 48]),
+    pads: halves([
+      [59, 62, 66],
+      [59, 62, 66],
+      [61, 65, 68],
+      [60, 64, 67]
+    ]),
+    presets: {
+      jp8000: { bass: 10, lead: 46, bassDb: -17.2, leadDb: -18.5 },
+      // Juice Bass, Rave 5th
+      "virus-b": { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 }
+      // Bassic, Prodigy (the user's choice)
+    }
+  },
+  {
+    id: "midnight-ferry",
+    title: "Midnight Ferry",
+    style: "Eurodance",
+    key: "C minor",
+    bpm: 134,
+    melody: [
+      72,
+      0,
+      75,
+      72,
+      0,
+      67,
+      70,
+      0,
+      72,
+      0,
+      75,
+      72,
+      0,
+      68,
+      72,
+      0,
+      70,
+      0,
+      75,
+      70,
+      0,
+      67,
+      70,
+      0,
+      74,
+      0,
+      77,
+      74,
+      0,
+      70,
+      72,
+      74
+    ],
+    bass: octaves([48, 44, 51, 46]),
+    pads: halves([
+      [55, 60, 63],
+      [56, 60, 63],
+      [55, 58, 63],
+      [53, 58, 62]
+    ]),
+    presets: {
+      jp8000: { bass: 14, lead: 49, bassDb: -13.1, leadDb: -21.1 },
+      // Hard Core Bass, Wurly Piano 1
+      "virus-b": { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 }
+      // Uprite, Hover
+    }
+  }
+];
 var noteKeys = new Map(
   Object.entries({
     KeyA: 0,
@@ -3928,26 +4209,31 @@ var noteKeys = new Map(
     KeyL: 14
   })
 );
-function score(sampleRate, bpm, velocity, firstFrame) {
-  if (!Number.isInteger(sampleRate) || sampleRate < 8e3 || !Number.isFinite(bpm) || bpm < 60 || bpm > 200 || !Number.isInteger(velocity) || velocity < 1 || velocity > 127 || !Number.isSafeInteger(firstFrame) || firstFrame < 0)
+function score(sampleRate, bpm, velocity, firstFrame, part = "melody", song = songs[0], shift = 0) {
+  if (!Number.isInteger(sampleRate) || sampleRate < 8e3 || !Number.isFinite(bpm) || bpm < 60 || bpm > 200 || !Number.isInteger(velocity) || velocity < 1 || velocity > 127 || !Number.isSafeInteger(firstFrame) || firstFrame < 0 || !parts.includes(part) || !songs.includes(song) || !Number.isInteger(shift) || Math.abs(shift) > 24)
     throw new RangeError("Invalid phrase settings");
   const step = sampleRate * 60 / bpm / 4;
   const events = [];
-  phrase.forEach((note, i) => {
-    if (!note) return;
-    const accent = i % 4 === 0 ? velocity : Math.max(1, Math.round(velocity * 0.84));
+  const play = (i, note, gate, level) => {
+    const accent = i % 4 === 0 ? 1 : 0.84;
     events.push(
       {
         frame: firstFrame + Math.round(i * step),
-        bytes: Uint8Array.of(144, note, accent)
+        bytes: Uint8Array.of(144, note + shift, Math.max(1, Math.round(velocity * accent * level)))
       },
       {
-        frame: firstFrame + Math.round((i + 0.76) * step),
-        bytes: Uint8Array.of(128, note, 0)
+        frame: firstFrame + Math.round((i + gate) * step),
+        bytes: Uint8Array.of(128, note + shift, 0)
       }
     );
+  };
+  (part === "bass" ? song.bass : song.melody).forEach((note, i) => {
+    if (note) play(i, note, part === "bass" ? 1.5 : 0.76, 1);
   });
-  return { events, step, frames: Math.round(phrase.length * step) };
+  if (part === "lead")
+    for (const [at, chord] of song.pads) for (const note of chord) play(at, note, 7.9, 0.7);
+  events.sort((a, b) => a.frame - b.frame || a.bytes[0] - b.bytes[0]);
+  return { events, step, frames: Math.round(song.melody.length * step) };
 }
 
 // demo/render-worker.ts
@@ -3962,22 +4248,28 @@ self.onmessage = async ({ data }) => {
       assetBase: new URL(data.assetBase),
       mode: data.mode
     });
-    const start = Math.round(sampleRate * 0.1);
-    const pattern = score(sampleRate, bpm, velocity, start);
+    const settle = Math.round(sampleRate * 1.5);
+    const start = settle + Math.round(sampleRate * 0.1);
+    const song = songs.find((s) => s.id === data.song);
+    if (!song) throw new Error(`Unknown test phrase ${data.song}`);
+    const pattern = score(sampleRate, bpm, velocity, start, data.part, song, data.shift);
     await synth.schedule([
       { frame: 0, bytes: Uint8Array.of(192, data.program - 1) },
       { frame: 0, bytes: Uint8Array.of(176, 1, data.modulation) },
+      ...data.edits.map((bytes, i) => ({ frame: 480 + i * 480, bytes })),
       ...pattern.events
     ]);
-    const length = start + pattern.frames + sampleRate * 2;
+    const length = start - settle + pattern.frames + sampleRate * 2;
     const left = new Float32Array(length), right = new Float32Array(length);
-    for (let offset = 0; offset < length; ) {
-      const count = Math.min(8192, length - offset);
+    for (let offset = -settle; offset < length; ) {
+      const count = Math.min(8192, length - offset, offset < 0 ? -offset : Infinity);
       const chunk = await synth.render(count);
-      left.set(chunk.left, offset);
-      right.set(chunk.right, offset);
+      if (offset >= 0) {
+        left.set(chunk.left, offset);
+        right.set(chunk.right, offset);
+      }
       offset += count;
-      if (offset === count || offset % 32768 === 0)
+      if (offset > 0 && Math.floor(offset / 32768) !== Math.floor((offset - count) / 32768))
         self.postMessage({ progress: offset / length });
     }
     globalThis.postMessage({ left: left.buffer, right: right.buffer }, { transfer: [left.buffer, right.buffer] });

@@ -58,3 +58,24 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-03T17:08:03Z s=61830ff7 FINDING demo/app.ts:power edits learn=memory: .vae/MEMORY.md [engines] line; no browser-observable signal short of an envelope render, so no e2e assertion
 2026-12-03T17:08:03Z s=61830ff7 FINDING demo/app.ts:envelope-change → send learn=none: Deterministic code path; the e2e rack does not drag envelopes in a mixed rack.
 2026-12-03T17:08:03Z s=61830ff7 FINDING demo/browser_check.py:split learn=test: make e2e covers #model-2
+2026-12-03T17:11:04Z s=61830ff7 DONE fp=52a3f4ee710f cov=98.0% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
+2026-12-03T17:22:12Z s=61830ff7 DONE fp=a30bdf96c215 cov=98.0% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
+2026-12-03T17:22:12Z s=61830ff7 FINDING demo/app.ts:state + restart learn=test: demo/browser_check.py split() switches to Single and back while live and waits for 1, then 2 rack modules
+2026-12-03T17:22:12Z s=61830ff7 FINDING demo/index.html + demo/app.ts:fillPrograms learn=test: demo/browser_check.py instrument() selects program 3 before power-on, checks its name from the image and steps back with the caret buttons
+2026-12-03T17:27:26Z s=9f4de30b DONE fp=a76f527cf506 cov=98.0% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
+2026-12-03T17:27:26Z s=9f4de30b FINDING demo/app.ts:masterGain learn=none: comment-only fix; no mechanical check for stale prose in code comments
+2026-12-03T17:29:55Z s=61830ff7 DONE fp=f876947ae05b cov=98.0% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
+2026-12-03T17:51:50Z s=61830ff7 DONE fp=0c7c47a730f1 cov=98.1% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
+2026-12-03T17:51:50Z s=61830ff7 FINDING demo/app.ts:state song picker learn=none: UI-state race with no deterministic browser trigger short of timing; the boot window is seconds long.
+2026-12-03T17:59:46Z s=9f4de30b DONE fp=8fbd888677f6 cov=98.1% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
+2026-12-03T17:59:46Z s=9f4de30b FINDING demo/score.ts:songs polar-signal presets.jp8000.lead learn=test: demo/score.test.ts 'every JP-8000 split lead is polyphonic' reads each song's JP lead mono flag from the image (skipped without it)
+2026-12-03T18:09:01Z s=61830ff7 DONE fp=68be7be3ef23 cov=98.1% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
+2026-12-03T18:09:01Z s=61830ff7 FINDING demo/score.ts:songs presets virus-b learn=memory: the audition method is documented in ARCH.md and the score.ts comment; preset choice is taste, so no test pins it
+2026-12-03T18:09:01Z s=61830ff7 FINDING demo/index.html + demo/app.ts:changeMode learn=test: demo/browser_check.py baseline asserts Split checked, bass steps visible and C3–C5; instrument() switches to Single and asserts C4–C6
+2026-12-03T18:14:38Z s=9f4de30b DONE fp=9e0b1ac979de cov=98.1% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
+2026-12-03T18:14:38Z s=9f4de30b FINDING demo/score.ts:score shift learn=test: demo/score.test.ts asserts shifted keys <= 127 for every song, preset and part
+2026-12-03T18:17:26Z s=61830ff7 DONE fp=19bac72d8913 cov=98.1% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
+2026-12-03T19:08:35Z s=61830ff7 DONE fp=e302ac023f01 cov=98.1% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
+2026-12-03T19:08:35Z s=61830ff7 FINDING demo/score.ts:songs presets (levels) learn=memory: ARCH.md and the Preset comment state the fresh-engine method
+2026-12-03T19:11:32Z s=9f4de30b DONE fp=b87f73cdf1a6 cov=98.1% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
+2026-12-03T19:11:32Z s=9f4de30b FINDING demo/score.ts:songs mountain-king presets['virus-b'] learn=none: isolation observed by probe; existing release receipts already pin per-session determinism

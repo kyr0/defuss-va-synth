@@ -1,9 +1,43 @@
+/**
+ * The demo page: firmware loading, the live rack, two keyboard layers, Web MIDI input, knobs and amp envelopes.
+ * Split mode opens one VaSynth per layer instead of using the JP-8000's own upper/lower performance split, so either
+ * layer can be either instrument and each layer renders on its own worker like a rack module.
+ * VERIFIED: the e2e split run sounded both layers on their sides of C4 (demo/browser_check.py split).
+ */
 import type { VaSynth } from '../src/index.ts';
+import 'defuss-shadcn/dist/components/core.js';
+import 'defuss-shadcn/dist/components/knob/knob.js';
+import 'defuss-shadcn/dist/components/envelope/envelope.js';
 import { df$ } from 'defuss-query';
 import { morph } from 'defuss-morph';
 import { readFirmware } from './firmware.ts';
-import { noteKeys, noteName, phrase, score, wav } from './score.ts';
+import { fromInput, layerOf } from './midi.ts';
+import {
+  adsr,
+  ampEdit,
+  parameter,
+  readPrograms,
+  splitLevels,
+  type AmpEnvelope,
+  type Program,
+  type Stage,
+} from './presets.ts';
+import { noteKeys, noteName, score, songs, wav, type Part, type Song } from './score.ts';
 import './styles.css';
+
+type Model = 'jp8000' | 'virus-b';
+type Api = { setState(name: string, config?: object): unknown };
+type Shadcn = {
+  knob: { value(target: HTMLElement, value?: number): number; format(name: string, fn: (value: number) => string): void };
+  envelope: {
+    params(target: HTMLElement, params?: object): Record<string, number> | null;
+    noteOn(target: HTMLElement): void;
+    noteOff(target: HTMLElement): void;
+    trigger(target: HTMLElement, gate?: number): void;
+    stop(target: HTMLElement): void;
+  };
+};
+const shadcn = (globalThis as unknown as { df$: { shadcn: Shadcn } }).df$.shadcn;
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => {
   const node = document.getElementById(id);
@@ -12,19 +46,16 @@ const el = <T extends HTMLElement = HTMLElement>(id: string) => {
 };
 const input = (id: string) => el<HTMLInputElement>(id);
 const button = (id: string) => el<HTMLButtonElement>(id);
+const select = (id: string) => el<HTMLSelectElement>(id);
 const say = (id: string, value: string) => {
   if (el(id).textContent !== value) df$(el(id)).text(value);
 };
 const errorText = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
-const digits = (value: number) => value.toString().padStart(3, '0');
 const assetBase = new URL('../dist/', location.href);
-const model = () =>
-  el<HTMLSelectElement>('model').value as 'jp8000' | 'virus-b';
-type Model = 'jp8000' | 'virus-b';
+const model = () => select('model').value as Model;
 const execution = (of: Model = model()): 'jit' | 'desktop-jit' =>
-  of === 'jp8000' &&
-  el<HTMLSelectElement>('jp-timing').value === 'desktop-jit'
+  of === 'jp8000' && select('jp-timing').value === 'desktop-jit'
     ? 'desktop-jit'
     : 'jit';
 const modelName = (of: Model) => (of === 'jp8000' ? 'JP-8000' : 'Virus B');
@@ -34,8 +65,8 @@ const baseMin = 24,
 let base = 60;
 let firmware: Uint8Array | undefined;
 let filename = '';
-// One local image per model, so a rack can mix both instruments.
-const images = new Map<Model, { bytes: Uint8Array; filename: string }>();
+// One local image per model, so a rack or a split can mix both instruments; its program table is read once.
+const images = new Map<Model, { bytes: Uint8Array; filename: string; programs: Program[] }>();
 let phase: 'empty' | 'ready' | 'reading' | 'booting' | 'live' | 'error' =
   'empty';
 let generation = 0;
@@ -43,15 +74,49 @@ let live: VaSynth | undefined;
 // VERIFIED: Every rack module is its own VaSynth with its own render worker, so modules render on several cores
 // (the browser check measured 2.4 to 2.8 cores for eight). live is the first module.
 let rack: VaSynth[] = [];
+/** Per module: the layer it plays (0, or 1 in split mode) and its instrument. */
+let rackLayer: number[] = [];
+let rackModel: Model[] = [];
 let busy: { at: number; ms: number } | undefined;
 let boot: AbortController | undefined;
 let audio: AudioContext | undefined;
 let volume: GainNode | undefined;
+let layerGains: GainNode[] = [];
 let analyser: AnalyserNode | undefined;
 let exportJobs: Worker[] = [];
 let sequence: { start: number; step: number; end: number } | undefined;
 let highlighted = -1;
+let midi: MIDIAccess | undefined;
+let midiLed = 0;
+/** The test phrase: its notes, tempo and the presets it loads. */
+let song: Song = songs[0]!;
 const trace = new Float32Array(512);
+
+// ---- layers: 0 is the selected instrument (the whole keyboard, or the bass below the split), 1 the split's upper part
+const layers = [0, 1] as const;
+const suffix = (layer: number) => (layer ? '-2' : '');
+const split = () => input('mode-split').checked;
+const splitPoint = () => Number(input('split').value);
+const programOf = (layer: number) => Number(select(`program${suffix(layer)}`).value);
+/** The selected instrument's program table: both layers play the selected instrument. */
+const programs = () => images.get(model())?.programs ?? [];
+/** The amp envelope each layer plays now: the program's values, then the edits made on its envelope view. */
+const amp: AmpEnvelope[] = layers.map(() => ({ attack: 0, decay: 0, sustain: 127, release: 0 }));
+const envelope = (layer: number) => el(`env${suffix(layer)}`);
+const gateOpen = [false, false];
+const db = (value: number) => 10 ** (value / 20);
+
+shadcn.knob.format('digits', (value) => String(Math.round(value)).padStart(3, '0'));
+shadcn.knob.format('db', (value) => `${value < 0 ? '−' : ''}${Math.abs(Math.round(value))} dB`);
+shadcn.knob.format('note', (value) => noteName(Math.round(value)));
+const knob = (id: string, value?: number) => shadcn.knob.value(input(id), value);
+const onKnob = (id: string, handler: (value: number, committed: boolean) => void) =>
+  input(id)
+    .closest('.knob')!
+    .addEventListener('knob-change', (event) => {
+      const { value, committed } = (event as CustomEvent<{ value: number; committed: boolean }>).detail;
+      handler(value, committed);
+    });
 
 function state(next: typeof phase, detail?: string) {
   phase = next;
@@ -67,7 +132,7 @@ function state(next: typeof phase, detail?: string) {
     ready: 'Firmware selected',
     reading: 'Reading local file',
     booting: 'Starting instrument',
-    live: 'Instrument online',
+    live: 'Instrument ready',
     error: 'Instrument attention',
   };
   say('connection-title', titles[next]);
@@ -81,12 +146,17 @@ function state(next: typeof phase, detail?: string) {
             ? filename
             : 'Choose or drop a local 512 KiB BIN or its ZIP archive.')),
   );
-  el<HTMLSelectElement>('model').disabled = active || busy;
-  el<HTMLSelectElement>('lookahead').disabled = active || busy;
-  el<HTMLSelectElement>('rack').disabled = active || busy;
-  el('jp-timing-control').hidden = model() !== 'jp8000';
-  el<HTMLSelectElement>('jp-timing').disabled = active || busy || exportJobs.length > 0;
-  button('browse').disabled = active || busy;
+  const fixed = active || busy;
+  select('model').disabled = fixed;
+  select('lookahead').disabled = fixed;
+  // Mode and rack size stay changeable while live: a change restarts the modules (restart()).
+  select('rack').disabled = busy || split();
+  for (const radio of ['mode-single', 'mode-split']) input(radio).disabled = busy;
+  // A phrase loads presets; while modules boot, power() has already sent theirs.
+  select('song').disabled = busy;
+  el('jp-timing-control').hidden = !plan().some((m) => m.model === 'jp8000');
+  select('jp-timing').disabled = fixed || exportJobs.length > 0;
+  button('browse').disabled = fixed;
   button('power').disabled = !supported || !firmware || phase === 'reading';
   say(
     'power-label',
@@ -97,11 +167,7 @@ function state(next: typeof phase, detail?: string) {
   button('phrase-play').disabled = !active;
   button('panic').disabled = !active;
   input('modulation').disabled = !active;
-  input('program').disabled = !active;
-  button('program-down').disabled =
-    !active || Number(input('program').value) === 1;
-  button('program-up').disabled =
-    !active || Number(input('program').value) === 128;
+  layerControls();
   for (const key of el('keys').querySelectorAll<HTMLButtonElement>('button'))
     key.disabled = !active;
   say(
@@ -120,6 +186,55 @@ function state(next: typeof phase, detail?: string) {
   }
 }
 
+/** Enable each layer's controls: programs once its image is loaded, envelopes while live, the second instrument in split mode. */
+function layerControls() {
+  const active = phase === 'live',
+    busy = phase === 'booting' || phase === 'reading';
+  el('layers').dataset.mode = split() ? 'split' : 'single';
+  for (const id of ['layer-model', 'layer-model-2']) say(id, modelName(model()));
+  for (const layer of layers) {
+    const on = layer === 0 || split(),
+      s = suffix(layer),
+      program = programOf(layer),
+      playing = active && on && (layer === 0 || rackLayer.includes(1)),
+      choosable = on && !busy && images.has(model());
+    select(`program${s}`).disabled = !choosable;
+    button(`program-down${s}`).disabled = !choosable || program === 1;
+    button(`program-up${s}`).disabled = !choosable || program === 128;
+    input(`layer-level${s}`).disabled = !on;
+    const env = envelope(layer) as HTMLElement & { api?: Api };
+    const disabled = env.getAttribute('aria-disabled') === 'true';
+    if (disabled === playing) env.api?.setState(playing ? 'default' : 'disabled');
+    if (!on && gateOpen[layer]) gate(layer, false);
+  }
+  const note = noteName(splitPoint());
+  say('layer-1-role', split() ? `Bass · below ${note}` : 'Whole keyboard');
+  say('layer-2-role', split() ? `Lead · ${note} and up` : 'Off · choose Split');
+  el('bass-steps').hidden = !split();
+}
+
+/** Show a layer's program list (names from its instrument's image) and the amp envelope the layer plays. */
+function showProgram(layer: number) {
+  fillPrograms(layer);
+  const program = programs()[programOf(layer) - 1];
+  if (!program) return;
+  if (!live || applied[layer] !== programOf(layer)) amp[layer] = { ...program.amp };
+  shadcn.envelope.params(envelope(layer), adsr(model(), amp[layer]!));
+}
+/** The program dropdown: 128 entries, numbered and named from the layer's image; rebuilt only when the names change. */
+function fillPrograms(layer: number) {
+  const list = select(`program${suffix(layer)}`),
+    table = programs(),
+    current = list.value || '1';
+  const labels = Array.from(
+    { length: 128 },
+    (_, i) => `${String(i + 1).padStart(3, '0')}${table[i]?.name ? ` ${table[i].name}` : ''}`,
+  );
+  if (labels.every((label, i) => list.options[i]?.text === label)) return;
+  list.replaceChildren(...labels.map((label, i) => new Option(label, String(i + 1))));
+  list.value = current;
+}
+
 async function selectFile(file?: File) {
   if (!file || phase === 'live' || phase === 'booting') return;
   stopExport();
@@ -131,12 +246,13 @@ async function selectFile(file?: File) {
     const detected = await identifyFirmware(bytes);
     if (version !== generation) return;
     if (model() !== detected) {
-      el<HTMLSelectElement>('model').value = detected;
+      select('model').value = detected;
       resetControls();
     }
     firmware = bytes;
     filename = file.name;
-    images.set(detected, { bytes, filename });
+    images.set(detected, { bytes, filename, programs: readPrograms(detected, bytes) });
+    loadPresets();
     rackInfo();
     state(
       'ready',
@@ -150,6 +266,12 @@ async function selectFile(file?: File) {
   }
 }
 
+/** The modules to open: the rack in single mode, one module per layer in split mode. */
+function plan(): { model: Model; layer: number }[] {
+  if (split()) return layers.map((layer) => ({ model: model(), layer }));
+  return rackModels().map((of) => ({ model: of, layer: 0 }));
+}
+
 async function power() {
   if (phase === 'booting' || phase === 'live') {
     await shutdown();
@@ -158,9 +280,11 @@ async function power() {
   if (!firmware) return;
   const version = ++generation;
   state('booting', `${filename} · Booting firmware in the audio worker…`);
+  void enableMidi();
   let candidate: VaSynth | undefined;
   let modules: VaSynth[] = [];
   let ctx: AudioContext | undefined;
+  const planned = plan();
   try {
     ctx = new AudioContext({ latencyHint: 'interactive' });
     audio = ctx;
@@ -171,12 +295,12 @@ async function power() {
     const { VaSynth: Instrument } = await import('../src/index.ts');
     if (version !== generation) return;
     const opened = await Promise.allSettled(
-      rackModels().map((of) =>
+      planned.map(({ model: of }) =>
         Instrument.open({
           model: of,
           firmware: images.get(of)!.bytes.slice(),
           context: ctx!,
-          latencyFrames: Number(el<HTMLSelectElement>('lookahead').value),
+          latencyFrames: Number(select('lookahead').value),
           assetBase,
           mode: execution(of),
           signal: controller.signal,
@@ -198,10 +322,21 @@ async function power() {
     analyser = ctx.createAnalyser();
     analyser.fftSize = trace.length;
     volume.connect(analyser).connect(ctx.destination);
-    for (const module of modules) {
-      module.output.connect(volume);
-      await module.send(Uint8Array.of(0xc0, Number(input('program').value) - 1));
+    layerGains = layers.map((layer) => {
+      const node = ctx!.createGain();
+      node.gain.value = db(Number(input(`layer-level${suffix(layer)}`).value));
+      node.connect(volume!);
+      return node;
+    });
+    for (const [i, module] of modules.entries()) {
+      const { model: of, layer } = planned[i]!;
+      module.output.connect(layerGains[layer]!);
+      await module.send(Uint8Array.of(0xc0, programOf(layer) - 1));
       await module.send(Uint8Array.of(0xb0, 1, Number(input('modulation').value)));
+      // VERIFIED (offline probe): the Virus B drops an edit in the program change's frame and applies one 480 frames
+      // later, so the envelope edits follow the program change like the export worker sends them.
+      const at = module.stats().frame + Math.ceil(ctx.sampleRate * 0.12);
+      await module.schedule(edits(layer, of).map((bytes, n) => ({ frame: at + 480 * (n + 1), bytes })));
     }
     if (version !== generation) {
       await Promise.all(modules.map((m) => m.close().catch(() => undefined)));
@@ -209,12 +344,20 @@ async function power() {
       return;
     }
     rack = modules;
+    applied = layers.map(programOf);
+    rackLayer = planned.map((p) => p.layer);
+    rackModel = planned.map((p) => p.model);
     busy = undefined;
     live = candidate;
     ctx.onstatechange = () => {
       if (audio === ctx && ctx?.state !== 'running') quiet();
     };
-    state('live', `${filename} · MIDI channel 1`);
+    state(
+      'live',
+      split()
+        ? `${modelName(model())} · bass below ${noteName(splitPoint())} · lead above · MIDI channel 1`
+        : `${filename} · MIDI channel 1`,
+    );
     requestAnimationFrame(paint);
   } catch (error) {
     await Promise.all(modules.map((m) => m.close().catch(() => undefined)));
@@ -224,6 +367,7 @@ async function power() {
     audio = undefined;
     analyser = undefined;
     volume = undefined;
+    layerGains = [];
     live = undefined;
     rack = [];
     state('error', errorText(error));
@@ -238,10 +382,16 @@ async function shutdown() {
     ctx = audio;
   live = undefined;
   rack = [];
+  rackLayer = [];
+  rackModel = [];
+  applied = [0, 0];
   audio = undefined;
   analyser = undefined;
   volume = undefined;
+  layerGains = [];
   noteSources.clear();
+  held.clear();
+  for (const layer of layers) gate(layer, false);
   lightKeys();
   endSequence();
   stopExport();
@@ -251,19 +401,34 @@ async function shutdown() {
   if (ctx && ctx.state !== 'closed') await ctx.close().catch(() => undefined);
 }
 
-function send(...bytes: number[]) {
+/** Send to every module, or only to those of one layer and, given `of`, of one instrument. */
+function send(bytes: Uint8Array, layer?: number, of?: Model) {
   const modules = rack;
-  for (const synth of modules)
-    void synth.send(Uint8Array.from(bytes)).catch((error) => {
+  modules.forEach((synth, i) => {
+    if ((layer !== undefined && rackLayer[i] !== layer) || (of !== undefined && rackModel[i] !== of)) return;
+    void synth.send(bytes).catch((error) => {
       if (modules === rack) say('phrase-status', errorText(error));
     });
+  });
+}
+/** The amp envelope edits that take a layer's program to the values its envelope view shows. */
+function edits(layer: number, of: Model): Uint8Array[] {
+  const program = programs()[programOf(layer) - 1];
+  if (!program || of !== model()) return [];
+  return (Object.keys(amp[layer]!) as Stage[])
+    .filter((stage) => amp[layer]![stage] !== program.amp[stage])
+    .map((stage) => ampEdit(of, stage, amp[layer]![stage]));
 }
 /** The rack's modules: the selected model first, then every other loaded model in turn. */
 function rackModels(): Model[] {
   const loaded = [model(), ...[...images.keys()].filter((m) => m !== model())];
-  return Array.from({ length: Number(el<HTMLSelectElement>('rack').value) }, (_, i) => loaded[i % loaded.length]!);
+  return Array.from({ length: Number(select('rack').value) }, (_, i) => loaded[i % loaded.length]!);
 }
 function rackInfo() {
+  if (split()) {
+    say('rack-info', `Split · ${modelName(model())} bass + lead · 2 render threads`);
+    return;
+  }
   const counts = new Map<Model, number>();
   if (images.has(model())) for (const m of rackModels()) counts.set(m, (counts.get(m) ?? 0) + 1);
   say(
@@ -272,16 +437,30 @@ function rackInfo() {
       (counts.size ? ` · ${[...counts.values()].reduce((a, b) => a + b)} render threads` : ''),
   );
 }
+/**
+ * The master gain, divided by the square root of the module count: modules that play the same note at unrelated
+ * phases add up about that much. VERIFIED: at a fixed -7 dB, an eight-module rack peaked at 1.03 and clipped.
+ * A change of mode or rack size while live restarts the modules, and power() sets this gain
+ * again, so live playback and the WAV export divide by the same module count.
+ */
 function masterGain() {
-  return 10 ** (Number(input('gain').value) / 20);
+  return 10 ** (Number(input('gain').value) / 20) / Math.sqrt(plan().length);
 }
-function setProgram(value: number) {
-  input('program').value = String(Math.max(1, Math.min(128, value)));
-  const program = Number(input('program').value);
-  say('patch-number', digits(program));
-  button('program-down').disabled = !live || program === 1;
-  button('program-up').disabled = !live || program === 128;
-  send(0xc0, program - 1);
+function setProgram(layer: number, value: number) {
+  fillPrograms(layer);
+  select(`program${suffix(layer)}`).value = String(Math.max(1, Math.min(128, Math.round(value))));
+  applyProgram(layer);
+}
+let applied = [0, 0];
+/** Send a layer's program change while live (power() sends it at boot), and show its envelope. */
+function applyProgram(layer: number) {
+  const program = programOf(layer);
+  // A new program change resets the engine's envelope to the program's values; the same program keeps its edits.
+  showProgram(layer);
+  layerControls();
+  if (!live || applied[layer] === program) return;
+  applied[layer] = program;
+  send(Uint8Array.of(0xc0, program - 1), layer);
 }
 function renderKeyboard() {
   const bindings = new Map(
@@ -308,29 +487,52 @@ function renderKeyboard() {
   button('oct-up').disabled = base >= baseMax;
   lightKeys();
 }
-function press(source: string, note: number) {
+/** Note → the layer its note-on went to, so a note-off reaches it even after the split point moved. */
+const held = new Map<number, number>();
+function press(source: string, note: number, velocity = Number(input('velocity').value)) {
   if (!live || noteSources.get(source) === note) return;
   release(source);
   const already = [...noteSources.values()].includes(note);
   noteSources.set(source, note);
-  if (!already) send(0x90, note, Number(input('velocity').value));
+  if (!already) {
+    const layer = split() ? layerOf(note, splitPoint()) : 0;
+    held.set(note, layer);
+    send(Uint8Array.of(0x90, note, velocity), layer);
+    gate(layer, true);
+  }
   lightKeys();
 }
 function release(source: string) {
   const note = noteSources.get(source);
   if (note === undefined) return;
   noteSources.delete(source);
-  if (![...noteSources.values()].includes(note)) send(0x80, note, 0);
+  if (![...noteSources.values()].includes(note)) {
+    const layer = held.get(note) ?? 0;
+    held.delete(note);
+    send(Uint8Array.of(0x80, note, 0), layer);
+    if (![...held.values()].includes(layer)) gate(layer, false);
+  }
   lightKeys();
+}
+/** The envelope view follows a layer's keys: its gate is open while any of them is held. */
+function gate(layer: number, open: boolean) {
+  if (gateOpen[layer] === open) return;
+  gateOpen[layer] = open;
+  if (open) shadcn.envelope.noteOn(envelope(layer));
+  else shadcn.envelope.noteOff(envelope(layer));
 }
 function lightKeys() {
   const notes = new Set(noteSources.values());
+  const lower = split() ? splitPoint() : -1;
   for (const key of el('keys').querySelectorAll<HTMLElement>('[data-note]')) {
-    const active = notes.has(Number(key.dataset.note));
+    const n = Number(key.dataset.note);
+    const active = notes.has(n);
     if (active !== key.hasAttribute('data-active')) {
       key.toggleAttribute('data-active', active);
       key.setAttribute('aria-pressed', String(active));
     }
+    if (n < lower !== key.hasAttribute('data-lower')) key.toggleAttribute('data-lower', n < lower);
+    if ((n === lower) !== key.hasAttribute('data-split')) key.toggleAttribute('data-split', n === lower);
   }
 }
 function octave(delta: number) {
@@ -341,6 +543,8 @@ function octave(delta: number) {
 function quiet() {
   const modules = rack;
   noteSources.clear();
+  held.clear();
+  for (const layer of layers) gate(layer, false);
   lightKeys();
   endSequence();
   // FIFO command delivery clears future note-ons before issuing the panic controls.
@@ -355,6 +559,58 @@ function quiet() {
     if (modules === rack) say('phrase-status', errorText(error));
   });
 }
+
+// ---- Web MIDI input: asked for at power on; the chosen input and channel play the keyboard
+async function enableMidi() {
+  const choice = select('midi-input');
+  if (midi) return;
+  if (!('requestMIDIAccess' in navigator)) {
+    morph(choice, '<option value="">No Web MIDI in this browser</option>');
+    return;
+  }
+  try {
+    midi = await navigator.requestMIDIAccess();
+    midi.onstatechange = listInputs;
+    listInputs();
+  } catch (error) {
+    morph(choice, `<option value="">MIDI not allowed</option>`);
+    choice.title = errorText(error);
+  }
+}
+function listInputs() {
+  if (!midi) return;
+  const choice = select('midi-input'),
+    previous = choice.value;
+  const inputs = [...midi.inputs.values()].filter((port) => port.state === 'connected');
+  const escape = (text: string) =>
+    text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  morph(
+    choice,
+    inputs.length
+      ? `<option value="">All inputs</option>${inputs.map((port) => `<option value="${escape(port.id)}">${escape(port.name || port.id)}</option>`).join('')}`
+      : '<option value="">No MIDI inputs</option>',
+  );
+  choice.value = inputs.some((port) => port.id === previous) ? previous : '';
+  choice.disabled = !inputs.length;
+  for (const port of midi.inputs.values()) port.onmidimessage = (event) => onMidi(port, event);
+}
+function onMidi(port: MIDIInput, event: MIDIMessageEvent) {
+  const wanted = select('midi-input').value;
+  if (!live || !event.data || (wanted && port.id !== wanted)) return;
+  const message = fromInput(event.data, Number(select('midi-channel').value));
+  if (!message) return;
+  el('midi-led').dataset.on = '';
+  clearTimeout(midiLed);
+  midiLed = window.setTimeout(() => el('midi-led').removeAttribute('data-on'), 120);
+  const [status, data1, data2] = message;
+  if (status === 0x90) press(`midi:${data1}`, data1!, data2!);
+  else if (status === 0x80) release(`midi:${data1}`);
+  else if (status === 0xb0 && data1 === 1) knob('modulation', data2!);
+  else if (status === 0xc0) {
+    if (!split()) setProgram(0, data1! + 1);
+  } else send(message);
+}
+
 function tempo() {
   const n = Number(input('tempo').value);
   if (!Number.isInteger(n) || n < 60 || n > 200)
@@ -364,9 +620,17 @@ function tempo() {
 function endSequence() {
   sequence = undefined;
   highlighted = -1;
-  for (const step of el('steps').children) step.removeAttribute('data-current');
+  for (const row of ['steps', 'bass-steps'])
+    for (const step of el(row).children) step.removeAttribute('data-current');
   say('phrase-play', '▶　Play phrase');
 }
+/** The part of the test phrase a module plays: the melody in single mode; bass below the split, lead above it. */
+const partOf = (layer: number): Part => (!split() ? 'melody' : layer ? 'lead' : 'bass');
+/** The phrase's octave shift for a part on the selected instrument's preset (score.ts Preset). */
+const shiftOf = (of: Song, part: Part) => {
+  const preset = of.presets[model()];
+  return (part === 'bass' ? preset.bassShift : preset.leadShift) ?? 0;
+};
 async function playPhrase() {
   if (sequence) {
     quiet();
@@ -380,17 +644,29 @@ async function playPhrase() {
     const bpm = tempo();
     // Each module counts its own frames; the phrase starts at the same audible time on all of them.
     const lead = Math.ceil(audio.sampleRate * 0.12);
-    const plans = modules.map((m) => {
-      const stats = m.stats();
-      return score(audio!.sampleRate, bpm, Number(input('velocity').value), stats.frame + lead);
-    });
+    const plans = modules.map((m, i) =>
+      score(
+        audio!.sampleRate,
+        bpm,
+        Number(input('velocity').value),
+        m.stats().frame + lead,
+        partOf(rackLayer[i]!),
+        song,
+        shiftOf(song, partOf(rackLayer[i]!)),
+      ),
+    );
     const start = synth.stats().frame + lead,
       pattern = plans[0]!;
     sequence = { start, step: pattern.step, end: start + pattern.frames };
     say('phrase-play', '■　Stop phrase');
     await Promise.all(modules.map((m, i) => m.schedule(plans[i]!.events)));
     if (synth === live && sequence)
-      say('phrase-status', `Playing two bars · F minor · ${bpm} BPM`);
+      say(
+        'phrase-status',
+        split()
+          ? `Playing two bars · bass and lead · ${song.key} · ${bpm} BPM`
+          : `Playing two bars · ${song.key} · ${bpm} BPM`,
+      );
   } catch (error) {
     endSequence();
     say('phrase-status', errorText(error));
@@ -527,9 +803,17 @@ function paint(timestamp: number) {
       endSequence();
       say('phrase-status', 'Phrase complete.');
     } else if (step >= 0 && step !== highlighted) {
-      el('steps').children[highlighted]?.removeAttribute('data-current');
-      el('steps').children[step]?.setAttribute('data-current', '');
+      for (const row of ['steps', 'bass-steps']) {
+        el(row).children[highlighted]?.removeAttribute('data-current');
+        el(row).children[step]?.setAttribute('data-current', '');
+      }
       highlighted = step;
+      // The envelope views play the scored notes as they sound.
+      const seconds = sequence.step / (audio?.sampleRate ?? 48000);
+      if (split()) {
+        if (song.bass[step]) shadcn.envelope.trigger(envelope(0), 1.5 * seconds);
+        if (song.melody[step]) shadcn.envelope.trigger(envelope(1), 0.76 * seconds);
+      } else if (song.melody[step]) shadcn.envelope.trigger(envelope(0), 0.76 * seconds);
     }
   }
   requestAnimationFrame(paint);
@@ -540,8 +824,7 @@ function stopExport() {
   for (const job of exportJobs) job.terminate();
   exportJobs = [];
   say('export', 'Export WAV');
-  el<HTMLSelectElement>('jp-timing').disabled =
-    phase === 'live' || phase === 'booting';
+  select('jp-timing').disabled = phase === 'live' || phase === 'booting';
 }
 function exportWav() {
   if (exportJobs.length) {
@@ -552,15 +835,16 @@ function exportWav() {
   if (!firmware) return;
   try {
     const bpm = tempo(),
-      models = rackModels(),
+      chosen = song,
+      modules = plan(),
       gain = masterGain();
-    // One offline engine per rack module, each in its own worker, mixed here.
+    // One offline engine per module, each in its own worker, mixed here with its layer's level.
     const parts: { left: Float32Array; right: Float32Array }[] = [],
-      progress = models.map(() => 0);
-    el<HTMLSelectElement>('jp-timing').disabled = true;
+      progress = modules.map(() => 0);
+    select('jp-timing').disabled = true;
     say('export', 'Cancel export');
     say('phrase-status', 'Opening the offline engine…');
-    const jobs = models.map((of, index) => {
+    const jobs = modules.map(({ model: of, layer }, index) => {
       const worker = new Worker(new URL('./render-worker.js', location.href), { type: 'module' });
       worker.onmessage = ({ data }) => {
         if (!exportJobs.includes(worker)) return;
@@ -571,23 +855,25 @@ function exportWav() {
         }
         if (typeof data.progress === 'number') {
           progress[index] = data.progress;
-          say('phrase-status', `Rendering ${Math.round((progress.reduce((a, b) => a + b) / models.length) * 100)}%`);
+          say('phrase-status', `Rendering ${Math.round((progress.reduce((a, b) => a + b) / modules.length) * 100)}%`);
           return;
         }
         parts[index] = { left: new Float32Array(data.left), right: new Float32Array(data.right) };
-        if (parts.filter(Boolean).length < models.length) return;
+        if (parts.filter(Boolean).length < modules.length) return;
         const length = Math.max(...parts.map((p) => p.left.length)),
           left = new Float32Array(length),
           right = new Float32Array(length);
-        for (const part of parts)
-          for (let i = 0; i < part.left.length; i++) {
-            left[i] += part.left[i]!;
-            right[i] += part.right[i]!;
+        parts.forEach((part, i) => {
+          const level = db(Number(input(`layer-level${suffix(modules[i]!.layer)}`).value));
+          for (let n = 0; n < part.left.length; n++) {
+            left[n] += part.left[n]! * level;
+            right[n] += part.right[n]! * level;
           }
+        });
         const url = URL.createObjectURL(new Blob([wav(left, right, 48000, gain)], { type: 'audio/wav' }));
         const link = document.createElement('a');
         link.href = url;
-        link.download = `night-transit-${models.length > 1 ? 'rack' : model()}-${bpm}bpm.wav`;
+        link.download = `${chosen.id}-${split() ? 'split' : modules.length > 1 ? 'rack' : model()}-${bpm}bpm.wav`;
         document.body.append(link);
         link.click();
         link.remove();
@@ -609,8 +895,12 @@ function exportWav() {
           sampleRate: 48000,
           bpm,
           velocity: Number(input('velocity').value),
-          program: Number(input('program').value),
+          program: programOf(layer),
           modulation: Number(input('modulation').value),
+          part: partOf(layer),
+          song: chosen.id,
+          shift: shiftOf(chosen, partOf(layer)),
+          edits: edits(layer, of),
         },
         [copy.buffer],
       );
@@ -623,14 +913,64 @@ function exportWav() {
   }
 }
 
+/** Single plays the selected instrument on the whole keyboard; Split puts its bass below the split point and its lead above. */
+function changeMode() {
+  loadPresets();
+  if (split()) centerKeyboard();
+  else {
+    // Single mode starts the keyboard at middle C, as the page did before Split became the default.
+    base = 60;
+    renderKeyboard();
+  }
+  rackInfo();
+  state(phase);
+}
+/**
+ * Load the phrase's presets for the selected instrument: its lead in single mode; in split mode its bass and lead,
+ * with layer levels that give both parts the same RMS.
+ */
+function loadPresets() {
+  const preset = song.presets[model()];
+  if (split()) {
+    setProgram(0, preset.bass);
+    setProgram(1, preset.lead);
+    splitLevels(preset).forEach((level, layer) => knob(`layer-level${suffix(layer)}`, level));
+  } else {
+    setProgram(0, preset.lead);
+    knob('layer-level', 0);
+  }
+  showProgram(1);
+}
+/** Choose the test phrase: its steps, tempo and presets. */
+function chooseSong(id: string) {
+  song = songs.find((s) => s.id === id) ?? songs[0]!;
+  if (sequence) {
+    quiet();
+    say('phrase-status', 'Stopped.');
+  }
+  input('tempo').value = String(song.bpm);
+  say('song-info', `${song.style} · ${song.key}`);
+  el('steps').setAttribute('aria-label', `Two-bar ${song.key} test phrase in sixteenth notes`);
+  stepRow('steps', song.melody);
+  stepRow('bass-steps', song.bass);
+  if (images.has(model())) loadPresets();
+}
+/** Keep the split point inside the two-octave keyboard: the octave below it starts the keys. */
+function centerKeyboard() {
+  base = Math.max(baseMin, Math.min(baseMax, 12 * Math.floor(splitPoint() / 12) - 12));
+  renderKeyboard();
+}
+
 for (const [id, handler] of Object.entries({
   browse: () => input('firmware').click(),
   power,
   export: exportWav,
   panic: quiet,
   'phrase-play': playPhrase,
-  'program-up': () => setProgram(Number(input('program').value) + 1),
-  'program-down': () => setProgram(Number(input('program').value) - 1),
+  'program-up': () => setProgram(0, programOf(0) + 1),
+  'program-down': () => setProgram(0, programOf(0) - 1),
+  'program-up-2': () => setProgram(1, programOf(1) + 1),
+  'program-down-2': () => setProgram(1, programOf(1) - 1),
   'oct-up': () => octave(1),
   'oct-down': () => octave(-1),
 }))
@@ -643,15 +983,14 @@ input('firmware').addEventListener('change', () => {
   void selectFile(file);
 });
 function resetControls() {
-  setProgram(1);
-  input('modulation').value = '0';
-  say('mod-value', '000');
+  loadPresets();
+  knob('modulation', 0);
   say(
     'model-info',
     model() === 'jp8000' ? 'Roland / JE-8086' : 'Access / Osirus',
   );
 }
-el('model').addEventListener('change', () => {
+select('model').addEventListener('change', () => {
   ++generation;
   stopExport();
   const image = images.get(model());
@@ -661,7 +1000,23 @@ el('model').addEventListener('change', () => {
   rackInfo();
   state(firmware ? 'ready' : 'empty');
 });
-el('rack').addEventListener('change', rackInfo);
+/** Mode and rack size decide which modules run, so a change while live restarts them. */
+async function restart() {
+  if (phase !== 'live') return;
+  await shutdown();
+  await power();
+}
+for (const radio of ['mode-single', 'mode-split'])
+  input(radio).addEventListener('change', () => {
+    changeMode();
+    void restart();
+  });
+select('rack').addEventListener('change', () => {
+  rackInfo();
+  void restart();
+});
+select('midi-channel').innerHTML +=
+  Array.from({ length: 16 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
 const zone = el('dropzone');
 zone.addEventListener('dragover', (event) => {
   event.preventDefault();
@@ -679,21 +1034,37 @@ zone.addEventListener('drop', (event) => {
   zone.removeAttribute('data-drag');
   void selectFile(event.dataTransfer?.files[0]);
 });
-input('program').addEventListener('input', () =>
-  setProgram(Number(input('program').value)),
-);
-input('modulation').addEventListener('input', () => {
-  const n = Number(input('modulation').value);
-  say('mod-value', digits(n));
-  send(0xb0, 1, n);
+for (const layer of layers) {
+  select(`program${suffix(layer)}`).addEventListener('change', () => applyProgram(layer));
+  onKnob(`layer-level${suffix(layer)}`, (value) => {
+    if (audio && layerGains[layer]) layerGains[layer].gain.setTargetAtTime(db(value), audio.currentTime, 0.01);
+  });
+  envelope(layer).addEventListener('envelope-change', (event) => {
+    const { params, handle } = (event as CustomEvent<{ params: Record<string, number>; handle: string | null }>).detail;
+    // Only the stages the dragged handle moves are converted: the others keep their exact parameter values.
+    const stages = ({ attack: ['attack'], decay: ['decay', 'sustain'], release: ['release'] } as Record<string, Stage[]>)[
+      handle ?? ''
+    ];
+    if (!stages || !live) return;
+    const of = model();
+    for (const stage of stages) {
+      const value =
+        stage === 'sustain' ? Math.round(params.sustain! * 127) : parameter(of, stage, params[stage]!);
+      if (value === amp[layer]![stage]) continue;
+      amp[layer]![stage] = value;
+      // The values come from this instrument's time table; a mixed rack's other modules keep their program.
+      send(ampEdit(of, stage, value), layer, of);
+    }
+  });
+}
+onKnob('modulation', (value) => send(Uint8Array.of(0xb0, 1, Math.round(value))));
+onKnob('gain', () => {
+  if (audio && volume) volume.gain.setTargetAtTime(masterGain(), audio.currentTime, 0.01);
 });
-input('velocity').addEventListener('input', () =>
-  say('velocity-value', digits(Number(input('velocity').value))),
-);
-input('gain').addEventListener('input', () => {
-  say('gain-value', input('gain').value.replace('-', '−'));
-  if (audio && volume)
-    volume.gain.setTargetAtTime(masterGain(), audio.currentTime, 0.01);
+onKnob('split', () => {
+  if (split()) centerKeyboard();
+  layerControls();
+  rackInfo();
 });
 const keys = el('keys');
 keys.addEventListener('pointerdown', (event) => {
@@ -718,7 +1089,7 @@ window.addEventListener('keydown', (event) => {
     event.ctrlKey ||
     event.altKey ||
     event.metaKey ||
-    target?.matches('input,select,textarea,[contenteditable=true]')
+    target?.matches('input,select,textarea,[contenteditable=true],[role=slider]')
   )
     return;
   if (event.code === 'Escape') {
@@ -755,20 +1126,31 @@ window.addEventListener('pagehide', () => {
 window.addEventListener('resize', () => {
   if (!live) drawScope();
 });
-morph(
-  el('steps'),
-  phrase
-    .map(
-      (note, index) =>
-        `<span class="step" title="Step ${index + 1} · ${note ? noteName(note) : 'Rest'}"><i></i></span>`,
-    )
-    .join(''),
-);
-phrase.forEach((note, index) =>
-  (el('steps').children[index] as HTMLElement).style.setProperty(
-    '--level',
-    note ? `${30 + (note - 60) * 4}%` : '0%',
-  ),
-);
-renderKeyboard();
+/** A row of step cells, each as high as its note within the row's range. */
+function stepRow(id: string, notes: readonly number[]) {
+  const sounding = notes.filter(Boolean),
+    low = Math.min(...sounding),
+    span = Math.max(1, Math.max(...sounding) - low);
+  morph(
+    el(id),
+    notes
+      .map(
+        (note, index) =>
+          `<span class="step" title="Step ${index + 1} · ${note ? noteName(note) : 'Rest'}"><i></i></span>`,
+      )
+      .join(''),
+  );
+  notes.forEach((note, index) =>
+    (el(id).children[index] as HTMLElement).style.setProperty(
+      '--level',
+      note ? `${30 + ((note - low) / span) * 70}%` : '0%',
+    ),
+  );
+}
+for (const s of songs) select('song').append(new Option(s.title, s.id));
+select('song').addEventListener('change', () => chooseSong(select('song').value));
+chooseSong(songs[0]!.id);
+// Split is the default mode: the keyboard starts an octave below its split point.
+if (split()) centerKeyboard();
+else renderKeyboard();
 state('empty');

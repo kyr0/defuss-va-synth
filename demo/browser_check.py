@@ -36,6 +36,22 @@ TAP = (Path(__file__).resolve().parents[1] / 'tests/e2e/yin.mjs').read_text().re
   };
 })();
 '''
+# Test-side stand-in for a MIDI keyboard: headless Chromium has no MIDI ports. The page asks for access through the
+# real Web MIDI API shape; the test sends raw bytes into the input's onmidimessage.
+MIDI = '''
+(() => {
+  const input = { id: 'test-in', name: 'Test keyboard', state: 'connected', type: 'input', onmidimessage: null };
+  const access = { inputs: new Map([['test-in', input]]), outputs: new Map(), onstatechange: null, sysexEnabled: false };
+  globalThis.__midiAsked = 0;
+  navigator.requestMIDIAccess = async () => { globalThis.__midiAsked++; return access; };
+  globalThis.__midiSend = bytes => input.onmidimessage?.({ data: Uint8Array.from(bytes) });
+})();
+'''
+
+
+def program(page, suffix=''):
+    """The program dropdown's chosen entry, e.g. "001 Spit'n Slide Bs"."""
+    return page.locator(f'#program{suffix} option:checked').inner_text()
 
 
 def baseline(page):
@@ -43,11 +59,21 @@ def baseline(page):
     assert page.locator('#keys .white').count() == 15
     assert page.locator('#keys .black').count() == 10
     assert page.locator('#steps .step').count() == 32
+    # Split is the default mode: bass steps show and the keyboard starts an octave below the split point.
+    assert page.locator('#mode-split').is_checked() and page.locator('#mode-split').is_enabled()
+    assert page.locator('#bass-steps .step').count() == 32 and page.locator('#bass-steps').is_visible()
+    assert page.locator('#octave-range').inner_text() == 'C3 – C5'
+    assert page.locator('.knob input[type=range]').count() == 6
+    assert page.locator('#program').is_disabled() and page.locator('#program option').count() == 1
+    assert page.locator('#song option').count() == 5 and page.locator('#song').input_value() == 'night-transit'
+    assert page.locator('#song-info').inner_text() == 'Synthwave · F minor'
+    assert page.locator('.envelope[aria-disabled=true]').count() == 2
+    assert page.locator('#midi-channel option').count() == 17
     assert page.locator('#power').is_disabled()
     page.get_by_role('button', name='Octave up').click()
-    assert 'C5' in page.locator('#octave-range').inner_text()
+    assert page.locator('#octave-range').inner_text() == 'C4 – C6'
     page.keyboard.press('z')
-    assert 'C4' in page.locator('#octave-range').inner_text()
+    assert page.locator('#octave-range').inner_text() == 'C3 – C5'
     page.locator('#model').select_option('virus-b')
     assert 'Osirus' in page.locator('#model-info').inner_text()
     page.locator('#firmware').set_input_files({
@@ -62,6 +88,9 @@ def baseline(page):
 
 
 def instrument(page, firmware, directory, timing, expected):
+    # One instrument on the whole keyboard: the pitch and level references are single-mode measurements.
+    page.locator('#mode-single').check()
+    assert page.locator('#bass-steps').is_hidden() and page.locator('#octave-range').inner_text() == 'C4 – C6'
     page.locator('#firmware').set_input_files(firmware)
     page.wait_for_selector('#power:enabled')
     model = page.locator('#model').input_value()
@@ -69,19 +98,31 @@ def instrument(page, firmware, directory, timing, expected):
     page.locator('details.telemetry').evaluate('el => el.open=true')
     if model=='jp8000':
         page.locator('#jp-timing').select_option(timing)
+    # The program dropdown lists the image's 128 names and works before power-on; power-on sends the chosen program.
+    # Loading the image selects the phrase's lead preset (demo/score.ts songs).
+    assert page.locator('#program option').count() == 128 and page.locator('#program').is_enabled()
+    assert program(page) == {'jp8000': "030 Bread'n Butter", 'virus-b': '003 CalliopeJS'}[model]
+    page.locator('#program').select_option('3')
+    assert program(page) == '003 ' + {'jp8000': 'Wall Bob', 'virus-b': 'CalliopeJS'}[model]
+    page.locator('#program-down').click()
+    page.locator('#program-down').click()
+    assert page.locator('#program').input_value() == '1' and page.locator('#program-down').is_disabled()
     page.locator('#power').click()
     page.wait_for_selector('#status-led[data-state=live], #status-led[data-state=error]', timeout=200000)
     assert page.locator('#status-led').get_attribute('data-state') == 'live', page.locator('#status').inner_text()
+    assert page.locator('#connection-title').inner_text() == 'Instrument ready'
     assert page.locator('details.telemetry').get_attribute('open') is not None
+    # VERIFIED (offline renders): program change 0 selects the first entry of each image's program table.
+    assert program(page) == '001 ' + {'jp8000': "Spit'n Slide Bs", 'virus-b': 'Taurus JS'}[model]
     page.locator('#program-up').click()
-    assert page.locator('#patch-number').inner_text() == '002'
+    assert page.locator('#program').input_value() == '2'
     page.locator('#program-down').click()
     page.locator('#modulation').focus()
     page.keyboard.press('ArrowRight')
     assert page.locator('#mod-value').inner_text() == '001'
     page.locator('#gain').focus()
     page.keyboard.press('ArrowLeft')
-    assert page.locator('#gain-value').inner_text() == '−7'
+    assert page.locator('#gain-value').inner_text() == '−7 dB'
     page.locator('#velocity').focus()
     page.keyboard.press('ArrowUp')
     assert page.locator('#velocity-value').inner_text() == '097'
@@ -89,6 +130,7 @@ def instrument(page, firmware, directory, timing, expected):
     key.focus()
     page.keyboard.down('a')
     assert key.get_attribute('aria-pressed') == 'true'
+    assert page.locator('#env').get_attribute('data-state-name') == 'playing'
     expect(page.locator('#level')).not_to_have_text('−∞ dBFS', timeout=30000)
     page.wait_for_timeout(1500)
     live = page.evaluate('__pitch(0.5)')
@@ -102,6 +144,29 @@ def instrument(page, firmware, directory, timing, expected):
         assert abs(live['cents']) <= 15 and live['aperiodicity'] < 0.2, live
         assert live['peak'] < 1 and abs(live['levelDb']) <= 3, live
     assert key.get_attribute('aria-pressed') == 'false'
+    # After the reference measurement: program 1 of the JP-8000 is a mono slide bass, so an earlier note bends it.
+    # MIDI input: asked for at power on; only the chosen channel plays, a zero velocity is a note-off.
+    assert page.evaluate('__midiAsked') == 1
+    assert 'Test keyboard' in page.locator('#midi-input').inner_text()
+    page.locator('#midi-channel').select_option('2')
+    page.evaluate('__midiSend([0x90, 62, 100])')
+    assert page.locator('#note-62').get_attribute('aria-pressed') == 'false'
+    page.evaluate('__midiSend([0x91, 62, 100])')
+    assert page.locator('#note-62').get_attribute('aria-pressed') == 'true'
+    assert page.locator('#midi-led').get_attribute('data-on') is not None
+    page.evaluate('__midiSend([0x91, 62, 0])')
+    assert page.locator('#note-62').get_attribute('aria-pressed') == 'false'
+    page.evaluate('__midiSend([0xb1, 1, 5])')
+    assert page.locator('#mod-value').inner_text() == '005'
+    # Back to modulation 1, as the steps below ran before the MIDI checks existed.
+    page.evaluate('__midiSend([0xb1, 1, 1])')
+    assert page.locator('#mod-value').inner_text() == '001'
+    # The amp envelope is live: a handle edit reaches the engine (its value text changes) without an error.
+    handle = page.locator('#env .envelope-handle[data-handle=release]')
+    before = handle.get_attribute('aria-valuetext')
+    handle.focus()
+    page.keyboard.press('ArrowRight')
+    assert handle.get_attribute('aria-valuetext') != before
     key.hover()
     page.mouse.down()
     assert key.get_attribute('aria-pressed') == 'true'
@@ -110,6 +175,15 @@ def instrument(page, firmware, directory, timing, expected):
     page.locator('#phrase-play').click()
     page.wait_for_selector('#steps [data-current]')
     expect(page.locator('#phrase-status')).to_have_text('Phrase complete.', timeout=120000)
+    # Another phrase brings its tempo and its lead preset for this instrument, and plays while live.
+    page.locator('#song').select_option('mountain-king')
+    assert page.locator('#tempo').input_value() == '132' and page.locator('#song-info').inner_text() == 'Eurodance · after Grieg · B minor'
+    assert program(page) == {'jp8000': '046 Rave 5th', 'virus-b': '065 Prodigy JS'}[model]
+    page.locator('#phrase-play').click()
+    expect(page.locator('#phrase-status')).to_have_text('Playing two bars · B minor · 132 BPM')
+    expect(page.locator('#phrase-status')).to_have_text('Phrase complete.', timeout=120000)
+    page.locator('#song').select_option('night-transit')
+    assert page.locator('#tempo').input_value() == '136'
     page.locator('#phrase-play').click()
     page.locator('#panic').click()
     assert 'Play phrase' in page.locator('#phrase-play').inner_text()
@@ -144,6 +218,7 @@ def rack(page, firmware):
         page.locator('#firmware').set_input_files(image)
         page.wait_for_selector('#power:enabled')
     page.locator('details.telemetry').evaluate('el => el.open=true')
+    page.locator('#mode-single').check()
     page.locator('#rack').select_option('8')
     info = page.locator('#rack-info').inner_text()
     page.locator('#power').click()
@@ -173,6 +248,91 @@ def rack(page, firmware):
     return result
 
 
+def split(page, firmware):
+    """Two layers on a split keyboard: the first image's bass below C4, the other image's lead from C4 up."""
+    for image in firmware:
+        page.locator('#firmware').set_input_files(image)
+        page.wait_for_selector('#power:enabled')
+    page.locator('details.telemetry').evaluate('el => el.open=true')
+    page.locator('#mode-split').check()
+    assert page.locator('#rack').is_disabled()
+    names = [program(page), program(page, '-2')]
+    assert all(len(n) > 4 for n in names), names
+    assert page.locator('#octave-range').inner_text() == 'C3 – C5'
+    # Both layers play the selected instrument with the phrase's bass and lead presets, levels balanced by their
+    # measured RMS (demo/score.ts songs, demo/presets.ts splitLevels); choosing the other instrument switches both.
+    model_names = {'jp8000': 'JP-8000', 'virus-b': 'Virus B'}
+    voicing = {'jp8000': ("006 Big & Dark", "030 Bread'n Butter", '−3 dB', '0 dB'),
+               'virus-b': ('121 SmoothBsBC', '003 CalliopeJS', '−7 dB', '0 dB')}
+    first = page.locator('#model').input_value()
+    for m in (first, *(m for m in model_names if m != first), first):
+        page.locator('#model').select_option(m)
+        assert page.locator('#layer-model-2').inner_text() == model_names[m] == page.locator('#layer-model').inner_text()
+        assert (program(page), program(page, '-2'), page.locator('#layer-level-value').inner_text(),
+                page.locator('#layer-level-value-2').inner_text()) == voicing[m]
+        assert page.locator('#rack-info').inner_text() == f'Split · {model_names[m]} bass + lead · 2 render threads'
+    assert page.locator('#note-59').get_attribute('data-lower') is not None and page.locator('#note-60').get_attribute('data-lower') is None
+    page.locator('#power').click()
+    page.wait_for_selector('#status-led[data-state=live], #status-led[data-state=error]', timeout=300000)
+    assert page.locator('#status-led').get_attribute('data-state') == 'live', page.locator('#status').inner_text()
+    read = lambda: page.locator('#metrics').evaluate(
+        "el => Object.fromEntries([...el.querySelectorAll('dt')].map(dt => [dt.textContent, dt.nextElementSibling.textContent === '—' ? null : Number(dt.nextElementSibling.textContent)]))")
+    page.wait_for_timeout(1500)
+    layers = {}
+    for note, env, other in (('#note-53', '#env', '#env-2'), ('#note-72', '#env-2', '#env')):
+        page.locator(note).hover()
+        page.mouse.down()
+        assert page.locator(env).get_attribute('data-state-name') == 'playing'
+        assert page.locator(other).get_attribute('data-state-name') != 'playing'
+        page.wait_for_timeout(1200)
+        layers[note] = page.evaluate('__pitch(0.5)')
+        page.mouse.up()
+        page.wait_for_timeout(800)
+    assert all(0.001 < v['rms'] and v['peak'] < 1 for v in layers.values()), layers
+    first = program(page, '-2')
+    page.locator('#program-up-2').click()
+    assert program(page, '-2') != first
+    page.locator('#program-down-2').click()
+    assert program(page, '-2') == first
+    level = page.locator('#layer-level-value-2').inner_text()
+    page.locator('#layer-level-2').focus()
+    page.keyboard.press('ArrowLeft')
+    assert page.locator('#layer-level-value-2').inner_text() != level
+    page.locator('#split').focus()
+    page.keyboard.press('ArrowLeft')
+    assert page.locator('#split-value').inner_text() == 'B3' and page.locator('#layer-1-role').inner_text() == 'Bass · below B3'
+    page.keyboard.press('ArrowRight')
+    page.locator('#phrase-play').click()
+    page.wait_for_selector('#bass-steps [data-current]')
+    expect(page.locator('#phrase-status')).to_have_text('Phrase complete.', timeout=120000)
+    metrics = read()
+    assert metrics['Rack modules'] == 2, metrics
+    # Switching the mode while live restarts the instruments in the new mode.
+    for mode, modules in (('single', 1), ('split', 2)):
+        page.locator(f'#mode-{mode}').check()
+        page.wait_for_function(
+            "n => document.querySelector('#status-led').dataset.state === 'live' && [...document.querySelectorAll('#metrics dt')]"
+            ".some(dt => dt.textContent === 'Rack modules' && dt.nextElementSibling.textContent === String(n))", arg=modules, timeout=300000)
+    page.locator('#power').click()
+    page.wait_for_selector('#status-led[data-state=ready]')
+    with tempfile.TemporaryDirectory() as directory, page.expect_download(timeout=600000) as download_info:
+        page.locator('#export').click()
+        download = download_info.value
+        filename = Path(directory) / download.suggested_filename
+        download.save_as(filename)
+        with wave.open(str(filename)) as wav:
+            samples = array('h', wav.readframes(wav.getnframes()))
+            if sys.byteorder != 'little':
+                samples.byteswap()
+            result = {'names': names, 'layerLevels': {k: {'rms': v['rms'], 'peak': v['peak']} for k, v in layers.items()},
+                      'wavName': download.suggested_filename, 'wavFrames': wav.getnframes(), 'wavPcm16Peak': max(abs(n) for n in samples)}
+    assert result['wavName'] == 'night-transit-split-136bpm.wav' and 0 < result['wavPcm16Peak'] < 32767, result
+    page.locator('#mode-single').check()
+    assert page.locator('#bass-steps').is_hidden() and page.locator('#layer-2-role').inner_text() == 'Off · choose Split'
+    assert not page.locator('#rack').is_disabled()
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
@@ -191,6 +351,7 @@ def main():
             errors = []
             page = browser.new_page(viewport={'width': 1360, 'height': 1000})
             page.add_init_script(TAP)
+            page.add_init_script(MIDI)
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(url)
             page.wait_for_selector('#note-60', state='attached')
@@ -201,13 +362,16 @@ def main():
                 page.reload()
                 page.wait_for_selector('#note-60', state='attached')
                 runs.append(instrument(page, firmware, directory, args.timing, expected))
-            racked = None
+            racked = layered = None
             if len(args.firmware) > 1:
                 page.reload()
                 page.wait_for_selector('#note-60', state='attached')
                 racked = rack(page, args.firmware)
+                page.reload()
+                page.wait_for_selector('#note-60', state='attached')
+                layered = split(page, args.firmware)
             assert not errors, errors
-            print(json.dumps({'chromium': browser.version, 'baselinePassed': True, 'instrumentRuns': runs, 'rack': racked}))
+            print(json.dumps({'chromium': browser.version, 'baselinePassed': True, 'instrumentRuns': runs, 'rack': racked, 'split': layered}))
             browser.close()
     finally:
         proc.terminate()
