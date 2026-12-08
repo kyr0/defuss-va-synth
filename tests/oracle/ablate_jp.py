@@ -1,4 +1,4 @@
-"""Reproduce the JP-8000 desktop-JIT discrepancy, changing one native factor at a time."""
+"""Reproduce the LT-8000 desktop-JIT discrepancy, changing one native factor at a time."""
 import argparse
 import hashlib
 import json

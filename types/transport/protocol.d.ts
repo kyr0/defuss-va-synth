@@ -11,6 +11,7 @@ export interface InitCommand {
     preroll: number;
     pipe: PipeStorage;
     initialEvents?: readonly ScheduledMidi[];
+    allowUnverified?: boolean;
 }
 export type Command = InitCommand | {
     op: 'schedule';
@@ -36,4 +37,7 @@ export type Reply = {
 } | {
     type: 'stats';
     values: Record<string, number>;
+} | {
+    type: 'midi';
+    bytes: Uint8Array;
 };

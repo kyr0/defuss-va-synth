@@ -18,9 +18,11 @@
   },
   "include": [
     "src/**/*.ts",
-    "demo/**/*.ts"
+    "demo/**/*.ts",
+    "docs/lt8000/src/**/*.ts"
   ],
   "exclude": [
-    "demo/**/*.test.ts"
+    "demo/**/*.test.ts",
+    "docs/lt8000/src/**/*.test.ts"
   ]
 }

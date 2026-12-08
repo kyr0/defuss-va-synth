@@ -9,6 +9,7 @@ test('firmware validation rejects unknown revisions, sizes and mismatched config
   await expect(identifyFirmware(blank.subarray(1))).rejects.toThrow('512 KiB');
   await expect(openDevice('nord2x',blank,48000,new URL('../engines/',import.meta.url))).rejects.toThrow('qualified');
   await expect(openDevice('virus-b',blank,0,new URL('./',import.meta.url))).rejects.toThrow('rate');
+  await expect(openDevice('jp8000',blank,48000,new URL('../engines/',import.meta.url))).rejects.toThrow('allowUnverifiedFirmware');
 });
 
 test('generated chip functions track upstream state on a ROM-free program and a structural rewrite', async () => {

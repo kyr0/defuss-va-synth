@@ -67,6 +67,7 @@ namespace jeLib
 
 		baseLib::EventListener<uint8_t, uint8_t, int32_t> m_paramChangedListener;
 		baseLib::EventListener<uint32_t, bool> m_buttonChangedListener;
+		baseLib::EventListener<uint8_t, uint16_t> m_rotaryChangedListener;
 
 		float m_masterVolume = 12.0f;
 	};

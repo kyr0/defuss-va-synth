@@ -33,9 +33,10 @@ namespace jeLib
 		bool hasDoneFactoryReset() const { return m_factoryreset; }
 
 		void setButton(devices::SwitchType _type, bool _pressed);
+		void setFader(const uint8_t _fader, const uint16_t _value) { faders.setFader(_fader, _value); }
 
 	private:
-		static void onLedsChanged(devices::Port* _port);
+		void onLedsChanged(devices::Port* _port);
 		void onReceiveMidiByte(uint8_t _byte);
 		void onReceiveSample(int32_t _left, int32_t _right);
 		void onLcdDdRamChanged();
@@ -65,5 +66,6 @@ namespace jeLib
 		SampleBuffer m_sampleBuffer;
 		synthLib::MidiRateLimiter m_midiInRateLimiter;
 		std::vector<synthLib::SMidiEvent> m_midiOutEvents;
+		std::array<uint8_t, 32> m_ledRows{};
 	};
 }

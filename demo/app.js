@@ -1,11 +1,11 @@
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __esm = (fn, res, err2) => function __init() {
-  if (err2) throw err2[0];
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
   try {
     return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
   } catch (e) {
-    throw err2 = [e], e;
+    throw err = [e], e;
   }
 };
 var __export = (target, all) => {
@@ -307,28 +307,28 @@ var init_dist = __esm({
           output.set(input2, offset_output);
           return;
         }
-        let i2 = 0;
+        let i = 0;
         const unrollFactor = 16;
-        for (; i2 <= size2 - unrollFactor; i2 += unrollFactor) {
-          output[offset_output + i2] = input2[offset_input + i2];
-          output[offset_output + i2 + 1] = input2[offset_input + i2 + 1];
-          output[offset_output + i2 + 2] = input2[offset_input + i2 + 2];
-          output[offset_output + i2 + 3] = input2[offset_input + i2 + 3];
-          output[offset_output + i2 + 4] = input2[offset_input + i2 + 4];
-          output[offset_output + i2 + 5] = input2[offset_input + i2 + 5];
-          output[offset_output + i2 + 6] = input2[offset_input + i2 + 6];
-          output[offset_output + i2 + 7] = input2[offset_input + i2 + 7];
-          output[offset_output + i2 + 8] = input2[offset_input + i2 + 8];
-          output[offset_output + i2 + 9] = input2[offset_input + i2 + 9];
-          output[offset_output + i2 + 10] = input2[offset_input + i2 + 10];
-          output[offset_output + i2 + 11] = input2[offset_input + i2 + 11];
-          output[offset_output + i2 + 12] = input2[offset_input + i2 + 12];
-          output[offset_output + i2 + 13] = input2[offset_input + i2 + 13];
-          output[offset_output + i2 + 14] = input2[offset_input + i2 + 14];
-          output[offset_output + i2 + 15] = input2[offset_input + i2 + 15];
+        for (; i <= size2 - unrollFactor; i += unrollFactor) {
+          output[offset_output + i] = input2[offset_input + i];
+          output[offset_output + i + 1] = input2[offset_input + i + 1];
+          output[offset_output + i + 2] = input2[offset_input + i + 2];
+          output[offset_output + i + 3] = input2[offset_input + i + 3];
+          output[offset_output + i + 4] = input2[offset_input + i + 4];
+          output[offset_output + i + 5] = input2[offset_input + i + 5];
+          output[offset_output + i + 6] = input2[offset_input + i + 6];
+          output[offset_output + i + 7] = input2[offset_input + i + 7];
+          output[offset_output + i + 8] = input2[offset_input + i + 8];
+          output[offset_output + i + 9] = input2[offset_input + i + 9];
+          output[offset_output + i + 10] = input2[offset_input + i + 10];
+          output[offset_output + i + 11] = input2[offset_input + i + 11];
+          output[offset_output + i + 12] = input2[offset_input + i + 12];
+          output[offset_output + i + 13] = input2[offset_input + i + 13];
+          output[offset_output + i + 14] = input2[offset_input + i + 14];
+          output[offset_output + i + 15] = input2[offset_input + i + 15];
         }
-        for (; i2 < size2; i2++) {
-          output[offset_output + i2] = input2[offset_input + i2];
+        for (; i < size2; i++) {
+          output[offset_output + i] = input2[offset_input + i];
         }
       }
     };
@@ -390,9 +390,9 @@ var init_pipe = __esm({
         let offset = 0;
         while (offset < count) {
           const n = Math.min(count - offset, CHUNK);
-          for (let i2 = 0; i2 < n; i2++) {
-            this.scratch[2 * i2] = left[offset + i2];
-            this.scratch[2 * i2 + 1] = right[offset + i2];
+          for (let i = 0; i < n; i++) {
+            this.scratch[2 * i] = left[offset + i];
+            this.scratch[2 * i + 1] = right[offset + i];
           }
           if (this.ring.push(this.scratch, n * 2) !== n * 2) throw new Error("Concurrent audio producer");
           offset += n;
@@ -411,9 +411,9 @@ var init_pipe = __esm({
         while (offset < available) {
           const n = Math.min(available - offset, CHUNK);
           this.ring.pop(this.scratch, 2 * n);
-          for (let i2 = 0; i2 < n; i2++) {
-            left[offset + i2] = this.scratch[2 * i2];
-            right[offset + i2] = this.scratch[2 * i2 + 1];
+          for (let i = 0; i < n; i++) {
+            left[offset + i] = this.scratch[2 * i];
+            right[offset + i] = this.scratch[2 * i + 1];
           }
           offset += n;
         }
@@ -460,13 +460,13 @@ var init_pipe = __esm({
       timing(side) {
         const group = side === "producer" ? 0 : 1, offset = group * BINS;
         let samples = 0;
-        for (let i2 = 0; i2 < BINS; i2++) samples += Atomics.load(this.hist, offset + i2) >>> 0;
+        for (let i = 0; i < BINS; i++) samples += Atomics.load(this.hist, offset + i) >>> 0;
         const maxUs = Atomics.load(this.maxMicros, group) >>> 0;
         let accumulated = 0, p99UpperUs = 0;
-        for (let i2 = 0; samples > 0 && i2 < BINS; i2++) {
-          accumulated += Atomics.load(this.hist, offset + i2) >>> 0;
+        for (let i = 0; samples > 0 && i < BINS; i++) {
+          accumulated += Atomics.load(this.hist, offset + i) >>> 0;
           if (accumulated >= Math.ceil(samples * 0.99)) {
-            p99UpperUs = i2 === BINS - 1 ? maxUs : Math.min(maxUs, upperMicros(i2));
+            p99UpperUs = i === BINS - 1 ? maxUs : Math.min(maxUs, upperMicros(i));
             break;
           }
         }
@@ -497,7 +497,7 @@ function checkPacket(bytes) {
     throw new RangeError("Expected a complete channel-voice message or SysEx");
   }
   const end = bytes.length - (status === 240 ? 1 : 0);
-  for (let i2 = 1; i2 < end; i2++) if (bytes[i2] >= 128) throw new RangeError("Status byte inside MIDI data");
+  for (let i = 1; i < end; i++) if (bytes[i] >= 128) throw new RangeError("Status byte inside MIDI data");
 }
 var before, channelLength, FrameQueue, MidiStream;
 var init_events = __esm({
@@ -673,6 +673,12 @@ var init_session = __esm({
         this.queue.clear();
         this.stream.reset();
       }
+      /** MIDI the instrument sent since the last call (whole messages in render order), such as the LT-8000's display
+       *  and LED messages (0xF0 0x7D …); empty when there is none. VERIFIED: tests/panel.test.ts reads them offline. */
+      takeMidiOut() {
+        this.requireOpen();
+        return this.device.takeMidiOut();
+      }
       stats() {
         this.requireOpen();
         return { ...this.device.stats(), prerollFrames: this.prerollFrames, prerollMs: this.prerollMs, frame: this.frame, queuedEvents: this.queue.size, lateEvents: this.queue.lateEvents, droppedBatches: this.queue.droppedBatches };
@@ -747,6 +753,7 @@ var init_live = __esm({
         this.worker.onmessage = ({ data }) => {
           if (data.type === "fatal") this.fail(new Error(data.error));
           else if (data.type === "stats") this.telemetry = data.values;
+          else if (data.type === "midi") this.midiOut(data.bytes);
           else {
             const entry = this.requests.get(data.id);
             if (!entry) return;
@@ -769,6 +776,32 @@ var init_live = __esm({
       error;
       closing;
       finished = false;
+      midiListener;
+      early = [];
+      earlyBytes = 0;
+      /** Called with the MIDI the instrument sends (whole messages, in order), about one render block ahead of the audio.
+       *  What it sent before a listener was set, such as during open()'s preroll, is kept (the newest 1 MiB) and delivered
+       *  when one is. VERIFIED: docs/lt8000/browser_check.py reads the display a 4 s preroll's boot left. */
+      get onmidiout() {
+        return this.midiListener;
+      }
+      set onmidiout(listener) {
+        this.midiListener = listener;
+        if (!listener) return;
+        const early = this.early;
+        this.early = [];
+        this.earlyBytes = 0;
+        for (const bytes of early) listener(bytes);
+      }
+      midiOut(bytes) {
+        if (this.midiListener) {
+          this.midiListener(bytes);
+          return;
+        }
+        this.early.push(bytes);
+        this.earlyBytes += bytes.length;
+        while (this.earlyBytes > 1024 * 1024) this.earlyBytes -= this.early.shift().length;
+      }
       static async open(options) {
         if (globalThis.crossOriginIsolated !== true || typeof SharedArrayBuffer === "undefined") throw new Error("Shared audio requires a cross-origin-isolated page (COOP: same-origin and COEP: require-corp)");
         if (options.context.state === "closed") throw new Error("AudioContext is closed");
@@ -797,7 +830,7 @@ var init_live = __esm({
           await Promise.race([installWorklet(options.context, new URL("worklet.js", base2)), stopped]);
           const storage = allocatePipe(latency);
           synth = new _VaSynth(options.context, base2, storage);
-          await Promise.race([synth.post({ op: "init", model: options.model, firmware: firmware2, rate, base: base2.href, mode: options.mode, pipe: storage, initialEvents: options.initialEvents, preroll }, [firmware2.buffer]), stopped]);
+          await Promise.race([synth.post({ op: "init", model: options.model, firmware: firmware2, rate, base: base2.href, mode: options.mode, pipe: storage, initialEvents: options.initialEvents, preroll, allowUnverified: options.allowUnverifiedFirmware === true }, [firmware2.buffer]), stopped]);
           return synth;
         } catch (error) {
           synth?.fail(error instanceof Error ? error : new Error(String(error)));
@@ -942,9 +975,9 @@ function dispatch(functions) {
   if (!module) {
     const imports2 = [count];
     const body = [0];
-    for (let i2 = 0; i2 < count; i2++) {
-      imports2.push(1, 101, 1, 65 + i2, 0, 0);
-      body.push(16, i2);
+    for (let i = 0; i < count; i++) {
+      imports2.push(1, 101, 1, 65 + i, 0, 0);
+      body.push(16, i);
     }
     body.push(11);
     const bytes = Uint8Array.from([
@@ -988,8 +1021,8 @@ function dispatch(functions) {
     dispatchModules.set(count, module);
   }
   const imports = {};
-  functions.forEach((f, i2) => {
-    imports[String.fromCharCode(65 + i2)] = f;
+  functions.forEach((f, i) => {
+    imports[String.fromCharCode(65 + i)] = f;
   });
   return new WebAssembly.Instance(module, { e: imports }).exports.run;
 }
@@ -1089,10 +1122,10 @@ var init_wasm = __esm({
         this.set(local);
       }
       /** Sign-extend a value in the low bits of an i32. */
-      sign(bits2) {
-        this.constant(32 - bits2);
+      sign(bits) {
+        this.constant(32 - bits);
         this.op(116);
-        this.constant(32 - bits2);
+        this.constant(32 - bits);
         this.op(117);
       }
       /** Direct call to function `index` of the same module. */
@@ -1148,8 +1181,8 @@ function eramAddresses(desc) {
   };
 }
 function readEramControl(memory, at) {
-  const u82 = new Uint8Array(memory.buffer), view = new DataView(memory.buffer);
-  return { activeNext: u82[at.activeN] !== 0, start: view.getUint16(at.start, true), activeCurrent: u82[at.activeC] !== 0, commit: view.getUint16(at.commit, true) };
+  const u8 = new Uint8Array(memory.buffer), view = new DataView(memory.buffer);
+  return { activeNext: u8[at.activeN] !== 0, start: view.getUint16(at.start, true), activeCurrent: u8[at.activeC] !== 0, commit: view.getUint16(at.commit, true) };
 }
 function compile(memory, desc, tick2, start, end, entry, live2) {
   const shared = desc.subarray(24);
@@ -1281,19 +1314,19 @@ function createEspJit(timing = "cycle") {
         const first = new Uint32Array(memory.buffer, desc[7], CYCLES);
         const second = new Uint32Array(memory.buffer, desc[19], CYCLES);
         const edits2 = new Uint8Array(memory.buffer, desc[48], 2 * CYCLES), liveFlags = new Uint8Array(2 * CYCLES);
-        for (let i2 = 0; i2 < 2 * CYCLES; i2++) liveFlags[i2] = desktop || edits2[i2] ? 1 : 0;
+        for (let i = 0; i < 2 * CYCLES; i++) liveFlags[i] = desktop || edits2[i] ? 1 : 0;
         const signature = new Uint32Array(4 * CYCLES);
-        for (let i2 = 0; i2 < CYCLES; i2++) {
-          signature[i2] = signatureWord(first[i2], liveFlags[i2]);
-          signature[CYCLES + i2] = signatureWord(second[i2], liveFlags[CYCLES + i2]);
-          signature[2 * CYCLES + i2] = liveFlags[i2];
-          signature[3 * CYCLES + i2] = liveFlags[CYCLES + i2];
+        for (let i = 0; i < CYCLES; i++) {
+          signature[i] = signatureWord(first[i], liveFlags[i]);
+          signature[CYCLES + i] = signatureWord(second[i], liveFlags[CYCLES + i]);
+          signature[2 * CYCLES + i] = liveFlags[i];
+          signature[3 * CYCLES + i] = liveFlags[CYCLES + i];
         }
         const publish = (run2) => {
           new Uint8Array(memory.buffer, desc[49], 2 * CYCLES).set(run2 ? liveFlags : liveFlags.fill(1));
           return run2;
         };
-        if (previous && signature.every((v, i2) => v === previous.signature[i2])) {
+        if (previous && signature.every((v, i) => v === previous.signature[i])) {
           cacheHits++;
           return publish(previous.run);
         }
@@ -1305,7 +1338,7 @@ function createEspJit(timing = "cycle") {
           for (let q = 0; q < 4; q++) words.set(signature.subarray(q * CYCLES + offset, q * CYCLES + offset + SEGMENT), q * SEGMENT);
           if (entry) words.set([+entry.activeNext, entry.activeNext ? entry.start : 0, +entry.activeCurrent, entry.activeCurrent ? entry.commit : 0], 4 * SEGMENT);
           const old = previous?.segments[offset / SEGMENT];
-          if (old && words.every((word, i2) => word === old.signature[i2])) {
+          if (old && words.every((word, i) => word === old.signature[i])) {
             segments.push(old);
             continue;
           }
@@ -1404,11 +1437,11 @@ var init_esp = __esm({
         e.assign(this.lastB, core[2]);
         e.assign(this.skip, core[3]);
         e.assign(this.last30, core[4], 45, 0);
-        this.accumulators = [8, 10].map((i2) => {
+        this.accumulators = [8, 10].map((i) => {
           const pool = [e.local(), e.local(), e.local(), e.local()];
-          e.assign(pool[0], core[i2]);
-          for (let j = 0; j < 3; j++) e.assign(pool[j + 1], core[i2 + 1] + 4 * j);
-          return { current: pool[0], history: pool.slice(1), pool, accAt: core[i2], histAt: core[i2 + 1] };
+          e.assign(pool[0], core[i]);
+          for (let j = 0; j < 3; j++) e.assign(pool[j + 1], core[i + 1] + 4 * j);
+          return { current: pool[0], history: pool.slice(1), pool, accAt: core[i], histAt: core[i + 1] };
         });
       }
       emit;
@@ -1740,7 +1773,7 @@ var init_esp = __esm({
           e.set(this.last30);
           const acc = this.accumulators[dest];
           const old = acc.current;
-          const next = acc.pool.find((x2) => x2 !== acc.history[(slot + 1) % 3] && x2 !== acc.history[(slot + 2) % 3]);
+          const next = acc.pool.find((x) => x !== acc.history[(slot + 1) % 3] && x !== acc.history[(slot + 2) % 3]);
           if (zeroProduct) {
             if (clear) {
               e.constant(0);
@@ -1798,7 +1831,7 @@ var init_esp = __esm({
         };
         for (const a of this.accumulators) {
           store(a.accAt, a.current);
-          for (let i2 = 0; i2 < 3; i2++) store(a.histAt + 4 * i2, a.history[i2]);
+          for (let i = 0; i < 3; i++) store(a.histAt + 4 * i, a.history[i]);
         }
         this.skipValue();
         e.set(this.skip);
@@ -2033,8 +2066,8 @@ function moduleBytes(fn, shared, links = 0, backedge = false) {
   const bodyLength = body.reduce((n, part) => n + part.length, 0);
   const code = 1 + size2.length + head.length + bodyLength + 1;
   const imports = [...unsigned(1 + links + (backedge ? 1 : 0)), 1, 101, 1, 109, 2, ...memory];
-  for (let i2 = 0; i2 < links; i2++) {
-    const name = [..."f" + i2].map((c) => c.charCodeAt(0));
+  for (let i = 0; i < links; i++) {
+    const name = [..."f" + i].map((c) => c.charCodeAt(0));
     imports.push(1, 101, name.length, ...name, 0, 0);
   }
   if (backedge) imports.push(1, 101, 1, 98, 0, 1);
@@ -2059,12 +2092,12 @@ function moduleBytes(fn, shared, links = 0, backedge = false) {
   out[out.length - 1] = END2;
   return out;
 }
-function aguUpdate(k, i2, add, nLocal, out) {
-  const f = k.f, g = k.aguOf(i2);
+function aguUpdate(k, i, add, nLocal, out) {
+  const f = k.f, g = k.aguOf(i);
   const op = add ? I32_ADD : I32_SUB;
   const step = () => nLocal === null ? f.i32(1) : f.get(nLocal);
   if (g.mode === "linear") {
-    f.get(k.r[i2]);
+    f.get(k.r[i]);
     step();
     f.op(op);
     f.i32(16777215);
@@ -2074,11 +2107,11 @@ function aguUpdate(k, i2, add, nLocal, out) {
   }
   if (g.mode === "wrap") {
     const temp = k.tmp32();
-    f.get(k.r[i2]);
+    f.get(k.r[i]);
     f.i32(g.mask);
     f.op(I32_AND);
     f.set(temp);
-    f.get(k.r[i2]);
+    f.get(k.r[i]);
     f.get(temp);
     f.op(I32_XOR);
     f.get(temp);
@@ -2097,13 +2130,13 @@ function aguUpdate(k, i2, add, nLocal, out) {
   f.i32(8);
   f.op(I32_SHR_S);
   f.set(n);
-  f.get(k.r[i2]);
+  f.get(k.r[i]);
   f.get(g.lmask);
   f.i32(-1);
   f.op(I32_XOR);
   f.op(I32_AND);
   f.set(lower2);
-  f.get(k.r[i2]);
+  f.get(k.r[i]);
   f.get(n);
   f.op(op);
   f.set(out);
@@ -3330,7 +3363,7 @@ function scan(view, d, pc, classify, maxWords, volatile, first) {
   return list;
 }
 function readDesc(view, at) {
-  const w = (i2) => view.getUint32(at + 4 * i2, true);
+  const w = (i) => view.getUint32(at + 4 * i, true);
   return {
     x: w(0),
     y: w(1),
@@ -3364,8 +3397,8 @@ function readDesc(view, at) {
     dsp: w(30)
   };
 }
-function staticTarget(i2, at) {
-  const { jump, op, ext } = i2;
+function staticTarget(i, at) {
+  const { jump, op, ext } = i;
   switch (jump) {
     case 1:
     case 2:
@@ -3399,7 +3432,7 @@ function discover(view, d, entry, classify, loop, covered, links, volatile) {
       if (blocks.has(key)) return;
       const list = scan(view, d, s, classify, loop && loop.la1 > s ? loop.la1 - s : 0, volatile, variant);
       if (!list.length) return;
-      const words = list.reduce((n, i2) => n + i2.words, 0), next = s + words, last = list[list.length - 1];
+      const words = list.reduce((n, i) => n + i.words, 0), next = s + words, last = list[list.length - 1];
       blocks.set(key, { start: s, list, words, next, variant });
       const jump = isJump(last.jump) ? last.jump : 0;
       if (!jump) {
@@ -3413,8 +3446,8 @@ function discover(view, d, entry, classify, loop, covered, links, volatile) {
   }
   return [...blocks.values()];
 }
-function lowerInstruction(k, i2, exitBefore, selfModified) {
-  const f = k.f, { op, ext, move, alu } = i2;
+function lowerInstruction(k, i, exitBefore, selfModified) {
+  const f = k.f, { op, ext, move, alu } = i;
   if ((move === 12 || move === 13) && !alu) return true;
   if (move === 12 || move === 13) {
     condition(k, op >> 8 & 15);
@@ -3489,9 +3522,9 @@ function lowerRegion(view, d, blocks, links, id, backedge) {
   if (backedge) k.backedgeHook = links.length;
   const selfModified = f.local(I32), la1 = f.local(I32), stop = f.local(I32), verified = f.local(I32);
   f.op(BLOCK, VOID2, BLOCK, VOID2, LOOP, VOID2);
-  for (let i2 = 0; i2 < n; i2++) f.op(BLOCK, VOID2);
-  for (let i2 = 0; i2 < n; i2++) {
-    const { start, variant } = blocks[i2];
+  for (let i = 0; i < n; i++) f.op(BLOCK, VOID2);
+  for (let i = 0; i < n; i++) {
+    const { start, variant } = blocks[i];
     f.get(k.pcOut);
     f.i32(start);
     f.op(I32_EQ);
@@ -3507,7 +3540,7 @@ function lowerRegion(view, d, blocks, links, id, backedge) {
         f.op(I32_EQ, I32_AND);
       }
     }
-    f.op(BR_IF, i2);
+    f.op(BR_IF, i);
   }
   f.op(BR, n + 2);
   const addDone = (count) => {
@@ -3529,7 +3562,7 @@ function lowerRegion(view, d, blocks, links, id, backedge) {
       f.i32(1 << b);
       f.op(I32_AND, I32_EQZ, IF2, VOID2);
     }
-    const words = list.flatMap((i2) => i2.ext === void 0 ? [i2.op] : [i2.op, i2.ext]);
+    const words = list.flatMap((i) => i.ext === void 0 ? [i.op] : [i.op, i.ext]);
     for (let w = 0; w < words.length; w += 2) {
       f.i32(0);
       if (w + 1 < words.length) {
@@ -3571,8 +3604,8 @@ function lowerRegion(view, d, blocks, links, id, backedge) {
     at = start;
     let jumped = false;
     for (let j = 0; j < list.length; j++) {
-      const i2 = list[j], here = at;
-      at += i2.words;
+      const i = list[j], here = at;
+      at += i.words;
       k.resetTemps();
       k.writesMemory = false;
       const exitBefore = () => {
@@ -3588,12 +3621,12 @@ function lowerRegion(view, d, blocks, links, id, backedge) {
         exitBefore();
         f.op(END2);
       }
-      if (i2.jump >= 9 && i2.jump <= 11) {
-        transferOp(k, i2.jump, i2.op);
+      if (i.jump >= 9 && i.jump <= 11) {
+        transferOp(k, i.jump, i.op);
         continue;
       }
-      if (i2.jump >= 18 && i2.jump <= 27) {
-        if (!(i2.jump < 22 ? displacementMove(k, i2.jump, i2.op, i2.ext, exitBefore, selfModified) : immediateAlu(k, i2.jump, i2.op, i2.ext)))
+      if (i.jump >= 18 && i.jump <= 27) {
+        if (!(i.jump < 22 ? displacementMove(k, i.jump, i.op, i.ext, exitBefore, selfModified) : immediateAlu(k, i.jump, i.op, i.ext)))
           throw new Refused(b, j);
         if (k.writesMemory) {
           f.get(selfModified);
@@ -3606,15 +3639,15 @@ function lowerRegion(view, d, blocks, links, id, backedge) {
         }
         continue;
       }
-      if (i2.jump === 16 || i2.jump === 17) {
-        const r = shiftOp(k, i2.jump === 16, i2.op & 1, i2.op >> 7 & 1, i2.op >> 1 & 63);
+      if (i.jump === 16 || i.jump === 17) {
+        const r = shiftOp(k, i.jump === 16, i.op & 1, i.op >> 7 & 1, i.op >> 1 & 63);
         if (!r) throw new Refused(b, j);
         f.get(r.value);
         f.set(r.d ? k.b : k.a);
         k.writes[r.d ? "b" : "a"] = true;
         continue;
       }
-      if (i2.jump === 5 && i2.op >> 9 & 1 && k.backedgeHook >= 0 && j === list.length - 1) {
+      if (i.jump === 5 && i.op >> 9 & 1 && k.backedgeHook >= 0 && j === list.length - 1) {
         k.backedges.push(f.bytes.length);
         f.i32(d.dsp);
         f.get(k.done);
@@ -3627,12 +3660,12 @@ function lowerRegion(view, d, blocks, links, id, backedge) {
         f.op(I32_ADD);
         f.set(k.done);
       }
-      if (i2.jump) {
-        if (j !== list.length - 1 || !jumpOp(k, i2.jump, i2.op, i2.ext, here, i2.words)) throw new Refused(b, j);
+      if (i.jump) {
+        if (j !== list.length - 1 || !jumpOp(k, i.jump, i.op, i.ext, here, i.words)) throw new Refused(b, j);
         jumped = true;
         continue;
       }
-      if (!lowerInstruction(k, i2, exitBefore, selfModified)) throw new Refused(b, j);
+      if (!lowerInstruction(k, i, exitBefore, selfModified)) throw new Refused(b, j);
       if (k.writesMemory) {
         f.get(selfModified);
         f.op(IF2, VOID2);
@@ -3711,8 +3744,8 @@ function storeRegisters(out, k, d) {
     out.store(STORE8, d.sc, R.sc);
   }
   if (k.writes.lc) out.store(STORE32, d.lc, R.lc);
-  for (const i2 of k.writes.r) out.store(STORE32, d.r + 4 * i2, r[i2]);
-  for (const i2 of k.writes.n) out.store(STORE32, d.n + 4 * i2, n[i2]);
+  for (const i of k.writes.r) out.store(STORE32, d.r + 4 * i, r[i]);
+  for (const i of k.writes.n) out.store(STORE32, d.n + 4 * i, n[i]);
   if (k.wroteAny) {
     out.get(k.wrote);
     out.op(IF2, VOID2);
@@ -3727,7 +3760,7 @@ function storeRegisters(out, k, d) {
 function assembleRegion(k, d, la1, links, id) {
   const out = new Fn(2), regs = k, u = k.used, R = regs.regs;
   out.types.push(...k.f.types);
-  const x2 = out.local(I64);
+  const x = out.local(I64);
   const fail = () => {
     out.get(1);
     out.i32(-1);
@@ -3756,8 +3789,8 @@ function assembleRegion(k, d, la1, links, id) {
   out.op(I32_AND);
   out.op(SELECT2);
   out.set(la1);
-  for (const [i2, g] of k.agu) {
-    const m = d.m + 4 * i2;
+  for (const [i, g] of k.agu) {
+    const m = d.m + 4 * i;
     if (g.mode === "wrap") {
       out.i32(0);
       out.mem(LOAD32, m);
@@ -3782,19 +3815,19 @@ function assembleRegion(k, d, la1, links, id) {
     out.op(I32_GE_U, IF2, VOID2);
     fail();
     out.load(LOAD32, m, g.lm);
-    out.load(LOAD32, d.mMask + 4 * i2, g.lmask);
-    out.load(LOAD32, d.mModulo + 4 * i2, g.lmod);
+    out.load(LOAD32, d.mMask + 4 * i, g.lmask);
+    out.load(LOAD32, d.mModulo + 4 * i, g.lmod);
   }
   const pairIn = (at, lo, hi) => {
     out.i32(0);
     out.mem(LOAD64, at);
-    out.set(x2);
-    out.get(x2);
+    out.set(x);
+    out.get(x);
     out.op(I32_WRAP);
     out.i32(16777215);
     out.op(I32_AND);
     out.set(lo);
-    out.get(x2);
+    out.get(x);
     out.i64(24n);
     out.op(I64_SHR_U);
     out.op(I32_WRAP);
@@ -3818,9 +3851,9 @@ function assembleRegion(k, d, la1, links, id) {
   }
   if (u.has("lc")) out.load(LOAD32, d.lc, R.lc);
   const r = k.r, n = k.n;
-  for (let i2 = 0; i2 < 8; i2++) {
-    if (u.has("r" + i2)) out.load(LOAD32, d.r + 4 * i2, r[i2]);
-    if (u.has("n" + i2)) out.load(LOAD32, d.n + 4 * i2, n[i2]);
+  for (let i = 0; i < 8; i++) {
+    if (u.has("r" + i)) out.load(LOAD32, d.r + 4 * i, r[i]);
+    if (u.has("n" + i)) out.load(LOAD32, d.n + 4 * i, n[i]);
   }
   out.load(LOAD32, d.pc, k.pcOut);
   out.get(1);
@@ -3829,7 +3862,7 @@ function assembleRegion(k, d, la1, links, id) {
   out.inserted = k.f.bytes;
   storeRegisters(out, k, d);
   out.store(STORE32, d.pc, k.pcOut);
-  links.forEach((target, i2) => {
+  links.forEach((target, i) => {
     out.get(k.pcOut);
     out.i32(target);
     out.op(I32_EQ);
@@ -3839,7 +3872,7 @@ function assembleRegion(k, d, la1, links, id) {
     out.get(0);
     out.get(k.done);
     out.bytes.push(RETURN_CALL);
-    unsigned32(out.bytes, i2);
+    unsigned32(out.bytes, i);
     out.op(END2);
   });
   out.i32(-2);
@@ -3865,9 +3898,9 @@ function compileRegion(memory, descAt, pc, classify, covered = /* @__PURE__ */ n
       const code = [];
       for (const b of blocks) {
         let at = b.start;
-        for (const i2 of b.list) {
-          if (!(b.variant && at === b.start)) code.push([at, { op: i2.op, ext: i2.ext }]);
-          at += i2.words;
+        for (const i of b.list) {
+          if (!(b.variant && at === b.start)) code.push([at, { op: i.op, ext: i.ext }]);
+          at += i.words;
         }
       }
       return { fn, starts: blocks.map((b) => b.start), links, code };
@@ -3875,11 +3908,11 @@ function compileRegion(memory, descAt, pc, classify, covered = /* @__PURE__ */ n
       if (!(error instanceof Refused)) throw error;
       const b = blocks[error.block];
       if (error.index === 0) {
-        blocks = blocks.filter((_, i2) => i2 !== error.block);
+        blocks = blocks.filter((_, i) => i !== error.block);
         continue;
       }
       b.list = b.list.slice(0, error.index);
-      b.words = b.list.reduce((n, i2) => n + i2.words, 0);
+      b.words = b.list.reduce((n, i) => n + i.words, 0);
       b.next = b.start + b.words;
     }
   }
@@ -3938,8 +3971,8 @@ function createDspJit({ realtime = false } = {}) {
     const bytes = moduleBytes(region.fn, memory.buffer instanceof SharedArrayBuffer, region.links.length, !!backedge);
     const imports = { m: memory };
     if (backedge) imports.b = backedge;
-    region.links.forEach((target, i2) => {
-      imports["f" + i2] = byEntry.get(target).run;
+    region.links.forEach((target, i) => {
+      imports["f" + i] = byEntry.get(target).run;
     });
     const instance = new WebAssembly.Instance(new WebAssembly.Module(bytes), { e: imports });
     const entry = { run: instance.exports.run, starts: region.starts, id, code: region.code.map(([at]) => at), linkers: /* @__PURE__ */ new Set() };
@@ -4259,14 +4292,14 @@ var init_dsp563 = __esm({
         this.used32 = this.used64 = 0;
       }
       /** Address-modifier constants for Rn as compiled; the prologue checks they still hold. Bit-reverse is refused. */
-      aguOf(i2) {
-        let g = this.agu.get(i2);
+      aguOf(i) {
+        let g = this.agu.get(i);
         if (!g) {
-          const m = this.view.getUint32(this.d.m + 4 * i2, true), t = m & 65535;
+          const m = this.view.getUint32(this.d.m + 4 * i, true), t = m & 65535;
           g = {
             m,
-            mask: this.view.getUint32(this.d.mMask + 4 * i2, true),
-            modulo: this.view.getUint32(this.d.mModulo + 4 * i2, true),
+            mask: this.view.getUint32(this.d.mMask + 4 * i, true),
+            modulo: this.view.getUint32(this.d.mModulo + 4 * i, true),
             mode: t === 65535 ? "linear" : t <= 32767 ? "modulo" : "wrap",
             lm: -1,
             lmask: -1,
@@ -4277,7 +4310,7 @@ var init_dsp563 = __esm({
             g.lmask = this.f.local(I32);
             g.lmod = this.f.local(I32);
           }
-          this.agu.set(i2, g);
+          this.agu.set(i, g);
         }
         return (g.m & 65535) === 0 ? null : g;
       }
@@ -4309,9 +4342,9 @@ function coefficients(inputRate, outputRate) {
   for (let p = 0; p < PHASES; p++) {
     let sum = 0;
     for (let k = 0; k < TAPS; k++) {
-      const x2 = k - delay + p / PHASES;
+      const x = k - delay + p / PHASES;
       const window2 = 0.42 - 0.5 * Math.cos(2 * Math.PI * k / (TAPS - 1)) + 0.08 * Math.cos(4 * Math.PI * k / (TAPS - 1));
-      const weight = window2 * (x2 === 0 ? cutoff : Math.sin(Math.PI * cutoff * x2) / (Math.PI * x2));
+      const weight = window2 * (x === 0 ? cutoff : Math.sin(Math.PI * cutoff * x) / (Math.PI * x));
       table[p * TAPS + k] = weight;
       sum += weight;
     }
@@ -4333,7 +4366,7 @@ var init_rate = __esm({
       constructor(inputRate, outputRate) {
         this.inputRate = inputRate;
         this.outputRate = outputRate;
-        if (![inputRate, outputRate].every((x2) => Number.isSafeInteger(x2) && x2 >= 8e3 && x2 <= 192e3)) throw new RangeError("Unsupported PCM rate");
+        if (![inputRate, outputRate].every((x) => Number.isSafeInteger(x) && x >= 8e3 && x <= 192e3)) throw new RangeError("Unsupported PCM rate");
         this.table = inputRate === outputRate ? new Float32Array(0) : coefficients(inputRate, outputRate);
         this.groupDelaySeconds = inputRate === outputRate ? 0 : delay / inputRate;
       }
@@ -4351,16 +4384,16 @@ var init_rate = __esm({
           const n = Math.min(count, 512, Math.max(1, Math.floor(2048 * this.outputRate / this.inputRate)));
           if (this.inputRate === this.outputRate) {
             const pcm = pull(n);
-            for (let i2 = 0; i2 < n; i2++) {
-              left[offset + i2] = pcm[2 * i2];
-              right[offset + i2] = pcm[2 * i2 + 1];
+            for (let i = 0; i < n; i++) {
+              left[offset + i] = pcm[2 * i];
+              right[offset + i] = pcm[2 * i + 1];
             }
           } else {
             const needed = Math.floor((this.phase + n * this.inputRate) / this.outputRate);
             const pcm = needed ? pull(needed) : null;
             const table = this.table, hl = this.l, hr = this.r, inputRate = this.inputRate, outputRate = this.outputRate;
             let at = 0, phase2 = this.phase, cursor = this.cursor;
-            for (let i2 = 0; i2 < n; i2++) {
+            for (let i = 0; i < n; i++) {
               phase2 += inputRate;
               while (phase2 >= outputRate) {
                 phase2 -= outputRate;
@@ -4421,8 +4454,8 @@ var init_rate = __esm({
                 l += w * hl[h2 + 15];
                 r += w * hr[h2 + 15];
               }
-              left[offset + i2] = l;
-              right[offset + i2] = r;
+              left[offset + i] = l;
+              right[offset + i] = r;
             }
             this.phase = phase2;
             this.cursor = cursor;
@@ -4445,20 +4478,25 @@ async function readWasm(url) {
   if (!res.ok) throw new Error(`Could not load engine (${res.status})`);
   return new Uint8Array(await res.arrayBuffer());
 }
-async function identifyFirmware(bytes) {
-  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB JP-8000 or Virus B flash image");
+async function describeFirmware(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB LT-8000 or Virus B flash image");
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(bytes)));
-  const hex = Array.from(hash, (n) => n.toString(16).padStart(2, "0")).join("");
-  if (devices.jp8000.hash === hex) return "jp8000";
-  if (devices["virus-b"].hash === hex) return "virus-b";
-  throw new Error(`Unrecognized firmware revision (${hex.slice(0, 12)}). See the supported firmware table.`);
+  const sha256 = Array.from(hash, (n) => n.toString(16).padStart(2, "0")).join("");
+  return { ...FIRMWARE[sha256], sha256 };
 }
-async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", realtime = false) {
+async function identifyFirmware(bytes) {
+  const { model: model2, sha256 } = await describeFirmware(bytes);
+  if (!model2) throw new Error(`Unrecognized firmware revision (${sha256.slice(0, 12)}). See the supported firmware table.`);
+  return model2;
+}
+async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", realtime = false, allowUnverified = false) {
   if (model2 === "nord2x") throw new Error("Nord Lead 2X has no qualified JIT backend in this release");
   if (mode !== "jit" && mode !== "interpreter" && !(model2 === "jp8000" && mode === "desktop-jit")) throw new RangeError("Unsupported execution mode");
   if (!Number.isSafeInteger(outputRate) || outputRate < 8e3 || outputRate > 192e3) throw new RangeError("Unsupported output rate");
   const owned2 = new Uint8Array(firmware2);
-  if (await identifyFirmware(owned2) !== model2) throw new Error("Firmware belongs to a different instrument");
+  const known = await describeFirmware(owned2);
+  if (!known.model && !allowUnverified) throw new Error(`Unrecognized firmware revision (${known.sha256.slice(0, 12)}). See the supported firmware table, or set allowUnverifiedFirmware for a rebuilt image.`);
+  if (known.model && known.model !== model2) throw new Error("Firmware belongs to a different instrument");
   const def = devices[model2];
   const [factory, wasmBinary] = await Promise.all([
     import(new URL(`${def.name}_engine.mjs`, assets).href),
@@ -4467,6 +4505,7 @@ async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", r
   const esp = model2 === "jp8000" && mode !== "interpreter" ? createEspJit(mode === "desktop-jit" ? "desktop" : "cycle") : void 0;
   const dsp = model2 === "virus-b" && mode === "jit" ? createDspJit({ realtime }) : void 0;
   const mod = await factory.default({ wasmBinary, noInitialRun: true, print() {
+  }, printErr() {
   }, ...esp?.options, ...dsp?.options });
   if (model2 === "virus-b") {
     if (mode === "jit" && !mod._va_virus_jit_mode) throw new Error("Virus engine lacks its JIT entry point");
@@ -4490,8 +4529,18 @@ async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", r
   }
   try {
     let pull2 = function(count) {
-      const code2 = mod._gmr_process(handle, 0, pcmAt, count, midiAt, pending, 0, 0, 0);
+      const code2 = mod._gmr_process(handle, 0, pcmAt, count, midiAt, pending, outAt, outCapacity, outSizeAt);
       if (code2 !== 0) throw new Error(`Device render failed (${code2})`);
+      const sent = new DataView(mod.HEAPU8.buffer).getUint32(outSizeAt, true);
+      if (sent) {
+        outChunks.push(mod.HEAPU8.slice(outAt, outAt + sent));
+        outBytes += sent;
+        while (outBytes > 1024 * 1024) {
+          const old = outChunks.shift();
+          outBytes -= old.length;
+          outDropped += old.length;
+        }
+      }
       pending = 0;
       nativeFrames += count;
       if (!outView || outView.buffer !== mod.HEAPF32.buffer) outView = new Float32Array(mod.HEAPF32.buffer, pcmAt, 4096);
@@ -4508,6 +4557,9 @@ async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", r
     const rate = new RateConverter(nativeRate, outputRate);
     const midiCapacity = 1024 * 1024;
     const midiAt = alloc(midiCapacity), pcmAt = alloc(2048 * 2 * 4);
+    const outCapacity = 64 * 1024, outAt = alloc(outCapacity), outSizeAt = alloc(4);
+    const outChunks = [];
+    let outBytes = 0, outDropped = 0;
     let pending = 0, nativeFrames = 0, outView;
     return {
       midi(packet) {
@@ -4515,6 +4567,21 @@ async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", r
         if (packet.byteLength > midiCapacity - pending) throw new RangeError("Native MIDI queue full");
         mod.HEAPU8.set(packet, midiAt + pending);
         pending += packet.byteLength;
+      },
+      takeMidiOut() {
+        if (outChunks.length === 1) {
+          outBytes = 0;
+          return outChunks.pop();
+        }
+        const bytes = new Uint8Array(outBytes);
+        let at = 0;
+        for (const chunk of outChunks) {
+          bytes.set(chunk, at);
+          at += chunk.length;
+        }
+        outChunks.length = 0;
+        outBytes = 0;
+        return bytes;
       },
       render(left, right, offset, count) {
         if (closed) throw new Error("Device closed");
@@ -4527,6 +4594,7 @@ async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", r
           nativeRate,
           nativeFrames,
           outputRate,
+          midiOutDroppedBytes: outDropped,
           srcDelaySeconds: rate.groupDelaySeconds,
           desktopTiming: mode === "desktop-jit" ? 1 : 0,
           jitEnabled: mode === "interpreter" ? 0 : 1,
@@ -4555,7 +4623,7 @@ async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", r
     throw error;
   }
 }
-var devices;
+var devices, FREE_JP8000_SHA256, FIRMWARE;
 var init_device = __esm({
   "src/device.ts"() {
     "use strict";
@@ -4565,6 +4633,12 @@ var init_device = __esm({
     devices = {
       jp8000: { id: 4, name: "je8086", hash: "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061" },
       "virus-b": { id: 0, name: "osirus", hash: "7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f" }
+    };
+    FREE_JP8000_SHA256 = "2bdf65492e88b00cc9b60158ca965946b8e341369d743b9753eb0b41a5ca5d97";
+    FIRMWARE = {
+      [devices.jp8000.hash]: { model: "jp8000", variant: "Original vendor LT-8000 v1.05" },
+      [devices["virus-b"].hash]: { model: "virus-b", variant: "Access Virus B" },
+      [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS LT-8000 free" }
     };
   }
 });
@@ -4591,7 +4665,7 @@ var init_offline = __esm({
         const { model: model2, firmware: firmware2, sampleRate, mode } = options;
         if (!Number.isSafeInteger(sampleRate) || sampleRate < 8e3 || sampleRate > 192e3) throw new RangeError("Unsupported output rate");
         const preroll = validatePreroll(options.prerollFrames ?? 0, sampleRate);
-        const synth = new _OfflineVaSynth(await openDevice(model2, firmware2, sampleRate, assetURL(options.assetBase), mode), preroll, sampleRate);
+        const synth = new _OfflineVaSynth(await openDevice(model2, firmware2, sampleRate, assetURL(options.assetBase), mode, false, options.allowUnverifiedFirmware === true), preroll, sampleRate);
         try {
           if (options.initialEvents) synth.schedule(options.initialEvents);
           return synth;
@@ -4622,8 +4696,11 @@ var init_transport = __esm({
 // src/index.ts
 var src_exports = {};
 __export(src_exports, {
+  FIRMWARE: () => FIRMWARE,
+  FREE_JP8000_SHA256: () => FREE_JP8000_SHA256,
   OfflineVaSynth: () => OfflineVaSynth,
   VaSynth: () => VaSynth,
+  describeFirmware: () => describeFirmware,
   identifyFirmware: () => identifyFirmware
 });
 var init_src = __esm({
@@ -4935,13 +5012,13 @@ function domNodeToVNode(node) {
   if (node.nodeType === 1) {
     const element = node;
     const attributes = {};
-    for (let i2 = 0; i2 < element.attributes.length; i2++) {
-      const attr = element.attributes[i2];
+    for (let i = 0; i < element.attributes.length; i++) {
+      const attr = element.attributes[i];
       attributes[attr.name] = domAttributeToVNodeValue(attr);
     }
     const children = [];
-    for (let i2 = 0; i2 < element.childNodes.length; i2++) {
-      const childVNode = domNodeToVNode(element.childNodes[i2]);
+    for (let i = 0; i < element.childNodes.length; i++) {
+      const childVNode = domNodeToVNode(element.childNodes[i]);
       children.push(childVNode);
     }
     return {
@@ -4960,8 +5037,8 @@ function htmlStringToVNodes(html, Parser) {
   const parser = new Parser();
   const doc = parser.parseFromString(DOCUMENT_START.test(html) ? html : `<body>${html}`, "text/html");
   const vNodes = [];
-  for (let i2 = 0; i2 < doc.body.childNodes.length; i2++) {
-    const vnode = domNodeToVNode(doc.body.childNodes[i2]);
+  for (let i = 0; i < doc.body.childNodes.length; i++) {
+    const vnode = domNodeToVNode(doc.body.childNodes[i]);
     if (vnode !== "") {
       vNodes.push(vnode);
     }
@@ -5090,8 +5167,8 @@ var getRenderer = (document2) => {
     },
     createChildElements: (virtualChildren, domElement) => {
       const children = [];
-      for (let i2 = 0; i2 < virtualChildren.length; i2++) {
-        const virtualChild = virtualChildren[i2];
+      for (let i = 0; i < virtualChildren.length; i++) {
+        const virtualChild = virtualChildren[i];
         if (typeof virtualChild === "boolean") {
           continue;
         }
@@ -5192,8 +5269,8 @@ var getRenderer = (document2) => {
     },
     setAttributes: (virtualNode, domElement) => {
       const attrNames = Object.keys(virtualNode.attributes ?? {});
-      for (let i2 = 0; i2 < attrNames.length; i2++) {
-        renderer.setAttribute(attrNames[i2], virtualNode.attributes[attrNames[i2]], domElement);
+      for (let i = 0; i < attrNames.length; i++) {
+        renderer.setAttribute(attrNames[i], virtualNode.attributes[attrNames[i]], domElement);
       }
     }
   };
@@ -5213,8 +5290,8 @@ var areDomNodesEqual = (oldNode, newNode) => {
     const newAttrs = newElement.attributes;
     if (oldAttrs.length !== newAttrs.length)
       return false;
-    for (let i2 = 0; i2 < oldAttrs.length; i2++) {
-      const oldAttr = oldAttrs[i2];
+    for (let i = 0; i < oldAttrs.length; i++) {
+      const oldAttr = oldAttrs[i];
       const newAttrValue = newElement.getAttribute(oldAttr.name);
       if (oldAttr.value !== newAttrValue)
         return false;
@@ -5590,10 +5667,10 @@ function morphDomDirect(parentElement, newVDOM, globals, mode = "replace") {
       keyedPool.delete(k);
   };
   const takeUnkeyedMatch = (child) => {
-    for (let i2 = 0; i2 < unkeyedPool.length; i2++) {
-      const candidate = unkeyedPool[i2];
+    for (let i = 0; i < unkeyedPool.length; i++) {
+      const candidate = unkeyedPool[i];
       if (areNodeAndChildMatching(candidate, child)) {
-        unkeyedPool.splice(i2, 1);
+        unkeyedPool.splice(i, 1);
         return candidate;
       }
     }
@@ -5872,8 +5949,8 @@ function createDomAdapter(api) {
     };
     const tags = wrappers[tag ?? ""] ?? [];
     let input2 = html;
-    for (let i2 = tags.length - 1; i2 >= 0; i2--)
-      input2 = `<${tags[i2]}>${input2}</${tags[i2]}>`;
+    for (let i = tags.length - 1; i >= 0; i--)
+      input2 = `<${tags[i]}>${input2}</${tags[i]}>`;
     let result = api.htmlStringToVNodes(`<body>${input2}</body>`, Parser);
     for (const wrapper of tags) {
       const node = result.find((item) => !!item && typeof item === "object" && item.type === wrapper);
@@ -6024,8 +6101,8 @@ var DfQuery = class extends Array {
     return this.eq(-1);
   }
   each(callback) {
-    for (let i2 = 0; i2 < this.length; i2++)
-      if (callback.call(this[i2], i2, this[i2]) === false)
+    for (let i = 0; i < this.length; i++)
+      if (callback.call(this[i], i, this[i]) === false)
         break;
     return this;
   }
@@ -6356,10 +6433,10 @@ function mathClone(value, maxBytes = MAX_BYTES) {
     if (!Array.isArray(v) && proto !== Object.prototype && proto !== null)
       throw new Error("math data must hold plain objects");
     path.add(v);
-    for (const [k, x2] of Object.entries(v)) {
+    for (const [k, x] of Object.entries(v)) {
       if (k === "__proto__" || k === "prototype" || k === "constructor")
         throw new Error(`math data key "${k}"`);
-      visit(x2, depth + 1);
+      visit(x, depth + 1);
     }
     path.delete(v);
   };
@@ -6538,7 +6615,7 @@ function mediaTextList(media) {
     keyOf2.set(k.track, key);
   const seen = new Set(reg.keys());
   const out = [];
-  Array.from(media.textTracks).forEach((t, i2) => {
+  Array.from(media.textTracks).forEach((t, i) => {
     if (!TEXT_KINDS.includes(t.kind) || retired?.has(t))
       return;
     const keyed = keyOf2.get(t);
@@ -6548,7 +6625,7 @@ function mediaTextList(media) {
         out.push({ key: keyed, kind: t.kind, label: k.label, lang: k.lang, track: t });
       return;
     }
-    const base2 = t.id || t.language || t.label || `track-${i2 + 1}`;
+    const base2 = t.id || t.language || t.label || `track-${i + 1}`;
     let key = base2;
     for (let n = 2; seen.has(key); n++)
       key = `${base2}-${n}`;
@@ -6702,9 +6779,9 @@ function captionsMenus(root, prefix, list) {
 }
 function mediaPaint(root, prefix) {
   const $ = defussQuery();
-  const { playing, config } = mediaRead(root);
+  const { playing: playing2, config } = mediaRead(root);
   const controls = controlsOf(root, prefix);
-  mediaMarkup(root, prefix, playing ? "playing" : "default", config, controls);
+  mediaMarkup(root, prefix, playing2 ? "playing" : "default", config, controls);
   const total = mediaTime(config.duration);
   for (const el2 of controls) {
     const action = el2.getAttribute(`data-${prefix}-action`);
@@ -7163,7 +7240,7 @@ function endRecordDrag(drag) {
     current = null;
 }
 function dropEffectFor(e, target, drag) {
-  const allowed = (drag ? drag.effects : ["copy"]).filter((x2) => target.includes(x2));
+  const allowed = (drag ? drag.effects : ["copy"]).filter((x) => target.includes(x));
   if (!allowed.length)
     return null;
   if (allowed.length === 1)
@@ -7200,7 +7277,7 @@ function placeRecords(spec) {
   if (at.id !== null && !target)
     return null;
   const taken = new Set(base2.map((r) => r[idField]));
-  let next = Math.max(0, ...[...taken].filter((x2) => typeof x2 === "number" && Number.isFinite(x2))) + 1;
+  let next = Math.max(0, ...[...taken].filter((x) => typeof x === "number" && Number.isFinite(x))) + 1;
   const ids = /* @__PURE__ */ new Map();
   for (const r of from.records) {
     const old = r[from.idField];
@@ -7747,7 +7824,7 @@ function playBlocks(el2, name, opts) {
     overflow: "hidden"
   });
   const animations = [];
-  for (let i2 = 0; i2 < count; i2++) {
+  for (let i = 0; i < count; i++) {
     const block = document.createElement("div");
     Object.assign(block.style, {
       flex: "1 1 0%",
@@ -7757,7 +7834,7 @@ function playBlocks(el2, name, opts) {
     });
     overlay.append(block);
     const axis = horizontal ? "scaleX" : "scaleY";
-    const index = name === "blocksIn" ? i2 : count - 1 - i2;
+    const index = name === "blocksIn" ? i : count - 1 - i;
     const keyframes = name === "blocksIn" ? [{ transform: `${axis}(0)` }, { transform: `${axis}(1)` }] : [{ transform: `${axis}(1)` }, { transform: `${axis}(0)` }];
     animations.push(block.animate(keyframes, { ...timing, delay: timing.delay + index * stagger }));
   }
@@ -7873,9 +7950,9 @@ function settleTemplates(root, markup) {
     return;
   const $ = defussQuery();
   const parsed = $(new DOMParser().parseFromString(markup, "text/html").body).find("template").toArray();
-  $(root).find("template").toArray().forEach((t, i2) => {
-    if (parsed[i2])
-      t.content.replaceChildren(document.importNode(parsed[i2].content, true));
+  $(root).find("template").toArray().forEach((t, i) => {
+    if (parsed[i])
+      t.content.replaceChildren(document.importNode(parsed[i].content, true));
   });
 }
 function renderModel(model2, apply) {
@@ -7917,31 +7994,31 @@ function parsePath(path) {
     throw new TypeError("A nonempty path is required");
   const invalid = () => new TypeError(`Invalid path: ${path}`);
   const keys2 = [];
-  for (let i2 = 0; i2 < path.length; ) {
-    const bracket = path[i2] === "[";
-    const start = bracket ? ++i2 : i2;
+  for (let i = 0; i < path.length; ) {
+    const bracket = path[i] === "[";
+    const start = bracket ? ++i : i;
     let index = 0;
     let canonical = true;
-    for (let code; i2 < path.length && (code = path.charCodeAt(i2)) !== 46 && code !== 91 && code !== 93; i2++) {
-      canonical &&= code > 47 && code < 58 && (i2 === start || index > 0);
+    for (let code; i < path.length && (code = path.charCodeAt(i)) !== 46 && code !== 91 && code !== 93; i++) {
+      canonical &&= code > 47 && code < 58 && (i === start || index > 0);
       index = index * 10 + code - 48;
     }
-    if (i2 === start || bracket && (!canonical || path[i2++] !== "]"))
+    if (i === start || bracket && (!canonical || path[i++] !== "]"))
       throw invalid();
     if (canonical) {
       if (index > 4294967294)
         throw new RangeError("Array index out of range");
       keys2.push(index);
     } else {
-      const key = path.slice(start, i2);
+      const key = path.slice(start, i);
       if (key === "__proto__" || key === "prototype" || key === "constructor")
         throw new TypeError(`Unsafe path segment: ${key}`);
       keys2.push(key);
     }
-    if (path[i2] === ".") {
-      if (++i2 === path.length || path[i2] === "[")
+    if (path[i] === ".") {
+      if (++i === path.length || path[i] === "[")
         throw invalid();
-    } else if (i2 < path.length && path[i2] !== "[")
+    } else if (i < path.length && path[i] !== "[")
       throw invalid();
   }
   return keys2;
@@ -8937,8 +9014,8 @@ function createValueOperations(options = {}) {
     const ab = bytesOf(a), bb = bytesOf(b);
     if (!ab || !bb || ab.length !== bb.length)
       return false;
-    for (let i2 = 0; i2 < ab.length; i2++)
-      if (ab[i2] !== bb[i2])
+    for (let i = 0; i < ab.length; i++)
+      if (ab[i] !== bb[i])
         return false;
     return true;
   }
@@ -8962,9 +9039,9 @@ function createValueOperations(options = {}) {
       return a.getTime() < b.getTime() ? -1 : a.getTime() > b.getTime() ? 1 : 0;
     const ab = bytesOf(a), bb = bytesOf(b);
     if (ab && bb) {
-      for (let i2 = 0; i2 < Math.min(ab.length, bb.length); i2++)
-        if (ab[i2] !== bb[i2])
-          return ab[i2] - bb[i2];
+      for (let i = 0; i < Math.min(ab.length, bb.length); i++)
+        if (ab[i] !== bb[i])
+          return ab[i] - bb[i];
       return ab.length - bb.length;
     }
     return a < b ? -1 : 1;
@@ -8972,8 +9049,8 @@ function createValueOperations(options = {}) {
   function equalLists(a, b) {
     enter(a, b);
     try {
-      for (let i2 = 0; i2 < a.length; i2++)
-        if (!equal(a[i2], b[i2]))
+      for (let i = 0; i < a.length; i++)
+        if (!equal(a[i], b[i]))
           return false;
       return true;
     } finally {
@@ -8983,8 +9060,8 @@ function createValueOperations(options = {}) {
   function compareLists(a, b) {
     enter(a, b);
     try {
-      for (let i2 = 0, n = Math.min(a.length, b.length); i2 < n; i2++) {
-        const c = compare2(a[i2], b[i2]);
+      for (let i = 0, n = Math.min(a.length, b.length); i < n; i++) {
+        const c = compare2(a[i], b[i]);
         if (c)
           return c;
       }
@@ -9443,8 +9520,8 @@ function evaluateFlat(rows, view) {
   if (view.sorters.length && rows.length >= 1024 && end <= rows.length / 16) {
     const result = flatPage(rows, query, end);
     matchedRows = offset;
-    for (let i2 = offset; i2 < result.rows.length; i2++)
-      append(result.rows[i2]);
+    for (let i = offset; i < result.rows.length; i++)
+      append(result.rows[i]);
     matchedRows = result.total;
   } else if (view.sorters.length || !view.filters.length) {
     const ordered = view.filters.length ? rows.filter(query.matches) : view.sorters.length ? [...rows] : rows;
@@ -9869,7 +9946,7 @@ function aggregate(rows, spec = {}) {
     const rest = list.slice(spec.limit);
     list = list.slice(0, Math.max(0, spec.limit));
     if (spec.other !== void 0) {
-      const other = fresh(keyNames.map((_, i2) => i2 === 0 ? spec.other : null));
+      const other = fresh(keyNames.map((_, i) => i === 0 ? spec.other : null));
       for (const acc of rest) {
         other.count += acc.count;
         acc.m.forEach((slot, j) => {
@@ -9891,7 +9968,7 @@ function aggregate(rows, spec = {}) {
   }
   return list.map((acc) => {
     const out = {};
-    keyNames.forEach((name, i2) => out[name] = acc.keys[i2]);
+    keyNames.forEach((name, i) => out[name] = acc.keys[i]);
     measureNames.forEach((name, j) => out[name] = value(acc, j));
     return out;
   });
@@ -9934,7 +10011,7 @@ function cycleSort(sorters = [], field, add = false) {
   if (at < 0)
     return [...kept, { field, direction: "asc" }];
   if (!next)
-    return kept.filter((_, i2) => i2 !== at);
+    return kept.filter((_, i) => i !== at);
   kept[at] = { field, direction: next };
   return kept;
 }
@@ -9997,11 +10074,11 @@ function parseThemeLinks(text2) {
     throw new Error('theme links: $.schema must be "v1"');
   if (!Array.isArray(file.links))
     throw new Error("theme links: $.links must be an array");
-  for (const [i2, node] of file.links.entries()) {
+  for (const [i, node] of file.links.entries()) {
     if (!node || node.type !== "link")
-      throw new Error(`theme links: $.links[${i2}].type must be "link" (got ${JSON.stringify(node && node.type)})`);
+      throw new Error(`theme links: $.links[${i}].type must be "link" (got ${JSON.stringify(node && node.type)})`);
     if (!node.attributes || typeof node.attributes !== "object")
-      throw new Error(`theme links: $.links[${i2}].attributes must be an object`);
+      throw new Error(`theme links: $.links[${i}].attributes must be an object`);
   }
   return { schema: "v1", links: file.links };
 }
@@ -10295,7 +10372,7 @@ var FORMATS = {
   // with a metric prefix and three significant digits: 440 Hz, 1.20 kHz, 500 mHz
   si: (v, c) => {
     const a = Math.abs(v);
-    const [f, prefix] = a === 0 ? [1, ""] : SI.find(([x2]) => a >= x2) ?? SI[SI.length - 1];
+    const [f, prefix] = a === 0 ? [1, ""] : SI.find(([x]) => a >= x) ?? SI[SI.length - 1];
     const n = c.decimals === null ? three(c.locale) : fixed(c.locale, c.decimals);
     return withUnit(n.format(v / f), `${prefix}${c.unit}`);
   },
@@ -10395,13 +10472,13 @@ function ringsOf(raw) {
     bipolar: r.bipolar === true
   }));
 }
-function colorOf(ring, i2) {
+function colorOf(ring, i) {
   const c = ring.color ?? "";
   if (THEME_COLORS.test(c))
     return `var(--${c})`;
   if (c && typeof CSS !== "undefined" && CSS.supports("color", c))
     return c;
-  return `var(--chart-${i2 % 5 + 1})`;
+  return `var(--chart-${i % 5 + 1})`;
 }
 function ringsText(list) {
   if (!list.length)
@@ -10415,7 +10492,7 @@ function ticksOf(el2) {
     return [];
   const count = Number.parseInt(attr, 10);
   if (count >= 2)
-    return Array.from({ length: Math.min(count, MAX_TICKS) }, (_, i2) => i2 / (Math.min(count, MAX_TICKS) - 1));
+    return Array.from({ length: Math.min(count, MAX_TICKS) }, (_, i) => i / (Math.min(count, MAX_TICKS) - 1));
   const input2 = runtimeOf(el2).input;
   const step = Number(input2.getAttribute("step"));
   const r = rangeOf(el2, input2);
@@ -10423,12 +10500,12 @@ function ticksOf(el2) {
   if (steps > MAX_TICKS)
     return [];
   const dir = Math.sign(r.max - r.min) || 1;
-  return Array.from({ length: steps }, (_, i2) => positionAt(el2, r.min + i2 * step * dir));
+  return Array.from({ length: steps }, (_, i) => positionAt(el2, r.min + i * step * dir));
 }
 function renderDial(el2) {
   const rt = runtimeOf(el2);
   const n = rt.rings.length;
-  const markup = rt.rings.map((r, i2) => `<span class="knob-ring" data-ring="${esc2(r.id)}"${r.bipolar ? " data-bipolar" : ""} title="${esc2(r.label ?? r.id)}" style="--knob-ring: ${i2 + 1}; --knob-ring-color: ${esc2(colorOf(r, i2))}"></span>`).join("");
+  const markup = rt.rings.map((r, i) => `<span class="knob-ring" data-ring="${esc2(r.id)}"${r.bipolar ? " data-bipolar" : ""} title="${esc2(r.label ?? r.id)}" style="--knob-ring: ${i + 1}; --knob-ring-color: ${esc2(colorOf(r, i))}"></span>`).join("");
   const ticks = ticksOf(el2).map((t) => `<span class="knob-tick" style="--knob-t: ${round4(t)}"></span>`).join("");
   const id = rt.dial.getAttribute("data-describes") ?? "";
   dfDollar(rt.dial).html(`${markup}${ticks}<span class="knob-track"></span><span class="knob-face"><span class="knob-pointer"></span></span><span class="knob-rings-text" id="${esc2(id)}">${esc2(ringsText(rt.rings))}</span>`);
@@ -10448,8 +10525,8 @@ function paint(el2) {
   dial.style.setProperty("--knob-o", round4(origin));
   let effective2 = rt.p;
   let modulated = false;
-  dfDollar(dial).children(".knob-ring").each((i2, ring) => {
-    const r = rt.rings[i2];
+  dfDollar(dial).children(".knob-ring").each((i, ring) => {
+    const r = rt.rings[i];
     if (!r)
       return;
     const reach2 = Math.abs(r.amount);
@@ -11009,13 +11086,13 @@ function levelAt(p, t, gateOff, v0 = 0) {
   return { value: from * (1 - shape(r / p.release, p.releaseCurve)), phase: "release" };
 }
 var sustainStart = (p) => (p.delay ?? 0) + p.attack + (p.hold ?? 0) + p.decay;
-function staticCurve(p, x2) {
-  const over = x2 - p.threshold;
+function staticCurve(p, x) {
+  const over = x - p.threshold;
   const w = p.knee;
   if (2 * over < -w)
-    return x2;
+    return x;
   if (w > 0 && 2 * Math.abs(over) <= w)
-    return x2 + (1 / p.ratio - 1) * (over + w / 2) ** 2 / (2 * w);
+    return x + (1 / p.ratio - 1) * (over + w / 2) ** 2 / (2 * w);
   return p.threshold + over / p.ratio;
 }
 var audio;
@@ -11024,8 +11101,8 @@ var freqs = null;
 function frequencies() {
   if (!freqs) {
     freqs = new Float32Array(SAMPLES);
-    for (let i2 = 0; i2 < SAMPLES; i2++)
-      freqs[i2] = F_MIN * (F_MAX / F_MIN) ** (i2 / (SAMPLES - 1));
+    for (let i = 0; i < SAMPLES; i++)
+      freqs[i] = F_MIN * (F_MAX / F_MIN) ** (i / (SAMPLES - 1));
   }
   return freqs;
 }
@@ -11049,8 +11126,8 @@ function bandDb(b, at) {
   const mag = new Float32Array(at.length);
   biquad.getFrequencyResponse(at, mag, new Float32Array(at.length));
   const n = stages(b);
-  for (let i2 = 0; i2 < at.length; i2++)
-    out[i2] = Math.max(-120, 20 * Math.log10(mag[i2] || 1e-6) * n);
+  for (let i = 0; i < at.length; i++)
+    out[i] = Math.max(-120, 20 * Math.log10(mag[i] || 1e-6) * n);
   return out;
 }
 function bandY(b) {
@@ -11094,7 +11171,7 @@ function paramsOf(kind, raw, base2) {
   const r = raw && typeof raw === "object" ? raw : {};
   if (kind === "filter") {
     const list = Array.isArray(r.bands) ? r.bands : base2 ? base2.bands : [];
-    return { bands: list.map(bandOf).filter((b3) => !!b3) };
+    return { bands: list.map(bandOf).filter((b2) => !!b2) };
   }
   const b = base2 ?? DEFAULTS[kind];
   const pick = (key, lo, hi, fallback) => tidy2(clamp2(num3(r[key], num3(b[key], fallback)), lo, hi));
@@ -11123,9 +11200,9 @@ function paramsOf(kind, raw, base2) {
   return out;
 }
 var clone = (p) => JSON.parse(JSON.stringify(p));
-var keyOf = (b, i2) => b.id ?? String(i2 + 1);
-function liveBand(rt, b, i2) {
-  const m = rt.mod.get(keyOf(b, i2));
+var keyOf = (b, i) => b.id ?? String(i + 1);
+function liveBand(rt, b, i) {
+  const m = rt.mod.get(keyOf(b, i));
   return m ? bandOf({ ...b, ...m }) ?? b : b;
 }
 var fmt = (locale, o) => new Intl.NumberFormat(locale, o);
@@ -11146,7 +11223,7 @@ function hzText(locale, f) {
   return `${fmt(locale, { maximumSignificantDigits: 3 }).format(f / 1e3)} kHz`;
 }
 var qText = (locale, q) => `Q ${fmt(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(q)}`;
-var bandName = (b, i2) => b.label ?? `${TYPE_NAMES[b.type]} ${i2 + 1}`;
+var bandName = (b, i) => b.label ?? `${TYPE_NAMES[b.type]} ${i + 1}`;
 function bandText(locale, b) {
   const parts2 = [hzText(locale, b.frequency)];
   if (hasGain(b.type))
@@ -11164,7 +11241,7 @@ function summary(el2) {
   const locale = textLocale3(el2);
   if (rt.kind === "filter") {
     const bands = rt.params.bands;
-    return bands.length ? bands.map((b, i2) => `${bandName(b, i2)}: ${TYPE_NAMES[b.type].toLowerCase()}, ${bandText(locale, b)}`).join("; ") : "No bands";
+    return bands.length ? bands.map((b, i) => `${bandName(b, i)}: ${TYPE_NAMES[b.type].toLowerCase()}, ${bandText(locale, b)}`).join("; ") : "No bands";
   }
   if (rt.kind === "dynamics") {
     const p2 = rt.params;
@@ -11181,12 +11258,12 @@ function summary(el2) {
   const s = parts2.join(", ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
-function colorOf2(color, i2) {
+function colorOf2(color, i) {
   if (color && THEME_COLORS2.test(color))
     return `var(--${color})`;
   if (color && globalThis.CSS?.supports?.("color", color))
     return color;
-  return `var(--chart-${i2 % 5 + 1})`;
+  return `var(--chart-${i % 5 + 1})`;
 }
 function viewOf(el2, p, kind) {
   const range = Math.abs(num3(el2.getAttribute("data-range"), kind === "dynamics" ? 60 : 24)) || 24;
@@ -11343,10 +11420,10 @@ function handlesOf(el2) {
   }
   const bands = rt.params.bands;
   const R = v.range;
-  return bands.map((b, i2) => {
-    const key = keyOf(b, i2);
+  return bands.map((b, i) => {
+    const key = keyOf(b, i);
     const put2 = (patch, param) => {
-      const next = rt.params.bands.map((x2, j) => j === i2 ? { ...x2, ...patch } : x2);
+      const next = rt.params.bands.map((x, j) => j === i ? { ...x, ...patch } : x);
       set(el2, { bands: next }, `${key}.${param}`);
     };
     const yParam = (dbv) => {
@@ -11368,14 +11445,14 @@ function handlesOf(el2) {
     };
     return {
       id: key,
-      label: bandName(b, i2),
+      label: bandName(b, i),
       x: fxFreq(b.frequency),
       y: (clamp2(bandY(b), -R, R) + R) / (2 * R),
-      text: `${bandName(b, i2)} ${bandText(locale, b)}`,
+      text: `${bandName(b, i)} ${bandText(locale, b)}`,
       now: b.frequency,
       min: F_MIN,
       max: F_MAX,
-      color: colorOf2(b.color, i2),
+      color: colorOf2(b.color, i),
       off: !b.on,
       setX: (fx) => put2({ frequency: clamp2(freqFx(fx), F_MIN, F_MAX) }, "frequency"),
       setY: (fy) => {
@@ -11395,7 +11472,7 @@ function handlesOf(el2) {
 }
 var X = (fx) => r1(fx * 1e3);
 var Y = (fy) => r1((1 - fy) * 1e3);
-var line = (pts) => pts.length ? `M${pts.map(([x2, y]) => `${X(x2)} ${Y(y)}`).join("L")}` : "";
+var line = (pts) => pts.length ? `M${pts.map(([x, y]) => `${X(x)} ${Y(y)}`).join("L")}` : "";
 function paths(el2) {
   const rt = runtimeOf2(el2);
   const v = rt.view;
@@ -11434,9 +11511,9 @@ function paths(el2) {
       const bent = s === "attack" || s === "decay" || s === "release";
       const n = bent ? 48 : 1;
       const pts2 = [];
-      for (let i2 = 0; i2 <= n; i2++) {
-        const t = a + (b - a) * i2 / n;
-        const value = i2 === n && s !== "release" ? at2(b - 1e-9) : s === "release" && i2 === n ? 0 : at2(t);
+      for (let i = 0; i <= n; i++) {
+        const t = a + (b - a) * i / n;
+        const value = i === n && s !== "release" ? at2(b - 1e-9) : s === "release" && i === n ? 0 : at2(t);
         pts2.push([t / v.T, value]);
       }
       out.stages[s] = line(pts2);
@@ -11458,9 +11535,9 @@ function paths(el2) {
     }
     out.ref = `M0 1000L1000 0M${X(fy2(p.threshold))} 0V1000`;
     const pts2 = [];
-    for (let i2 = 0; i2 <= 160; i2++) {
-      const x2 = v.floor + span * i2 / 160;
-      pts2.push([fy2(x2), clamp2(fy2(staticCurve(p, x2) + p.makeup), -0.05, 1.05)]);
+    for (let i = 0; i <= 160; i++) {
+      const x = v.floor + span * i / 160;
+      pts2.push([fy2(x), clamp2(fy2(staticCurve(p, x) + p.makeup), -0.05, 1.05)]);
     }
     out.curve = line(pts2);
     out.fill = `${line(pts2)}L1000 1000L0 1000Z`;
@@ -11496,21 +11573,21 @@ function paths(el2) {
       if (!b.on)
         continue;
       const db2 = bandDb(b, at);
-      for (let i2 = 0; i2 < at.length; i2++)
-        total2[i2] += db2[i2];
+      for (let i = 0; i < at.length; i++)
+        total2[i] += db2[i];
     }
     return total2;
   };
-  bands.forEach((b, i2) => {
+  bands.forEach((b, i) => {
     const db2 = bandDb(b, at);
-    out.bands.push({ d: line(xs.map((x2, j) => [x2, fy(db2[j])])), color: colorOf2(b.color, i2), off: !b.on });
+    out.bands.push({ d: line(xs.map((x, j) => [x, fy(db2[j])])), color: colorOf2(b.color, i), off: !b.on });
   });
-  const total = sum(bands.map((b, i2) => liveBand(rt, b, i2)));
-  const pts = xs.map((x2, j) => [x2, fy(total[j])]);
+  const total = sum(bands.map((b, i) => liveBand(rt, b, i)));
+  const pts = xs.map((x, j) => [x, fy(total[j])]);
   out.curve = line(pts);
   out.fill = `${line(pts)}L1000 ${Y(fy(0))}L0 ${Y(fy(0))}Z`;
   if (rt.mod.size)
-    out.ghost = line(xs.map((x2, j) => [x2, fy(sum(bands)[j])]));
+    out.ghost = line(xs.map((x, j) => [x, fy(sum(bands)[j])]));
   return out;
 }
 function draw2(el2) {
@@ -11544,8 +11621,8 @@ function draw2(el2) {
         ref?.before(p);
     }
   }
-  svg.find(".envelope-band-curve").toArray().forEach((p, i2) => {
-    const b = d.bands[i2];
+  svg.find(".envelope-band-curve").toArray().forEach((p, i) => {
+    const b = d.bands[i];
     if (p.getAttribute("d") !== b.d)
       dfDollar2(p).attr("d", b.d);
     p.style.setProperty("--envelope-band-color", b.color);
@@ -11571,7 +11648,7 @@ function drawHandles(el2) {
     h2
   ]));
   for (const [id, h2] of have)
-    if (!list.some((x2) => x2.id === id))
+    if (!list.some((x) => x.id === id))
       h2.remove();
   for (const h2 of list) {
     let node = have.get(h2.id);
@@ -11638,20 +11715,20 @@ function showPhase(el2, phase2) {
       dfDollar2(node).attr("data-active", on ? "" : null);
   }
 }
-function showDot(el2, x2, y = 0) {
+function showDot(el2, x, y = 0) {
   const rt = runtimeOf2(el2);
   const dot = dfDollar2(rt.plot).find(".envelope-dot").get(0);
   const head = dfDollar2(rt.plot).find(".envelope-playhead").get(0);
   for (const n of [dot, head]) {
     if (!n)
       continue;
-    if (x2 === null) {
+    if (x === null) {
       if (!n.hidden)
         n.hidden = true;
       continue;
     }
     n.hidden = false;
-    n.style.setProperty("--envelope-x", String(Math.round(clamp2(x2, 0, 1) * 1e4) / 1e4));
+    n.style.setProperty("--envelope-x", String(Math.round(clamp2(x, 0, 1) * 1e4) / 1e4));
     n.style.setProperty("--envelope-y", String(Math.round(clamp2(y, 0, 1) * 1e4) / 1e4));
   }
 }
@@ -11675,7 +11752,7 @@ function paramValue(rt, name) {
     return rt.params[name];
   const [band, key] = name.split(".");
   const bands = rt.params.bands;
-  const b = bands.find((x2, i2) => keyOf(x2, i2) === band);
+  const b = bands.find((x, i) => keyOf(x, i) === band);
   return b ? b[key] : void 0;
 }
 function paramPatch(rt, name, value) {
@@ -11683,10 +11760,10 @@ function paramPatch(rt, name, value) {
     return name in rt.params || name === "delay" || name === "hold" ? { [name]: value } : null;
   const [band, key] = name.split(".");
   const bands = rt.params.bands;
-  const i2 = bands.findIndex((x2, j) => keyOf(x2, j) === band);
-  if (i2 < 0 || !key)
+  const i = bands.findIndex((x, j) => keyOf(x, j) === band);
+  if (i < 0 || !key)
     return null;
-  return { bands: bands.map((b, j) => j === i2 ? { ...b, [key]: value } : b) };
+  return { bands: bands.map((b, j) => j === i ? { ...b, [key]: value } : b) };
 }
 var fieldValue = (field) => field instanceof HTMLInputElement && field.type === "checkbox" ? field.checked : field.tagName === "SELECT" && Number.isNaN(Number(field.value)) ? field.value : Number(field.value);
 var fieldOf = (ctl) => ctl.matches("input, select") ? ctl : dfDollar2(ctl).find("input, select").get(0) ?? null;
@@ -11793,8 +11870,8 @@ function tick(el2) {
   }
   const v = rt.view;
   const s0 = sustainStart(p);
-  const x2 = play.gateOff !== null ? gateAt(p, v) + (t - play.gateOff) : t < s0 ? t : s0 + Math.min(t - s0, v.sustainWidth);
-  showDot(el2, x2 / v.T, value);
+  const x = play.gateOff !== null ? gateAt(p, v) + (t - play.gateOff) : t < s0 ? t : s0 + Math.min(t - s0, v.sustainWidth);
+  showDot(el2, x / v.T, value);
   if (phase2 !== play.phase) {
     play.phase = phase2;
     showPhase(el2, phase2);
@@ -11860,8 +11937,8 @@ function finish(el2) {
 function feed(el2, db2, time, reduction) {
   const rt = runtimeOf2(el2);
   const p = rt.params;
-  const x2 = clamp2(db2, -120, 24);
-  const target = Math.max(0, x2 - staticCurve(p, x2));
+  const x = clamp2(db2, -120, 24);
+  const target = Math.max(0, x - staticCurve(p, x));
   const live2 = rt.live ?? { gr: 0, input: null, at: time, phase: "idle", quiet: 0 };
   const before2 = live2.gr;
   if (reduction !== void 0)
@@ -11871,7 +11948,7 @@ function feed(el2, db2, time, reduction) {
     const tau = target > live2.gr ? p.attack : p.release;
     live2.gr = target + (live2.gr - target) * (tau > 0 ? Math.exp(-dt / tau) : 0);
   }
-  live2.input = x2;
+  live2.input = x;
   live2.at = time;
   const phase2 = live2.gr > before2 + 1e-3 ? "attack" : live2.gr < before2 - 1e-3 ? "release" : live2.gr < 0.05 ? "idle" : live2.phase === "idle" ? "attack" : live2.phase;
   rt.live = live2;
@@ -11880,17 +11957,17 @@ function feed(el2, db2, time, reduction) {
     dfDollar2(el2).attr("data-state-name", "playing");
   }
   const v = rt.view;
-  const output = x2 - live2.gr + p.makeup;
-  showDot(el2, (x2 - v.floor) / -v.floor, (output - v.floor) / -v.floor);
+  const output = x - live2.gr + p.makeup;
+  showDot(el2, (x - v.floor) / -v.floor, (output - v.floor) / -v.floor);
   const meter = dfDollar2(rt.graph).find(".envelope-meter").get(0);
   meter?.style.setProperty("--envelope-reduction", String(Math.round(clamp2(live2.gr / 24, 0, 1) * 1e4) / 1e4));
   if (phase2 !== live2.phase) {
     live2.phase = phase2;
     showPhase(el2, phase2);
-    told(el2, "envelope-phase", { value: live2.gr, phase: phase2, time, input: x2, output });
+    told(el2, "envelope-phase", { value: live2.gr, phase: phase2, time, input: x, output });
   }
   writeOutputs(el2);
-  told(el2, "envelope-value", { value: live2.gr, phase: phase2, time, input: x2, output });
+  told(el2, "envelope-value", { value: live2.gr, phase: phase2, time, input: x, output });
   return live2.gr;
 }
 function tune(el2, c) {
@@ -11907,7 +11984,7 @@ function tune(el2, c) {
     c.makeup.gain.value = 10 ** (p.makeup / 20);
     return;
   }
-  const bands = rt.params.bands.map((b, i2) => liveBand(rt, b, i2)).filter((b) => b.on);
+  const bands = rt.params.bands.map((b, i) => liveBand(rt, b, i)).filter((b) => b.on);
   const shapeKey = bands.map((b) => `${b.type}/${stages(b)}`).join(",");
   if (shapeKey !== c.shape) {
     c.input.disconnect();
@@ -11915,7 +11992,7 @@ function tune(el2, c) {
       n.disconnect();
     c.nodes = [];
     for (const b of bands)
-      for (let i2 = 0; i2 < stages(b); i2++) {
+      for (let i = 0; i < stages(b); i++) {
         const f = c.ctx.createBiquadFilter();
         f.type = b.type;
         c.nodes.push(f);
@@ -11930,7 +12007,7 @@ function tune(el2, c) {
   }
   let k = 0;
   for (const b of bands)
-    for (let i2 = 0; i2 < stages(b); i2++) {
+    for (let i = 0; i < stages(b); i++) {
       const f = c.nodes[k++];
       f.frequency.value = b.frequency;
       f.Q.value = b.Q;
@@ -12040,7 +12117,7 @@ function onPointerDown2(el2, e) {
     resetHandle(el2, id);
     return;
   }
-  const h2 = handlesOf(el2).find((x2) => x2.id === id);
+  const h2 = handlesOf(el2).find((x) => x.id === id);
   if (!h2)
     return;
   rt.frozen = true;
@@ -12073,9 +12150,9 @@ function onPointerMove2(el2, e) {
   d.fy -= (e.clientY - d.y) / Math.max(1, box.height) * f;
   d.x = e.clientX;
   d.y = e.clientY;
-  const h2 = handlesOf(el2).find((x2) => x2.id === d.handle);
+  const h2 = handlesOf(el2).find((x) => x.id === d.handle);
   h2?.setX?.(Math.max(0, d.fx));
-  handlesOf(el2).find((x2) => x2.id === d.handle)?.setY?.(clamp2(d.fy, 0, 1));
+  handlesOf(el2).find((x) => x.id === d.handle)?.setY?.(clamp2(d.fy, 0, 1));
 }
 function endDrag2(el2, cancel, rest = true) {
   const rt = runtimeOf2(el2);
@@ -12107,10 +12184,10 @@ function resetHandle(el2, id) {
   }
   if (rt.kind === "filter") {
     const bands = rt.params.bands;
-    const i2 = bands.findIndex((b, j) => keyOf(b, j) === id);
+    const i = bands.findIndex((b, j) => keyOf(b, j) === id);
     const was = authored.bands.find((b, j) => keyOf(b, j) === id);
-    if (i2 >= 0 && was)
-      set(el2, { bands: bands.map((b, j) => j === i2 ? was : b) }, id, true);
+    if (i >= 0 && was)
+      set(el2, { bands: bands.map((b, j) => j === i ? was : b) }, id, true);
     return;
   }
   const a = authored;
@@ -12134,7 +12211,7 @@ function onKey2(el2, e) {
     return;
   }
   const id = node.getAttribute("data-handle") ?? "";
-  const h2 = handlesOf(el2).find((x2) => x2.id === id);
+  const h2 = handlesOf(el2).find((x) => x.id === id);
   if (!h2)
     return;
   const fine = e.shiftKey;
@@ -12221,7 +12298,7 @@ function init2() {
       const node = e.target.closest?.(".envelope-handle");
       if (!node || rt.status === "disabled" || rt.kind !== "filter")
         return;
-      const h2 = handlesOf(el2).find((x2) => x2.id === node.getAttribute("data-handle"));
+      const h2 = handlesOf(el2).find((x) => x.id === node.getAttribute("data-handle"));
       if (!h2?.keyQ)
         return;
       e.preventDefault();
@@ -12409,15 +12486,15 @@ df$2.envelope = {
     const start = num3(options.start, 0);
     const gate2 = Math.max(0, num3(options.gate, sustainStart(p) + 0.25));
     const min = num3(options.min, 0);
-    const max2 = num3(options.max, 1);
-    const map = (v) => options.scale === "exponential" && min > 0 && max2 > 0 ? min * (max2 / min) ** v : min + (max2 - min) * v;
+    const max = num3(options.max, 1);
+    const map = (v) => options.scale === "exponential" && min > 0 && max > 0 ? min * (max / min) ** v : min + (max - min) * v;
     const write = (from, length) => {
       if (length <= 0)
         return;
       const n = Math.max(2, Math.ceil(length * 200));
       const curve = new Float32Array(n);
-      for (let i2 = 0; i2 < n; i2++)
-        curve[i2] = map(levelAt(p, from + length * i2 / (n - 1), gate2).value);
+      for (let i = 0; i < n; i++)
+        curve[i] = map(levelAt(p, from + length * i / (n - 1), gate2).value);
       param.setValueCurveAtTime(curve, start + from, length);
     };
     param.cancelScheduledValues(start);
@@ -12515,8 +12592,8 @@ df$2.envelope = {
     const rt = runtimeOf2(el2);
     const at = Float32Array.from(frequencies2 ?? []);
     const total = Array.from({ length: at.length }, () => 0);
-    rt.params.bands.forEach((b, i2) => {
-      const live2 = liveBand(rt, b, i2);
+    rt.params.bands.forEach((b, i) => {
+      const live2 = liveBand(rt, b, i);
       if (!live2.on)
         return;
       const db2 = bandDb(live2, at);
@@ -12572,7 +12649,7 @@ df$2.envelope = {
       output: c.output,
       compressor: c.comp,
       disconnect: () => {
-        rt.chains = rt.chains.filter((x2) => x2 !== c);
+        rt.chains = rt.chains.filter((x) => x !== c);
         if (c.frame)
           cancelAnimationFrame(c.frame);
         c.input.disconnect();
@@ -12872,8 +12949,8 @@ function domNodeToVNode2(node) {
   if (node.nodeType === 1) {
     const element = node;
     const attributes = {};
-    for (let i2 = 0; i2 < element.attributes.length; i2++) {
-      const attr = element.attributes[i2];
+    for (let i = 0; i < element.attributes.length; i++) {
+      const attr = element.attributes[i];
       attributes[attr.name] = domAttributeToVNodeValue2(attr);
     }
     const children = [];
@@ -12905,8 +12982,8 @@ function htmlStringToVNodes2(html, Parser) {
 }
 function toVNodes(nodes) {
   const vNodes = [];
-  for (let i2 = 0; i2 < nodes.length; i2++) {
-    const vnode = domNodeToVNode2(nodes[i2]);
+  for (let i = 0; i < nodes.length; i++) {
+    const vnode = domNodeToVNode2(nodes[i]);
     if (vnode !== "") vNodes.push(vnode);
   }
   return vNodes;
@@ -13043,8 +13120,8 @@ var getRenderer2 = (document2) => {
     },
     createChildElements: (virtualChildren, domElement) => {
       const children = [];
-      for (let i2 = 0; i2 < virtualChildren.length; i2++) {
-        const virtualChild = virtualChildren[i2];
+      for (let i = 0; i < virtualChildren.length; i++) {
+        const virtualChild = virtualChildren[i];
         if (typeof virtualChild === "boolean") {
           continue;
         }
@@ -13164,10 +13241,10 @@ var getRenderer2 = (document2) => {
     },
     setAttributes: (virtualNode, domElement) => {
       const attrNames = Object.keys(virtualNode.attributes ?? {});
-      for (let i2 = 0; i2 < attrNames.length; i2++) {
+      for (let i = 0; i < attrNames.length; i++) {
         renderer.setAttribute(
-          attrNames[i2],
-          virtualNode.attributes[attrNames[i2]],
+          attrNames[i],
+          virtualNode.attributes[attrNames[i]],
           domElement
         );
       }
@@ -13181,8 +13258,8 @@ var longestIncreasingRun = (values) => {
   const tails = new Int32Array(n);
   const previous = new Int32Array(n);
   let length = 0;
-  for (let i2 = 0; i2 < n; i2++) {
-    const value = values[i2];
+  for (let i = 0; i < n; i++) {
+    const value = values[i];
     if (value < 0) continue;
     let low = 0;
     let high = length;
@@ -13191,11 +13268,11 @@ var longestIncreasingRun = (values) => {
       if (values[tails[mid]] < value) low = mid + 1;
       else high = mid;
     }
-    previous[i2] = low > 0 ? tails[low - 1] : -1;
-    tails[low] = i2;
+    previous[i] = low > 0 ? tails[low - 1] : -1;
+    tails[low] = i;
     if (low === length) length++;
   }
-  for (let i2 = length > 0 ? tails[length - 1] : -1; i2 >= 0; i2 = previous[i2]) marked[i2] = 1;
+  for (let i = length > 0 ? tails[length - 1] : -1; i >= 0; i = previous[i]) marked[i] = 1;
   return marked;
 };
 var areDomNodesEqual2 = (oldNode, newNode) => {
@@ -13208,8 +13285,8 @@ var areDomNodesEqual2 = (oldNode, newNode) => {
     const oldAttrs = oldElement.attributes;
     const newAttrs = newElement.attributes;
     if (oldAttrs.length !== newAttrs.length) return false;
-    for (let i2 = 0; i2 < oldAttrs.length; i2++) {
-      const oldAttr = oldAttrs[i2];
+    for (let i = 0; i < oldAttrs.length; i++) {
+      const oldAttr = oldAttrs[i];
       const newAttrValue = newElement.getAttribute(oldAttr.name);
       if (oldAttr.value !== newAttrValue) return false;
     }
@@ -13574,35 +13651,35 @@ function morphDomDirect2(parentElement, newVDOM, globals, mode = "replace") {
   const keyedPool = /* @__PURE__ */ new Map();
   const nodeKeys = [];
   const unkeyedPool = [];
-  for (let i2 = 0; i2 < existing2.length; i2++) {
-    const keys2 = getDomMatchKeys2(existing2[i2]);
+  for (let i = 0; i < existing2.length; i++) {
+    const keys2 = getDomMatchKeys2(existing2[i]);
     if (keys2.length > 0) {
-      nodeKeys[i2] = keys2;
+      nodeKeys[i] = keys2;
       let addedToKeyedPool = false;
       for (const k of keys2) {
         if (!keyedPool.has(k)) {
-          keyedPool.set(k, i2);
+          keyedPool.set(k, i);
           addedToKeyedPool = true;
         }
       }
       if (!addedToKeyedPool) {
-        unkeyedPool.push(i2);
+        unkeyedPool.push(i);
       }
     } else {
-      unkeyedPool.push(i2);
+      unkeyedPool.push(i);
     }
   }
-  const consumeKeyedNode = (i2) => {
-    for (const k of nodeKeys[i2] ?? []) {
-      if (keyedPool.get(k) === i2) keyedPool.delete(k);
+  const consumeKeyedNode = (i) => {
+    for (const k of nodeKeys[i] ?? []) {
+      if (keyedPool.get(k) === i) keyedPool.delete(k);
     }
   };
   const takeUnkeyedMatch = (child) => {
     for (let j = 0; j < unkeyedPool.length; j++) {
-      const i2 = unkeyedPool[j];
-      if (areNodeAndChildMatching2(existing2[i2], child)) {
+      const i = unkeyedPool[j];
+      if (areNodeAndChildMatching2(existing2[i], child)) {
         unkeyedPool.splice(j, 1);
-        return i2;
+        return i;
       }
     }
     return -1;
@@ -13614,20 +13691,20 @@ function morphDomDirect2(parentElement, newVDOM, globals, mode = "replace") {
   for (let c = 0; c < count; c++) {
     const child = nextChildren[c];
     const key = getVNodeMatchKey2(child);
-    let i2 = -1;
+    let i = -1;
     if (key) {
       const hit = keyedPool.get(key);
       if (hit !== void 0) {
-        i2 = hit;
+        i = hit;
         consumeKeyedNode(hit);
       }
     } else {
-      i2 = takeUnkeyedMatch(child);
+      i = takeUnkeyedMatch(child);
     }
-    matched[c] = i2;
-    if (i2 >= 0) {
-      if (i2 < previous) inOrder = false;
-      previous = i2;
+    matched[c] = i;
+    if (i >= 0) {
+      if (i < previous) inOrder = false;
+      previous = i;
     }
   }
   const stays = inOrder ? null : longestIncreasingRun(matched);
@@ -13656,8 +13733,8 @@ function morphDomDirect2(parentElement, newVDOM, globals, mode = "replace") {
     }
   }
   const remaining = /* @__PURE__ */ new Set();
-  for (const i2 of unkeyedPool) remaining.add(existing2[i2]);
-  for (const i2 of keyedPool.values()) remaining.add(existing2[i2]);
+  for (const i of unkeyedPool) remaining.add(existing2[i]);
+  for (const i of keyedPool.values()) remaining.add(existing2[i]);
   for (const node of remaining) {
     if (node.parentNode === targetRoot) {
       if (node.nodeType === 1) {
@@ -14053,8 +14130,8 @@ function createDomAdapter2(api) {
     };
     const tags = wrappers[tag ?? ""] ?? [];
     let input2 = html;
-    for (let i2 = tags.length - 1; i2 >= 0; i2--)
-      input2 = `<${tags[i2]}>${input2}</${tags[i2]}>`;
+    for (let i = tags.length - 1; i >= 0; i--)
+      input2 = `<${tags[i]}>${input2}</${tags[i]}>`;
     let result = api.htmlStringToVNodes(`<body>${input2}</body>`, Parser);
     for (const wrapper of tags) {
       const node = result.find((item) => !!item && typeof item === "object" && item.type === wrapper);
@@ -14217,8 +14294,8 @@ var DfQuery2 = class extends Array {
   }
   /** Iterate with `this` bound to the item; `false` breaks early. */
   each(callback) {
-    for (let i2 = 0; i2 < this.length; i2++)
-      if (callback.call(this[i2], i2, this[i2]) === false)
+    for (let i = 0; i < this.length; i++)
+      if (callback.call(this[i], i, this[i]) === false)
         break;
     return this;
   }
@@ -14554,494 +14631,37 @@ function createDf$2(morphApi) {
 // node_modules/defuss-query/dist/index.js
 var df$3 = createDf$2(dist_exports);
 
-// node_modules/fflate/esm/browser.js
-var u8 = Uint8Array;
-var u16 = Uint16Array;
-var i32 = Int32Array;
-var fleb = new u8([
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  1,
-  1,
-  1,
-  1,
-  2,
-  2,
-  2,
-  2,
-  3,
-  3,
-  3,
-  3,
-  4,
-  4,
-  4,
-  4,
-  5,
-  5,
-  5,
-  5,
-  0,
-  /* unused */
-  0,
-  0,
-  /* impossible */
-  0
-]);
-var fdeb = new u8([
-  0,
-  0,
-  0,
-  0,
-  1,
-  1,
-  2,
-  2,
-  3,
-  3,
-  4,
-  4,
-  5,
-  5,
-  6,
-  6,
-  7,
-  7,
-  8,
-  8,
-  9,
-  9,
-  10,
-  10,
-  11,
-  11,
-  12,
-  12,
-  13,
-  13,
-  /* unused */
-  0,
-  0
-]);
-var clim = new u8([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]);
-var freb = function(eb, start) {
-  var b = new u16(31);
-  for (var i2 = 0; i2 < 31; ++i2) {
-    b[i2] = start += 1 << eb[i2 - 1];
-  }
-  var r = new i32(b[30]);
-  for (var i2 = 1; i2 < 30; ++i2) {
-    for (var j = b[i2]; j < b[i2 + 1]; ++j) {
-      r[j] = j - b[i2] << 5 | i2;
-    }
-  }
-  return { b, r };
-};
-var _a3 = freb(fleb, 2);
-var fl = _a3.b;
-var revfl = _a3.r;
-fl[28] = 258, revfl[258] = 28;
-var _b = freb(fdeb, 0);
-var fd = _b.b;
-var revfd = _b.r;
-var rev = new u16(32768);
-for (i = 0; i < 32768; ++i) {
-  x = (i & 43690) >> 1 | (i & 21845) << 1;
-  x = (x & 52428) >> 2 | (x & 13107) << 2;
-  x = (x & 61680) >> 4 | (x & 3855) << 4;
-  rev[i] = ((x & 65280) >> 8 | (x & 255) << 8) >> 1;
-}
-var x;
-var i;
-var hMap = (function(cd, mb, r) {
-  var s = cd.length;
-  var i2 = 0;
-  var l = new u16(mb);
-  for (; i2 < s; ++i2) {
-    if (cd[i2])
-      ++l[cd[i2] - 1];
-  }
-  var le = new u16(mb);
-  for (i2 = 1; i2 < mb; ++i2) {
-    le[i2] = le[i2 - 1] + l[i2 - 1] << 1;
-  }
-  var co;
-  if (r) {
-    co = new u16(1 << mb);
-    var rvb = 15 - mb;
-    for (i2 = 0; i2 < s; ++i2) {
-      if (cd[i2]) {
-        var sv = i2 << 4 | cd[i2];
-        var r_1 = mb - cd[i2];
-        var v = le[cd[i2] - 1]++ << r_1;
-        for (var m = v | (1 << r_1) - 1; v <= m; ++v) {
-          co[rev[v] >> rvb] = sv;
-        }
-      }
-    }
-  } else {
-    co = new u16(s);
-    for (i2 = 0; i2 < s; ++i2) {
-      if (cd[i2]) {
-        co[i2] = rev[le[cd[i2] - 1]++] >> 15 - cd[i2];
-      }
-    }
-  }
-  return co;
-});
-var flt = new u8(288);
-for (i = 0; i < 144; ++i)
-  flt[i] = 8;
-var i;
-for (i = 144; i < 256; ++i)
-  flt[i] = 9;
-var i;
-for (i = 256; i < 280; ++i)
-  flt[i] = 7;
-var i;
-for (i = 280; i < 288; ++i)
-  flt[i] = 8;
-var i;
-var fdt = new u8(32);
-for (i = 0; i < 32; ++i)
-  fdt[i] = 5;
-var i;
-var flrm = /* @__PURE__ */ hMap(flt, 9, 1);
-var fdrm = /* @__PURE__ */ hMap(fdt, 5, 1);
-var max = function(a) {
-  var m = a[0];
-  for (var i2 = 1; i2 < a.length; ++i2) {
-    if (a[i2] > m)
-      m = a[i2];
-  }
-  return m;
-};
-var bits = function(d, p, m) {
-  var o = p / 8 | 0;
-  return (d[o] | d[o + 1] << 8) >> (p & 7) & m;
-};
-var bits16 = function(d, p) {
-  var o = p / 8 | 0;
-  return (d[o] | d[o + 1] << 8 | d[o + 2] << 16) >> (p & 7);
-};
-var shft = function(p) {
-  return (p + 7) / 8 | 0;
-};
-var slc = function(v, s, e) {
-  if (s == null || s < 0)
-    s = 0;
-  if (e == null || e > v.length)
-    e = v.length;
-  return new u8(v.subarray(s, e));
-};
-var ec = [
-  "unexpected EOF",
-  "invalid block type",
-  "invalid length/literal",
-  "invalid distance",
-  "stream finished",
-  "no stream handler",
-  ,
-  "no callback",
-  "invalid UTF-8 data",
-  "extra field too long",
-  "date not in range 1980-2099",
-  "filename too long",
-  "stream finishing",
-  "invalid zip data"
-  // determined by unknown compression method
-];
-var err = function(ind, msg, nt) {
-  var e = new Error(msg || ec[ind]);
-  e.code = ind;
-  if (Error.captureStackTrace)
-    Error.captureStackTrace(e, err);
-  if (!nt)
-    throw e;
-  return e;
-};
-var inflt = function(dat, st, buf, dict) {
-  var sl = dat.length, dl = dict ? dict.length : 0;
-  if (!sl || st.f && !st.l)
-    return buf || new u8(0);
-  var noBuf = !buf;
-  var resize = noBuf || st.i != 2;
-  var noSt = st.i;
-  if (noBuf)
-    buf = new u8(sl * 3);
-  var cbuf = function(l2) {
-    var bl = buf.length;
-    if (l2 > bl) {
-      var nbuf = new u8(Math.max(bl * 2, l2));
-      nbuf.set(buf);
-      buf = nbuf;
-    }
-  };
-  var final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
-  var tbts = sl * 8;
-  do {
-    if (!lm) {
-      final = bits(dat, pos, 1);
-      var type = bits(dat, pos + 1, 3);
-      pos += 3;
-      if (!type) {
-        var s = shft(pos) + 4, l = dat[s - 4] | dat[s - 3] << 8, t = s + l;
-        if (t > sl) {
-          if (noSt)
-            err(0);
-          break;
-        }
-        if (resize)
-          cbuf(bt + l);
-        buf.set(dat.subarray(s, t), bt);
-        st.b = bt += l, st.p = pos = t * 8, st.f = final;
-        continue;
-      } else if (type == 1)
-        lm = flrm, dm = fdrm, lbt = 9, dbt = 5;
-      else if (type == 2) {
-        var hLit = bits(dat, pos, 31) + 257, hcLen = bits(dat, pos + 10, 15) + 4;
-        var tl = hLit + bits(dat, pos + 5, 31) + 1;
-        pos += 14;
-        var ldt = new u8(tl);
-        var clt = new u8(19);
-        for (var i2 = 0; i2 < hcLen; ++i2) {
-          clt[clim[i2]] = bits(dat, pos + i2 * 3, 7);
-        }
-        pos += hcLen * 3;
-        var clb = max(clt), clbmsk = (1 << clb) - 1;
-        var clm = hMap(clt, clb, 1);
-        for (var i2 = 0; i2 < tl; ) {
-          var r = clm[bits(dat, pos, clbmsk)];
-          pos += r & 15;
-          var s = r >> 4;
-          if (s < 16) {
-            ldt[i2++] = s;
-          } else {
-            var c = 0, n = 0;
-            if (s == 16)
-              n = 3 + bits(dat, pos, 3), pos += 2, c = ldt[i2 - 1];
-            else if (s == 17)
-              n = 3 + bits(dat, pos, 7), pos += 3;
-            else if (s == 18)
-              n = 11 + bits(dat, pos, 127), pos += 7;
-            while (n--)
-              ldt[i2++] = c;
-          }
-        }
-        var lt = ldt.subarray(0, hLit), dt = ldt.subarray(hLit);
-        lbt = max(lt);
-        dbt = max(dt);
-        lm = hMap(lt, lbt, 1);
-        dm = hMap(dt, dbt, 1);
-      } else
-        err(1);
-      if (pos > tbts) {
-        if (noSt)
-          err(0);
-        break;
-      }
-    }
-    if (resize)
-      cbuf(bt + 131072);
-    var lms = (1 << lbt) - 1, dms = (1 << dbt) - 1;
-    var lpos = pos;
-    for (; ; lpos = pos) {
-      var c = lm[bits16(dat, pos) & lms], sym = c >> 4;
-      pos += c & 15;
-      if (pos > tbts) {
-        if (noSt)
-          err(0);
-        break;
-      }
-      if (!c)
-        err(2);
-      if (sym < 256)
-        buf[bt++] = sym;
-      else if (sym == 256) {
-        lpos = pos, lm = null;
-        break;
-      } else {
-        var add = sym - 254;
-        if (sym > 264) {
-          var i2 = sym - 257, b = fleb[i2];
-          add = bits(dat, pos, (1 << b) - 1) + fl[i2];
-          pos += b;
-        }
-        var d = dm[bits16(dat, pos) & dms], dsym = d >> 4;
-        if (!d)
-          err(3);
-        pos += d & 15;
-        var dt = fd[dsym];
-        if (dsym > 3) {
-          var b = fdeb[dsym];
-          dt += bits16(dat, pos) & (1 << b) - 1, pos += b;
-        }
-        if (pos > tbts) {
-          if (noSt)
-            err(0);
-          break;
-        }
-        if (resize)
-          cbuf(bt + 131072);
-        var end = bt + add;
-        if (bt < dt) {
-          var shift = dl - dt, dend = Math.min(dt, end);
-          if (shift + bt < 0)
-            err(3);
-          for (; bt < dend; ++bt)
-            buf[bt] = dict[shift + bt];
-        }
-        for (; bt < end; ++bt)
-          buf[bt] = buf[bt - dt];
-      }
-    }
-    st.l = lm, st.p = lpos, st.b = bt, st.f = final;
-    if (lm)
-      final = 1, st.m = lbt, st.d = dm, st.n = dbt;
-  } while (!final);
-  return bt != buf.length && noBuf ? slc(buf, 0, bt) : buf.subarray(0, bt);
-};
-var et = /* @__PURE__ */ new u8(0);
-var b2 = function(d, b) {
-  return d[b] | d[b + 1] << 8;
-};
-var b4 = function(d, b) {
-  return (d[b] | d[b + 1] << 8 | d[b + 2] << 16 | d[b + 3] << 24) >>> 0;
-};
-var b8 = function(d, b) {
-  return b4(d, b) + b4(d, b + 4) * 4294967296;
-};
-function inflateSync(data, opts) {
-  return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
-}
-var td = typeof TextDecoder != "undefined" && /* @__PURE__ */ new TextDecoder();
-var tds = 0;
-try {
-  td.decode(et, { stream: true });
-  tds = 1;
-} catch (e) {
-}
-var dutf8 = function(d) {
-  for (var r = "", i2 = 0; ; ) {
-    var c = d[i2++];
-    var eb = (c > 127) + (c > 223) + (c > 239);
-    if (i2 + eb > d.length)
-      return { s: r, r: slc(d, i2 - 1) };
-    if (!eb)
-      r += String.fromCharCode(c);
-    else if (eb == 3) {
-      c = ((c & 15) << 18 | (d[i2++] & 63) << 12 | (d[i2++] & 63) << 6 | d[i2++] & 63) - 65536, r += String.fromCharCode(55296 | c >> 10, 56320 | c & 1023);
-    } else if (eb & 1)
-      r += String.fromCharCode((c & 31) << 6 | d[i2++] & 63);
-    else
-      r += String.fromCharCode((c & 15) << 12 | (d[i2++] & 63) << 6 | d[i2++] & 63);
-  }
-};
-function strFromU8(dat, latin1) {
-  if (latin1) {
-    var r = "";
-    for (var i2 = 0; i2 < dat.length; i2 += 16384)
-      r += String.fromCharCode.apply(null, dat.subarray(i2, i2 + 16384));
-    return r;
-  } else if (td) {
-    return td.decode(dat);
-  } else {
-    var _a4 = dutf8(dat), s = _a4.s, r = _a4.r;
-    if (r.length)
-      err(8);
-    return s;
-  }
-}
-var slzh = function(d, b) {
-  return b + 30 + b2(d, b + 26) + b2(d, b + 28);
-};
-var zh = function(d, b, z) {
-  var fnl = b2(d, b + 28), fn = strFromU8(d.subarray(b + 46, b + 46 + fnl), !(b2(d, b + 8) & 2048)), es = b + 46 + fnl, bs = b4(d, b + 20);
-  var _a4 = z && bs == 4294967295 ? z64e(d, es) : [bs, b4(d, b + 24), b4(d, b + 42)], sc = _a4[0], su = _a4[1], off = _a4[2];
-  return [b2(d, b + 10), sc, su, fn, es + b2(d, b + 30) + b2(d, b + 32), off];
-};
-var z64e = function(d, b) {
-  for (; b2(d, b) != 1; b += 4 + b2(d, b + 2))
-    ;
-  return [b8(d, b + 12), b8(d, b + 4), b8(d, b + 20)];
-};
-function unzipSync(data, opts) {
-  var files = {};
-  var e = data.length - 22;
-  for (; b4(data, e) != 101010256; --e) {
-    if (!e || data.length - e > 65558)
-      err(13);
-  }
-  ;
-  var c = b2(data, e + 8);
-  if (!c)
-    return {};
-  var o = b4(data, e + 16);
-  var z = o == 4294967295 || c == 65535;
-  if (z) {
-    var ze = b4(data, e - 12);
-    z = b4(data, ze) == 101075792;
-    if (z) {
-      c = b4(data, ze + 32);
-      o = b4(data, ze + 48);
-    }
-  }
-  var fltr = opts && opts.filter;
-  for (var i2 = 0; i2 < c; ++i2) {
-    var _a4 = zh(data, o, z), c_2 = _a4[0], sc = _a4[1], su = _a4[2], fn = _a4[3], no = _a4[4], off = _a4[5], b = slzh(data, off);
-    o = no;
-    if (!fltr || fltr({
-      name: fn,
-      size: sc,
-      originalSize: su,
-      compression: c_2
-    })) {
-      if (!c_2)
-        files[fn] = slc(data, b, b + sc);
-      else if (c_2 == 8)
-        files[fn] = inflateSync(data.subarray(b, b + sc), { out: new u8(su) });
-      else
-        err(14, "unknown compression type " + c_2);
-    }
-  }
-  return files;
-}
-
 // demo/firmware.ts
 var size = 512 * 1024;
 async function readFirmware(file) {
-  if (file.size > size * 4 || !file.size)
-    throw new Error(
-      "Choose a 512 KiB BIN image or its ZIP archive (up to 2 MiB)."
-    );
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  if (bytes[0] !== 80 || bytes[1] !== 75 || bytes[2] !== 3 || bytes[3] !== 4) {
-    if (bytes.length !== size)
-      throw new Error("Expected exactly 512 KiB of raw flash.");
-    return bytes;
-  }
-  let images2 = 0;
-  const files = unzipSync(bytes, {
-    filter: (entry) => {
-      if (entry.name.split("/").some((part) => part.startsWith(".") || part === "__MACOSX") || !/\.(bin|rom)$/i.test(entry.name) || entry.originalSize !== size)
-        return false;
-      if (++images2 > 1)
-        throw new Error(
-          "ZIP contains multiple firmware images. Choose a single BIN."
-        );
-      return true;
-    }
-  });
-  const result = Object.values(files)[0];
-  if (images2 !== 1 || result?.length !== size)
-    throw new Error("ZIP must contain one 512 KiB BIN or ROM file.");
-  return result;
+  if (file.size !== size) throw new Error("Choose a 512 KiB .bin flash image.");
+  return new Uint8Array(await file.arrayBuffer());
+}
+
+// demo/best-of.ts
+var categories = {
+  PD: "Pads",
+  LD: "Leads",
+  BS: "Basses",
+  PL: "Plucks",
+  DR: "Drums",
+  SQ: "Phrase sequences",
+  ARP: "Arpeggios"
+};
+var GAP = 0.5;
+var BOOT = 3.5;
+function takeEvents(take, start, rate) {
+  const reset = Array.from({ length: 16 }, (_, c) => [176 | c, 120, 0, 176 | c, 121, 0, 176 | c, 123, 0]).flatMap(
+    (bytes) => [0, 3, 6].map((i) => ({ frame: start, bytes: Uint8Array.from(bytes.slice(i, i + 3)) }))
+  );
+  const at = (seconds2) => start + Math.round((GAP + seconds2) * rate);
+  return [...reset, ...take.events.map(([time, ...bytes]) => ({ frame: at(time), bytes: Uint8Array.from(bytes) }))];
+}
+var takeEnd = (take, start, rate) => start + Math.round((GAP + take.seconds) * rate);
+function describeTake(take) {
+  const length = `${take.seconds.toFixed(1)} s`;
+  if (!take.category) return `Demo song ${take.number} \xB7 ${length}`;
+  return `${categories[take.category] ?? take.category} \xB7 ${take.kind === "performance" ? "performance" : "patch"} ${take.number} \xB7 ${length}`;
 }
 
 // demo/midi.ts
@@ -15060,24 +14680,16 @@ function fromInput(data, channel) {
 var layerOf = (note, split2) => note < split2 ? 0 : 1;
 
 // demo/presets.ts
-var jpFirst = "Spit'n Slide Bs ";
+var jpBank = 352950;
 var jpSize = 160;
 var virusBankA = 327680;
 var virusSize = 256;
 var jpAmp = { attack: 54, decay: 55, sustain: 56, release: 57 };
 var virusAmp = { attack: 59, decay: 60, sustain: 61, release: 63 };
 var text = (bytes) => String.fromCharCode(...bytes.map((b) => b >= 32 && b < 127 ? b : 32)).replace(/\s+/g, " ").trim();
-function find(flash, key) {
-  const first = key.charCodeAt(0);
-  outer: for (let i2 = flash.indexOf(first); i2 >= 0; i2 = flash.indexOf(first, i2 + 1)) {
-    for (let j = 1; j < key.length; j++) if (flash[i2 + j] !== key.charCodeAt(j)) continue outer;
-    return i2;
-  }
-  return -1;
-}
 function readPrograms(model2, flash) {
   const jp = model2 === "jp8000";
-  const start = jp ? find(flash, jpFirst) : virusBankA;
+  const start = jp ? jpBank : virusBankA;
   const size2 = jp ? jpSize : virusSize;
   if (start < 0 || start + 128 * size2 > flash.length) return [];
   const map = jp ? jpAmp : virusAmp;
@@ -15118,10 +14730,10 @@ var times = {
 function seconds(model2, stage, value) {
   const t = times[model2][stage];
   const v = Math.max(0, Math.min(127, value));
-  let i2 = 0;
-  while (i2 < anchors.length - 2 && v > anchors[i2 + 1]) i2++;
-  const f = (v - anchors[i2]) / (anchors[i2 + 1] - anchors[i2]);
-  return Math.exp(Math.log(t[i2]) + f * (Math.log(t[i2 + 1]) - Math.log(t[i2]))) / 1e3;
+  let i = 0;
+  while (i < anchors.length - 2 && v > anchors[i + 1]) i++;
+  const f = (v - anchors[i]) / (anchors[i + 1] - anchors[i]);
+  return Math.exp(Math.log(t[i]) + f * (Math.log(t[i + 1]) - Math.log(t[i]))) / 1e3;
 }
 function parameter(model2, stage, time) {
   let best = 0;
@@ -15223,7 +14835,7 @@ var pads = [
 var parts = ["melody", "bass", "lead"];
 var offbeat = (roots) => roots.flatMap((r) => [0, 0, r, 0, 0, 0, r, 0]);
 var octaves = (roots) => roots.flatMap((r) => [r, 0, r + 12, 0, r, 0, r + 12, 0]);
-var halves = (chords) => chords.map((notes, i2) => [i2 * 8, notes]);
+var halves = (chords) => chords.map((notes, i) => [i * 8, notes]);
 var songs = [
   {
     id: "night-transit",
@@ -15237,6 +14849,8 @@ var songs = [
     presets: {
       jp8000: { bass: 6, lead: 30, bassDb: -14.8, leadDb: -17.8 },
       // Big & Dark, Bread'n Butter
+      "jp8000-free": { bass: 121, lead: 87, bassDb: -22.4, leadDb: -19.1 },
+      // BS Fat Saws, PL Detuned Keys
       "virus-b": { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 }
       // SmoothBs, Calliope
     }
@@ -15292,6 +14906,8 @@ var songs = [
     presets: {
       jp8000: { bass: 4, lead: 39, bassDb: -13.4, leadDb: -20.4 },
       // Juno Sub Bass, Euro SAW
+      "jp8000-free": { bass: 51, lead: 65, bassDb: -14.7, leadDb: -23.7, bassShift: -12 },
+      // BS Sub Sine, PL SSaw Pluck
       "virus-b": { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 }
       // SmoothBs, Rough
     }
@@ -15347,6 +14963,8 @@ var songs = [
       // Not Sup-Jup Lead (60): its mono switch is on, so the split's pad chords would steal the melody's voice.
       jp8000: { bass: 19, lead: 38, bassDb: -18.2, leadDb: -17.3 },
       // JP-303, Waspy Synth
+      "jp8000-free": { bass: 52, lead: 66, bassDb: -24.6, leadDb: -23.6, bassShift: -12 },
+      // BS Acid, PL Trance Pluck
       "virus-b": { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 }
       // Hybrid, Anabolic
     }
@@ -15402,6 +15020,8 @@ var songs = [
     presets: {
       jp8000: { bass: 10, lead: 46, bassDb: -17.2, leadDb: -18.5 },
       // Juice Bass, Rave 5th
+      "jp8000-free": { bass: 58, lead: 86, bassDb: -16.5, leadDb: -24.7, bassShift: -12 },
+      // BS Pluck Bass, PL Chord Hit
       "virus-b": { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 }
       // Bassic, Prodigy (the user's choice)
     }
@@ -15456,6 +15076,8 @@ var songs = [
     presets: {
       jp8000: { bass: 14, lead: 49, bassDb: -13.1, leadDb: -21.1 },
       // Hard Core Bass, Wurly Piano 1
+      "jp8000-free": { bass: 122, lead: 125, bassDb: -20.7, leadDb: -21.6, bassShift: -12 },
+      // BS Electro, PL Bright Keys
       "virus-b": { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 }
       // Uprite, Hover
     }
@@ -15500,21 +15122,21 @@ function score(sampleRate, bpm, velocity, firstFrame, part = "melody", song2 = s
     throw new RangeError("Invalid phrase settings");
   const step = sampleRate * 60 / bpm / 4;
   const events = [];
-  const play = (i2, note, gate2, level) => {
-    const accent = i2 % 4 === 0 ? 1 : 0.84;
+  const play = (i, note, gate2, level) => {
+    const accent = i % 4 === 0 ? 1 : 0.84;
     events.push(
       {
-        frame: firstFrame + Math.round(i2 * step),
+        frame: firstFrame + Math.round(i * step),
         bytes: Uint8Array.of(144, note + shift, Math.max(1, Math.round(velocity * accent * level)))
       },
       {
-        frame: firstFrame + Math.round((i2 + gate2) * step),
+        frame: firstFrame + Math.round((i + gate2) * step),
         bytes: Uint8Array.of(128, note + shift, 0)
       }
     );
   };
-  (part === "bass" ? song2.bass : song2.melody).forEach((note, i2) => {
-    if (note) play(i2, note, part === "bass" ? 1.5 : 0.76, 1);
+  (part === "bass" ? song2.bass : song2.melody).forEach((note, i) => {
+    if (note) play(i, note, part === "bass" ? 1.5 : 0.76, 1);
   });
   if (part === "lead")
     for (const [at, chord] of song2.pads) for (const note of chord) play(at, note, 7.9, 0.7);
@@ -15527,8 +15149,8 @@ function wav(left, right, sampleRate, gain) {
   const bytes = new ArrayBuffer(44 + left.length * 4);
   const view = new DataView(bytes);
   const tag = (offset, value) => {
-    for (let i2 = 0; i2 < value.length; i2++)
-      view.setUint8(offset + i2, value.charCodeAt(i2));
+    for (let i = 0; i < value.length; i++)
+      view.setUint8(offset + i, value.charCodeAt(i));
   };
   tag(0, "RIFF");
   view.setUint32(4, bytes.byteLength - 8, true);
@@ -15547,9 +15169,9 @@ function wav(left, right, sampleRate, gain) {
     const scaled = Math.max(-1, Math.min(1, sample * gain));
     return Math.round(scaled * (scaled < 0 ? 32768 : 32767));
   }
-  for (let i2 = 0; i2 < left.length; i2++) {
-    view.setInt16(44 + i2 * 4, pcm(left[i2]), true);
-    view.setInt16(46 + i2 * 4, pcm(right[i2]), true);
+  for (let i = 0; i < left.length; i++) {
+    view.setInt16(44 + i * 4, pcm(left[i]), true);
+    view.setInt16(46 + i * 4, pcm(right[i]), true);
   }
   return bytes;
 }
@@ -15571,7 +15193,7 @@ var errorText = (error) => error instanceof Error ? error.message : String(error
 var assetBase = new URL("../dist/", location.href);
 var model = () => select("model").value;
 var execution = (of = model()) => of === "jp8000" && select("jp-timing").value === "desktop-jit" ? "desktop-jit" : "jit";
-var modelName = (of) => of === "jp8000" ? "JP-8000" : "Virus B";
+var modelName = (of) => of === "jp8000" ? "LT-8000" : "Virus B";
 var noteSources = /* @__PURE__ */ new Map();
 var baseMin = 24;
 var baseMax = 84;
@@ -15579,6 +15201,9 @@ var base = 60;
 var firmware;
 var filename = "";
 var images = /* @__PURE__ */ new Map();
+var loaded = /* @__PURE__ */ new Map();
+var FREE_LABEL = "Free firmware (bundled)";
+var freeFirmwareUrl = new URL("../firmware/jp8000-free.bin", location.href);
 var phase = "empty";
 var generation = 0;
 var live;
@@ -15633,7 +15258,7 @@ function state(next, detail) {
   el("status-led").dataset.state = next;
   say(
     "status",
-    !supported ? "Live audio requires localhost or HTTPS with cross-origin isolation headers." : detail ?? (filename ? filename : "Choose or drop a local 512 KiB BIN or its ZIP archive.")
+    !supported ? "Live audio requires localhost or HTTPS with cross-origin isolation headers." : detail ?? (filename ? filename : model() === "jp8000" ? "Loading the bundled free LT-8000 firmware\u2026" : `Load or drop a 512 KiB ${modelName(model())} .bin flash image.`)
   );
   const fixed2 = active2 || busy2;
   select("model").disabled = fixed2;
@@ -15644,6 +15269,7 @@ function state(next, detail) {
   el("jp-timing-control").hidden = !plan().some((m) => m.model === "jp8000");
   select("jp-timing").disabled = fixed2 || exportJobs.length > 0;
   button("browse").disabled = fixed2;
+  select("firmware-source").disabled = busy2;
   button("power").disabled = !supported || !firmware || phase === "reading";
   say(
     "power-label",
@@ -15651,6 +15277,9 @@ function state(next, detail) {
   );
   button("export").disabled = !firmware || phase === "reading" || phase === "booting";
   button("phrase-play").disabled = !active2;
+  el("best-of").hidden = model() !== "jp8000";
+  button("best-of-play").disabled = !active2 || !freeImage() || !bestOf;
+  if (!active2 && !bestOfError) say("best-of-status", freeImage() ? "Start audio to play the best-of." : "");
   button("panic").disabled = !active2;
   input("modulation").disabled = !active2;
   layerControls();
@@ -15676,14 +15305,14 @@ function layerControls() {
   el("layers").dataset.mode = split() ? "split" : "single";
   for (const id of ["layer-model", "layer-model-2"]) say(id, modelName(model()));
   for (const layer of layers) {
-    const on = layer === 0 || split(), s = suffix(layer), program = programOf(layer), playing = active2 && on && (layer === 0 || rackLayer.includes(1)), choosable = on && !busy2 && images.has(model());
+    const on = layer === 0 || split(), s = suffix(layer), program = programOf(layer), playing2 = active2 && on && (layer === 0 || rackLayer.includes(1)), choosable = on && !busy2 && images.has(model());
     select(`program${s}`).disabled = !choosable;
     button(`program-down${s}`).disabled = !choosable || program === 1;
     button(`program-up${s}`).disabled = !choosable || program === 128;
     input(`layer-level${s}`).disabled = !on;
     const env = envelope(layer);
     const disabled = env.getAttribute("aria-disabled") === "true";
-    if (disabled === playing) env.api?.setState(playing ? "default" : "disabled");
+    if (disabled === playing2) env.api?.setState(playing2 ? "default" : "disabled");
     if (!on && gateOpen[layer]) gate(layer, false);
   }
   const note = noteName(splitPoint());
@@ -15702,10 +15331,10 @@ function fillPrograms(layer) {
   const list = select(`program${suffix(layer)}`), table = programs(), current2 = list.value || "1";
   const labels = Array.from(
     { length: 128 },
-    (_, i2) => `${String(i2 + 1).padStart(3, "0")}${table[i2]?.name ? ` ${table[i2].name}` : ""}`
+    (_, i) => `${String(i + 1).padStart(3, "0")}${table[i]?.name ? ` ${table[i].name}` : ""}`
   );
-  if (labels.every((label, i2) => list.options[i2]?.text === label)) return;
-  list.replaceChildren(...labels.map((label, i2) => new Option(label, String(i2 + 1))));
+  if (labels.every((label, i) => list.options[i]?.text === label)) return;
+  list.replaceChildren(...labels.map((label, i) => new Option(label, String(i + 1))));
   list.value = current2;
 }
 async function selectFile(file) {
@@ -15715,21 +15344,18 @@ async function selectFile(file) {
   state("reading", file.name);
   try {
     const bytes = await readFirmware(file);
-    const { identifyFirmware: identifyFirmware2 } = await Promise.resolve().then(() => (init_src(), src_exports));
-    const detected = await identifyFirmware2(bytes);
+    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562 } = await Promise.resolve().then(() => (init_src(), src_exports));
+    const { model: listed, variant, sha256 } = await describeFirmware2(bytes);
     if (version !== generation) return;
+    const detected = listed ?? model();
     if (model() !== detected) {
       select("model").value = detected;
       resetControls();
     }
-    firmware = bytes;
-    filename = file.name;
-    images.set(detected, { bytes, filename, programs: readPrograms(detected, bytes) });
-    loadPresets();
-    rackInfo();
+    addImage(detected, listed ? file.name : `${file.name} (unverified)`, bytes, file.name, sha256 === FREE_JP8000_SHA2562, !!listed);
     state(
       "ready",
-      `${filename} \xB7 ${(bytes.length / 1024).toFixed(0)} KiB \xB7 Local memory`
+      listed ? `${file.name} \xB7 ${variant} \xB7 Local memory` : `${file.name} \xB7 unverified ${modelName(detected)} image, no listed release \xB7 Local memory`
     );
   } catch (error) {
     if (version !== generation) return;
@@ -15737,6 +15363,136 @@ async function selectFile(file) {
     filename = "";
     state("error", errorText(error));
   }
+}
+function addImage(of, label, bytes, name, free, verified) {
+  if (!loaded.has(of)) loaded.set(of, /* @__PURE__ */ new Map());
+  loaded.get(of).set(label, { bytes, filename: name, programs: readPrograms(of, bytes), free, verified });
+  useImage(of, label);
+}
+function useImage(of, label) {
+  const image = loaded.get(of)?.get(label);
+  if (!image) return;
+  images.set(of, image);
+  if (of === model()) {
+    firmware = image.bytes;
+    filename = image.filename;
+  }
+  firmwareOptions();
+  loadPresets();
+  rackInfo();
+}
+function firmwareOptions() {
+  const choices = loaded.get(model()) ?? /* @__PURE__ */ new Map();
+  const list = select("firmware-source");
+  list.replaceChildren(...[...choices.keys()].map((label) => new Option(label, label)));
+  const current2 = [...choices].find(([, image]) => image === images.get(model()));
+  if (current2) list.value = current2[0];
+  el("firmware-source-control").hidden = choices.size === 0;
+}
+async function loadFreeFirmware() {
+  const version = generation;
+  state("reading", FREE_LABEL);
+  try {
+    const response = await fetch(freeFirmwareUrl);
+    if (!response.ok) throw new Error(`Could not load the free firmware (${response.status})`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562 } = await Promise.resolve().then(() => (init_src(), src_exports));
+    const { model: listed, sha256 } = await describeFirmware2(bytes);
+    if (listed !== "jp8000" || sha256 !== FREE_JP8000_SHA2562) throw new Error("The bundled free firmware is not the listed release.");
+    const image = { bytes, filename: "jp8000-free.bin", programs: readPrograms("jp8000", bytes), free: true, verified: true };
+    loaded.set("jp8000", new Map([[FREE_LABEL, image], ...loaded.get("jp8000") ?? []]));
+    if (!images.has("jp8000")) useImage("jp8000", FREE_LABEL);
+    else firmwareOptions();
+    if (version === generation)
+      state(firmware ? "ready" : "empty", model() === "jp8000" ? `${FREE_LABEL} \xB7 GPL-3.0-or-later \xB7 512 KiB` : void 0);
+  } catch (error) {
+    if (version === generation) state("error", errorText(error));
+  }
+}
+var bestOf;
+var bestOfError = false;
+var showcase;
+var playing;
+var freeImage = () => loaded.get("jp8000")?.get(FREE_LABEL);
+var takes = () => [...bestOf?.songs ?? [], ...bestOf?.patterns ?? []];
+var chosenTake = () => takes().find((take) => take.id === select("best-of-take").value);
+async function loadBestOf() {
+  try {
+    const response = await fetch(new URL("best-of.json", location.href));
+    if (!response.ok) throw new Error(`Could not load the best-of (${response.status})`);
+    bestOf = await response.json();
+    const group = (label, list) => {
+      const node = document.createElement("optgroup");
+      node.label = label;
+      node.append(...list.map((take) => new Option(take.name, take.id)));
+      return node;
+    };
+    select("best-of-take").replaceChildren(
+      group("Demo songs", bestOf.songs),
+      ...Object.entries(categories).map(([key, label]) => group(label, bestOf.patterns.filter((take) => take.category === key))).filter((node) => node.children.length)
+    );
+    showTake();
+  } catch (error) {
+    bestOfError = true;
+    say("best-of-status", errorText(error));
+  }
+  state(phase);
+}
+function showTake() {
+  const take = chosenTake();
+  say("best-of-info", take ? describeTake(take) : "");
+}
+async function playBestOf() {
+  if (playing) {
+    stopBestOf("Stopped.");
+    return;
+  }
+  const take = chosenTake(), image = freeImage(), ctx = audio2, out = volume, version = generation;
+  if (!take || !image || !ctx || !out) return;
+  try {
+    if (!showcase) {
+      button("best-of-play").disabled = true;
+      say("best-of-status", "Starting the free firmware for the best-of\u2026");
+      const { VaSynth: Instrument } = await Promise.resolve().then(() => (init_src(), src_exports));
+      const synth2 = await Instrument.open({
+        model: "jp8000",
+        firmware: image.bytes.slice(),
+        context: ctx,
+        latencyFrames: Number(select("lookahead").value),
+        assetBase,
+        mode: execution("jp8000")
+      });
+      if (version !== generation || audio2 !== ctx) {
+        await synth2.close();
+        return;
+      }
+      const gain2 = ctx.createGain();
+      gain2.connect(out);
+      synth2.output.connect(gain2);
+      showcase = { synth: synth2, gain: gain2, ready: synth2.stats().frame + Math.round(BOOT * ctx.sampleRate) };
+    }
+    const { synth, gain, ready } = showcase;
+    const start = Math.max(synth.stats().frame + Math.ceil(ctx.sampleRate * 0.12), ready);
+    gain.gain.setValueAtTime(db(take.gainDb), ctx.currentTime);
+    await synth.schedule(takeEvents(take, start, ctx.sampleRate));
+    playing = { take, end: takeEnd(take, start, ctx.sampleRate) };
+    say("best-of-play", "\u25A0\u3000Stop");
+    say("best-of-status", `Playing ${take.name} \xB7 ${describeTake(take)}`);
+  } catch (error) {
+    say("best-of-status", errorText(error));
+  } finally {
+    button("best-of-play").disabled = phase !== "live";
+  }
+}
+function stopBestOf(message) {
+  playing = void 0;
+  say("best-of-play", "\u25B6\u3000Play");
+  say("best-of-status", message);
+  const synth = showcase?.synth;
+  if (synth)
+    void Promise.all([synth.clear(), ...Array.from({ length: 16 }, (_, c) => synth.send(Uint8Array.of(176 | c, 120, 0)))]).catch(
+      (error) => say("best-of-status", errorText(error))
+    );
 }
 function plan() {
   if (split()) return layers.map((layer) => ({ model: model(), layer }));
@@ -15769,6 +15525,7 @@ async function power() {
         ({ model: of }) => Instrument.open({
           model: of,
           firmware: images.get(of).bytes.slice(),
+          allowUnverifiedFirmware: !images.get(of).verified,
           context: ctx,
           latencyFrames: Number(select("lookahead").value),
           assetBase,
@@ -15798,8 +15555,8 @@ async function power() {
       node.connect(volume);
       return node;
     });
-    for (const [i2, module] of modules.entries()) {
-      const { model: of, layer } = planned[i2];
+    for (const [i, module] of modules.entries()) {
+      const { model: of, layer } = planned[i];
       module.output.connect(layerGains[layer]);
       await module.send(Uint8Array.of(192, programOf(layer) - 1));
       await module.send(Uint8Array.of(176, 1, Number(input("modulation").value)));
@@ -15843,7 +15600,10 @@ async function shutdown() {
   ++generation;
   boot?.abort();
   boot = void 0;
-  const modules = rack, ctx = audio2;
+  const modules = [...rack, ...showcase ? [showcase.synth] : []], ctx = audio2;
+  showcase = void 0;
+  playing = void 0;
+  say("best-of-play", "\u25B6\u3000Play");
   live = void 0;
   rack = [];
   rackLayer = [];
@@ -15866,8 +15626,8 @@ async function shutdown() {
 }
 function send(bytes, layer, of) {
   const modules = rack;
-  modules.forEach((synth, i2) => {
-    if (layer !== void 0 && rackLayer[i2] !== layer || of !== void 0 && rackModel[i2] !== of) return;
+  modules.forEach((synth, i) => {
+    if (layer !== void 0 && rackLayer[i] !== layer || of !== void 0 && rackModel[i] !== of) return;
     void synth.send(bytes).catch((error) => {
       if (modules === rack) say("phrase-status", errorText(error));
     });
@@ -15879,8 +15639,8 @@ function edits(layer, of) {
   return Object.keys(amp[layer]).filter((stage) => amp[layer][stage] !== program.amp[stage]).map((stage) => ampEdit(of, stage, amp[layer][stage]));
 }
 function rackModels() {
-  const loaded = [model(), ...[...images.keys()].filter((m) => m !== model())];
-  return Array.from({ length: Number(select("rack").value) }, (_, i2) => loaded[i2 % loaded.length]);
+  const loaded2 = [model(), ...[...images.keys()].filter((m) => m !== model())];
+  return Array.from({ length: Number(select("rack").value) }, (_, i) => loaded2[i % loaded2.length]);
 }
 function rackInfo() {
   if (split()) {
@@ -16062,8 +15822,11 @@ function endSequence() {
   say("phrase-play", "\u25B6\u3000Play phrase");
 }
 var partOf = (layer) => !split() ? "melody" : layer ? "lead" : "bass";
+function presetOf(of) {
+  return of.presets[model() === "jp8000" && images.get("jp8000")?.free ? "jp8000-free" : model()];
+}
 var shiftOf = (of, part) => {
-  const preset = of.presets[model()];
+  const preset = presetOf(of);
   return (part === "bass" ? preset.bassShift : preset.leadShift) ?? 0;
 };
 async function playPhrase() {
@@ -16078,20 +15841,20 @@ async function playPhrase() {
     const bpm = tempo();
     const lead = Math.ceil(audio2.sampleRate * 0.12);
     const plans = modules.map(
-      (m, i2) => score(
+      (m, i) => score(
         audio2.sampleRate,
         bpm,
         Number(input("velocity").value),
         m.stats().frame + lead,
-        partOf(rackLayer[i2]),
+        partOf(rackLayer[i]),
         song,
-        shiftOf(song, partOf(rackLayer[i2]))
+        shiftOf(song, partOf(rackLayer[i]))
       )
     );
     const start = synth.stats().frame + lead, pattern = plans[0];
     sequence = { start, step: pattern.step, end: start + pattern.frames };
     say("phrase-play", "\u25A0\u3000Stop phrase");
-    await Promise.all(modules.map((m, i2) => m.schedule(plans[i2].events)));
+    await Promise.all(modules.map((m, i) => m.schedule(plans[i].events)));
     if (synth === live && sequence)
       say(
         "phrase-status",
@@ -16115,13 +15878,13 @@ function drawScope() {
   context.lineWidth = ratio;
   context.strokeStyle = "#344436";
   context.beginPath();
-  for (let i2 = 0; i2 < 9; i2++) {
-    const x2 = i2 * width / 8;
-    context.moveTo(x2, 0);
-    context.lineTo(x2, height);
+  for (let i = 0; i < 9; i++) {
+    const x = i * width / 8;
+    context.moveTo(x, 0);
+    context.lineTo(x, height);
   }
-  for (let i2 = 1; i2 <= 3; i2++) {
-    const y = i2 * height / 4;
+  for (let i = 1; i <= 3; i++) {
+    const y = i * height / 4;
     context.moveTo(0, y);
     context.lineTo(width, y);
   }
@@ -16132,12 +15895,12 @@ function drawScope() {
   context.beginPath();
   context.strokeStyle = "#c1e39b";
   context.lineWidth = 1.35 * ratio;
-  for (let i2 = 0; i2 < trace.length; i2++) {
-    const sample = trace[i2];
+  for (let i = 0; i < trace.length; i++) {
+    const sample = trace[i];
     peak = Math.max(peak, Math.abs(sample));
-    const x2 = i2 / (trace.length - 1) * width, y = height * (0.5 - sample * 0.46);
-    if (i2 === 0) context.moveTo(x2, y);
-    else context.lineTo(x2, y);
+    const x = i / (trace.length - 1) * width, y = height * (0.5 - sample * 0.46);
+    if (i === 0) context.moveTo(x, y);
+    else context.lineTo(x, y);
   }
   context.stroke();
   say(
@@ -16199,7 +15962,7 @@ var lastDraw = 0;
 var lastStats = 0;
 function paint2(timestamp) {
   if (!live) return;
-  const failed = rack.find((m) => m.failure);
+  const failed = [...rack, ...showcase ? [showcase.synth] : []].find((m) => m.failure);
   if (failed) {
     const message = failed.failure.message;
     void shutdown();
@@ -16213,6 +15976,10 @@ function paint2(timestamp) {
   if (timestamp - lastStats >= 500) {
     updateStats();
     lastStats = timestamp;
+  }
+  if (playing && showcase) {
+    const stats = showcase.synth.stats();
+    if (stats.frame - stats.bufferedFrames >= playing.end) stopBestOf(`${playing.take.name} complete.`);
   }
   if (sequence) {
     const stats = live.stats(), audible = stats.frame - stats.bufferedFrames;
@@ -16272,8 +16039,8 @@ function exportWav() {
         parts2[index] = { left: new Float32Array(data.left), right: new Float32Array(data.right) };
         if (parts2.filter(Boolean).length < modules.length) return;
         const length = Math.max(...parts2.map((p) => p.left.length)), left = new Float32Array(length), right = new Float32Array(length);
-        parts2.forEach((part, i2) => {
-          const level = db(Number(input(`layer-level${suffix(modules[i2].layer)}`).value));
+        parts2.forEach((part, i) => {
+          const level = db(Number(input(`layer-level${suffix(modules[i].layer)}`).value));
           for (let n = 0; n < part.left.length; n++) {
             left[n] += part.left[n] * level;
             right[n] += part.right[n] * level;
@@ -16300,6 +16067,7 @@ function exportWav() {
           model: of,
           mode: execution(of),
           firmware: copy,
+          allowUnverified: !images.get(of).verified,
           assetBase: assetBase.href,
           sampleRate: 48e3,
           bpm,
@@ -16332,7 +16100,7 @@ function changeMode() {
   state(phase);
 }
 function loadPresets() {
-  const preset = song.presets[model()];
+  const preset = presetOf(song);
   if (split()) {
     setProgram(0, preset.bass);
     setProgram(1, preset.lead);
@@ -16363,6 +16131,7 @@ function centerKeyboard() {
 for (const [id, handler] of Object.entries({
   browse: () => input("firmware").click(),
   power,
+  "best-of-play": playBestOf,
   export: exportWav,
   panic: quiet,
   "phrase-play": playPhrase,
@@ -16386,7 +16155,7 @@ function resetControls() {
   knob("modulation", 0);
   say(
     "model-info",
-    model() === "jp8000" ? "Roland / JE-8086" : "Access / Osirus"
+    model() === "jp8000" ? "Original vendor / JE-8086" : "Access / Osirus"
   );
 }
 select("model").addEventListener("change", () => {
@@ -16395,9 +16164,17 @@ select("model").addEventListener("change", () => {
   const image = images.get(model());
   firmware = image?.bytes;
   filename = image?.filename ?? "";
+  firmwareOptions();
   resetControls();
   rackInfo();
   state(firmware ? "ready" : "empty");
+});
+select("firmware-source").addEventListener("change", () => {
+  ++generation;
+  stopExport();
+  useImage(model(), select("firmware-source").value);
+  if (phase === "live") void restart();
+  else state(firmware ? "ready" : "empty");
 });
 async function restart() {
   if (phase !== "live") return;
@@ -16413,7 +16190,7 @@ select("rack").addEventListener("change", () => {
   rackInfo();
   void restart();
 });
-select("midi-channel").innerHTML += Array.from({ length: 16 }, (_, i2) => `<option value="${i2 + 1}">${i2 + 1}</option>`).join("");
+select("midi-channel").innerHTML += Array.from({ length: 16 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
 var zone = el("dropzone");
 zone.addEventListener("dragover", (event) => {
   event.preventDefault();
@@ -16524,7 +16301,10 @@ function stepRow(id, notes) {
 }
 for (const s of songs) select("song").append(new Option(s.title, s.id));
 select("song").addEventListener("change", () => chooseSong(select("song").value));
+select("best-of-take").addEventListener("change", showTake);
 chooseSong(songs[0].id);
 if (split()) centerKeyboard();
 else renderKeyboard();
 state("empty");
+void loadFreeFirmware();
+void loadBestOf();

@@ -47,9 +47,20 @@ __pycache__/
 
 # private flash images (never published)
 firmware/*
+# the LT-8000 OSS firmware continues in its own repository (jp8000-firmware-oss); the local copy stays uncommitted
+oss-firmware/
 dist/
 node_modules/
 coverage/
 .cache/
 
-firmware/
+# your own flash images (make firmware); only the bundled free image and its page are tracked
+firmware/*
+!firmware/jp8000-free.bin
+!firmware/README.md
+
+# the LT-8000 site's build outputs (make docs)
+docs/lt8000/app.js
+docs/lt8000/app.css
+docs/lt8000/render-worker.js
+docs/lt8000/lib/

@@ -3,7 +3,7 @@ import { AudioPipe, CHUNK, CTRL } from './pipe.ts';
 import { Session } from './session.ts';
 import type { InitCommand, Reply, Request } from './protocol.ts';
 
-const scope = self as unknown as {postMessage(message:Reply):void; onmessage:((event:MessageEvent<Request>)=>void)|null};
+const scope = self as unknown as {postMessage(message:Reply,transfer?:Transferable[]):void; onmessage:((event:MessageEvent<Request>)=>void)|null};
 let session:Session|undefined, pipe:AudioPipe|undefined;
 let initializing=false, closing=false, lastStats=0, busyMs=0;
 const left=new Float32Array(CHUNK), right=new Float32Array(CHUNK);
@@ -27,6 +27,10 @@ function block(): void {
   const ended=performance.now();
   pipe!.recordMicros('producer',(ended-started)*1000);
   busyMs+=ended-started;
+  // MIDI out goes with each block, so the page sees a display change within one block of its audio.
+  // VERIFIED: docs/lt8000/browser_check.py follows the display and LEDs this way.
+  const sent=session!.takeMidiOut();
+  if(sent.length) scope.postMessage({type:'midi',bytes:sent},[sent.buffer]);
   publishStats(ended);
 }
 function dispose(): void {
@@ -66,7 +70,7 @@ async function start(cmd:InitCommand): Promise<void> {
   if(initializing||session||closing) throw new Error('Invalid worker initialization');
   initializing=true;
   pipe=new AudioPipe(cmd.pipe);
-  const device=await openDevice(cmd.model,cmd.firmware,cmd.rate,new URL(cmd.base),cmd.mode,true);
+  const device=await openDevice(cmd.model,cmd.firmware,cmd.rate,new URL(cmd.base),cmd.mode,true,cmd.allowUnverified===true);
   if(closing) { device.close(); throw new Error('Synth closed during initialization'); }
   session=new Session(device,cmd.preroll);
   if(cmd.initialEvents) session.schedule(cmd.initialEvents);

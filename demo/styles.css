@@ -616,13 +616,15 @@ main {
 .step[data-current] {
   background: #dd7346;
 }
-#phrase-status {
+#phrase-status,
+#best-of-status {
   display: block;
   margin-top: 0;
   font: 500 10px/1.5 var(--font-mono);
   color: #4b5a4a;
 }
-#phrase-status:not(:empty) {
+#phrase-status:not(:empty),
+#best-of-status:not(:empty) {
   margin-top: 10px;
 }
 .telemetry {

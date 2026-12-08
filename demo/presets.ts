@@ -3,13 +3,15 @@ export type Model = 'jp8000' | 'virus-b';
 export type Stage = 'attack' | 'decay' | 'sustain' | 'release';
 /** Raw parameter values, 0 to 127. */
 export type AmpEnvelope = Record<Stage, number>;
-/** mono: the JP-8000 patch's mono switch (address 0x47); undefined for the Virus B, whose key mode is not read. */
+/** mono: the LT-8000 patch's mono switch (address 0x47); undefined for the Virus B, whose key mode is not read. */
 export type Program = { name: string; amp: AmpEnvelope; mono?: boolean };
 
-// VERIFIED: gearmulator's jeLib/rom.cpp finds the JP-8000 patch table by its first name and reads 128 patches of
+// VERIFIED: gearmulator's jeLib/rom.cpp reads 128 LT-8000 patches of
 // 0xa0 bytes. Bytes 0x00-0x0f are the name; until the first 14-bit parameter (0x4a) a byte's offset is its SysEx
 // parameter address (jemiditypes.h Patch: amp envelope 0x36-0x39).
-const jpFirst = "Spit'n Slide Bs ";
+// VERIFIED: the v1.05 image holds its 128 patches from 0x562b6, and the free firmware of jp8000-firmware-oss keeps
+// every data address of it (free/layout.json, fw:patches), so both are read there.
+const jpBank = 0x562b6;
 const jpSize = 0xa0;
 // VERIFIED: virusLib/romfile.cpp reads bank A singles at 0x50000, 256 bytes each, the name in bytes 240-249;
 // microcontroller.cpp sends page A parameter n as CC n (amp envelope CC 59-61 and 63).
@@ -23,23 +25,14 @@ const text = (bytes: Uint8Array) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-function find(flash: Uint8Array, key: string) {
-  const first = key.charCodeAt(0);
-  outer: for (let i = flash.indexOf(first); i >= 0; i = flash.indexOf(first, i + 1)) {
-    for (let j = 1; j < key.length; j++) if (flash[i + j] !== key.charCodeAt(j)) continue outer;
-    return i;
-  }
-  return -1;
-}
-
 /**
  * The 128 programs a program change 0-127 selects after power-on. VERIFIED (offline renders of program changes
- * 0, 3, 51, 72 and 82 on the JP-8000 and 0, 1 and 126 on the Virus B): attack, release and octave follow these
+ * 0, 3, 51, 72 and 82 on the LT-8000 and 0, 1 and 126 on the Virus B): attack, release and octave follow these
  * tables. An image without the table gives [].
  */
 export function readPrograms(model: Model, flash: Uint8Array): Program[] {
   const jp = model === 'jp8000';
-  const start = jp ? find(flash, jpFirst) : virusBankA;
+  const start = jp ? jpBank : virusBankA;
   const size = jp ? jpSize : virusSize;
   if (start < 0 || start + 128 * size > flash.length) return [];
   const map = jp ? jpAmp : virusAmp;
@@ -62,7 +55,7 @@ export function readPrograms(model: Model, flash: Uint8Array): Program[] {
 export function ampEdit(model: Model, stage: Stage, value: number): Uint8Array {
   const v = Math.max(0, Math.min(127, Math.round(value)));
   if (model === 'virus-b') return Uint8Array.of(0xb0, virusAmp[stage], v);
-  // VERIFIED: Roland DT1 to the temporary performance's upper patch (01 00 40 xx) changes the sound that program
+  // VERIFIED: Original vendor DT1 to the temporary performance's upper patch (01 00 40 xx) changes the sound that program
   // changes on channel 1 select (offline renders of attack, decay and release).
   const body = [0x01, 0x00, 0x40, jpAmp[stage], v];
   const sum = (128 - (body.reduce((a, b) => a + b, 0) & 0x7f)) & 0x7f;

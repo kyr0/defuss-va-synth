@@ -28,7 +28,7 @@ def candidates(path: Path):
 
 
 if not source.is_dir():
-    sys.exit(f'{source} does not exist; put the JP-8000 and Virus B flash images (or zip archives of them) there')
+    sys.exit(f'{source} does not exist; put the LT-8000 and Virus B flash images (or zip archives of them) there')
 found = {}
 for path in sorted(p for p in source.iterdir() if p.is_file()):
     for name, data in candidates(path):

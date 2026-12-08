@@ -4,8 +4,8 @@ The two firmware fixtures entered the same fixed MIDI score in a native Linux x8
 
 | Port | Reference | Native rate | Stereo frames | Maximum sample error |
 |---|---|---:|---:|---:|
-| JP-8000 Wasm JIT | C++ ESP interpreter | 88,200 Hz | 573,300 | 0 |
-| JP-8000 desktop-timing Wasm JIT | Stock desktop ESP optimizer | 88,200 Hz | 573,300 | 0 |
+| LT-8000 Wasm JIT | C++ ESP interpreter | 88,200 Hz | 573,300 | 0 |
+| LT-8000 desktop-timing Wasm JIT | Stock desktop ESP optimizer | 88,200 Hz | 573,300 | 0 |
 | Virus B Wasm JIT | Stock desktop DSP56300 JIT | 46,875 Hz | 304,688 | 0 |
 
 The two JP reference modes produce different PCM on the same ROM. Comparing the cycle-timing JIT directly with the stock desktop optimizer gives a maximum difference of 0.20919657. Matched modes agree across the score, a held note, a cutoff edit and a blank run. The native controls keep ROM, H8, board, MIDI, reset state and render partition constant. The optimizer delays application of changed microcode and skips the interpreter's lossy external-RAM write encoding. Hardware fidelity requires an independently recorded physical unit.
@@ -20,8 +20,8 @@ The current engines were timed against those first engines on one Apple M5 Max w
 
 | Score | First release | Current | Speedup |
 |---|---:|---:|---:|
-| JP-8000 cycle JIT | 2,072 ms | 517 ms | 4.0 |
-| JP-8000 desktop JIT | 2,586 ms | 918 ms | 2.8 |
+| LT-8000 cycle JIT | 2,072 ms | 517 ms | 4.0 |
+| LT-8000 desktop JIT | 2,586 ms | 918 ms | 2.8 |
 | Virus B JIT | 3,290 ms | 889 ms | 3.7 |
 
 The JP gain comes from constant coefficients, one function per frame, fewer compiles during boot, event-driven H8 peripherals and the scheduled ERAM transactions described in [the architecture](ARCH.md). Desktop timing reads every coefficient and shift live, so it does not get the constant coefficients. The Virus gain comes from the region compiler. VERIFIED: Each JP row is the best of interleaved rounds (eight for cycle, six for desktop) at a load average of 7 to 10; the medians were 2,248 ms and 542 ms (cycle) and 2,740 ms and 947 ms (desktop). VERIFIED: The Virus row is the best of six interleaved rounds at a load average of 8 to 10; the medians were 3,425 ms and 993 ms. At a load average of about 3 the same comparison measured 3,068 ms and 810 ms, and the previous region compiler took 1,227 ms in those rounds. The JP exports kept their earlier SHA-256 values, so the converter and the JP core produce identical bytes at the output rate. In one live headless Chromium run per instrument on the same machine, neither instrument lost a frame (`evidence/demo-live-m5.json`). That run does not qualify continuous live playback.
@@ -30,9 +30,9 @@ The following real AudioContext runs used 48 kHz stereo, a 2,048-frame FIFO and 
 
 | Workload | Output frames | Missing frames | Underrun quanta | Render-graph p99 |
 |---|---:|---:|---:|---:|
-| JP-8000 cycle, 9 s | 432,000 | 768 | 6 | 173 microseconds |
+| LT-8000 cycle, 9 s | 432,000 | 768 | 6 | 173 microseconds |
 | Virus B, 9 s | 432,000 | 41,472 | 324 | 164 microseconds |
-| JP-8000 cycle, earlier 300 s chord run | 14,400,128 | 76,160 | 595 | unavailable |
+| LT-8000 cycle, earlier 300 s chord run | 14,400,128 | 76,160 | 595 | unavailable |
 
 The short-run p99 values measure the enclosing Chromium audio graph by trace, including the capture processor. Its maximum reached 8.108 ms for JP and 6.269 ms for Virus B, exceeding the 2.667 ms quantum on both. The five-minute run used the earlier JP core identified in its receipt. A nine-second JP run on that earlier core had zero underruns. One fresh start therefore cannot qualify continuous live playback. Offline render and DAW freeze render to completion independently of the audio deadline. The workstation, release audio driver, target Mac and physical synth remain untested.
 
@@ -40,7 +40,7 @@ The short-run p99 values measure the enclosing Chromium audio graph by trace, in
 
 Each variant rebuilt both engines from a copy of `vendor/gearmulator` and ran interleaved against the shipped build on the supported firmware. Every render stayed bit-exact. Positive changes mean the variant was faster. Details are in `evidence/toolchain-m5.json`.
 
-| Variant | Virus B JIT | JP-8000 JIT | Kept |
+| Variant | Virus B JIT | LT-8000 JIT | Kept |
 |---|---:|---:|---|
 | wasm-opt `-O3` instead of `-O2` at link | −1.0% | +0.8% | no |
 | `-mtail-call` (59 and 8 tail calls emitted) | −2.4% | −1.8% | no |

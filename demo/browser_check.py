@@ -3,6 +3,7 @@ import argparse
 from array import array
 import hashlib
 import json
+import re
 import math
 from pathlib import Path
 import subprocess
@@ -64,18 +65,29 @@ def baseline(page):
     assert page.locator('#bass-steps .step').count() == 32 and page.locator('#bass-steps').is_visible()
     assert page.locator('#octave-range').inner_text() == 'C3 – C5'
     assert page.locator('.knob input[type=range]').count() == 6
-    assert page.locator('#program').is_disabled() and page.locator('#program option').count() == 1
+    # The bundled free firmware loads at page start: the LT-8000 plays without a file, its 128 programs listed.
+    page.wait_for_selector('#power:enabled')
+    assert page.locator('#firmware-source').input_value() == 'Free firmware (bundled)'
+    assert page.locator('#program option').count() == 128 and page.locator('#program').is_enabled()
+    assert page.locator('#browse').inner_text().strip().endswith('Load .bin')
+    assert page.locator('#firmware').get_attribute('accept') == '.bin'
+    # Its best-of: two demo songs and the patterns, by category; Play waits for audio.
+    assert page.locator('#best-of').is_visible()
+    assert page.locator('#best-of-take optgroup').first.get_attribute('label') == 'Demo songs'
+    assert page.locator('#best-of-take option').count() == 47
+    assert page.locator('#best-of-play').is_disabled()
     assert page.locator('#song option').count() == 5 and page.locator('#song').input_value() == 'night-transit'
     assert page.locator('#song-info').inner_text() == 'Synthwave · F minor'
     assert page.locator('.envelope[aria-disabled=true]').count() == 2
     assert page.locator('#midi-channel option').count() == 17
-    assert page.locator('#power').is_disabled()
     page.get_by_role('button', name='Octave up').click()
     assert page.locator('#octave-range').inner_text() == 'C4 – C6'
     page.keyboard.press('z')
     assert page.locator('#octave-range').inner_text() == 'C3 – C5'
     page.locator('#model').select_option('virus-b')
     assert 'Osirus' in page.locator('#model-info').inner_text()
+    # The Virus B has no bundled image, and the best-of belongs to the LT-8000.
+    assert page.locator('#power').is_disabled() and page.locator('#best-of').is_hidden()
     page.locator('#firmware').set_input_files({
         'name': 'bad.bin', 'mimeType': 'application/octet-stream', 'buffer': b'invalid',
     })
@@ -144,7 +156,7 @@ def instrument(page, firmware, directory, timing, expected):
         assert abs(live['cents']) <= 15 and live['aperiodicity'] < 0.2, live
         assert live['peak'] < 1 and abs(live['levelDb']) <= 3, live
     assert key.get_attribute('aria-pressed') == 'false'
-    # After the reference measurement: program 1 of the JP-8000 is a mono slide bass, so an earlier note bends it.
+    # After the reference measurement: program 1 of the LT-8000 is a mono slide bass, so an earlier note bends it.
     # MIDI input: asked for at power on; only the chosen channel plays, a zero velocity is a note-off.
     assert page.evaluate('__midiAsked') == 1
     assert 'Test keyboard' in page.locator('#midi-input').inner_text()
@@ -212,6 +224,90 @@ def instrument(page, firmware, directory, timing, expected):
                 'wavSha256': hashlib.sha256(filename.read_bytes()).hexdigest()}
 
 
+def held_note(page):
+    """Holds C4 from the computer keyboard until the level meter moves, and returns the tap's pitch and level."""
+    page.locator('#note-60').focus()
+    page.keyboard.down('a')
+    expect(page.locator('#level')).not_to_have_text('−∞ dBFS', timeout=30000)
+    page.wait_for_timeout(1500)
+    sound = page.evaluate('__pitch(0.5)')
+    page.keyboard.up('a')
+    return sound
+
+
+def free_firmware(page, original_vendor, free_image):
+    """The bundled free firmware is the LT-8000's image from page start and sounds; its best-of plays a pattern to its
+    end and a demo song until Stop. A 512 KiB image no release lists (here the free image with one byte changed, as a
+    rebuilt OSS firmware would be) loads as an unverified LT-8000 image and sounds. With the user's LT-8000 image
+    loaded as well, the Firmware select switches between them while live: each switch restarts the modules with the
+    other image, the program list follows it, and each sounds."""
+    page.locator('#mode-single').check()
+    page.wait_for_selector('#power:enabled')
+    assert page.locator('#model').input_value() == 'jp8000'
+    assert page.locator('#firmware-source-control').is_visible()
+    assert page.locator('#firmware-source').input_value() == 'Free firmware (bundled)'
+    free_names = page.locator('#program option').all_inner_texts()
+    assert len(free_names) == 128, free_names[:4]
+    result = {'freePrograms': free_names[:3]}
+    if original_vendor:
+        page.locator('#firmware').set_input_files(original_vendor)
+        page.wait_for_selector('#power:enabled')
+        assert page.locator('#firmware-source option').count() == 2
+        result['originalVendorPrograms'] = page.locator('#program option').all_inner_texts()[:3]
+        assert result['originalVendorPrograms'] != result['freePrograms']
+        page.locator('#firmware-source').select_option('Free firmware (bundled)')
+        assert page.locator('#program option').all_inner_texts()[:3] == result['freePrograms']
+    page.locator('#power').click()
+    page.wait_for_selector('#status-led[data-state=live], #status-led[data-state=error]', timeout=200000)
+    assert page.locator('#status-led').get_attribute('data-state') == 'live', page.locator('#status').inner_text()
+    result['free'] = held_note(page)
+    assert 0 < result['free']['peak'] < 1, result
+    # The best-of: the shortest pattern plays to its end on a module of its own; a song stops on request.
+    takes = page.locator('#best-of-take option').evaluate_all('o => o.map(x => x.value)')
+    pattern = next(t for t in takes if t.startswith('DR-'))
+    page.locator('#best-of-take').select_option(pattern)
+    assert page.locator('#best-of-info').inner_text().startswith('Drums')
+    page.locator('#best-of-play').click()
+    expect(page.locator('#best-of-status')).to_contain_text('Playing', timeout=200000)
+    # The module boots for 3.5 s before the take (demo/best-of.ts BOOT); then its sound reaches the output.
+    for _ in range(60):
+        result['bestOf'] = page.evaluate('__pitch(1)')
+        if result['bestOf']['peak'] > 0.01:
+            break
+        page.wait_for_timeout(500)
+    assert result['bestOf']['peak'] > 0.01, result
+    expect(page.locator('#best-of-status')).to_have_text(re.compile(r'complete\.$'), timeout=120000)
+    page.locator('#best-of-take').select_option(takes[0])
+    assert page.locator('#best-of-info').inner_text().startswith('Demo song')
+    page.locator('#best-of-play').click()
+    expect(page.locator('#best-of-play')).to_contain_text('Stop', timeout=30000)
+    page.locator('#best-of-play').click()
+    expect(page.locator('#best-of-status')).to_have_text('Stopped.')
+    if original_vendor:
+        for label, key in ((Path(original_vendor).name, 'original_vendor'), ('Free firmware (bundled)', 'freeAgain')):
+            page.locator('#firmware-source').select_option(label)
+            page.wait_for_selector('#status-led[data-state=booting]', timeout=20000)   # the restart began
+            page.wait_for_selector('#status-led[data-state=live]', timeout=200000)
+            result[key] = held_note(page)
+            assert 0 < result[key]['peak'] < 1, result
+    page.locator('#power').click()
+    page.wait_for_selector('#status-led[data-state=ready]')
+    rebuilt = bytearray(free_image.read_bytes())
+    rebuilt[-1] ^= 1
+    page.locator('#firmware').set_input_files({'name': 'rebuilt.bin', 'mimeType': 'application/octet-stream', 'buffer': bytes(rebuilt)})
+    page.wait_for_selector('#power:enabled')
+    assert page.locator('#firmware-source').input_value() == 'rebuilt.bin (unverified)'
+    assert 'unverified LT-8000 image' in page.locator('#status').inner_text()
+    page.locator('#power').click()
+    page.wait_for_selector('#status-led[data-state=live], #status-led[data-state=error]', timeout=200000)
+    assert page.locator('#status-led').get_attribute('data-state') == 'live', page.locator('#status').inner_text()
+    result['unverified'] = held_note(page)
+    assert 0 < result['unverified']['peak'] < 1, result
+    page.locator('#power').click()
+    page.wait_for_selector('#status-led[data-state=ready]')
+    return result
+
+
 def rack(page, firmware):
     """Load every image, power an 8-module rack and hold a note: all modules play from their own workers."""
     for image in firmware:
@@ -261,7 +357,7 @@ def split(page, firmware):
     assert page.locator('#octave-range').inner_text() == 'C3 – C5'
     # Both layers play the selected instrument with the phrase's bass and lead presets, levels balanced by their
     # measured RMS (demo/score.ts songs, demo/presets.ts splitLevels); choosing the other instrument switches both.
-    model_names = {'jp8000': 'JP-8000', 'virus-b': 'Virus B'}
+    model_names = {'jp8000': 'LT-8000', 'virus-b': 'Virus B'}
     voicing = {'jp8000': ("006 Big & Dark", "030 Bread'n Butter", '−3 dB', '0 dB'),
                'virus-b': ('121 SmoothBsBC', '003 CalliopeJS', '−7 dB', '0 dB')}
     first = page.locator('#model').input_value()
@@ -338,7 +434,7 @@ def main():
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--chromium', help='Chromium executable path')
     parser.add_argument('--timing', choices=['jit','desktop-jit'], default='jit')
-    parser.add_argument('--firmware', action='append', type=Path, default=[], help='Local ZIP or raw flash')
+    parser.add_argument('--firmware', action='append', type=Path, default=[], help='Raw 512 KiB flash image (.bin)')
     parser.add_argument('--expect', action='append', default=[], help='MODEL=F0,RMS_DBFS of C4 on program 1, from tests/e2e/pitch.mjs')
     args = parser.parse_args()
     proc = subprocess.Popen(['node', 'scripts/serve.mjs', '--port', '0'], cwd=args.repo, text=True, stdout=subprocess.PIPE)
@@ -362,6 +458,10 @@ def main():
                 page.reload()
                 page.wait_for_selector('#note-60', state='attached')
                 runs.append(instrument(page, firmware, directory, args.timing, expected))
+            page.reload()
+            page.wait_for_selector('#note-60', state='attached')
+            original_vendor = next((f for f in args.firmware if f.name.startswith('jp8000')), None)
+            switched = free_firmware(page, original_vendor, args.repo / 'firmware' / 'jp8000-free.bin')
             racked = layered = None
             if len(args.firmware) > 1:
                 page.reload()
@@ -371,7 +471,7 @@ def main():
                 page.wait_for_selector('#note-60', state='attached')
                 layered = split(page, args.firmware)
             assert not errors, errors
-            print(json.dumps({'chromium': browser.version, 'baselinePassed': True, 'instrumentRuns': runs, 'rack': racked, 'split': layered}))
+            print(json.dumps({'chromium': browser.version, 'baselinePassed': True, 'instrumentRuns': runs, 'freeFirmware': switched, 'rack': racked, 'split': layered}))
             browser.close()
     finally:
         proc.terminate()

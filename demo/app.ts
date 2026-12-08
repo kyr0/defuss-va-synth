@@ -1,6 +1,6 @@
 /**
  * The demo page: firmware loading, the live rack, two keyboard layers, Web MIDI input, knobs and amp envelopes.
- * Split mode opens one VaSynth per layer instead of using the JP-8000's own upper/lower performance split, so either
+ * Split mode opens one VaSynth per layer instead of using the LT-8000's own upper/lower performance split, so either
  * layer can be either instrument and each layer renders on its own worker like a rack module.
  * VERIFIED: the e2e split run sounded both layers on their sides of C4 (demo/browser_check.py split).
  */
@@ -11,6 +11,7 @@ import 'defuss-shadcn/dist/components/envelope/envelope.js';
 import { df$ } from 'defuss-query';
 import { morph } from 'defuss-morph';
 import { readFirmware } from './firmware.ts';
+import { BOOT, describeTake, categories, takeEnd, takeEvents, type BestOf, type Take } from './best-of.ts';
 import { fromInput, layerOf } from './midi.ts';
 import {
   adsr,
@@ -58,15 +59,23 @@ const execution = (of: Model = model()): 'jit' | 'desktop-jit' =>
   of === 'jp8000' && select('jp-timing').value === 'desktop-jit'
     ? 'desktop-jit'
     : 'jit';
-const modelName = (of: Model) => (of === 'jp8000' ? 'JP-8000' : 'Virus B');
+const modelName = (of: Model) => (of === 'jp8000' ? 'LT-8000' : 'Virus B');
 const noteSources = new Map<string, number>();
 const baseMin = 24,
   baseMax = 84;
 let base = 60;
 let firmware: Uint8Array | undefined;
 let filename = '';
-// One local image per model, so a rack or a split can mix both instruments; its program table is read once.
-const images = new Map<Model, { bytes: Uint8Array; filename: string; programs: Program[] }>();
+// One selected image per model, so a rack or a split can mix both instruments; its program table is read once.
+/** free: the image is the free LT-8000 firmware, whose own presets the phrases choose from (score.ts 'jp8000-free').
+ *  verified: FIRMWARE lists its hash; any other image, such as an OSS build, boots with allowUnverifiedFirmware. */
+type Image = { bytes: Uint8Array; filename: string; programs: Program[]; free: boolean; verified: boolean };
+const images = new Map<Model, Image>();
+// Every image loaded per model, by label (the bundled free firmware, the user's own files): the Firmware select
+// switches between them, and a switch while live restarts the modules with the other image (restart()).
+const loaded = new Map<Model, Map<string, Image>>();
+const FREE_LABEL = 'Free firmware (bundled)';
+const freeFirmwareUrl = new URL('../firmware/jp8000-free.bin', location.href);
 let phase: 'empty' | 'ready' | 'reading' | 'booting' | 'live' | 'error' =
   'empty';
 let generation = 0;
@@ -144,7 +153,9 @@ function state(next: typeof phase, detail?: string) {
       : (detail ??
           (filename
             ? filename
-            : 'Choose or drop a local 512 KiB BIN or its ZIP archive.')),
+            : model() === 'jp8000'
+              ? 'Loading the bundled free LT-8000 firmware…'
+              : `Load or drop a 512 KiB ${modelName(model())} .bin flash image.`)),
   );
   const fixed = active || busy;
   select('model').disabled = fixed;
@@ -157,6 +168,7 @@ function state(next: typeof phase, detail?: string) {
   el('jp-timing-control').hidden = !plan().some((m) => m.model === 'jp8000');
   select('jp-timing').disabled = fixed || exportJobs.length > 0;
   button('browse').disabled = fixed;
+  select('firmware-source').disabled = busy;
   button('power').disabled = !supported || !firmware || phase === 'reading';
   say(
     'power-label',
@@ -165,6 +177,9 @@ function state(next: typeof phase, detail?: string) {
   button('export').disabled =
     !firmware || phase === 'reading' || phase === 'booting';
   button('phrase-play').disabled = !active;
+  el('best-of').hidden = model() !== 'jp8000';
+  button('best-of-play').disabled = !active || !freeImage() || !bestOf;
+  if (!active && !bestOfError) say('best-of-status', freeImage() ? 'Start audio to play the best-of.' : '');
   button('panic').disabled = !active;
   input('modulation').disabled = !active;
   layerControls();
@@ -242,21 +257,21 @@ async function selectFile(file?: File) {
   state('reading', file.name);
   try {
     const bytes = await readFirmware(file);
-    const { identifyFirmware } = await import('../src/index.ts');
-    const detected = await identifyFirmware(bytes);
+    const { describeFirmware, FREE_JP8000_SHA256 } = await import('../src/index.ts');
+    const { model: listed, variant, sha256 } = await describeFirmware(bytes);
     if (version !== generation) return;
+    // An image no release lists (an OSS build, a patched ROM) boots as the selected instrument, on request.
+    const detected = listed ?? model();
     if (model() !== detected) {
       select('model').value = detected;
       resetControls();
     }
-    firmware = bytes;
-    filename = file.name;
-    images.set(detected, { bytes, filename, programs: readPrograms(detected, bytes) });
-    loadPresets();
-    rackInfo();
+    addImage(detected, listed ? file.name : `${file.name} (unverified)`, bytes, file.name, sha256 === FREE_JP8000_SHA256, !!listed);
     state(
       'ready',
-      `${filename} · ${(bytes.length / 1024).toFixed(0)} KiB · Local memory`,
+      listed
+        ? `${file.name} · ${variant} · Local memory`
+        : `${file.name} · unverified ${modelName(detected)} image, no listed release · Local memory`,
     );
   } catch (error) {
     if (version !== generation) return;
@@ -264,6 +279,156 @@ async function selectFile(file?: File) {
     filename = '';
     state('error', errorText(error));
   }
+}
+
+/** Adds an image to the model's loaded images under label and selects it. */
+function addImage(of: Model, label: string, bytes: Uint8Array, name: string, free: boolean, verified: boolean) {
+  if (!loaded.has(of)) loaded.set(of, new Map());
+  loaded.get(of)!.set(label, { bytes, filename: name, programs: readPrograms(of, bytes), free, verified });
+  useImage(of, label);
+}
+/** Selects one of the model's loaded images: its bytes boot the next start, its program table fills the presets. */
+function useImage(of: Model, label: string) {
+  const image = loaded.get(of)?.get(label);
+  if (!image) return;
+  images.set(of, image);
+  if (of === model()) {
+    firmware = image.bytes;
+    filename = image.filename;
+  }
+  firmwareOptions();
+  loadPresets();
+  rackInfo();
+}
+/** The Firmware select lists the current model's loaded images, the selected one chosen; hidden while none. */
+function firmwareOptions() {
+  const choices = loaded.get(model()) ?? new Map<string, Image>();
+  const list = select('firmware-source');
+  list.replaceChildren(...[...choices.keys()].map((label) => new Option(label, label)));
+  const current = [...choices].find(([, image]) => image === images.get(model()));
+  if (current) list.value = current[0];
+  el('firmware-source-control').hidden = choices.size === 0;
+}
+/** Fetches the bundled free firmware at page load, checks that it is the listed release, and makes it the
+ *  LT-8000's image unless a file was chosen meanwhile: the page plays without a file, and a ROM or an OSS build is
+ *  one Load .bin away. A file read started meanwhile owns the status line (generation). */
+async function loadFreeFirmware() {
+  const version = generation;
+  state('reading', FREE_LABEL);
+  try {
+    const response = await fetch(freeFirmwareUrl);
+    if (!response.ok) throw new Error(`Could not load the free firmware (${response.status})`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const { describeFirmware, FREE_JP8000_SHA256 } = await import('../src/index.ts');
+    const { model: listed, sha256 } = await describeFirmware(bytes);
+    if (listed !== 'jp8000' || sha256 !== FREE_JP8000_SHA256) throw new Error('The bundled free firmware is not the listed release.');
+    const image = { bytes, filename: 'jp8000-free.bin', programs: readPrograms('jp8000', bytes), free: true, verified: true };
+    // First in the Firmware select, above any file loaded meanwhile.
+    loaded.set('jp8000', new Map([[FREE_LABEL, image], ...(loaded.get('jp8000') ?? [])]));
+    if (!images.has('jp8000')) useImage('jp8000', FREE_LABEL);
+    else firmwareOptions();
+    if (version === generation)
+      state(firmware ? 'ready' : 'empty', model() === 'jp8000' ? `${FREE_LABEL} · GPL-3.0-or-later · 512 KiB` : undefined);
+  } catch (error) {
+    if (version === generation) state('error', errorText(error));
+  }
+}
+
+// ---- Best of the free firmware (best-of.ts): each take on a module of its own, booted at the first play, so the
+// take's patch or performance selection leaves the keyboard's layers alone.
+let bestOf: BestOf | undefined;
+let bestOfError = false;
+let showcase: { synth: VaSynth; gain: GainNode; ready: number } | undefined;
+let playing: { take: Take; end: number } | undefined;
+const freeImage = () => loaded.get('jp8000')?.get(FREE_LABEL);
+const takes = () => [...(bestOf?.songs ?? []), ...(bestOf?.patterns ?? [])];
+const chosenTake = () => takes().find((take) => take.id === select('best-of-take').value);
+
+async function loadBestOf() {
+  try {
+    const response = await fetch(new URL('best-of.json', location.href));
+    if (!response.ok) throw new Error(`Could not load the best-of (${response.status})`);
+    bestOf = (await response.json()) as BestOf;
+    const group = (label: string, list: Take[]) => {
+      const node = document.createElement('optgroup');
+      node.label = label;
+      node.append(...list.map((take) => new Option(take.name, take.id)));
+      return node;
+    };
+    select('best-of-take').replaceChildren(
+      group('Demo songs', bestOf.songs),
+      ...Object.entries(categories)
+        .map(([key, label]) => group(label, bestOf!.patterns.filter((take) => take.category === key)))
+        .filter((node) => node.children.length),
+    );
+    showTake();
+  } catch (error) {
+    bestOfError = true;
+    say('best-of-status', errorText(error));
+  }
+  state(phase);
+}
+function showTake() {
+  const take = chosenTake();
+  say('best-of-info', take ? describeTake(take) : '');
+}
+async function playBestOf() {
+  if (playing) {
+    stopBestOf('Stopped.');
+    return;
+  }
+  const take = chosenTake(),
+    image = freeImage(),
+    ctx = audio,
+    out = volume,
+    version = generation;
+  if (!take || !image || !ctx || !out) return;
+  try {
+    if (!showcase) {
+      button('best-of-play').disabled = true;
+      say('best-of-status', 'Starting the free firmware for the best-of…');
+      const { VaSynth: Instrument } = await import('../src/index.ts');
+      const synth = await Instrument.open({
+        model: 'jp8000',
+        firmware: image.bytes.slice(),
+        context: ctx,
+        latencyFrames: Number(select('lookahead').value),
+        assetBase,
+        mode: execution('jp8000'),
+      });
+      if (version !== generation || audio !== ctx) {
+        await synth.close();
+        return;
+      }
+      const gain = ctx.createGain();
+      gain.connect(out);
+      synth.output.connect(gain);
+      // VERIFIED: jp8000-firmware-oss's free/renders.ts boots 3.5 s before its first take.
+      showcase = { synth, gain, ready: synth.stats().frame + Math.round(BOOT * ctx.sampleRate) };
+    }
+    const { synth, gain, ready } = showcase;
+    const start = Math.max(synth.stats().frame + Math.ceil(ctx.sampleRate * 0.12), ready);
+    gain.gain.setValueAtTime(db(take.gainDb), ctx.currentTime);
+    await synth.schedule(takeEvents(take, start, ctx.sampleRate));
+    playing = { take, end: takeEnd(take, start, ctx.sampleRate) };
+    say('best-of-play', '■　Stop');
+    say('best-of-status', `Playing ${take.name} · ${describeTake(take)}`);
+  } catch (error) {
+    say('best-of-status', errorText(error));
+  } finally {
+    button('best-of-play').disabled = phase !== 'live';
+  }
+}
+/** Ends the take: its queued events are dropped and every channel's sound stops. */
+function stopBestOf(message: string) {
+  playing = undefined;
+  say('best-of-play', '▶　Play');
+  say('best-of-status', message);
+  const synth = showcase?.synth;
+  if (synth)
+    void Promise.all([synth.clear(), ...Array.from({ length: 16 }, (_, c) => synth.send(Uint8Array.of(0xb0 | c, 120, 0)))]).catch(
+      (error) => say('best-of-status', errorText(error)),
+    );
 }
 
 /** The modules to open: the rack in single mode, one module per layer in split mode. */
@@ -299,6 +464,7 @@ async function power() {
         Instrument.open({
           model: of,
           firmware: images.get(of)!.bytes.slice(),
+          allowUnverifiedFirmware: !images.get(of)!.verified,
           context: ctx!,
           latencyFrames: Number(select('lookahead').value),
           assetBase,
@@ -378,8 +544,11 @@ async function shutdown() {
   ++generation;
   boot?.abort();
   boot = undefined;
-  const modules = rack,
+  const modules = [...rack, ...(showcase ? [showcase.synth] : [])],
     ctx = audio;
+  showcase = undefined;
+  playing = undefined;
+  say('best-of-play', '▶　Play');
   live = undefined;
   rack = [];
   rackLayer = [];
@@ -626,9 +795,13 @@ function endSequence() {
 }
 /** The part of the test phrase a module plays: the melody in single mode; bass below the split, lead above it. */
 const partOf = (layer: number): Part => (!split() ? 'melody' : layer ? 'lead' : 'bass');
+/** The phrase's presets for the selected instrument and image: the free firmware's own on the free LT-8000 image. */
+function presetOf(of: Song) {
+  return of.presets[model() === 'jp8000' && images.get('jp8000')?.free ? 'jp8000-free' : model()];
+}
 /** The phrase's octave shift for a part on the selected instrument's preset (score.ts Preset). */
 const shiftOf = (of: Song, part: Part) => {
-  const preset = of.presets[model()];
+  const preset = presetOf(of);
   return (part === 'bass' ? preset.bassShift : preset.leadShift) ?? 0;
 };
 async function playPhrase() {
@@ -780,7 +953,7 @@ let lastDraw = 0,
   lastStats = 0;
 function paint(timestamp: number) {
   if (!live) return;
-  const failed = rack.find((m) => m.failure);
+  const failed = [...rack, ...(showcase ? [showcase.synth] : [])].find((m) => m.failure);
   if (failed) {
     const message = failed.failure!.message;
     void shutdown();
@@ -794,6 +967,10 @@ function paint(timestamp: number) {
   if (timestamp - lastStats >= 500) {
     updateStats();
     lastStats = timestamp;
+  }
+  if (playing && showcase) {
+    const stats = showcase.synth.stats();
+    if (stats.frame - stats.bufferedFrames >= playing.end) stopBestOf(`${playing.take.name} complete.`);
   }
   if (sequence) {
     const stats = live.stats(),
@@ -891,6 +1068,7 @@ function exportWav() {
           model: of,
           mode: execution(of),
           firmware: copy,
+          allowUnverified: !images.get(of)!.verified,
           assetBase: assetBase.href,
           sampleRate: 48000,
           bpm,
@@ -930,7 +1108,7 @@ function changeMode() {
  * with layer levels that give both parts the same RMS.
  */
 function loadPresets() {
-  const preset = song.presets[model()];
+  const preset = presetOf(song);
   if (split()) {
     setProgram(0, preset.bass);
     setProgram(1, preset.lead);
@@ -964,6 +1142,7 @@ function centerKeyboard() {
 for (const [id, handler] of Object.entries({
   browse: () => input('firmware').click(),
   power,
+  'best-of-play': playBestOf,
   export: exportWav,
   panic: quiet,
   'phrase-play': playPhrase,
@@ -987,7 +1166,7 @@ function resetControls() {
   knob('modulation', 0);
   say(
     'model-info',
-    model() === 'jp8000' ? 'Roland / JE-8086' : 'Access / Osirus',
+    model() === 'jp8000' ? 'Original vendor / JE-8086' : 'Access / Osirus',
   );
 }
 select('model').addEventListener('change', () => {
@@ -996,9 +1175,17 @@ select('model').addEventListener('change', () => {
   const image = images.get(model());
   firmware = image?.bytes;
   filename = image?.filename ?? '';
+  firmwareOptions();
   resetControls();
   rackInfo();
   state(firmware ? 'ready' : 'empty');
+});
+select('firmware-source').addEventListener('change', () => {
+  ++generation;
+  stopExport();
+  useImage(model(), select('firmware-source').value);
+  if (phase === 'live') void restart();
+  else state(firmware ? 'ready' : 'empty');
 });
 /** Mode and rack size decide which modules run, so a change while live restarts them. */
 async function restart() {
@@ -1149,8 +1336,11 @@ function stepRow(id: string, notes: readonly number[]) {
 }
 for (const s of songs) select('song').append(new Option(s.title, s.id));
 select('song').addEventListener('change', () => chooseSong(select('song').value));
+select('best-of-take').addEventListener('change', showTake);
 chooseSong(songs[0]!.id);
 // Split is the default mode: the keyboard starts an octave below its split point.
 if (split()) centerKeyboard();
 else renderKeyboard();
 state('empty');
+void loadFreeFirmware();
+void loadBestOf();

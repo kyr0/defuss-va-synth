@@ -42,6 +42,11 @@ namespace jeLib
 			m_je8086->setButton(static_cast<devices::SwitchType>(_buttonIndex), _pressed);
 		});
 
+		m_rotaryChangedListener.set(m_sysexRemote.evRotaryChanged, [this](const uint8_t _fader, const uint16_t _value)
+		{
+			m_je8086->setFader(_fader, _value);
+		});
+
 		// inform UI about default master volume
 		createMasterVolumeMessage(m_midiOut);
 	}

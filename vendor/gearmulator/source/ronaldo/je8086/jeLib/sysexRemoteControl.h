@@ -32,6 +32,7 @@ namespace jeLib
 		baseLib::Event<Leds> evLedsChanged;
 		baseLib::Event<uint32_t, bool> evButtonChanged;
 		baseLib::Event<uint8_t, uint8_t, int32_t> evParamChanged; // param page, param index, value
+		baseLib::Event<uint8_t, uint16_t> evRotaryChanged; // defuss-va-synth: fader (devices::FaderType), A/D value 0-1023
 
 		enum class CommandType : uint8_t
 		{
@@ -40,7 +41,8 @@ namespace jeLib
 			Button,			// UI => device
 			Rotary,			// UI => device
 			Leds,			// device => UI
-			SetParam
+			SetParam,
+			LedRows			// defuss-va-synth, device => UI: the 32 LED latch bytes, two nibbles each
 		};
 
 		static void createSysexHeader(synthLib::SysexBuffer& _dst, uint8_t _cmd);
@@ -51,6 +53,7 @@ namespace jeLib
 
 		static void sendSysexButton(std::vector<synthLib::SMidiEvent>& _dst, uint32_t _buttonIndex, bool _pressed);
 		static void sendSysexLeds(std::vector<synthLib::SMidiEvent>& _dst, const Leds& _ledStates);
+		static void sendSysexLedRows(std::vector<synthLib::SMidiEvent>& _dst, const std::array<uint8_t, 32>& _rows);
 		static void sendSysexParameter(std::vector<synthLib::SMidiEvent>& _dst, uint8_t _page, uint8_t _index, const int32_t& _value);
 
 		bool receive(std::vector<synthLib::SMidiEvent>& _output, const synthLib::SysexBuffer& _input) override { return false; }

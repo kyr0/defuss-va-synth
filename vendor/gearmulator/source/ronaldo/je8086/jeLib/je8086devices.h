@@ -257,6 +257,7 @@ namespace jeLib
 			static int getLedId(const uint32_t _index) {return lits[_index];}
 
 			bool getLed(const uint32_t _i) const { const int w = getLedId(_i); return (leds[w >> 3] & (1 << (w & 7))); }
+			uint8_t getLedRow(const uint32_t _row) const { return static_cast<uint8_t>(leds[_row & 31]); }
 		protected:
 			static int lits[];
 			static const char* const litnames[66];

@@ -12,7 +12,7 @@ export class OfflineVaSynth extends Session {
     const {model,firmware,sampleRate,mode} = options;
     if (!Number.isSafeInteger(sampleRate) || sampleRate < 8000 || sampleRate > 192000) throw new RangeError('Unsupported output rate');
     const preroll = validatePreroll(options.prerollFrames ?? 0,sampleRate);
-    const synth = new OfflineVaSynth(await openDevice(model,firmware,sampleRate,assetURL(options.assetBase),mode),preroll,sampleRate);
+    const synth = new OfflineVaSynth(await openDevice(model,firmware,sampleRate,assetURL(options.assetBase),mode,false,options.allowUnverifiedFirmware===true),preroll,sampleRate);
     try { if (options.initialEvents) synth.schedule(options.initialEvents); return synth; }
     catch (error) { synth.close(); throw error; }
   }

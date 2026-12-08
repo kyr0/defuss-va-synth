@@ -28,6 +28,8 @@ type Chord = readonly [step: number, notes: readonly number[]];
  * the keyboard are not moved.
  */
 export type Preset = { bass: number; lead: number; bassDb: number; leadDb: number; bassShift?: number; leadShift?: number };
+/** The preset sets a phrase names: the original vendor's LT-8000 presets, the free LT-8000 firmware's own presets, the Virus B's. */
+export type PresetSet = 'jp8000' | 'jp8000-free' | 'virus-b';
 /**
  * A two-bar test phrase in sixteenth steps: the melody, the split's bass (written an octave up, like bassline) and one
  * pad chord per half bar, voiced so it shares no key with the melody notes of its half bar.
@@ -41,7 +43,7 @@ export type Song = {
   melody: readonly number[];
   bass: readonly number[];
   pads: readonly Chord[];
-  presets: Record<'jp8000' | 'virus-b', Preset>;
+  presets: Record<PresetSet, Preset>;
 };
 /** Trance bass: the root on each offbeat eighth, one root per half bar. */
 const offbeat = (roots: readonly number[]) => roots.flatMap((r) => [0, 0, r, 0, 0, 0, r, 0]);
@@ -52,14 +54,20 @@ const halves = (chords: readonly (readonly number[])[]): Chord[] => chords.map((
 
 /**
  * VERIFIED (offline audition, one held note 1.5 s after the program change): with its shift every bass below sounds
- * an octave under its key, as the parts are written, and every JP-8000 lead reaches half its level within 40 ms at
+ * an octave under its key, as the parts are written, and every LT-8000 lead reaches half its level within 40 ms at
  * its key or an octave under it. Mountain King's Virus B pair is the user's choice: Bassic JS, and Prodigy JS shifted
- * to the register of the JP-8000's Rave 5th, an octave under the written melody; each retriggered once in the
+ * to the register of the LT-8000's Rave 5th, an octave under the written melody; each retriggered once in the
  * held-note audition. Every other Virus B lead and bass held its pitch within 40 cents, did not retrigger, faded at
  * least 6 dB within 0.3 s of the note-off and, with its shift, sounds at the written octave. When a second note
  * joined, every Virus B lead kept the first note's fundamental within 2 dB of its decay alone (Prodigy JS: 2.4 dB),
  * and every one has single byte 94 (HYPOTHESIS: key mode) = 0. Apart from Mountain King, each Virus B program is the
- * polyphonic candidate closest to the phrase's JP-8000 program in spectral centroid per f0, decay and stereo width.
+ * polyphonic candidate closest to the phrase's LT-8000 program in spectral centroid per f0, decay and stereo width.
+ *
+ * The free LT-8000 firmware's own presets ('jp8000-free') stand in for the original vendor's on the free image: per phrase a bass
+ * and a polyphonic lead of the same style (the free LD leads are all monophonic, so the leads are PL plucks and keys).
+ * VERIFIED (offline, this measurement method reproduces the original vendor entries: Big & Dark -14.8 dB, Bread'n Butter -17.7):
+ * their bassDb and leadDb; every free bass but BS Fat Saws (OSC2 at -12) sounds at its key, where the original vendor's sound an
+ * octave lower (OSC2 at -12 or oscillator shift -1), so they take bassShift -12.
  *
  * The demo's test phrases. Night Transit and the two style studies are original to this demo; the two classics are
  * public-domain melodies (Beethoven, Symphony No. 9; Grieg, Peer Gynt) in arrangements written here. No phrase quotes
@@ -77,6 +85,7 @@ export const songs: readonly Song[] = [
     pads,
     presets: {
       jp8000: { bass: 6, lead: 30, bassDb: -14.8, leadDb: -17.8 }, // Big & Dark, Bread'n Butter
+      'jp8000-free': { bass: 121, lead: 87, bassDb: -22.4, leadDb: -19.1 }, // BS Fat Saws, PL Detuned Keys
       'virus-b': { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 }, // SmoothBs, Calliope
     },
   },
@@ -99,6 +108,7 @@ export const songs: readonly Song[] = [
     ]),
     presets: {
       jp8000: { bass: 4, lead: 39, bassDb: -13.4, leadDb: -20.4 }, // Juno Sub Bass, Euro SAW
+      'jp8000-free': { bass: 51, lead: 65, bassDb: -14.7, leadDb: -23.7, bassShift: -12 }, // BS Sub Sine, PL SSaw Pluck
       'virus-b': { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 }, // SmoothBs, Rough
     },
   },
@@ -121,6 +131,7 @@ export const songs: readonly Song[] = [
     presets: {
       // Not Sup-Jup Lead (60): its mono switch is on, so the split's pad chords would steal the melody's voice.
       jp8000: { bass: 19, lead: 38, bassDb: -18.2, leadDb: -17.3 }, // JP-303, Waspy Synth
+      'jp8000-free': { bass: 52, lead: 66, bassDb: -24.6, leadDb: -23.6, bassShift: -12 }, // BS Acid, PL Trance Pluck
       'virus-b': { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 }, // Hybrid, Anabolic
     },
   },
@@ -143,6 +154,7 @@ export const songs: readonly Song[] = [
     ]),
     presets: {
       jp8000: { bass: 10, lead: 46, bassDb: -17.2, leadDb: -18.5 }, // Juice Bass, Rave 5th
+      'jp8000-free': { bass: 58, lead: 86, bassDb: -16.5, leadDb: -24.7, bassShift: -12 }, // BS Pluck Bass, PL Chord Hit
       'virus-b': { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 }, // Bassic, Prodigy (the user's choice)
     },
   },
@@ -164,6 +176,7 @@ export const songs: readonly Song[] = [
     ]),
     presets: {
       jp8000: { bass: 14, lead: 49, bassDb: -13.1, leadDb: -21.1 }, // Hard Core Bass, Wurly Piano 1
+      'jp8000-free': { bass: 122, lead: 125, bassDb: -20.7, leadDb: -21.6, bassShift: -12 }, // BS Electro, PL Bright Keys
       'virus-b': { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 }, // Uprite, Hover
     },
   },

@@ -27,11 +27,18 @@
             <label for="model" class="engraving">Instrument</label>
             <div class="model-select">
               <select id="model" aria-label="Instrument">
-                <option value="jp8000">JP-8000</option>
+                <option value="jp8000">LT-8000</option>
                 <option value="virus-b">Virus B</option></select
               ><span aria-hidden="true">⌄</span>
             </div>
-            <p id="model-info">Roland <span> / </span> JE-8086</p>
+            <p id="model-info">Original vendor <span> / </span> JE-8086</p>
+            <div id="firmware-source-control" hidden>
+              <label for="firmware-source" class="engraving">Firmware</label>
+              <div class="model-select">
+                <select id="firmware-source" aria-label="Firmware"></select
+                ><span aria-hidden="true">⌄</span>
+              </div>
+            </div>
           </div>
           <div class="screen">
             <div class="screen-meta">
@@ -54,22 +61,23 @@
               ><span id="connection-title">Load firmware</span>
             </h2>
             <p id="status" role="status">
-              Choose or drop a local 512 KiB BIN or its ZIP archive.
+              Loading the bundled free LT-8000 firmware…
             </p>
           </div>
           <div class="actions">
             <input
               id="firmware"
               type="file"
-              accept=".bin,.rom,.zip,application/zip"
+              accept=".bin"
               hidden
             /><button
               type="button"
               class="btn"
               data-variant="outline"
               id="browse"
+              title="A 512 KiB flash image: your ROM, or a rebuilt firmware such as an OSS LT-8000 build"
             >
-              <span aria-hidden="true">↑</span> Choose file</button
+              <span aria-hidden="true">↑</span> Load .bin</button
             ><button type="button" id="power" class="btn power" disabled>
               <span aria-hidden="true">⏻</span
               ><span id="power-label">Start audio</span>
@@ -119,7 +127,7 @@
           <header>
             <h3 id="layer-1-title"><i class="layer-dot"></i>Layer 1</h3>
             <span class="layer-role" id="layer-1-role">Whole keyboard</span>
-            <span class="layer-model" id="layer-model">JP-8000</span>
+            <span class="layer-model" id="layer-model">LT-8000</span>
           </header>
           <div class="layer-body">
             <div class="patch">
@@ -149,7 +157,7 @@
           <header>
             <h3 id="layer-2-title"><i class="layer-dot"></i>Layer 2</h3>
             <span class="layer-role" id="layer-2-role">Off · choose Split</span>
-            <span class="layer-model" id="layer-model-2">JP-8000</span>
+            <span class="layer-model" id="layer-model-2">LT-8000</span>
           </header>
           <div class="layer-body">
             <div class="patch">
@@ -285,6 +293,21 @@
         </div>
         <output id="phrase-status" aria-live="polite"></output>
       </section>
+      <section class="sequence" id="best-of" aria-labelledby="best-of-title" hidden>
+        <header>
+          <div>
+            <label class="engraving" for="best-of-take">Best of the free LT-8000 firmware</label>
+            <h2 id="best-of-title" class="song-select">
+              <select id="best-of-take"></select><span aria-hidden="true">⌄</span>
+            </h2>
+            <p class="song-info" id="best-of-info"></p>
+          </div>
+        </header>
+        <div class="sequence-actions">
+          <button class="btn" type="button" id="best-of-play" disabled>▶ &nbsp; Play</button>
+        </div>
+        <output id="best-of-status" aria-live="polite"></output>
+      </section>
       <details class="telemetry">
         <summary>
           Audio engine <span id="runtime-summary">Offline</span>
@@ -310,7 +333,7 @@
           <output id="rack-info" aria-live="polite"></output>
         </label>
         <label class="lookahead" for="jp-timing" id="jp-timing-control"
-          >JP-8000 JIT timing
+          >LT-8000 JIT timing
           <select id="jp-timing">
             <option value="jit">Cycle timing</option>
             <option value="desktop-jit">Gearmulator x64 JIT timing</option>

@@ -180,6 +180,12 @@ var Session = class {
     this.queue.clear();
     this.stream.reset();
   }
+  /** MIDI the instrument sent since the last call (whole messages in render order), such as the LT-8000's display
+   *  and LED messages (0xF0 0x7D …); empty when there is none. VERIFIED: tests/panel.test.ts reads them offline. */
+  takeMidiOut() {
+    this.requireOpen();
+    return this.device.takeMidiOut();
+  }
   stats() {
     this.requireOpen();
     return { ...this.device.stats(), prerollFrames: this.prerollFrames, prerollMs: this.prerollMs, frame: this.frame, queuedEvents: this.queue.size, lateEvents: this.queue.lateEvents, droppedBatches: this.queue.droppedBatches };
@@ -3731,20 +3737,26 @@ async function readWasm(url) {
   if (!res.ok) throw new Error(`Could not load engine (${res.status})`);
   return new Uint8Array(await res.arrayBuffer());
 }
-async function identifyFirmware(bytes) {
-  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB JP-8000 or Virus B flash image");
+var FREE_JP8000_SHA256 = "2bdf65492e88b00cc9b60158ca965946b8e341369d743b9753eb0b41a5ca5d97";
+var FIRMWARE = {
+  [devices.jp8000.hash]: { model: "jp8000", variant: "Original vendor LT-8000 v1.05" },
+  [devices["virus-b"].hash]: { model: "virus-b", variant: "Access Virus B" },
+  [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS LT-8000 free" }
+};
+async function describeFirmware(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB LT-8000 or Virus B flash image");
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(bytes)));
-  const hex = Array.from(hash, (n) => n.toString(16).padStart(2, "0")).join("");
-  if (devices.jp8000.hash === hex) return "jp8000";
-  if (devices["virus-b"].hash === hex) return "virus-b";
-  throw new Error(`Unrecognized firmware revision (${hex.slice(0, 12)}). See the supported firmware table.`);
+  const sha256 = Array.from(hash, (n) => n.toString(16).padStart(2, "0")).join("");
+  return { ...FIRMWARE[sha256], sha256 };
 }
-async function openDevice(model, firmware, outputRate, assets, mode = "jit", realtime = false) {
+async function openDevice(model, firmware, outputRate, assets, mode = "jit", realtime = false, allowUnverified = false) {
   if (model === "nord2x") throw new Error("Nord Lead 2X has no qualified JIT backend in this release");
   if (mode !== "jit" && mode !== "interpreter" && !(model === "jp8000" && mode === "desktop-jit")) throw new RangeError("Unsupported execution mode");
   if (!Number.isSafeInteger(outputRate) || outputRate < 8e3 || outputRate > 192e3) throw new RangeError("Unsupported output rate");
   const owned = new Uint8Array(firmware);
-  if (await identifyFirmware(owned) !== model) throw new Error("Firmware belongs to a different instrument");
+  const known = await describeFirmware(owned);
+  if (!known.model && !allowUnverified) throw new Error(`Unrecognized firmware revision (${known.sha256.slice(0, 12)}). See the supported firmware table, or set allowUnverifiedFirmware for a rebuilt image.`);
+  if (known.model && known.model !== model) throw new Error("Firmware belongs to a different instrument");
   const def = devices[model];
   const [factory, wasmBinary] = await Promise.all([
     import(new URL(`${def.name}_engine.mjs`, assets).href),
@@ -3753,6 +3765,7 @@ async function openDevice(model, firmware, outputRate, assets, mode = "jit", rea
   const esp = model === "jp8000" && mode !== "interpreter" ? createEspJit(mode === "desktop-jit" ? "desktop" : "cycle") : void 0;
   const dsp = model === "virus-b" && mode === "jit" ? createDspJit({ realtime }) : void 0;
   const mod = await factory.default({ wasmBinary, noInitialRun: true, print() {
+  }, printErr() {
   }, ...esp?.options, ...dsp?.options });
   if (model === "virus-b") {
     if (mode === "jit" && !mod._va_virus_jit_mode) throw new Error("Virus engine lacks its JIT entry point");
@@ -3776,8 +3789,18 @@ async function openDevice(model, firmware, outputRate, assets, mode = "jit", rea
   }
   try {
     let pull2 = function(count) {
-      const code2 = mod._gmr_process(handle, 0, pcmAt, count, midiAt, pending, 0, 0, 0);
+      const code2 = mod._gmr_process(handle, 0, pcmAt, count, midiAt, pending, outAt, outCapacity, outSizeAt);
       if (code2 !== 0) throw new Error(`Device render failed (${code2})`);
+      const sent = new DataView(mod.HEAPU8.buffer).getUint32(outSizeAt, true);
+      if (sent) {
+        outChunks.push(mod.HEAPU8.slice(outAt, outAt + sent));
+        outBytes += sent;
+        while (outBytes > 1024 * 1024) {
+          const old = outChunks.shift();
+          outBytes -= old.length;
+          outDropped += old.length;
+        }
+      }
       pending = 0;
       nativeFrames += count;
       if (!outView || outView.buffer !== mod.HEAPF32.buffer) outView = new Float32Array(mod.HEAPF32.buffer, pcmAt, 4096);
@@ -3794,6 +3817,9 @@ async function openDevice(model, firmware, outputRate, assets, mode = "jit", rea
     const rate = new RateConverter(nativeRate, outputRate);
     const midiCapacity = 1024 * 1024;
     const midiAt = alloc(midiCapacity), pcmAt = alloc(2048 * 2 * 4);
+    const outCapacity = 64 * 1024, outAt = alloc(outCapacity), outSizeAt = alloc(4);
+    const outChunks = [];
+    let outBytes = 0, outDropped = 0;
     let pending = 0, nativeFrames = 0, outView;
     return {
       midi(packet) {
@@ -3801,6 +3827,21 @@ async function openDevice(model, firmware, outputRate, assets, mode = "jit", rea
         if (packet.byteLength > midiCapacity - pending) throw new RangeError("Native MIDI queue full");
         mod.HEAPU8.set(packet, midiAt + pending);
         pending += packet.byteLength;
+      },
+      takeMidiOut() {
+        if (outChunks.length === 1) {
+          outBytes = 0;
+          return outChunks.pop();
+        }
+        const bytes = new Uint8Array(outBytes);
+        let at = 0;
+        for (const chunk of outChunks) {
+          bytes.set(chunk, at);
+          at += chunk.length;
+        }
+        outChunks.length = 0;
+        outBytes = 0;
+        return bytes;
       },
       render(left, right, offset, count) {
         if (closed) throw new Error("Device closed");
@@ -3813,6 +3854,7 @@ async function openDevice(model, firmware, outputRate, assets, mode = "jit", rea
           nativeRate,
           nativeFrames,
           outputRate,
+          midiOutDroppedBytes: outDropped,
           srcDelaySeconds: rate.groupDelaySeconds,
           desktopTiming: mode === "desktop-jit" ? 1 : 0,
           jitEnabled: mode === "interpreter" ? 0 : 1,
@@ -3857,7 +3899,7 @@ var OfflineVaSynth = class _OfflineVaSynth extends Session {
     const { model, firmware, sampleRate, mode } = options;
     if (!Number.isSafeInteger(sampleRate) || sampleRate < 8e3 || sampleRate > 192e3) throw new RangeError("Unsupported output rate");
     const preroll = validatePreroll(options.prerollFrames ?? 0, sampleRate);
-    const synth = new _OfflineVaSynth(await openDevice(model, firmware, sampleRate, assetURL(options.assetBase), mode), preroll, sampleRate);
+    const synth = new _OfflineVaSynth(await openDevice(model, firmware, sampleRate, assetURL(options.assetBase), mode, false, options.allowUnverifiedFirmware === true), preroll, sampleRate);
     try {
       if (options.initialEvents) synth.schedule(options.initialEvents);
       return synth;
@@ -3966,6 +4008,8 @@ var songs = [
     presets: {
       jp8000: { bass: 6, lead: 30, bassDb: -14.8, leadDb: -17.8 },
       // Big & Dark, Bread'n Butter
+      "jp8000-free": { bass: 121, lead: 87, bassDb: -22.4, leadDb: -19.1 },
+      // BS Fat Saws, PL Detuned Keys
       "virus-b": { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 }
       // SmoothBs, Calliope
     }
@@ -4021,6 +4065,8 @@ var songs = [
     presets: {
       jp8000: { bass: 4, lead: 39, bassDb: -13.4, leadDb: -20.4 },
       // Juno Sub Bass, Euro SAW
+      "jp8000-free": { bass: 51, lead: 65, bassDb: -14.7, leadDb: -23.7, bassShift: -12 },
+      // BS Sub Sine, PL SSaw Pluck
       "virus-b": { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 }
       // SmoothBs, Rough
     }
@@ -4076,6 +4122,8 @@ var songs = [
       // Not Sup-Jup Lead (60): its mono switch is on, so the split's pad chords would steal the melody's voice.
       jp8000: { bass: 19, lead: 38, bassDb: -18.2, leadDb: -17.3 },
       // JP-303, Waspy Synth
+      "jp8000-free": { bass: 52, lead: 66, bassDb: -24.6, leadDb: -23.6, bassShift: -12 },
+      // BS Acid, PL Trance Pluck
       "virus-b": { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 }
       // Hybrid, Anabolic
     }
@@ -4131,6 +4179,8 @@ var songs = [
     presets: {
       jp8000: { bass: 10, lead: 46, bassDb: -17.2, leadDb: -18.5 },
       // Juice Bass, Rave 5th
+      "jp8000-free": { bass: 58, lead: 86, bassDb: -16.5, leadDb: -24.7, bassShift: -12 },
+      // BS Pluck Bass, PL Chord Hit
       "virus-b": { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 }
       // Bassic, Prodigy (the user's choice)
     }
@@ -4185,6 +4235,8 @@ var songs = [
     presets: {
       jp8000: { bass: 14, lead: 49, bassDb: -13.1, leadDb: -21.1 },
       // Hard Core Bass, Wurly Piano 1
+      "jp8000-free": { bass: 122, lead: 125, bassDb: -20.7, leadDb: -21.6, bassShift: -12 },
+      // BS Electro, PL Bright Keys
       "virus-b": { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 }
       // Uprite, Hover
     }
@@ -4244,6 +4296,7 @@ self.onmessage = async ({ data }) => {
     synth = await OfflineVaSynth.open({
       model: data.model,
       firmware: data.firmware,
+      allowUnverifiedFirmware: data.allowUnverified,
       sampleRate,
       assetBase: new URL(data.assetBase),
       mode: data.mode

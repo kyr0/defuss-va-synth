@@ -7,6 +7,8 @@ export type Execution = 'jit' | 'interpreter' | 'desktop-jit';
 export interface Device {
   render(left: Float32Array, right: Float32Array, offset: number, count: number): void;
   midi(packet: Uint8Array): void;
+  /** The MIDI the instrument sent since the last call, as whole messages in order; empty when there is none. */
+  takeMidiOut(): Uint8Array;
   stats(): Record<string, number>;
   close(): void;
 }
@@ -31,30 +33,54 @@ async function readWasm(url: URL): Promise<Uint8Array> {
   if (!res.ok) throw new Error(`Could not load engine (${res.status})`);
   return new Uint8Array(await res.arrayBuffer());
 }
+/** The free/libre LT-8000 firmware that firmware/jp8000-free.bin ships: built from jp8000-firmware-oss
+ *  (GPL-3.0-or-later; firmware/README.md names the source revision). */
+export const FREE_JP8000_SHA256 = '2bdf65492e88b00cc9b60158ca965946b8e341369d743b9753eb0b41a5ca5d97';
+/** The flash images this release boots without allowUnverifiedFirmware, by SHA-256: each instrument's supported
+ *  original release and the free LT-8000 firmware. Why exact hashes rather than a format check: the board emulator
+ *  runs whatever code an image holds, so only images whose behaviour the tests have rendered are listed
+ *  (tests/firmware.test.ts). */
+export const FIRMWARE: Record<string, {model: 'jp8000' | 'virus-b'; variant: string}> = {
+  [devices.jp8000.hash]: {model: 'jp8000', variant: 'Original vendor LT-8000 v1.05'},
+  [devices['virus-b'].hash]: {model: 'virus-b', variant: 'Access Virus B'},
+  [FREE_JP8000_SHA256]: {model: 'jp8000', variant: 'OSS LT-8000 free'},
+};
+/** The SHA-256 of a 512 KiB image and, when FIRMWARE lists it, its instrument and release; an unlisted image, such
+ *  as a rebuilt firmware, gets neither and boots only with allowUnverifiedFirmware. */
+export async function describeFirmware(bytes: Uint8Array): Promise<{sha256: string; model?: 'jp8000' | 'virus-b'; variant?: string}> {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error('Expected a 512 KiB LT-8000 or Virus B flash image');
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes)));
+  const sha256 = Array.from(hash, n => n.toString(16).padStart(2, '0')).join('');
+  return {...FIRMWARE[sha256], sha256};
+}
 /** Local-only identity check before giving a full ROM to the board emulator. */
 export async function identifyFirmware(bytes: Uint8Array): Promise<'jp8000' | 'virus-b'> {
-  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error('Expected a 512 KiB JP-8000 or Virus B flash image');
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes)));
-  const hex = Array.from(hash, n => n.toString(16).padStart(2, '0')).join('');
-  if (devices.jp8000.hash === hex) return 'jp8000';
-  if (devices['virus-b'].hash === hex) return 'virus-b';
-  throw new Error(`Unrecognized firmware revision (${hex.slice(0,12)}). See the supported firmware table.`);
+  const {model, sha256} = await describeFirmware(bytes);
+  if (!model) throw new Error(`Unrecognized firmware revision (${sha256.slice(0,12)}). See the supported firmware table.`);
+  return model;
 }
-/** `realtime` paces the Virus region compiler for a live render loop (createDspJit). */
-export async function openDevice(model: Model, firmware: Uint8Array, outputRate: number, assets: URL, mode: Execution = 'jit', realtime = false): Promise<Device> {
+/** `realtime` paces the Virus region compiler for a live render loop (createDspJit). `allowUnverified` boots a
+ *  512 KiB image no supported revision matches, such as a rebuilt firmware, as `model`; a supported revision must
+ *  still be `model`'s. A hash allow-list cannot serve a firmware that changes with every build.
+ *  VERIFIED: the jp8000-firmware-oss image c01ec4bb rendered in jit, interpreter and desktop-jit through this path,
+ *  its jit PCM identical to its interpreter PCM. */
+export async function openDevice(model: Model, firmware: Uint8Array, outputRate: number, assets: URL, mode: Execution = 'jit', realtime = false, allowUnverified = false): Promise<Device> {
   if (model === 'nord2x') throw new Error('Nord Lead 2X has no qualified JIT backend in this release');
   if (mode !== 'jit' && mode !== 'interpreter' && !(model==='jp8000' && mode==='desktop-jit')) throw new RangeError('Unsupported execution mode');
   if (!Number.isSafeInteger(outputRate) || outputRate < 8000 || outputRate > 192000) throw new RangeError('Unsupported output rate');
   // Capture before the first await so an in-flight call cannot swap in different bytes after validation.
   const owned = new Uint8Array(firmware);
-  if (await identifyFirmware(owned) !== model) throw new Error('Firmware belongs to a different instrument');
+  const known = await describeFirmware(owned);
+  if (!known.model && !allowUnverified) throw new Error(`Unrecognized firmware revision (${known.sha256.slice(0,12)}). See the supported firmware table, or set allowUnverifiedFirmware for a rebuilt image.`);
+  if (known.model && known.model !== model) throw new Error('Firmware belongs to a different instrument');
   const def = devices[model];
   const [factory, wasmBinary] = await Promise.all([
     import(new URL(`${def.name}_engine.mjs`, assets).href), readWasm(new URL(`${def.name}_engine.wasm`, assets))
   ]);
   const esp = model === 'jp8000' && mode !== 'interpreter' ? createEspJit(mode==='desktop-jit'?'desktop':'cycle') : undefined;
   const dsp = model === 'virus-b' && mode === 'jit' ? createDspJit({ realtime }) : undefined;
-  const mod: Module = await factory.default({ wasmBinary, noInitialRun: true, print(){}, ...esp?.options, ...dsp?.options });
+  // printErr: the LT-8000 engine logs every display command there (hardwareLib/lcd.cpp); failures still throw.
+  const mod: Module = await factory.default({ wasmBinary, noInitialRun: true, print(){}, printErr(){}, ...esp?.options, ...dsp?.options });
   if (model === 'virus-b') {
     if (mode === 'jit' && !mod._va_virus_jit_mode) throw new Error('Virus engine lacks its JIT entry point');
     mod._va_virus_jit_mode?.(mode === 'jit' ? 1 : 0);
@@ -80,10 +106,20 @@ export async function openDevice(model: Model, firmware: Uint8Array, outputRate:
     const rate = new RateConverter(nativeRate, outputRate);
     const midiCapacity = 1024 * 1024;
     const midiAt = alloc(midiCapacity), pcmAt = alloc(2048 * 2 * 4);
+    // MIDI out: the engine writes whole messages per call; a page that never drains them keeps the newest 1 MiB.
+    // VERIFIED: tests/panel.test.ts reads the LT-8000's LCD and LED messages from here.
+    const outCapacity = 64 * 1024, outAt = alloc(outCapacity), outSizeAt = alloc(4);
+    const outChunks: Uint8Array[] = [];
+    let outBytes = 0, outDropped = 0;
     let pending = 0, nativeFrames = 0, outView: Float32Array | undefined;
     function pull(count:number) {
-      const code = mod._gmr_process(handle, 0, pcmAt, count, midiAt, pending, 0, 0, 0);
+      const code = mod._gmr_process(handle, 0, pcmAt, count, midiAt, pending, outAt, outCapacity, outSizeAt);
       if (code !== 0) throw new Error(`Device render failed (${code})`);
+      const sent = new DataView(mod.HEAPU8.buffer).getUint32(outSizeAt, true);
+      if (sent) {
+        outChunks.push(mod.HEAPU8.slice(outAt, outAt + sent)); outBytes += sent;
+        while (outBytes > 1024 * 1024) { const old = outChunks.shift()!; outBytes -= old.length; outDropped += old.length; }
+      }
       pending = 0; nativeFrames += count;
       if (!outView || outView.buffer !== mod.HEAPF32.buffer) outView = new Float32Array(mod.HEAPF32.buffer, pcmAt, 4096);
       return outView;
@@ -94,6 +130,14 @@ export async function openDevice(model: Model, firmware: Uint8Array, outputRate:
         if (packet.byteLength > midiCapacity - pending) throw new RangeError('Native MIDI queue full');
         mod.HEAPU8.set(packet, midiAt + pending); pending += packet.byteLength;
       },
+      takeMidiOut() {
+        if (outChunks.length === 1) { outBytes = 0; return outChunks.pop()!; }
+        const bytes = new Uint8Array(outBytes);
+        let at = 0;
+        for (const chunk of outChunks) { bytes.set(chunk, at); at += chunk.length; }
+        outChunks.length = 0; outBytes = 0;
+        return bytes;
+      },
       render(left, right, offset, count) {
         if (closed) throw new Error('Device closed');
         if (!Number.isSafeInteger(offset) || !Number.isSafeInteger(count) || offset<0 || count<0 || offset+count > Math.min(left.length,right.length)) throw new RangeError('Invalid stereo render range');
@@ -101,7 +145,7 @@ export async function openDevice(model: Model, firmware: Uint8Array, outputRate:
       },
       stats() {
         const e = esp?.stats;
-        return { nativeRate, nativeFrames, outputRate, srcDelaySeconds:rate.groupDelaySeconds, desktopTiming:mode==='desktop-jit'?1:0, jitEnabled: mode==='interpreter'?0:1,
+        return { nativeRate, nativeFrames, outputRate, midiOutDroppedBytes: outDropped, srcDelaySeconds:rate.groupDelaySeconds, desktopTiming:mode==='desktop-jit'?1:0, jitEnabled: mode==='interpreter'?0:1,
           jitCacheHits:e?.cacheHits ?? 0, jitModules: e?.compiled ?? mod._va_virus_jit_stat?.(0) ?? 0, jitCompiledFrames:e?.compiledFrames ?? 0,
           jitFallbackFrames:e?.interpretedFrames ?? 0, jitCompiledInstructions:mod._va_virus_jit_stat?.(1) ?? 0,
           jitMultiplyInstructions:mod._va_virus_jit_stat?.(4) ?? 0, jitIdleInstructions:mod._va_virus_jit_stat?.(3) ?? 0, jitInterpreterInstructions:mod._va_virus_jit_stat?.(2) ?? 0, jitUnsupported:e?.unsupported ?? 0, jitBytes:e?.generatedBytes ?? mod._va_virus_jit_stat?.(5) ?? 0, jitCompileMs:e?.compileMs ?? mod._va_virus_jit_stat?.(6) ?? 0,

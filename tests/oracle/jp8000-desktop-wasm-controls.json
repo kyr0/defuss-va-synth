@@ -5,7 +5,7 @@
   "mode": "desktop-jit",
   "firmwareSha256": "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061",
   "node": "v26.13.1",
-  "javascriptSha256": "d79a2ff99bd42336832c5789257b43ad17fcc8b4f9072b7004dad94b7a7c88ad",
+  "javascriptSha256": "d6c3e2fa91a491d3ab2135a30de58e7693a51bdef61ed608726b605166476f9a",
   "controls": {
     "score": {
       "scoreSha256": "72f5313b25a298d4175b9c00d2fa89e6c40fdbfbd418f6cecf53f63b2b147dfd",
@@ -43,6 +43,6 @@
       "byteExact": true
     }
   },
-  "wasmSha256": "dee4b99823bde1f6106fe3dd3ec32524eafed47867447405bc5ee4d4154558cc",
+  "wasmSha256": "cb9b5abaf43b35995d6b58e00f180da17735e50371f1f178b6050c6d55cc7a60",
   "factorySha256": "19051fc0c36919916ea0d510beec4343bea4ce329f5f9d85a26a3faa657e4a59"
 }

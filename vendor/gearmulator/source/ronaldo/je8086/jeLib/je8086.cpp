@@ -147,12 +147,12 @@ namespace jeLib
 		ports.press(_type, _pressed);
 	}
 
-	void Je8086::onLedsChanged(devices::Port*/* _port*/)
+	void Je8086::onLedsChanged(devices::Port* _port)
 	{
-		/*
-		for(uint32_t i=0; i<66; ++i) 
-			_port->getLed(i);
-		*/
+		// defuss-va-synth: a page shows the panel LEDs from these latches (one byte per scan row)
+		for (uint32_t i = 0; i < m_ledRows.size(); ++i)
+			m_ledRows[i] = _port->getLedRow(i);
+		SysexRemoteControl::sendSysexLedRows(m_midiOutEvents, m_ledRows);
 	}
 
 	void Je8086::onReceiveMidiByte(uint8_t _byte)

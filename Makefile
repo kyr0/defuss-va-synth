@@ -25,7 +25,7 @@ ALIVE = [ -f $(PID) ] && kill -0 "$$(cat $(PID))" 2>/dev/null
 # The URL from the newest `listening … url=…` line the service logged (after line $$n when n is set).
 URL   = tail -n +$$(($${n:-0}+1)) $(LOG).stdout 2>/dev/null | sed -n 's/.* url=\([^ ]*\).*/\1/p' | tail -1
 
-.PHONY: help setup start stop restart status log metrics firmware bench test coverage lint e2e verify
+.PHONY: help setup start stop restart status log metrics firmware best-of docs bench test coverage lint e2e verify re-jp8000
 .DEFAULT_GOAL := help
 
 help: ## list the verbs with their usage (default goal)
@@ -74,6 +74,8 @@ metrics: ## show the two native-reference comparison receipts
 	@cat evidence/jp-native-interp-parity.json evidence/virus-native-jit-parity.json
 JP_ROM    ?= input/jp8000.bin
 VIRUS_ROM ?= input/virus-b.bin
+best-of: build ## rebuild demo/best-of.json: the free firmware's best-of takes (JP8000_OSS) and their gains on the bundled image
+	node scripts/best-of.mjs
 firmware: ## unpack the supported flash images from firmware/ (zip or raw, matched by SHA-256) into input/
 	python3 scripts/firmware.py
 bench: ## time the native-rate scores of both cores and check their PCM digests (JP_ROM, VIRUS_ROM; see firmware)
@@ -81,8 +83,9 @@ bench: ## time the native-rate scores of both cores and check their PCM digests 
 	node scripts/bench.mjs jp8000 "$(JP_ROM)" jit 3 output/jp-bench.json
 	node scripts/bench.mjs jp8000 "$(JP_ROM)" desktop-jit 3 output/jp-desktop-bench.json
 	node scripts/bench.mjs virus-b "$(VIRUS_ROM)" jit 3 output/virus-bench.json
-test: ## run transport, compiler, conversion and demo score tests
+test: ## run transport, compiler, conversion and demo score tests, and the LT-8000 analysis tools' tests
 	bun run test
+	python3 -W error::ResourceWarning -m unittest discover -s re/jp8000 -p 'test_*.py'
 coverage: ## run the same behavior tests with Bun line coverage
 	bun test --coverage tests demo/score.test.ts
 lint: ## check application and test sources, then typecheck
@@ -94,6 +97,29 @@ engines: ## rebuild the two native cores from included source with Emscripten 5.
 	python3 scripts/build-engines.py
 build: ## rebuild TypeScript, demo, worker, worklet and declarations
 	bun run build
+
+docs: build ## build the LT-8000 site into docs/lt8000 (bundle and lib/, gitignored); make start serves it at /docs/lt8000/
+	node scripts/docs.mjs
+
+re-jp8000: ## trace and list the LT-8000 firmware into output/re/jp8000, with symbols.txt and facts.txt for jp8000-firmware-oss (JP_ROM, JP8000_OSS; needs tmp/emsdk)
+	@test -f "$(JP8000_OSS)/disasm.py" || { echo "set JP8000_OSS in .env to a jp8000-firmware-oss checkout"; exit 1; }
+	@mkdir -p tmp/re output/re/jp8000/esp
+	. tmp/emsdk/emsdk_env.sh >/dev/null 2>&1 && em++ -std=c++20 -O2 -DNDEBUG -w -Ivendor/gearmulator/source/ronaldo -sNODERAWFS=1 \
+	  -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=134217728 -sENVIRONMENT=node -o tmp/re/h8decode.cjs re/jp8000/h8decode.cpp \
+	  && python3 re/jp8000/probe-build.py --jobs 8 >tmp/re/probe-build.log
+	node tmp/re/h8decode.cjs "$(JP_ROM)" > output/re/jp8000/h8decode.tsv
+	@# MIDI, the front panel, the test and version modes (switches held from power-on), one window per event and a
+	@# seeded random walk, in parallel.
+	rm -rf output/re/jp8000/trace-events
+	pids=; for s in midi panel boot:64,84,92 boot:89,73,142 events explore; do \
+	  bun re/jp8000/trace.ts "$(JP_ROM)" tmp/re/probe/engine output/re/jp8000/trace-$$(echo $$s | tr ':,' '--') $$s >>tmp/re/trace.log & \
+	  pids="$$pids $$!"; \
+	done; for p in $$pids; do wait $$p || { echo "a trace failed; see tmp/re/trace.log"; exit 1; }; done
+	bun re/jp8000/h8map.ts "$(JP_ROM)" output/re/jp8000/h8decode.tsv output/re/jp8000 \
+	  output/re/jp8000/trace-midi,output/re/jp8000/trace-panel,output/re/jp8000/trace-boot-64-84-92,output/re/jp8000/trace-boot-89-73-142,output/re/jp8000/trace-events,output/re/jp8000/trace-explore
+	for f in output/re/jp8000/trace-midi/esp/*.bin; do python3 "$(JP8000_OSS)/esp.py" $$f output/re/jp8000/esp/$$(basename $$f .bin).lst || exit 1; done
+	JP8000_OSS="$(JP8000_OSS)" python3 re/jp8000/export-symbols.py output/re/jp8000 "$(JP_ROM)" output/re/jp8000/symbols.txt
+	JP8000_OSS="$(JP8000_OSS)" python3 re/jp8000/facts.py output/re/jp8000 "$(JP_ROM)" output/re/jp8000/symbols.txt output/re/jp8000/facts.txt
 
 release-check: ## check source digests and qualify the exact public API and native modules
 	node scripts/check-release.mjs

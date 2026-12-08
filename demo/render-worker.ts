@@ -4,6 +4,8 @@ import { score, songs, type Part } from './score.ts';
 type Job = {
   model: 'jp8000' | 'virus-b';
   firmware: Uint8Array;
+  /** The image is no listed release (an OSS build): boot it with allowUnverifiedFirmware. */
+  allowUnverified: boolean;
   mode: 'jit' | 'desktop-jit';
   assetBase: string;
   sampleRate: number;
@@ -26,11 +28,12 @@ self.onmessage = async ({ data }: MessageEvent<Job>) => {
     synth = await OfflineVaSynth.open({
       model: data.model,
       firmware: data.firmware,
+      allowUnverifiedFirmware: data.allowUnverified,
       sampleRate,
       assetBase: new URL(data.assetBase),
       mode: data.mode,
     });
-    // VERIFIED (offline probe): one second after a program change the JP-8000 still answered a note 96 ms late;
+    // VERIFIED (offline probe): one second after a program change the LT-8000 still answered a note 96 ms late;
     // from 1.37 s on within 4 ms. The settling time is rendered and dropped, so every module starts on the beat.
     const settle = Math.round(sampleRate * 1.5);
     const start = settle + Math.round(sampleRate * 0.1);

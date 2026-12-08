@@ -33,6 +33,25 @@ export class VaSynth {
   private error: Error|undefined;
   private closing: Promise<void>|undefined;
   private finished=false;
+  private midiListener: ((bytes: Uint8Array) => void) | undefined;
+  private early: Uint8Array[] = [];
+  private earlyBytes = 0;
+  /** Called with the MIDI the instrument sends (whole messages, in order), about one render block ahead of the audio.
+   *  What it sent before a listener was set, such as during open()'s preroll, is kept (the newest 1 MiB) and delivered
+   *  when one is. VERIFIED: docs/lt8000/browser_check.py reads the display a 4 s preroll's boot left. */
+  get onmidiout() { return this.midiListener; }
+  set onmidiout(listener: ((bytes: Uint8Array) => void) | undefined) {
+    this.midiListener = listener;
+    if (!listener) return;
+    const early = this.early;
+    this.early = []; this.earlyBytes = 0;
+    for (const bytes of early) listener(bytes);
+  }
+  private midiOut(bytes: Uint8Array): void {
+    if (this.midiListener) { this.midiListener(bytes); return; }
+    this.early.push(bytes); this.earlyBytes += bytes.length;
+    while (this.earlyBytes > 1024 * 1024) this.earlyBytes -= this.early.shift()!.length;
+  }
 
   private constructor(private ctx:AudioContext,base:URL,storage:ReturnType<typeof allocatePipe>) {
     this.pipe=new AudioPipe(storage);
@@ -44,6 +63,7 @@ export class VaSynth {
     this.worker.onmessage=({data}:MessageEvent<Reply>)=>{
       if(data.type==='fatal') this.fail(new Error(data.error));
       else if(data.type==='stats') this.telemetry=data.values;
+      else if(data.type==='midi') this.midiOut(data.bytes);
       else {
         const entry=this.requests.get(data.id);
         if(!entry) return;
@@ -79,7 +99,7 @@ export class VaSynth {
       await Promise.race([installWorklet(options.context,new URL('worklet.js',base)),stopped]);
       const storage=allocatePipe(latency);
       synth=new VaSynth(options.context,base,storage);
-      await Promise.race([synth.post({op:'init',model:options.model,firmware,rate,base:base.href,mode:options.mode,pipe:storage,initialEvents:options.initialEvents,preroll},[firmware.buffer]),stopped]);
+      await Promise.race([synth.post({op:'init',model:options.model,firmware,rate,base:base.href,mode:options.mode,pipe:storage,initialEvents:options.initialEvents,preroll,allowUnverified:options.allowUnverifiedFirmware===true},[firmware.buffer]),stopped]);
       return synth;
     } catch (error) { synth?.fail(error instanceof Error ? error : new Error(String(error))); throw error; }
     finally { clearTimeout(timer); options.signal?.removeEventListener('abort',abort); }

@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test';
-import { zipSync } from 'fflate';
 import { readFirmware } from './firmware.ts';
 import { fromInput, layerOf } from './midi.ts';
 import { adsr, ampEdit, parameter, readPrograms, seconds, splitLevels } from './presets.ts';
@@ -42,25 +41,15 @@ test('export emits stereo little-endian PCM with master gain and clipping', () =
   ]);
 });
 
-test('firmware chooser handles archive metadata and rejects ambiguous or truncated flash', async () => {
+test('firmware chooser takes a raw 512 KiB image and refuses anything else, archives included', async () => {
   const flash = new Uint8Array(512 * 1024);
   flash[12345] = 123;
-  const asFile = (name: string, bytes: Uint8Array) =>
-    new File([new Uint8Array(bytes)], name);
+  const asFile = (name: string, bytes: Uint8Array) => new File([new Uint8Array(bytes)], name);
   expect(await readFirmware(asFile('flash.bin', flash))).toEqual(flash);
-  const wrapped = zipSync({
-    'metadata.txt': Uint8Array.of(1),
-    '__MACOSX/._flash.bin': flash,
-    'dir/FLASH.BIN': flash,
-  });
-  expect(await readFirmware(asFile('rom.zip', wrapped))).toEqual(flash);
-  const ambiguous = zipSync({ 'a.bin': flash, 'b.rom': flash });
-  await expect(readFirmware(asFile('two.zip', ambiguous))).rejects.toThrow(
-    'multiple firmware',
-  );
-  await expect(
-    readFirmware(asFile('short.bin', flash.slice(0, 42))),
-  ).rejects.toThrow('512 KiB');
+  await expect(readFirmware(asFile('short.bin', flash.slice(0, 42)))).rejects.toThrow('512 KiB');
+  // A ZIP of the image is smaller than the image, so it fails the size check before anything reads it.
+  const zipped = Uint8Array.of(0x50, 0x4b, 3, 4, ...new Uint8Array(1000));
+  await expect(readFirmware(asFile('rom.zip', zipped))).rejects.toThrow('512 KiB');
 });
 
 test('every test phrase: two bars, playable bass gates, pads that never share a key with the melody', () => {
@@ -103,7 +92,7 @@ test('every test phrase: two bars, playable bass gates, pads that never share a 
   expect(() => score(48000, 120, 100, 0, 'melody', songs[0]!, 25)).toThrow();
 });
 
-test('every JP-8000 split lead is polyphonic: the lead layer plays the pad chords under the melody', async () => {
+test('every LT-8000 split lead is polyphonic: the lead layer plays the pad chords under the melody', async () => {
   // VERIFIED (offline renders): with its mono switch on, Sup-Jup Lead cut a held note by 33.8 dB when a second note
   // started; Bread'n Butter, Euro SAW, Rave 5th and Wurly Piano 1 kept it within 0.1 dB. Skipped without the image.
   const file = Bun.file('input/jp8000.bin');
@@ -111,6 +100,16 @@ test('every JP-8000 split lead is polyphonic: the lead layer plays the pad chord
   const programs = readPrograms('jp8000', new Uint8Array(await file.arrayBuffer()));
   expect(programs[59]).toMatchObject({ name: 'Sup-Jup Lead', mono: true });
   for (const song of songs) expect([song.id, programs[song.presets.jp8000.lead - 1]!.mono]).toEqual([song.id, false]);
+});
+
+test('the free firmware split leads are polyphonic and its phrase presets carry their category', async () => {
+  // The bundled free image (firmware/jp8000-free.bin): each phrase's lead a poly PL preset, its bass a BS preset.
+  const programs = readPrograms('jp8000', new Uint8Array(await Bun.file('firmware/jp8000-free.bin').arrayBuffer()));
+  for (const song of songs) {
+    const { bass, lead } = song.presets['jp8000-free'];
+    expect([song.id, programs[lead - 1]!.name.slice(0, 3), programs[lead - 1]!.mono]).toEqual([song.id, 'PL ', false]);
+    expect([song.id, programs[bass - 1]!.name.slice(0, 3)]).toEqual([song.id, 'BS ']);
+  }
 });
 
 test('MIDI input: channel filter, omni, note-on velocity 0 and system messages', () => {
@@ -127,7 +126,7 @@ test('MIDI input: channel filter, omni, note-on velocity 0 and system messages',
 
 test('program tables, amp edits and the measured stage times', async () => {
   const jp = new Uint8Array(512 * 1024);
-  const at = 0x1000;
+  const at = 0x562b6;              // where both LT-8000 images hold patch 1 (demo/presets.ts)
   for (let n = 0; n < 128; n++) {
     const name = n ? `Patch ${n}` : "Spit'n Slide Bs ";
     for (let i = 0; i < 16; i++) jp[at + n * 0xa0 + i] = (name.padEnd(16).charCodeAt(i));
@@ -145,7 +144,7 @@ test('program tables, amp edits and the measured stage times', async () => {
   expect(ampEdit('virus-b', 'release', 200)).toEqual(Uint8Array.of(0xb0, 63, 127));
   const dt1 = ampEdit('jp8000', 'sustain', 64);
   expect([...dt1.subarray(0, 11)]).toEqual([0xf0, 0x41, 0x10, 0x00, 0x06, 0x12, 0x01, 0x00, 0x40, 0x38, 64]);
-  // Roland checksum: address, data and checksum add up to a multiple of 128.
+  // Original vendor checksum: address, data and checksum add up to a multiple of 128.
   expect(dt1.subarray(6, 12).reduce((a, b) => a + b, 0) % 128).toBe(0);
   for (const model of ['jp8000', 'virus-b'] as const)
     for (const stage of ['attack', 'decay', 'release'] as const) {

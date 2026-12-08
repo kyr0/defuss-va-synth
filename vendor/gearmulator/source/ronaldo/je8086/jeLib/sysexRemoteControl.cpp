@@ -87,6 +87,21 @@ namespace jeLib
 		ev.sysex.push_back(0xf7);
 	}
 
+	void SysexRemoteControl::sendSysexLedRows(std::vector<synthLib::SMidiEvent>& _dst, const std::array<uint8_t, 32>& _rows)
+	{
+		auto& ev = _dst.emplace_back(synthLib::MidiEventSource::Internal);
+
+		createSysexHeader(ev.sysex, CommandType::LedRows);
+
+		for (const auto row : _rows)
+		{
+			ev.sysex.push_back((row >> 4) & 0xf);
+			ev.sysex.push_back(row & 0xf);
+		}
+
+		ev.sysex.push_back(0xf7);
+	}
+
 	void SysexRemoteControl::sendSysexParameter(std::vector<synthLib::SMidiEvent>& _dst, const uint8_t _page, const uint8_t _index, const int32_t& _value)
 	{
 		auto& ev = _dst.emplace_back(synthLib::MidiEventSource::Internal);
@@ -170,6 +185,16 @@ namespace jeLib
 			}
 			return true;
 		case CommandType::Rotary:
+			{
+				// defuss-va-synth: 2 nibbles fader index, 3 nibbles A/D value 0-1023
+				if (_input.size() != g_headerSize + g_footerSize + 5)
+					return false;
+				const uint8_t fader = static_cast<uint8_t>((_input[i] << 4) | _input[i + 1]);
+				const uint16_t value = static_cast<uint16_t>((_input[i + 2] << 8) | (_input[i + 3] << 4) | _input[i + 4]);
+				if (fader >= 64 || value > 1023)
+					return false;
+				evRotaryChanged(fader, value);
+			}
 			return true;
 
 		case CommandType::SetParam:

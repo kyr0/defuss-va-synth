@@ -25,7 +25,7 @@ Absolute frame indices and MIDI bytes are decimal in `tests/oracle/*.tsv`. The o
 
 | Model | Rate | Frames | A3 on/off | A4 on/off | Filter edit |
 |---|---:|---:|---:|---:|---:|
-| JP-8000 | 88,200 Hz | 573,300 | 264,600 / 330,750 | 396,900 / 463,050 | CC74 at 295,470 |
+| LT-8000 | 88,200 Hz | 573,300 | 264,600 / 330,750 | 396,900 / 463,050 | CC74 at 295,470 |
 | Virus B | 46,875 Hz | 304,688 | 140,625 / 175,781 | 210,938 / 246,094 | CC40 at 157,031 |
 
 Both notes use channel 1, velocity 100 and note-off velocity zero. Four paired controls repeat the original score, omit all MIDI, omit just the last note-off, or add just one filter cutoff CC with value zero. The test gates include byte-identical repetition, a score peak at least 20 dB above the blank, a roughly octave-separated pair of spectral peaks and time-localized effects of the three edited traces. The peak frequency is the largest left-channel Hann-windowed FFT bin between 55 and 1,500 Hz, after subtracting the matched blank render.
@@ -34,8 +34,8 @@ Both notes use channel 1, velocity 100 and note-off velocity zero. Four paired c
 
 | Candidate | Independent native path | Compared stereo frames | Peak absolute difference |
 |---|---|---:|---:|
-| JP-8000 Wasm guest JIT | Native C++ ESP interpreter | 573,300 | 0 |
-| JP-8000 Wasm guest JIT | Stock desktop x86-64 ESP JIT | 573,300 | 0.2091965675 |
+| LT-8000 Wasm guest JIT | Native C++ ESP interpreter | 573,300 | 0 |
+| LT-8000 Wasm guest JIT | Stock desktop x86-64 ESP JIT | 573,300 | 0.2091965675 |
 | Virus B Wasm guest JIT | Stock desktop x86-64 DSP56300 JIT | 304,688 | 0 |
 
 The native JP control uses the same H8, board, factory RAM reset and MIDI code as the desktop JIT. The single preprocessor change in `build.py` selects the original C++ `step_cores()` loop on the x86-64 CPU. The JP fallback Wasm interpreter and the Wasm guest JIT also produced identical PCM.
@@ -51,7 +51,7 @@ Reproduce every ablation and the instrumented-vs-unmodified control from the sam
 python3 tests/oracle/ablate_jp.py "$WORK/gearmulator" "$JP_ROM" "$WORK/jp-ablation" --json "$WORK/jp-ablation.json"
 ```
 
-The runner uses a separate private build, renders each variant at the same native rate with the original score, and verifies byte equality of the two converged outputs. Its numerical report is `tests/oracle/jp8000-ablations.json`. Determining which execution semantics match a physical JP-8000 requires a separate hardware reference.
+The runner uses a separate private build, renders each variant at the same native rate with the original score, and verifies byte equality of the two converged outputs. Its numerical report is `tests/oracle/jp8000-ablations.json`. Determining which execution semantics match a physical LT-8000 requires a separate hardware reference.
 
 To check all five independent captures through the public offline Wasm API, including the blank score, filter and note-off controls, run:
 

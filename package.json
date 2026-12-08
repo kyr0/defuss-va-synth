@@ -29,6 +29,8 @@
     "ARCH.md",
     "demo",
     "engines",
+    "firmware/jp8000-free.bin",
+    "firmware/README.md",
     "integration",
     "tests",
     "evidence",
@@ -40,23 +42,24 @@
   ],
   "scripts": {
     "build": "node scripts/esbuild.mjs",
-    "test": "bun test tests demo/score.test.ts && bun tests/esp/differential.mjs tests/esp/chip/oracle.mjs",
-    "lint": "oxlint --deny-warnings src tests/*.ts tests/transport/*.ts tests/virus/*.ts demo/*.ts && tsc --noEmit",
+    "test": "bun test tests demo/score.test.ts demo/best-of.test.ts docs/lt8000/src && bun tests/esp/differential.mjs tests/esp/chip/oracle.mjs",
+    "lint": "oxlint --deny-warnings src tests/*.ts tests/transport/*.ts tests/virus/*.ts demo/*.ts docs/lt8000/src/*.ts re/jp8000/*.ts && tsc --noEmit",
     "dev": "node scripts/serve.mjs"
   },
   "dependencies": {
     "ringbuf.js": "0.4.0"
   },
   "devDependencies": {
+    "@types/bun": "1.3.10",
+    "@types/node": "24.10.1",
     "defuss": "3.4.9",
+    "defuss-dom-router": "0.1.1",
     "defuss-morph": "0.3.1",
     "defuss-query": "0.2.1",
     "defuss-shadcn": "0.10.2",
+    "defuss-store": "0.1.0",
     "esbuild": "0.28.2",
-    "typescript": "5.9.3",
-    "@types/node": "24.10.1",
     "oxlint": "1.26.0",
-    "@types/bun": "1.3.10",
-    "fflate": "0.8.2"
+    "typescript": "5.9.3"
   }
 }

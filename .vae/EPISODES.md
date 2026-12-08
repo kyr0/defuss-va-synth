@@ -6,76 +6,105 @@ Agents append `<UTC ISO> s=<session> LESSON <VAE-DIALECT>` only for a falsified 
 Session start injects the 3 newest open entries: LESSON, FINDING learn=none, FAIL without a later DONE.
 Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC, then delete; OR delete BC evidence. -->
 
-2026-12-02T11:53:40Z s=firmware FAIL prose,gitignore,package
-2026-12-02T11:58:05Z s=firmware FAIL prose
-2026-12-02T12:12:37Z s=firmware DONE fp=0cd9ab07eba1 cov=90.5% paths=AGENTS.md,ARCH.md,Makefile,README.md(+133)
-2026-12-02T12:12:37Z s=firmware FINDING native/host/apply.py learn=test: Real JP firmware plus the independent native trace cover cold boot and the first notes.
-2026-12-02T12:12:37Z s=firmware FINDING native/virus/patch.py learn=test: Three stereo traces compare every sample against the native Virus B executable.
-2026-12-02T12:12:37Z s=firmware FINDING native/esp/apply.py learn=test: The ESP changes have synthetic state tests and full native audio controls in both modes.
-2026-12-02T12:12:37Z s=firmware FINDING src/transport/live.ts learn=test: Chromium holds the worklet response and verifies the deadline and independent cancellation for two opens.
-2026-12-02T12:12:37Z s=firmware FINDING scripts/check-release.mjs learn=verifier: The release.native-audio rule checks both runtime compilation paths against the exact hosted assets.
 2026-12-03T01:30:00Z s=61830ff7 LESSON HYPOTHESIS[virus handler-threaded Wasm blocks beat per-instruction dispatch] falsified BC bit-exact blocks rendered 3950-4016 ms vs 3247 ms; per-instruction translations also gave no gain; gains REQUIRES inline instruction semantics
 2026-12-03T12:30:00Z s=61830ff7 LESSON VERIFIED[src/jit/dsp563.ts] regions (24 blocks, locals across calls, budgeted dispatch) beat per-PC blocks 1259 vs 1950 ms; guarding M by value thrashed loops that switch M6, guard by mode BC interleaved A/B 1.69→2.13×
 2026-12-03T12:30:00Z s=61830ff7 LESSON VERIFIED[toolchain] wasm-opt -O3, -mtail-call, emcc 7.0.0-git, -pthread stayed within ±2.5% of the shipped build; wasm64 interpreter 15-20% slower and blocks both runtime compilers BC evidence/toolchain-m5.json
-2026-12-03T12:51:34Z s=61830ff7 DONE fp=f451ab4f757f cov=99.2% paths=.vscode/settings.json,AGENTS.md,ARCH.md,Makefile(+138)
-2026-12-03T12:51:34Z s=61830ff7 FINDING src/jit/dsp563.ts:aguOf|assembleRegion learn=test: tests/virus/regions.test.ts reuses one region across two moduli and rejects linear mode
-2026-12-03T12:51:34Z s=61830ff7 FINDING src/jit/dsp563.ts:Block.s1|limited|flushCcr|alu_rnd learn=test: tests/firmware.test.ts: every Virus control digest equals the native build with S1 regions active
 2026-12-03T12:51:34Z s=61830ff7 FINDING demo/app.ts:power learn=none: UNKNOWN: no browser fault injection for a partial boot; the error path now closes every opened module
-2026-12-03T12:51:34Z s=61830ff7 FINDING scripts/serve.mjs:log|SIGTERM learn=memory: CLI_GIST records make start|status|log|stop; observed clean stop in var/log
 2026-12-03T12:51:34Z s=61830ff7 FINDING Makefile:start learn=none: observed two runs appended after the fix
-2026-12-03T12:51:34Z s=61830ff7 FINDING .gitignore learn=verifier: .vae/VERIFY.py rule firmware.private
-2026-12-03T15:20:00Z s=61830ff7 FINDING src/jit/dsp563.ts:immediateAlu learn=test: tests/virus/regions.test.ts immediate ADD/SUB/CMP #xx at bit 24; found by a threshold-256 render
-2026-12-03T15:20:00Z s=61830ff7 FINDING src/jit/dsp563.ts:scan learn=test: tests/virus/regions.test.ts patched code; a one-word variant read P+1 as its extension
-2026-12-03T14:27:34Z s=61830ff7 DONE fp=3b92a2c5b880 cov=99.2% paths=.vscode/settings.json,ARCH.md,VERIFICATION.md,demo/app.js(+12)
-2026-12-03T14:27:34Z s=61830ff7 FINDING src/jit/dsp563.ts:immediateAlu learn=test: tests/virus/regions.test.ts 'immediate ADD, SUB and CMP #xx' fails on the old operand and passes on the fix
-2026-12-03T14:27:34Z s=61830ff7 FINDING src/jit/dsp563.ts:scan word() learn=test: tests/virus/regions.test.ts 'patched code' runs both versions against the reference interpreter
 2026-12-03T14:27:34Z s=61830ff7 FINDING src/jit/dsp563.ts:writeMem|lowerRegion learn=none: performance only; correctness unchanged and covered by the firmware digests
-2026-12-03T14:27:34Z s=61830ff7 FINDING tmp/probe rebuilds learn=memory: .vae/MEMORY.md [tmp/probe] line
-2026-12-03T16:45:00Z s=61830ff7 FINDING tests/esp/oracle.cpp:chip_set learn=test: seeds 24-bit IRAM/GRAM (reachable states); the compiler drops the operand se<24> since every writer stores 24-bit values
-2026-12-03T16:07:20Z s=61830ff7 DONE fp=7e84e3699f84 cov=97.8% paths=.vscode/settings.json,ARCH.md,Makefile,VERIFICATION.md(+23)
-2026-12-03T16:07:20Z s=61830ff7 FINDING src/jit/dsp563.ts:createDspJit realtime + wasm-jit.inc:wasmCompileBlock learn=test: demo/browser_check.py rack asserts zero underruns while held (make e2e)
-2026-12-03T16:07:20Z s=61830ff7 FINDING tests/esp/oracle.cpp:chip_set learn=test: tests/core.test.ts and tests/esp/differential.mjs compare against the interpreter on reachable seeds
-2026-12-03T16:07:20Z s=61830ff7 FINDING tests/esp/chip/oracle.wasm learn=memory: .vae/MEMORY.md [tests/esp/chip] line
-2026-12-03T16:17:46Z s=61830ff7 FAIL tests.e2e.1
-2026-12-03T16:26:55Z s=61830ff7 FAIL tests.e2e.1
-2026-12-03T16:43:46Z s=9f4de30b FAIL tests.e2e.1
-2026-12-03T16:54:22Z s=9f4de30b FAIL tests.e2e.1
-2026-12-03T17:04:48Z s=9f4de30b DONE fp=33426a8e954d cov=98.0% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
 2026-12-03T17:04:48Z s=9f4de30b FINDING demo/app.ts:envelope-change handler learn=none: code-path defect; no browser observation of a rounded neighbour value, so no regression test
 2026-12-03T17:04:48Z s=9f4de30b FINDING demo/app.ts:showProgram learn=none: no e2e drag-preview fault injection; logic covered by reading and the program-button e2e
-2026-12-03T17:04:48Z s=9f4de30b FINDING demo/app.ts:power learn=memory: engine timing fact recorded for later work; a live test would need a power cycle with edited envelopes
 2026-12-03T17:04:48Z s=9f4de30b FINDING demo/app.ts:send learn=none: no mixed-rack envelope-edit e2e; consistency with edits() checked by reading
-2026-12-03T17:04:48Z s=9f4de30b FINDING demo/browser_check.py:split learn=test: e2e covers every new component
 2026-12-03T17:04:48Z s=9f4de30b FINDING ARCH.md:69 B01/P07 learn=none: doc fix
 2026-12-03T17:04:48Z s=9f4de30b FINDING ARCH.md:71 B04 learn=none: doc fix
 2026-12-03T17:04:48Z s=9f4de30b FINDING ARCH.md:67 B01 + demo/presets.ts:readPrograms learn=none: doc fix
 2026-12-03T17:04:48Z s=9f4de30b FINDING VERIFICATION.md:13 P09/B09 learn=none: doc fix
 2026-12-03T17:04:48Z s=9f4de30b FINDING src/jit/*, tests/*, types/*, evidence/*, engines/osirus_engine.mjs learn=none: cross-session ownership; reviewed by the engine session's gate
-2026-12-03T17:04:48Z s=9f4de30b FINDING demo/browser_check.py:instrument learn=test: the e2e itself enforces the reference conditions; a reordering regression fails its pitch/level assertion
-2026-12-03T17:08:03Z s=61830ff7 DONE fp=f19d57d35061 cov=98.0% paths=.vscode/settings.json,ARCH.md,Makefile,README.md(+13)
-2026-12-03T17:08:03Z s=61830ff7 FINDING Makefile:PATH + setup learn=memory: .vae/MEMORY.md [demo/browser_check.py] line
-2026-12-03T17:08:03Z s=61830ff7 FINDING demo/app.ts:masterGain learn=test: demo/browser_check.py rack asserts 0 < peak < 1
-2026-12-03T17:08:03Z s=61830ff7 FINDING demo/app.ts:power edits learn=memory: .vae/MEMORY.md [engines] line; no browser-observable signal short of an envelope render, so no e2e assertion
 2026-12-03T17:08:03Z s=61830ff7 FINDING demo/app.ts:envelope-change → send learn=none: Deterministic code path; the e2e rack does not drag envelopes in a mixed rack.
-2026-12-03T17:08:03Z s=61830ff7 FINDING demo/browser_check.py:split learn=test: make e2e covers #model-2
-2026-12-03T17:11:04Z s=61830ff7 DONE fp=52a3f4ee710f cov=98.0% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
-2026-12-03T17:22:12Z s=61830ff7 DONE fp=a30bdf96c215 cov=98.0% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
-2026-12-03T17:22:12Z s=61830ff7 FINDING demo/app.ts:state + restart learn=test: demo/browser_check.py split() switches to Single and back while live and waits for 1, then 2 rack modules
-2026-12-03T17:22:12Z s=61830ff7 FINDING demo/index.html + demo/app.ts:fillPrograms learn=test: demo/browser_check.py instrument() selects program 3 before power-on, checks its name from the image and steps back with the caret buttons
-2026-12-03T17:27:26Z s=9f4de30b DONE fp=a76f527cf506 cov=98.0% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
 2026-12-03T17:27:26Z s=9f4de30b FINDING demo/app.ts:masterGain learn=none: comment-only fix; no mechanical check for stale prose in code comments
-2026-12-03T17:29:55Z s=61830ff7 DONE fp=f876947ae05b cov=98.0% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
-2026-12-03T17:51:50Z s=61830ff7 DONE fp=0c7c47a730f1 cov=98.1% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
 2026-12-03T17:51:50Z s=61830ff7 FINDING demo/app.ts:state song picker learn=none: UI-state race with no deterministic browser trigger short of timing; the boot window is seconds long.
-2026-12-03T17:59:46Z s=9f4de30b DONE fp=8fbd888677f6 cov=98.1% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
-2026-12-03T17:59:46Z s=9f4de30b FINDING demo/score.ts:songs polar-signal presets.jp8000.lead learn=test: demo/score.test.ts 'every JP-8000 split lead is polyphonic' reads each song's JP lead mono flag from the image (skipped without it)
-2026-12-03T18:09:01Z s=61830ff7 DONE fp=68be7be3ef23 cov=98.1% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
-2026-12-03T18:09:01Z s=61830ff7 FINDING demo/score.ts:songs presets virus-b learn=memory: the audition method is documented in ARCH.md and the score.ts comment; preset choice is taste, so no test pins it
-2026-12-03T18:09:01Z s=61830ff7 FINDING demo/index.html + demo/app.ts:changeMode learn=test: demo/browser_check.py baseline asserts Split checked, bass steps visible and C3–C5; instrument() switches to Single and asserts C4–C6
-2026-12-03T18:14:38Z s=9f4de30b DONE fp=9e0b1ac979de cov=98.1% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
-2026-12-03T18:14:38Z s=9f4de30b FINDING demo/score.ts:score shift learn=test: demo/score.test.ts asserts shifted keys <= 127 for every song, preset and part
-2026-12-03T18:17:26Z s=61830ff7 DONE fp=19bac72d8913 cov=98.1% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
-2026-12-03T19:08:35Z s=61830ff7 DONE fp=e302ac023f01 cov=98.1% paths=.vscode/settings.json,ARCH.md,README.md,VERIFICATION.md(+12)
-2026-12-03T19:08:35Z s=61830ff7 FINDING demo/score.ts:songs presets (levels) learn=memory: ARCH.md and the Preset comment state the fresh-engine method
-2026-12-03T19:11:32Z s=9f4de30b DONE fp=b87f73cdf1a6 cov=98.1% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+33)
 2026-12-03T19:11:32Z s=9f4de30b FINDING demo/score.ts:songs mountain-king presets['virus-b'] learn=none: isolation observed by probe; existing release receipts already pin per-session determinism
+2026-12-04T10:05:00Z s=fa820b97 LESSON HYPOTHESIS[JP-8000 firmware reads its own code as a noise table] falsified BC probe flag 32: 0 of 115,995 data-read ROM bytes lie inside an instruction
+2026-12-04T10:20:00Z s=fa820b97 LESSON VERIFIED[oss-firmware/jp8000 relocation] shifting 0x1000-0x30f4 by 2 kept traced flow and ROM reads but program 51 rendered at 7.9 dB SNR; 9 differing RAM bytes held code addresses BC shift2 renders + SRAM diff; root cause UNKNOWN
+2026-12-04T10:32:37Z s=fa820b97 FINDING oss-firmware/jp8000/disasm.py:disassemble learn=none: no misaligned entry exists in symbols.txt; the check raises with the address
+2026-12-04T10:32:37Z s=fa820b97 FINDING oss-firmware/jp8000/Makefile:audio learn=none: recipe clears the render dirs and waits on each pid; make audio ran 26/26 identical afterwards
+2026-12-04T10:32:37Z s=fa820b97 FINDING Makefile:re-jp8000 learn=none: explicit trace list and per-pid wait; make re-jp8000 reproduced symbols.txt byte for byte
+2026-12-04T10:32:37Z s=fa820b97 FINDING re/jp8000/export-symbols.py:esp_runs learn=none: no v1.05 run reaches 0x60000; export output unchanged
+2026-12-04T10:32:37Z s=fa820b97 FINDING oss-firmware/jp8000/disasm.py:data labels learn=none: immediates are named only when they equal a code label; byte-exact rebuild unchanged
+2026-12-04T10:32:37Z s=fa820b97 FINDING oss-firmware/jp8000/compare.py:docstring learn=none: doc fix with measurement
+2026-12-04T13:10:00Z s=fa820b97 LESSON VERIFIED[sub-agent briefs] one shared --workdir in a brief lets only the first agent register (vae.py swarm CONFLICT); give every unit its own workdir BC 8 agents, 7 refused
+2026-12-04T13:12:00Z s=fa820b97 LESSON VERIFIED[oss-firmware/jp8000/disasm.py] promoting every code address found in data to a function split switches into one function per case; jump-table words are cases, not function pointers BC 88 case blocks became functions
+
+2026-12-04T11:41:01Z s=fa820b97 FINDING oss-firmware/jp8000/disasm.py:disassemble segment start learn=none: fixed by starting a code segment whenever code follows data; the v1.05 rebuild stays byte-identical, no smaller reproduction yet
+2026-12-04T11:41:01Z s=fa820b97 FINDING oss-firmware/jp8000/disasm.py:layout_files learn=none: removed
+2026-12-04T11:41:01Z s=fa820b97 FINDING re/jp8000/facts.py:main learn=none: trace:NAME tokens and an explicit TRACES list; facts.txt regenerated by make re-jp8000
+2026-12-04T11:41:01Z s=fa820b97 FINDING re/jp8000/facts.py:premise check learn=none: only jsr/bsr/trapa with the flag count as calls
+2026-12-04T11:41:01Z s=fa820b97 FINDING oss-firmware/jp8000/README.md learn=none: rewritten with the module tree and recomputed numbers; prose check passes
+2026-12-04T11:41:01Z s=fa820b97 FINDING oss-firmware/jp8000/disasm.py:disassemble notes learn=none: rendered as a label comment now; notes.txt is normalized after each merge, no test yet
+2026-12-04T11:41:01Z s=fa820b97 FINDING oss-firmware/jp8000/notes.txt:0x00fcba task8_main learn=none: note corrected from the listed stores
+2026-12-04T11:56:30Z s=fa820b97 FINDING re/jp8000/export-symbols.py:traced_entries learn=none: the check now requires every listed instruction at its listed length; two pipeline runs gave identical symbols.txt and facts.txt, and the rebuild stays byte-ide
+2026-12-04T12:47:45Z s=fa820b97 FINDING oss-firmware/jp8000/docs/ARCH.md:Limits B01 learn=none: rewritten from facts.txt
+2026-12-04T12:47:45Z s=fa820b97 FINDING oss-firmware/jp8000/docs/ARCH.md:How a note travels B01 learn=none: narrowed to the stated behaviour of task 2, sound_post, voice_note_start and apply_param_change
+2026-12-04T12:47:45Z s=fa820b97 FINDING re/jp8000/trace.ts:midiOut learn=none: capped at the newest MiB; growth rate per scenario not measured, so no test
+2026-12-04T12:53:08Z s=fa820b97 FINDING oss-firmware/jp8000/docs/BUGS.md:table B01 learn=none: cells narrowed to the measured facts
+2026-12-04T12:53:08Z s=fa820b97 FINDING oss-firmware/jp8000/docs/BUGS.md:overflow section B01 learn=none: page says from F9 up, checked against 0x568a-0x5694
+2026-12-04T13:10:54Z s=fa820b97 FINDING re/jp8000/probe-build.py:PATCHES gearmulator_wasm_api.cpp learn=none: the probe copy now passes F8-FF as one-byte events; after make re-jp8000 midi_get_clock runs on realtime-clock and realtime-start-stop; vendor and shipped engin
+2026-12-04T13:10:54Z s=fa820b97 FINDING oss-firmware/jp8000/notes.txt:0x004590 task_suspend_raw, 0x035dac test_a_selfcheck learn=none: descriptions corrected from the cited instructions
+2026-12-04T13:10:54Z s=fa820b97 FINDING re/jp8000/README.md:48-52, oss-firmware/jp8000/README.md:109 learn=none: recomputed from h8map, crosscheck.py, the trace flags (bit 1 starts, bit 32 data reads) and facts.py
+- [shell] zsh does not word-split unquoted variables: `set -- $spec` passed one argument and `wait $pids` returned at once while renders still ran (compare read partial files); loop over parallel jobs in a /bin/sh script or make recipe, or use plain `wait` (2026-12-04).
+2026-12-04T14:26:43Z s=fa820b97 FINDING oss-firmware/jp8000/c/fw.h:FW_ENTRY, c/fw.c:fw_call learn=none: .pushsection/.popsection now; no miscompile was observed, so no test reproduces it
+2026-12-04T14:26:43Z s=fa820b97 FINDING oss-firmware/jp8000/check/fntest.cpp:input fields learn=none: span 0 now draws the full range; no contract uses er fields yet
+2026-12-04T14:26:43Z s=fa820b97 FINDING oss-firmware/jp8000/check/fntest.cpp:memory compare learn=none: flash is now checked per run against its own image (writes only); RAM and on-chip registers are compared between versions
+2026-12-04T14:26:43Z s=fa820b97 FINDING oss-firmware/jp8000/c/contracts.txt:param_desc_* learn=none: the contract domain is the firmware's parameter indices 0-0x151 (param_desc_table has 0x152 entries); documented in contracts.txt and the README
+2026-12-04T14:26:43Z s=fa820b97 FINDING oss-firmware/jp8000/toolchain/Dockerfile:FROM learn=none: pinned by digest sha256:e67eeead...; binutils and GCC by sha256 of the release tarballs
+2026-12-04T14:26:43Z s=fa820b97 FINDING oss-firmware/jp8000/Makefile:render_and_compare learn=none: a make macro whose name argument is a literal at every call site
+2026-12-04T14:26:43Z s=fa820b97 FINDING oss-firmware/jp8000/Makefile:oss, oss-check, oss-audio, takes learn=none: running them in CI needs Docker, emsdk, the probe engine and ~15 minutes of renders; left to the human
+2026-12-04T15:13:04Z s=fa820b97 FINDING oss-firmware/jp8000/c/contracts.txt:param_desc_* learn=none: the contract's free= field names them with the call-site evidence; fntest still checks every other register; a mechanical liveness check is not written yet
+2026-12-04T15:13:04Z s=fa820b97 FINDING chat claim: boot block stays Roland's learn=none: README now states the OSS firmware covers the boot block and how the original updater can install it
+2026-12-04T16:08:30Z s=fa820b97 FINDING oss-firmware/jp8000/check/fntest.cpp:call (mem= fills) learn=none: fills now follow the clearing; a unit test would need the emsdk-built harness, so the code comment records the order
+2026-12-04T16:08:30Z s=fa820b97 FINDING oss-firmware/jp8000/abi.py:solve_forward (rte), transfer (scheduler, trapa) learn=none: rte counts as a return; a branch to the scheduler returns with er2-er6 restored (switch path pushes er2-er6, VERIFIED by code at 0x452e); trapa calls its vector
+2026-12-04T16:08:30Z s=fa820b97 FINDING oss-firmware/jp8000/abi.py:effect (orc/andc/xorc, stc) learn=none: only the flags the mask names change; stc copies the interrupt mask only; flags_out fell to 0
+2026-12-04T16:08:30Z s=fa820b97 FINDING oss-firmware/jp8000/abi.py:solve_backward (address_taken) learn=none: observed table calls read nothing (156) or r0l (43); the fallback is r0l, documented in the docstring
+2026-12-05T21:21:51Z s=fa820b97 FINDING src/transport/live.ts:82 VaSynth.open -> src/transport/worker.ts:69 start learn=none: A committed browser test needs an image outside the supported hash list, which exists only locally (gitignored input/); the passthrough is a single boolean whos
+2026-12-06T14:17:22Z s=fa820b97 FINDING firmware/README.md:3 B01 learn=none: Provenance of the image belongs to jp8000-firmware-oss, whose gate compared only same-address runs; its session is adding an any-address check. Publishing the i
+2026-12-06T14:17:22Z s=fa820b97 FINDING demo/best-of.ts:5 and scripts/best-of.mjs:6 learn=none: A one-off doc figure; the JSON's size changes with the best-of selection, so a test pinning it would pin a value that worked once.
+2026-12-07T00:30:00Z s=fa820b97 FINDING docs/lt8000/src/styles.css learn=rule-in-file: a class with display:flex showed a [hidden] element (the render result before any render); the site's stylesheet now forces [hidden] to display:none and browser_check.py waits for that element after a render.
+2026-12-06T23:20:31Z s=fa820b97 FAIL prose
+2026-12-06T23:21:08Z s=fa820b97 FAIL prose
+2026-12-06T23:40:47Z s=fa820b97 DONE fp=6cfecbee888d cov=95.7% paths=ARCH.md,Makefile,README.md,bun.lock(+76)
+2026-12-06T23:40:47Z s=fa820b97 FINDING src/transport/live.ts:42 VaSynth.onmidiout learn=test: docs/lt8000/browser_check.py powers on with a 4 s preroll and requires display text; it failed before the fix and passes after.
+2026-12-06T23:40:47Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:17 Jp8000 constructor learn=test: Same browser_check.py power-on assertion.
+2026-12-06T23:40:47Z s=fa820b97 FINDING docs/lt8000/src/main.ts:42 paintLeds learn=none: Covered by browser_check.py reading LED states after power-on; no separate rule.
+2026-12-06T23:40:47Z s=fa820b97 FINDING docs/lt8000/src/main.ts:111 scheduleSync learn=none: A timer that idles harmlessly has no observable output a test could pin without a fake clock.
+2026-12-06T23:40:47Z s=fa820b97 FINDING docs/lt8000/src/main.ts:90 dragging learn=none: Headless Chromium cannot produce a native pointercancel on a range input.
+2026-12-06T23:40:47Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:47 capture learn=memory: .vae/MEMORY.md records that RQ1 must go one block at a time (docs/lt8000/src/protocol.test.ts).
+2026-12-06T23:40:47Z s=fa820b97 FINDING docs/lt8000/src/main.ts:19 esc learn=none: Structure cleanup.
+2026-12-06T23:40:47Z s=fa820b97 FINDING docs/lt8000/src/styles.css:30 [hidden] learn=test: browser_check.py waits for the render result to become visible and downloads the WAV from it.
+2026-12-06T23:40:47Z s=fa820b97 FINDING docs/lt8000/README.md:46 B01 learn=verifier: vae.py prose flags UNKNOWN lines in README pages.
+2026-12-06T23:40:47Z s=fa820b97 FINDING ARCH.md:95 evidence/clean-engine-build.json learn=none: check-release compares the receipts with engines/, not this record; a rule would need a full clean build per gate.
+2026-12-07T00:05:55Z s=fa820b97 DONE fp=bc7be5709ec8 cov=95.7% paths=ARCH.md,Makefile,README.md,bun.lock(+76)
+2026-12-07T00:05:55Z s=fa820b97 FINDING docs/lt8000/src/main.ts:222 enableMidi learn=test: browser_check.py plays the stand-in keyboard right after power-on, then sets None and hears nothing.
+2026-12-07T00:05:55Z s=fa820b97 FINDING docs/lt8000/src/main.ts:231 midi-channel change learn=none: The stand-in MIDI access has one fixed input; unplugging is not modeled.
+2026-12-07T00:05:55Z s=fa820b97 FINDING docs/lt8000/src/main.ts:125 armSync learn=test: browser_check.py measures three preset changes and requires each below 750 ms (464-488 ms after the fix).
+2026-12-07T00:05:55Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:72 request learn=test: protocol.test.ts sends two overlapping requests to the real engine and gets both blocks back; MEMORY.md corrected the earlier lost-replies note (a 0.5 s window 
+2026-12-07T00:35:44Z s=fa820b97 DONE fp=ce8b8dfcfb96 cov=95.7% paths=ARCH.md,Makefile,README.md,bun.lock(+76)
+2026-12-07T00:35:44Z s=fa820b97 FINDING firmware/README.md:5 B01 learn=memory: The free-jp8000-image-pending memory now records that the commit and the source reference must be filled in before shipping.
+2026-12-07T11:12:29Z s=fa820b97 DONE fp=d4ee85d9ea97 cov=95.7% paths=ARCH.md,Makefile,README.md,bun.lock(+77)
+2026-12-07T11:12:29Z s=fa820b97 FINDING scripts/serve.mjs:6 mime learn=test: tests/serve.test.ts reads a whole recording, a middle range, a suffix range and an unsatisfiable range; browser_check.py seeks 40 s into a song.
+2026-12-07T11:12:29Z s=fa820b97 FINDING docs/lt8000/src/demos.ts:10 demoPath learn=test: site.test.ts fails when a take lacks a recording or a recording lacks a take.
+2026-12-07T13:10:30Z s=fa820b97 DONE fp=704976b0e833 cov=95.7% paths=ARCH.md,Makefile,README.md,bun.lock(+77)
+2026-12-07T13:10:30Z s=fa820b97 FINDING firmware/README.md:10 B01 learn=test: tests/firmware.test.ts now requires README.md and firmware/README.md to contain the bundled image hash; it failed before the fix and passes after.
+2026-12-07T15:06:06Z s=fa820b97 FAIL tests.e2e.1
+2026-12-07T15:11:44Z s=fa820b97 DONE fp=a76afd0400d5 cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+82)
+2026-12-07T15:11:44Z s=fa820b97 FINDING src/device.ts:44 variant learn=memory: Auto-memory lt-8000-naming records the convention; tests/firmware.test.ts asserts the new variant, browser_check.py waits for "Original vendor" in the loaded fi
+2026-12-07T15:11:44Z s=fa820b97 FINDING docs/lt8000/browser_check.py:180 knob latency learn=test: The assertion itself encodes the fix; MEMORY already records that other jobs on this host swing timings.
+2026-12-07T15:25:18Z s=fa820b97 DONE fp=b176339e45ab cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+82)
+2026-12-07T15:25:18Z s=fa820b97 FINDING src/device.ts:38 FREE_JP8000_SHA256 learn=test: tests/firmware.test.ts checks the image hash against FREE_JP8000_SHA256 and both READMEs, and renders a note with it.
+2026-12-07T17:11:25Z s=fa820b97 DONE fp=80069ec6deb6 cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+82)
+2026-12-07T17:11:25Z s=fa820b97 FINDING docs/lt8000 (was docs/jp8000) learn=test: make e2e runs docs/lt8000/browser_check.py against the site served at /docs/lt8000/; tests/serve.test.ts reads a recording under docs/lt8000/demos.
+2026-12-07T17:11:25Z s=fa820b97 FINDING scripts/best-of-takes.py:26 chosen learn=none: The script validates its input when it starts; a test would need a jp8000-firmware-oss checkout, which the test run does not have.
+2026-12-07T17:11:25Z s=fa820b97 FINDING firmware/README.md:15 B01 learn=none: A path in another repository; nothing here reads it.
+2026-12-07T17:33:47Z s=fa820b97 DONE fp=972d0755bbcd cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+82)
+2026-12-07T17:33:47Z s=fa820b97 FINDING docs/lt8000/demos learn=test: site.test.ts pairs every take with a recording both ways; browser_check.py plays a song, seeks 40 s and plays a phrase.
+2026-12-07T17:47:23Z s=fa820b97 DONE fp=a93fa258bb70 cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+82)
+2026-12-07T17:47:23Z s=fa820b97 FINDING docs/lt8000/src/state.ts:43 status learn=none: A copy change; browser_check.py still drives power-on and reads the status the boot sets.

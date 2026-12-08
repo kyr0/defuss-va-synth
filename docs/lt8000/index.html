@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#16213a" />
+    <title>LT-8000 in your browser · defuss VA Synth</title>
+    <meta name="description" content="The LT-8000 panel, played on its own firmware in WebAssembly: every knob, slider, button, LED and the display, with a performance keyboard, Web MIDI input, presets and offline WAV rendering." />
+    <script src="./coi.js"></script>
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-title" href="#/" data-router-link>defuss <span>/</span> LT-8000</a>
+      <nav class="site-nav" aria-label="Views">
+        <a class="btn" data-variant="ghost" data-size="sm" href="#/" data-router-link data-route="play">Play</a>
+        <a class="btn" data-variant="ghost" data-size="sm" href="#/demos" data-router-link data-route="demos">Demos</a>
+        <a class="btn" data-variant="ghost" data-size="sm" href="#/presets" data-router-link data-route="presets">Presets</a>
+        <a class="btn" data-variant="ghost" data-size="sm" href="#/render" data-router-link data-route="render">Record &amp; render</a>
+        <a class="btn" data-variant="ghost" data-size="sm" href="#/setup" data-router-link data-route="setup">Firmware &amp; MIDI</a>
+        <a class="btn" data-variant="ghost" data-size="sm" href="#/guide" data-router-link data-route="guide">Guide</a>
+      </nav>
+      <p class="site-status" id="status" role="status" aria-live="polite">Loading…</p>
+    </header>
+
+    <main>
+      <div class="jp-stage" id="stage">
+        <section class="jp-instrument" id="instrument" aria-label="LT-8000 front panel">
+          <div class="jp-power">
+            <button type="button" class="btn" data-size="sm" id="power" aria-pressed="false">Power</button>
+            <span class="jp-power-lamp" aria-hidden="true"></span>
+          </div>
+          <div class="jp-face" id="face"></div>
+          <div class="jp-keybed" id="keybed"></div>
+        </section>
+      </div>
+
+      <div class="views">
+        <section data-view="play" class="card view" aria-labelledby="play-title">
+          <div class="card-header">
+            <h2 class="card-title" id="play-title">Play it like the hardware</h2>
+            <p class="card-description">The panel above is the instrument's own front panel. Its firmware runs in WebAssembly and decides what every button, knob and LED does, and what the display shows.</p>
+          </div>
+          <div class="card-content prose">
+            <ol>
+              <li>Press <strong>Power</strong>. The display greets you, then shows the current performance.</li>
+              <li>Play the keys with the mouse, a finger, a MIDI keyboard or the computer keyboard: <kbd class="kbd">A</kbd>–<kbd class="kbd">K</kbd> plays C to C, <kbd class="kbd">W</kbd> <kbd class="kbd">E</kbd> <kbd class="kbd">T</kbd> <kbd class="kbd">Y</kbd> <kbd class="kbd">U</kbd> the sharps, <kbd class="kbd">Z</kbd> and <kbd class="kbd">X</kbd> shift the octave (<output id="octave">0</output>). Strike a key near its front edge to play louder.</li>
+              <li>Pick sounds as on the hardware: <strong>BANK/VALUE</strong> steps through performances, the <strong>1–8</strong> buttons choose within a bank, <strong>PERFORM/PATCH</strong> switches between performances and single patches.</li>
+              <li>Hold <strong>SHIFT/EXIT</strong> while you move a knob or slider to read its value on the display. Knobs and sliders follow the sound you select.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section data-view="demos" class="card view" aria-labelledby="demos-title" hidden>
+          <div class="card-header">
+            <h2 class="card-title" id="demos-title">Demos</h2>
+            <p class="card-description">The free firmware's demo songs, and short phrases played on its patches and performances, recorded as MP3. Press play on any of them; starting one stops the one before.</p>
+          </div>
+          <div class="card-content" id="demo-list"></div>
+        </section>
+
+        <section data-view="presets" class="card view" aria-labelledby="presets-title" hidden>
+          <div class="card-header">
+            <h2 class="card-title" id="presets-title">Presets</h2>
+            <p class="card-description">Store the sound you hear, with every edit of both parts, and bring it back later. Presets stay in this browser; export them as .syx files a hardware LT-8000 also loads.</p>
+          </div>
+          <div class="card-content stack">
+            <form class="row" id="preset-form">
+              <label class="label" for="preset-name">Name</label>
+              <input class="input" id="preset-name" maxlength="16" placeholder="The performance's name" autocomplete="off" />
+              <button class="btn" type="submit" id="preset-store">Store current sound</button>
+            </form>
+            <div class="table-container">
+              <table class="table">
+                <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Stored</th><th class="table-head"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="preset-list"></tbody>
+              </table>
+            </div>
+            <div class="row">
+              <label class="btn" data-variant="outline" for="preset-import">Import .syx…</label>
+              <input class="sr-only" type="file" id="preset-import" accept=".syx,.mid,application/octet-stream" />
+              <button class="btn" data-variant="outline" type="button" id="preset-export-all">Export all as .syx</button>
+            </div>
+            <p class="muted" id="preset-message" role="status"></p>
+          </div>
+        </section>
+
+        <section data-view="render" class="card view" aria-labelledby="render-title" hidden>
+          <div class="card-header">
+            <h2 class="card-title" id="render-title">Record and render</h2>
+            <p class="card-description">Record what you play, knobs and buttons included, then render it offline: a second LT-8000 boots the same firmware, starts from the sound you recorded with and plays your take into a WAV file, sample for sample and without dropouts.</p>
+          </div>
+          <div class="card-content stack">
+            <div class="row">
+              <button class="btn" type="button" id="record" data-variant="destructive" aria-pressed="false">● Record</button>
+              <span id="take-info" class="muted">No take yet.</span>
+            </div>
+            <div class="row">
+              <label class="label" for="sample-rate">Sample rate</label>
+              <select class="select" id="sample-rate"><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option><option value="96000">96 kHz</option></select>
+              <label class="label" for="tail">Release tail (s)</label>
+              <input class="input narrow" id="tail" type="number" min="0" max="30" step="1" />
+              <button class="btn" type="button" id="render-wav" disabled>Render WAV</button>
+            </div>
+            <progress class="progress" id="render-progress" max="1" value="0" hidden></progress>
+            <p class="muted" id="render-message" role="status"></p>
+            <div class="row" id="render-result" hidden>
+              <audio id="render-audio" controls></audio>
+              <a class="btn" data-variant="outline" id="render-download" download>Download WAV</a>
+            </div>
+          </div>
+        </section>
+
+        <section data-view="setup" class="card view" aria-labelledby="setup-title" hidden>
+          <div class="card-header">
+            <h2 class="card-title" id="setup-title">Firmware and MIDI</h2>
+          </div>
+          <div class="card-content stack">
+            <h3 class="h4">Firmware</h3>
+            <p class="muted">The instrument boots the bundled free firmware. Load your own 512 KiB LT-8000 flash image (.bin) instead: it stays in this browser and is never uploaded.</p>
+            <div class="row">
+              <span class="badge" data-variant="secondary" id="firmware-name">Bundled free firmware</span>
+              <label class="btn" data-variant="outline" for="firmware-file">Load .bin…</label>
+              <input class="sr-only" type="file" id="firmware-file" accept=".bin,application/octet-stream" />
+              <button class="btn" data-variant="ghost" type="button" id="firmware-forget">Use the bundled free firmware</button>
+            </div>
+            <h3 class="h4">MIDI input</h3>
+            <p class="muted">Once the LT-8000 is on, every connected MIDI keyboard plays it on any channel, like its own keys: key mode, arpeggiator and RPS apply, and program changes select performances. The browser asks for MIDI access the first time you press POWER. Choose one input or channel here to narrow that.</p>
+            <div class="row">
+              <label class="label" for="midi-input">Input</label>
+              <select class="select" id="midi-input" disabled><option value="">All inputs</option></select>
+              <label class="label" for="midi-channel">Channel</label>
+              <select class="select" id="midi-channel"></select>
+            </div>
+            <p class="muted" id="midi-status" role="status"></p>
+          </div>
+        </section>
+
+        <section data-view="guide" class="card view" aria-labelledby="guide-title" hidden>
+          <div class="card-header">
+            <h2 class="card-title" id="guide-title">How the LT-8000 is used</h2>
+            <p class="card-description">The original vendor's 1996 analog-modeling synthesizer, best known for its Super Saw. A performance layers two patches, Upper and Lower; the panel edits the part PANEL SELECT names.</p>
+          </div>
+          <div class="card-content prose" id="guide">
+            <h3 class="h4">Choosing sounds</h3>
+            <p><strong>PERFORM/PATCH</strong> switches between performances (two patches with key mode, arpeggiator and effects) and single patches; its LED is lit for performances. <strong>BANK/VALUE DOWN/UP</strong> steps through banks, the <strong>1–8</strong> buttons pick within one, and the display names the sound.</p>
+            <h3 class="h4">Editing</h3>
+            <p>Every knob and slider edits the sound at once; an asterisk on the display marks an edited sound. <strong>PANEL SELECT</strong> chooses whether the panel edits the Upper or the Lower patch. The waveform, type and mode buttons step through the choices their LEDs list. Hold <strong>SHIFT/EXIT</strong> while you move a control to read its value.</p>
+            <h3 class="h4">Key mode, arpeggiator and RPS</h3>
+            <p><strong>KEY MODE</strong> plays one patch (SINGLE), both stacked (DUAL) or one each side of the split point (SPLIT). The arpeggiator plays held chords: <strong>ON/OFF</strong>, <strong>MODE</strong> (up, down, up and down, random; all three LEDs for RPS, one-finger patterns), <strong>RANGE</strong> in octaves, <strong>ARP HOLD</strong> and <strong>TEMPO</strong>. <strong>ARP HOLD</strong> and <strong>REC</strong> together play the preset patterns (ROM PLAY).</p>
+            <h3 class="h4">Motion control</h3>
+            <p>The instrument records knob and slider moves and plays them back in a loop. Hold <strong>REC</strong> and press <strong>MOTION CONTROL 1</strong> or <strong>2</strong>: recording starts with the first knob or slider you move (any but VOLUME and TEMPO). The motion button alone plays it back.</p>
+            <h3 class="h4">The shifted functions</h3>
+            <p><strong>SHIFT</strong> with a number button opens the pages printed above it: performance common and part settings, individual trigger, MIDI parameters and switches, setup, initialize and utility, effects. The red labels below the buttons are the RPS pattern functions. <strong>SHIFT/EXIT</strong> and <strong>WRITE</strong> together set every parameter to where the knobs and sliders stand (MANUAL).</p>
+            <h3 class="h4">What this page adds, and what it leaves out</h3>
+            <p><strong>WRITE</strong> stores into the instrument's memory for as long as the page stays open; the <a class="link" href="#/presets" data-router-link>Presets</a> view keeps sounds in this browser and exports them as .syx. <a class="link" href="#/render" data-router-link>Record and render</a> turns a take into a WAV file. The ribbon controller's strip and the pedal inputs are not modeled; the ribbon's RELATIVE and HOLD buttons work.</p>
+          </div>
+        </section>
+        <section data-view="missing" class="card view" hidden>
+          <div class="card-content"><p>No such page. <a class="link" href="#/" data-router-link>Back to the instrument.</a></p></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>The firmware's sound and behavior, emulated. This project is not affiliated with the original vendor. Built on <a class="link" href="https://github.com/dsp56300/gearmulator">Gearmulator</a> and the defuss libraries.</p>
+    </footer>
+  </body>
+</html>

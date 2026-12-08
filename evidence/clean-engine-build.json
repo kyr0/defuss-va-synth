@@ -1,19 +1,20 @@
 {
   "vendorTree": "vendor/gearmulator",
-  "vendorTreeSha256": "b5a3b3dab7369b681c94683718fbb3662b20c35ca832c4c61d52d638e6118eb7",
-  "vendorTreeDigest": "SHA-256 over sorted lines '<path>\\0<file sha256>\\n' of every file",
+  "vendorTreeSha256": "19444823c2079b1a37c15040d5ca63d4d7720c600177e2ecc1e2563fd5cde8af",
+  "vendorTreeDigest": "SHA-256 over sorted lines '<path relative to vendor/gearmulator>\\0<file sha256>\\n' of every file",
   "vendorFiles": 604,
   "pristineArchiveSha256": "75f083657ee04fc81720b0ea31bb91a397cbc9f909c5007c7407732e767db12e",
   "changesVersusPristine": "python3 scripts/vendor-diff.py",
   "emscripten": "5.0.4",
-  "procedure": "python3 scripts/build-engines.py --work tmp/clean-build --jobs 16 (fresh build directory)",
+  "procedure": "python3 scripts/build-engines.py --work tmp/clean-build-2026-12-07 --jobs 16 (fresh build directory)",
   "host": "macOS arm64, Apple M5 Max",
-  "buildSteps": 204,
+  "buildSteps": 203,
   "uniqueEngineArtifacts": {
     "je8086_engine.mjs": "19051fc0c36919916ea0d510beec4343bea4ce329f5f9d85a26a3faa657e4a59",
-    "je8086_engine.wasm": "373801ca264387b162689edf7e86bc3189557a9b9b1772dc446d54d689eb2fc8",
-    "osirus_engine.mjs": "ae08f1a74aa07983bfafc340240d33fe7178b8353f877f20e3bcfc50640b8ee9",
-    "osirus_engine.wasm": "182881c8db6cbc282a8210c20c84e68c3a0c597299a3d1bee8e633920652c35c"
+    "je8086_engine.wasm": "cb9b5abaf43b35995d6b58e00f180da17735e50371f1f178b6050c6d55cc7a60",
+    "osirus_engine.mjs": "c68449b51b5e56d183e353649fff92d2d6a7fc4d9feb8b64452b89753c9d32b3",
+    "osirus_engine.wasm": "a682872ab8d7e05c3e024f1b3e66665519c7977d888fa8c51fefc78c643a6483"
   },
-  "matchesDistributedAssets": true
+  "matchesDistributedAssets": true,
+  "date": "2026-12-07"
 }

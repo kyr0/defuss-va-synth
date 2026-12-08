@@ -18,6 +18,7 @@ firmware={m:root/'input'/f'{m}.bin' for m in ('jp8000','virus-b') if (root/'inpu
 def capture(cmd, cwd=root):
     return subprocess.check_output(cmd,cwd=cwd,text=True)
 subprocess.run(['node','scripts/esbuild.mjs'],cwd=root,check=True)
+subprocess.run(['node','scripts/docs.mjs'],cwd=root,check=True)
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     subprocess.run(['bun','pm','pack','--destination',str(folder),'--quiet'],cwd=root,check=True)
@@ -64,5 +65,8 @@ export const offline = OfflineVaSynth.open;
 live=[a for m,p in firmware.items() for a in ('--firmware',str(p),'--expect',f"{m}={pitch['live'][m]['f0']},{pitch['live'][m]['rmsDbfs']}")]
 demo=json.loads(capture(['python3','demo/browser_check.py',*browser,*live]).strip().splitlines()[-1])
 ring=json.loads(capture(['python3','tests/transport/browser_check.py','--worklet',str(root/'dist/worklet.js'),*browser]))
-(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring},indent=2)+'\n')
+# The LT-8000 site (docs/lt8000): every route and the panel on the running firmware; an original vendor image, if present, as the user's own.
+# VERIFIED: its summary lands in output/e2e/jp8000-site.json and in consumer.json under 'site'.
+site=json.loads(capture(['python3','docs/lt8000/browser_check.py',str(out/'e2e'),*browser,*(['--firmware',str(firmware['jp8000'])] if 'jp8000' in firmware else [])]).strip().splitlines()[-1])
+(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site},indent=2)+'\n')
 print(out/'consumer.json')
