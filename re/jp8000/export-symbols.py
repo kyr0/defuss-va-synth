@@ -1,4 +1,4 @@
-"""Write symbols.txt for jp8000-firmware-oss from the traced analysis (re/jp8000 output).
+"""Write symbols.txt for jl8000-firmware-oss from the traced analysis (re/jp8000 output).
 
 Usage: JP8000_OSS=CHECKOUT python3 re/jp8000/export-symbols.py OUTDIR ROM symbols.txt
 OUTDIR is output/re/jp8000: h8.lst (h8map.ts, all traces merged) and trace*/esp/*.bin (trace.ts).
@@ -20,7 +20,7 @@ from pathlib import Path
 import oss_tools
 
 oss_tools.require()
-import disasm  # noqa: E402  (from the jp8000-firmware-oss checkout)
+import disasm  # noqa: E402  (from the jl8000-firmware-oss checkout)
 import h8s  # noqa: E402
 
 CODE_END = 0x3d000  # VERIFIED: above this, up to the ESP tables, the bytes decode poorly and hold demo data

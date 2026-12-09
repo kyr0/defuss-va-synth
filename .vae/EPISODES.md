@@ -85,19 +85,8 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/main.ts:90 dragging learn=none: Headless Chromium cannot produce a native pointercancel on a range input.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/main.ts:19 esc learn=none: Structure cleanup.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/main.ts:231 midi-channel change learn=none: The stand-in MIDI access has one fixed input; unplugging is not modeled.
-2026-12-09T17:28:40Z s=fa820b97 FINDING firmware/README.md:5 B01 learn=memory: The free-jp8000-image-pending memory now records that the commit and the source reference must be filled in before shipping.
-2026-12-09T17:28:40Z s=fa820b97 FINDING scripts/serve.mjs:6 mime learn=test: tests/serve.test.ts reads a whole recording, a middle range, a suffix range and an unsatisfiable range; browser_check.py seeks 40 s into a song.
-2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/demos.ts:10 demoPath learn=test: site.test.ts fails when a take lacks a recording or a recording lacks a take.
-2026-12-09T17:28:40Z s=fa820b97 FINDING firmware/README.md:10 B01 learn=test: tests/firmware.test.ts now requires README.md and firmware/README.md to contain the bundled image hash; it failed before the fix and passes after.
-2026-12-09T17:28:40Z s=fa820b97 FINDING src/device.ts:44 variant learn=memory: Auto-memory lt-8000-naming records the convention; tests/firmware.test.ts asserts the new variant, browser_check.py waits for "Original vendor" in the loaded fi
-2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/browser_check.py:180 knob latency learn=test: The assertion itself encodes the fix; MEMORY already records that other jobs on this host swing timings.
-2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000 (was docs/jp8000) learn=test: make e2e runs docs/lt8000/browser_check.py against the site served at /docs/lt8000/; tests/serve.test.ts reads a recording under docs/lt8000/demos.
-2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/demos learn=test: site.test.ts pairs every take with a recording both ways; browser_check.py plays a song, seeks 40 s and plays a phrase.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/state.ts:43 status learn=none: A copy change; browser_check.py still drives power-on and reads the status the boot sets.
-2026-12-09T17:28:40Z s=fa820b97 FINDING scripts/serve.mjs:18 index route learn=test: tests/serve.test.ts fetches /docs/ and finds the lt8000/ link; browser_check.py opens the index and clicks through to the site before its other checks.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/coi.js (was docs/lt8000/coi.js) learn=none: make start sends COOP and COEP itself, so no local check exercises the worker; the file keeps its HYPOTHESIS and falsifier.
-2026-12-09T17:28:40Z s=fa820b97 FINDING docs/vaccine_b/src/main.tsx, rules.ts, docs/shared/* learn=test: site.test.ts, protocol.test.ts, takes.test.ts and both browser_check.py runs cover these paths in make verify.
-2026-12-09T17:53:17Z s=fa820b97 FAIL lint
 2026-12-09T17:59:55Z s=fa820b97 DONE fp=6de782b7b05b cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+109)
 2026-12-09T17:59:55Z s=fa820b97 FINDING src/device.ts:38 FREE_JP8000_SHA256 learn=test: tests/firmware.test.ts checks the image hash against FREE_JP8000_SHA256 and both READMEs, and renders a note with it.
 2026-12-09T17:59:55Z s=fa820b97 FINDING docs/vaccine_b (new site) learn=test: site.test.ts counts the controls, checks every parameter name, the rules and that no page or label names the original; browser_check.py drives every view and th
@@ -108,3 +97,14 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-09T17:59:55Z s=fa820b97 FINDING docs/jl8000/src/lcd.ts LcdColors learn=none: Colours are a look, checked by eye; both browser checks read the display text, not its colours.
 2026-12-09T18:04:42Z s=61830ff7 FAIL tests.unit,tests.e2e.1
 2026-12-09T18:14:52Z s=61830ff7 DONE fp=5931ae425a00 cov=95.7% paths=.vscode/settings.json,docs/jl8000/README.md,docs/jl8000/src/lcd.ts,docs/jl8000/src/main.tsx(+7)
+2026-12-09T18:25:54Z s=fa820b97 DONE fp=9a72764f0570 cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+109)
+2026-12-09T18:25:54Z s=fa820b97 FINDING src/transport/live.ts:42 VaSynth.onmidiout learn=test: docs/lt8000/browser_check.py powers on with a 4 s preroll and requires display text; it failed before the fix and passes after.
+2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:17 Jp8000 constructor learn=test: Same browser_check.py power-on assertion.
+2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:47 capture learn=memory: .vae/MEMORY.md records that RQ1 must go one block at a time (docs/lt8000/src/protocol.test.ts).
+2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/styles.css:30 [hidden] learn=test: browser_check.py waits for the render result to become visible and downloads the WAV from it.
+2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/README.md:46 B01 learn=verifier: vae.py prose flags UNKNOWN lines in README pages.
+2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/main.ts:222 enableMidi learn=test: browser_check.py plays the stand-in keyboard right after power-on, then sets None and hears nothing.
+2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/main.ts:125 armSync learn=test: browser_check.py measures three preset changes and requires each below 750 ms (464-488 ms after the fix).
+2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:72 request learn=test: protocol.test.ts sends two overlapping requests to the real engine and gets both blocks back; MEMORY.md corrected the earlier lost-replies note (a 0.5 s window 
+2026-12-09T18:25:54Z s=fa820b97 FINDING jp8000-firmware-oss -> jl8000-firmware-oss (24 files) learn=none: A one-off rename; no rule can tell a stale project name in prose from a deliberate historical mention.
+2026-12-09T19:24:20Z s=61830ff7 DONE fp=637875d5de31 cov=95.7% paths=.vscode/settings.json,Makefile,README.md,demo/app.ts(+17)

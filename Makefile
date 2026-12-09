@@ -101,8 +101,8 @@ build: ## rebuild TypeScript, demo, worker, worklet and declarations
 docs: build ## build the JL8000 site into docs/jl8000 (bundle and lib/, gitignored); make start serves it at /docs/jl8000/
 	node scripts/docs.mjs
 
-re-jp8000: ## trace and list the JL8000 firmware into output/re/jp8000, with symbols.txt and facts.txt for jp8000-firmware-oss (JP_ROM, JP8000_OSS; needs tmp/emsdk)
-	@test -f "$(JP8000_OSS)/disasm.py" || { echo "set JP8000_OSS in .env to a jp8000-firmware-oss checkout"; exit 1; }
+re-jp8000: ## trace and list the JL8000 firmware into output/re/jp8000, with symbols.txt and facts.txt for jl8000-firmware-oss (JP_ROM, JP8000_OSS; needs tmp/emsdk)
+	@test -f "$(JP8000_OSS)/disasm.py" || { echo "set JP8000_OSS in .env to a jl8000-firmware-oss checkout"; exit 1; }
 	@mkdir -p tmp/re output/re/jp8000/esp
 	. tmp/emsdk/emsdk_env.sh >/dev/null 2>&1 && em++ -std=c++20 -O2 -DNDEBUG -w -Ivendor/gearmulator/source/ronaldo -sNODERAWFS=1 \
 	  -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=134217728 -sENVIRONMENT=node -o tmp/re/h8decode.cjs re/jp8000/h8decode.cpp \

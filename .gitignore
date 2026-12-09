@@ -47,7 +47,7 @@ __pycache__/
 
 # private flash images (never published)
 firmware/*
-# the JL8000 OSS firmware continues in its own repository (jp8000-firmware-oss); the local copy stays uncommitted
+# the JL8000 OSS firmware continues in its own repository (jl8000-firmware-oss); the local copy stays uncommitted
 oss-firmware/
 dist/
 node_modules/

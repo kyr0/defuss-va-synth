@@ -9,7 +9,7 @@ export type Program = { name: string; amp: AmpEnvelope; mono?: boolean };
 // VERIFIED: gearmulator's jeLib/rom.cpp reads 128 JL8000 patches of
 // 0xa0 bytes. Bytes 0x00-0x0f are the name; until the first 14-bit parameter (0x4a) a byte's offset is its SysEx
 // parameter address (jemiditypes.h Patch: amp envelope 0x36-0x39).
-// VERIFIED: the v1.05 image holds its 128 patches from 0x562b6, and the free firmware of jp8000-firmware-oss keeps
+// VERIFIED: the v1.05 image holds its 128 patches from 0x562b6, and the free firmware of jl8000-firmware-oss keeps
 // every data address of it (free/layout.json, fw:patches), so both are read there.
 const jpBank = 0x562b6;
 const jpSize = 0xa0;

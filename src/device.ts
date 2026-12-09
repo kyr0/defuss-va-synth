@@ -33,7 +33,7 @@ async function readWasm(url: URL): Promise<Uint8Array> {
   if (!res.ok) throw new Error(`Could not load engine (${res.status})`);
   return new Uint8Array(await res.arrayBuffer());
 }
-/** The free/libre JL8000 firmware that firmware/jp8000-free.bin ships: built from jp8000-firmware-oss
+/** The free/libre JL8000 firmware that firmware/jp8000-free.bin ships: built from jl8000-firmware-oss
  *  (GPL-3.0-or-later; firmware/README.md names the source revision). */
 export const FREE_JP8000_SHA256 = 'b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26';
 /** The flash images this release boots without allowUnverifiedFirmware, by SHA-256: each instrument's supported
@@ -62,7 +62,7 @@ export async function identifyFirmware(bytes: Uint8Array): Promise<'jp8000' | 'v
 /** `realtime` paces the Virus region compiler for a live render loop (createDspJit). `allowUnverified` boots a
  *  512 KiB image no supported revision matches, such as a rebuilt firmware, as `model`; a supported revision must
  *  still be `model`'s. A hash allow-list cannot serve a firmware that changes with every build.
- *  VERIFIED: the jp8000-firmware-oss image c01ec4bb rendered in jit, interpreter and desktop-jit through this path,
+ *  VERIFIED: the jl8000-firmware-oss image c01ec4bb rendered in jit, interpreter and desktop-jit through this path,
  *  its jit PCM identical to its interpreter PCM. */
 export async function openDevice(model: Model, firmware: Uint8Array, outputRate: number, assets: URL, mode: Execution = 'jit', realtime = false, allowUnverified = false): Promise<Device> {
   if (model === 'nord2x') throw new Error('Nord Lead 2X has no qualified JIT backend in this release');

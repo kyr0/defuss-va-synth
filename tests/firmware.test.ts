@@ -68,7 +68,7 @@ test.skipIf(!existsSync(jpRom))('an unverified image boots only on request, and 
 }, 120000);
 
 
-// The bundled free/libre firmware (firmware/jp8000-free.bin, built by jp8000-firmware-oss): its hash is a listed
+// The bundled free/libre firmware (firmware/jp8000-free.bin, built by jl8000-firmware-oss): its hash is a listed
 // release, so it boots as the JL8000 like the original vendor image, and a note sounds. With the original vendor image present, both
 // open one after the other in one process, as the demo's Firmware select switches them, and each keeps its own sound.
 const freeImage = new URL('firmware/jp8000-free.bin', root);

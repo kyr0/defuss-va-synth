@@ -403,7 +403,7 @@ async function playBestOf() {
       const gain = ctx.createGain();
       gain.connect(out);
       synth.output.connect(gain);
-      // VERIFIED: jp8000-firmware-oss's free/renders.ts boots 3.5 s before its first take.
+      // VERIFIED: jl8000-firmware-oss's free/renders.ts boots 3.5 s before its first take.
       showcase = { synth, gain, ready: synth.stats().frame + Math.round(BOOT * ctx.sampleRate) };
     }
     const { synth, gain, ready } = showcase;

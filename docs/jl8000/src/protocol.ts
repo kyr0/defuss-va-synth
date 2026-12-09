@@ -97,7 +97,7 @@ export function* messages(bytes: Uint8Array): Generator<Uint8Array> {
 export const lcdLines = (ddram: ArrayLike<number>) => [Array.from({ length: 16 }, (_, i) => ddram[i]!), Array.from({ length: 16 }, (_, i) => ddram[20 + i]!)];
 
 /**
- * LED number → (latch, bit). The panel's 16 LED scan rows (jp8000-firmware-oss free/data/ui.py LED_MATRIX, row by
+ * LED number → (latch, bit). The panel's 16 LED scan rows (jl8000-firmware-oss free/data/ui.py LED_MATRIX, row by
  * row, bit 0 first) arrive as latches 8-23. VERIFIED: (probe) the LFO1 waveform LEDs 0-2 step through latch 18 bits
  * 3-5, the OSC1 waveform LEDs 7-8 through latch 19, PERFORM (42) is latch 9 bit 7.
  */

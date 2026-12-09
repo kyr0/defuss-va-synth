@@ -1,6 +1,6 @@
 // Writes demo/best-of.json: the best-of takes of the free JL8000 firmware (scripts/best-of-takes.py) with the gain
 // that brings each take's peak to -6 dBFS, the level of the best-of recordings, so the demo plays them evenly.
-// Usage: node scripts/best-of.mjs   (after make build; JP8000_OSS names the jp8000-firmware-oss checkout)
+// Usage: node scripts/best-of.mjs   (after make build; JP8000_OSS names the jl8000-firmware-oss checkout)
 // Each take is measured as the demo plays it (demo/app.ts playBestOf): booted for 3.5 s, then All Sound Off,
 // Reset All Controllers and All Notes Off on every channel, 0.5 s of silence, the take's events. Why MIDI and a
 // gain rather than the recordings: the image is bundled anyway. VERIFIED: the JSON is 124 KB, the MP3s are 17 MB.

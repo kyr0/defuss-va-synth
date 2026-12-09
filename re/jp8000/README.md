@@ -1,6 +1,6 @@
 # JL8000 firmware analysis
 
-These tools run a JL8000 v1.05 flash image in an instrumented emulator and turn what it executes into a labelled H8S listing, a ROM map and the ESP DSP microcode of all four chips. Their last steps write `symbols.txt` and `facts.txt`. From these the jp8000-firmware-oss repository regenerates assembler source that rebuilds the image byte for byte. Everything goes to `output/re/jp8000/`, which git ignores: it contains original vendor's code and data and stays private. The exporters share that repository's disassembler, so `JP8000_OSS` in `.env` must name a checkout of it.
+These tools run a JL8000 v1.05 flash image in an instrumented emulator and turn what it executes into a labelled H8S listing, a ROM map and the ESP DSP microcode of all four chips. Their last steps write `symbols.txt` and `facts.txt`. From these the jl8000-firmware-oss repository regenerates assembler source that rebuilds the image byte for byte. Everything goes to `output/re/jp8000/`, which git ignores: it contains original vendor's code and data and stays private. The exporters share that repository's disassembler, so `JP8000_OSS` in `.env` must name a checkout of it.
 
 ```mermaid
 flowchart LR

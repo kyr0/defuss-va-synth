@@ -9,7 +9,7 @@ import oss_tools
 TOOLS = oss_tools.tools()
 if TOOLS:
     oss_tools.require()
-    import disasm  # noqa: E402  (from the jp8000-firmware-oss checkout JP8000_OSS names)
+    import disasm  # noqa: E402  (from the jl8000-firmware-oss checkout JP8000_OSS names)
     import facts
     import h8s
 
@@ -17,7 +17,7 @@ PROGRAM = [(0x300, 'bra 0x308:8'), (0x302, 'inc.b r0l'), (0x304, 'jsr @0x400:24'
            (0x308, 'cmp.b #0x8,r0l'), (0x30a, 'bne 0x302:8'), (0x30c, 'rts'), (0x400, 'rts')]
 
 
-@unittest.skipUnless(TOOLS, 'JP8000_OSS names no jp8000-firmware-oss checkout')
+@unittest.skipUnless(TOOLS, 'JP8000_OSS names no jl8000-firmware-oss checkout')
 class LoopSample(unittest.TestCase):
     def test_entries_count_the_jump_to_the_condition_not_returns(self):
         rom = bytearray(b'\xff' * disasm.ROM_SIZE)

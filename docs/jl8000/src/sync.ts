@@ -7,7 +7,7 @@ import { KNOB_BYTES, type Block, type Performance } from './protocol.ts';
  * patch they show (KNOB_BYTES), then common (tempo), moving the knobs after each; UPPER and LOWER sync the other patch
  * when they select it. A newer change supersedes a sync in progress, after the request in flight.
  * The firmware answers a data request on its reply tick, every 140 ms, one tick after the tick that takes the request
- * from its queue (jp8000-firmware-oss src/task8.c serve_sysex_replies), so it reads the data at least 140 ms after the
+ * from its queue (jl8000-firmware-oss src/task8.c serve_sysex_replies), so it reads the data at least 140 ms after the
  * request came. VALUE and the number buttons therefore ask with the press, about 120 ms before the display shows the
  * new sound, and for both patches at once, since the new performance may select the other part: VERIFIED in Chromium,
  * 28 of 28 such replies on the free and the original firmware equalled a read 1.5 s later (and protocol.test.ts).

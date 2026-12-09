@@ -35,7 +35,7 @@ test('the JL8000 panel: display and LED messages out, buttons and pots in', asyn
     expect(boot.lcd).toBeDefined();
     expect(boot.leds).toHaveLength(32);
     expect(synth.takeMidiOut()).toHaveLength(0);
-    // PERFORM/PATCH: the PERFORM LED (latch 9, bit 7; jp8000-firmware-oss free/data/ui.py row 1 + 8) and line 1 change.
+    // PERFORM/PATCH: the PERFORM LED (latch 9, bit 7; jl8000-firmware-oss free/data/ui.py row 1 + 8) and line 1 change.
     synth.send(button(72, true)); const pressed = panel(run(0.2), { ...boot }); synth.send(button(72, false)); run(0.2);
     expect(pressed.lcd!.slice(0, 16)).not.toBe(boot.lcd!.slice(0, 16));
     expect(pressed.leds![9]! & 0x80).not.toBe(boot.leds![9]! & 0x80);

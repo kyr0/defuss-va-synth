@@ -3,7 +3,7 @@
  * patches and performances and two of its demo songs, as the MIDI that selects each sound and plays it.
  *
  * Why live MIDI rather than recordings: the free image is bundled anyway, and the takes are small. VERIFIED: the 47
- * takes' JSON is 124 KB; their MP3 recordings (jp8000-firmware-oss's jl8000-oss-best-of) are 18 MB. Each take
+ * takes' JSON is 124 KB; their MP3 recordings (jl8000-firmware-oss's jl8000-oss-best-of) are 18 MB. Each take
  * selects its own patch or performance, so the page plays it on a module of its own and the keyboard's layers keep
  * their presets.
  */
@@ -27,12 +27,12 @@ export const categories: Record<string, string> = {
 };
 /** Seconds of silence after the reset controllers, before the take's first event. */
 export const GAP = 0.5;
-/** Seconds the image needs after boot before it answers MIDI as jp8000-firmware-oss's renderer plays it. */
+/** Seconds the image needs after boot before it answers MIDI as jl8000-firmware-oss's renderer plays it. */
 export const BOOT = 3.5;
 
 /**
  * The events of one take from `start` on: All Sound Off, Reset All Controllers and All Notes Off on all 16 channels,
- * so the take does not hear the one before, then its own events after GAP. VERIFIED: jp8000-firmware-oss's
+ * so the take does not hear the one before, then its own events after GAP. VERIFIED: jl8000-firmware-oss's
  * free/renders.ts separates its recorded takes the same way.
  */
 export function takeEvents(take: Take, start: number, rate: number): { frame: number; bytes: Uint8Array }[] {

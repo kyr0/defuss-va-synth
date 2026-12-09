@@ -1,4 +1,4 @@
-"""Reduce the emulator traces to per-function observations for jp8000-firmware-oss's facts.txt.
+"""Reduce the emulator traces to per-function observations for jl8000-firmware-oss's facts.txt.
 
 Usage: JP8000_OSS=CHECKOUT python3 re/jp8000/facts.py OUTDIR ROM SYMBOLS FACTS_OUT
 OUTDIR is output/re/jp8000: it reads trace-events/events/*.bin (one window per stimulus, see trace.ts) and the
@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oss_tools  # noqa: E402
 
 oss_tools.require()
-import annotate  # noqa: E402  (from the jp8000-firmware-oss checkout)
+import annotate  # noqa: E402  (from the jl8000-firmware-oss checkout)
 import disasm  # noqa: E402
 
 DEVICES = root / 'vendor/gearmulator/source/ronaldo/je8086/jeLib/je8086devices.h'

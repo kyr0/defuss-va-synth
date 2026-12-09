@@ -1,8 +1,8 @@
 """Prints the takes of the free JL8000 firmware's best-of as JSON, for scripts/best-of.mjs.
 
-Usage: python3 scripts/best-of-takes.py   (JP8000_OSS names the jp8000-firmware-oss checkout)
+Usage: python3 scripts/best-of-takes.py   (JP8000_OSS names the jl8000-firmware-oss checkout)
 
-The takes are the MIDI that jp8000-firmware-oss renders its demo recordings from: free/patches.py takes() for the
+The takes are the MIDI that jl8000-firmware-oss renders its demo recordings from: free/patches.py takes() for the
 patterns of patches and performances, free/songs.py takes() for the demo songs. The best-of is the files in the
 checkout's jl8000-oss-best-of/{patterns,songs}/, which its author chose by ear; their names (renders.py slug) pick the
 takes. VERIFIED: the 45 pattern and 2 song files each match one take, and the two modules need only the standard
@@ -16,7 +16,7 @@ from pathlib import Path
 
 repo = Path(os.environ.get('JP8000_OSS') or '/nonexistent')
 if not (repo / 'free' / 'patches.py').is_file():
-    sys.exit('JP8000_OSS must name a jp8000-firmware-oss checkout (the folder with free/patches.py); set it in .env')
+    sys.exit('JP8000_OSS must name a jl8000-firmware-oss checkout (the folder with free/patches.py); set it in .env')
 sys.path.insert(0, str(repo / 'free'))
 import patches  # noqa: E402
 import renders  # noqa: E402
@@ -24,7 +24,7 @@ import songs  # noqa: E402
 
 best = repo / 'jl8000-oss-best-of'
 chosen = {kind: {p.stem for p in (best / kind).glob('*.mp3')} for kind in ('patterns', 'songs')}
-# An empty selection would write an empty best-of; jp8000-firmware-oss has renamed the folder before.
+# An empty selection would write an empty best-of; jl8000-firmware-oss has renamed the folder before.
 if not any(chosen.values()):
     sys.exit(f'no best-of recordings in {best}/patterns or {best}/songs')
 events = lambda take: [[round(t, 4), *b] for t, b in take]  # noqa: E731
