@@ -82,8 +82,8 @@ main { padding: 1rem 0.75rem 0; }
   grid-template-columns: 78px max-content max-content 84px max-content;
   /* Row 3 ends where the PARAMETER / BANK buttons begin, so MIX and FILTERS (rows 1-3) end there and VALUE and
      AMPLIFIER start below: the centre's top padding (10) - the nav's lift (3) + the PART pair (LED 6, gap 3,
-     button 24, 2 below) + the nav gap (14) + PARAMETER's LED and gap (9) = 65px. */
-  grid-template-rows: auto auto 65px auto;
+     button 24, 2 below) + the nav gap (14) - PARAMETER's lift (3.31) + its LED and gap (9) = 61.69px. */
+  grid-template-rows: auto auto 61.69px auto;
   grid-template-areas:
     'left lfo1 osc mix filters'
     'left lfo1 osc mix filters'
@@ -91,7 +91,7 @@ main { padding: 1rem 0.75rem 0; }
     'left lfo2 centre value amp';
 }
 .vb-sec { position: relative; margin-top: 12px; padding: 6px 8px 6px; border-radius: 0 12px 12px 12px; background: radial-gradient(circle at 60% 40%, rgb(0 0 0 / 0.05) 0 1px, transparent 1.5px) 0 0 / 5px 5px, var(--vb-red); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25); min-width: 0; }
-.vb-tab { position: absolute; top: -13px; left: 0; margin: 0; padding: 2px 16px 0 10px; border-radius: 10px 10px 0 0; background: var(--vb-red); font: 700 11.5px/11px var(--vb-font); letter-spacing: 0.04em; color: var(--vb-white); }
+.vb-tab { position: absolute; top: -13px; left: 0; margin: 0; padding: 0 13px 2px; border-radius: 10px 10px 0 0; text-align: center; background: var(--vb-red); font: 700 11.5px/11px var(--vb-font); letter-spacing: 0.04em; color: var(--vb-white); }
 .vb-body { display: grid; gap: 8px; align-content: start; height: 100%; }
 .vb-row { display: flex; align-items: flex-start; gap: 20px; }
 /* AMPLIFIER takes FILTERS' column, so the two are equally wide. */
@@ -109,7 +109,8 @@ main { padding: 1rem 0.75rem 0; }
 .vb-knob .knob-label { color: var(--vb-white); font: 700 7.5px/1.1 var(--vb-font); text-align: center; text-transform: uppercase; white-space: nowrap; }
 .vb-knob .knob-value { display: none; }
 .vb-scale { position: absolute; top: calc(var(--knob-size) - 6px); left: 50%; display: flex; justify-content: space-between; width: calc(var(--knob-size) + 16px); translate: -50% 0; font: 700 5.5px var(--vb-font); color: var(--vb-white); pointer-events: none; }
-.vb-scale .vb-mid { position: absolute; top: calc(4px - var(--knob-size)); left: 50%; translate: -50% 0; }
+/* The mid mark above the tick ring, which reaches 5px beyond the dial. */
+.vb-scale .vb-mid { position: absolute; top: calc(-6.5px - var(--knob-size)); left: 50%; translate: -50% 0; }
 .vb-pill { display: inline-block; padding: 0 3px; border-radius: 5px; background: var(--vb-white); color: var(--vb-red); }
 .vb-instrument:not([data-power='on']) .vb-knob .knob-pointer::before { opacity: 0.85; }
 
@@ -137,21 +138,29 @@ main { padding: 1rem 0.75rem 0; }
 /* the left column */
 /* Five rows on equal gaps, MASTER VOLUME's dial level with the LFO RATE dials and the TRANSPOSE buttons with the LFO 2
    buttons: the paddings are those offsets (VERIFIED: browser_check.py measures both). */
-.vb-left { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 27.8px 0 31.3px; }
+.vb-left { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 27px 0 19.7px; }
 .vb-left .vb-knob { --knob-size: 46px; }
 .vb-row-leds { grid-auto-flow: column; gap: 6px; }
 .vb-row-leds li { flex-direction: column-reverse; gap: 2px; font-size: 6px; }
 
 /* LFOs */
-.vb-sec[aria-label^='LFO'] .vb-body { grid-template-columns: auto auto; gap: 12px 8px; align-content: space-evenly; align-items: center; }
+/* RATE's row at the top and the buttons' row at the bottom (AMOUNT's label ends with the ASSIGN LED). */
+.vb-sec[aria-label^='LFO'] .vb-body { grid-template-columns: auto auto; gap: 12px 8px; align-content: space-between; align-items: end; }
+.vb-shapes, .vb-dests { margin-left: 4px; }
+/* The button group ends 2px below its labels (its padding); this sets AMOUNT's label on the ASSIGN LED's bottom. */
+.vb-sec[aria-label^='LFO'] .vb-body > .vb-buttons { position: relative; top: 1.5px; }
+/* The buttons, and with them SHAPE and the LED columns, set 7px further right of RATE. */
+.vb-sec[aria-label^='LFO'] .vb-body > .vb-buttons { margin-left: 7px; }
 .vb-lfo-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .vb-sec[aria-label^='LFO'] .vb-body > .vb-buttons { justify-self: end; }
 /* Each LFO button as wide as the button itself (a wider label overhangs it), so SHAPE sits exactly above AMOUNT. */
 .vb-sec[aria-label^='LFO'] .vb-control { grid-template-columns: var(--vb-btn-w); }
 /* The rate LED level with the sine LED: both start at their row's top. */
 .vb-lfo-top, .vb-shapes { align-self: start; }
+.vb-shapes { margin-top: -5.5px; }
 .vb-rate { position: relative; }
-.vb-rate-led { position: absolute; top: 1.5px; right: -6px; }
+/* Clear of the knob's tick ring, and level with the sine LED (which moves up with it). */
+.vb-rate-led { position: absolute; top: -4px; right: -8px; }
 .vb-shapes li:last-child { margin-top: 1px; }
 .vb-dests { font-size: 6.5px; }
 
@@ -163,12 +172,12 @@ main { padding: 1rem 0.75rem 0; }
 /* Only the knobs (with their labels, not the buttons and LEDs beside them) moved onto MIX's rows: the first oscillator
    row and LFO 1's RATE level with OSC BAL, the second row with SUB OSC. Measured offsets, which browser_check.py's
    LAYOUT holds to the MIX knobs; a translate leaves every other control where it is. */
-.vb-osc > .vb-knob:has(#knob-osc1-shape, #knob-osc2-shape, #knob-osc2-semitone, #knob-osc2-detune) { translate: 0 9.8px; }
-.vb-osc > .vb-knob:has(#knob-osc1-wave, #knob-osc2-wave, #knob-osc2-fm) { translate: 0 12.9px; }
-.vb-sec[aria-label='LFO 1'] .vb-rate > .vb-knob { translate: 0 4px; }
+.vb-osc > .vb-knob:has(#knob-osc1-shape, #knob-osc2-shape, #knob-osc2-semitone, #knob-osc2-detune) { translate: 0 9px; }
+.vb-osc > .vb-knob:has(#knob-osc1-wave, #knob-osc2-wave, #knob-osc2-fm) { translate: 0 11.2px; }
+.vb-sec[aria-label='LFO 1'] .vb-rate > .vb-knob { translate: 0 5px; }
 .vb-osc-rule { position: absolute; top: 2px; bottom: 6px; left: var(--cell); border-left: 1px solid rgb(255 255 255 / 0.5); }
-.vb-sec[aria-label='OSCILLATORS'] .vb-num { position: absolute; top: -2px; left: -2px; font: 700 9px var(--vb-font); color: var(--vb-white); }
-.vb-sec[aria-label='OSCILLATORS'] .vb-num2 { left: calc(var(--cell) + 4px); }
+.vb-sec[aria-label='OSCILLATORS'] .vb-num { position: absolute; top: -2px; left: 2px; font: 700 9px var(--vb-font); color: var(--vb-white); }
+.vb-sec[aria-label='OSCILLATORS'] .vb-num2 { left: calc(var(--cell) + 8px); }
 /* LFO 1 to OSCILLATORS as wide a gap as MIX to FILTERS; MIX against OSCILLATORS. */
 .vb-sec[aria-label='OSCILLATORS'], .vb-centre { margin-left: 10px; }
 .vb-sec[aria-label='MIX'], .vb-value { margin-left: -8px; }
@@ -186,13 +195,20 @@ main { padding: 1rem 0.75rem 0; }
 .vb-maker span { font: 700 7px var(--vb-font); font-style: normal; letter-spacing: 0.12em; }
 /* The PART buttons (under their 6px LED slot and 3px gap) level with the LCD glass (inside the frame's 6px padding). */
 .vb-nav { display: grid; align-content: start; gap: 14px; margin-top: -3px; }
+/* PARAMETER's buttons start where the LCD glass ends (3.31px higher than the 14px gap puts them); VALUE stays where
+   it was, level with STORE to SINGLE. */
+.vb-nav > .vb-buttons:nth-child(2) { margin-top: -3.31px; }
+.vb-nav > .vb-buttons:nth-child(3) { margin-top: 3.31px; }
 /* Clear of the VALUE / PROGRAM legend in the nav column. */
-.vb-modes-row { display: flex; align-items: flex-start; gap: 10px; margin-left: -6px; padding-bottom: 14px; }
+/* Level with the LFO 2 buttons: lowered by as much as the space under it shrinks, so the panel keeps its height. */
+.vb-modes-row { display: flex; align-items: flex-start; gap: 10px; margin: 5.5px 0 0 -6px; padding-bottom: 8.5px; }
 .vb-demo { padding: 0 14px; }
 /* The VALUE knob in AMPLIFIER's box (same top margin), raised onto the AMPLIFIER knobs' row (their dials sit above
    their labels): a measured offset that browser_check.py's LAYOUT holds. */
-.vb-value { display: grid; place-items: center; margin-top: 12px; }
+.vb-value { position: relative; display: grid; place-items: center; margin-top: 12px; }
 .vb-value .vb-knob { translate: 0 -4.7px; }
+/* From 2px right of the VALUE / PROGRAM buttons to 2px left of the knob's tick ring, at the knob's centre. */
+.vb-value-line { position: absolute; left: -14px; width: calc(50% - 18px); top: calc(50% - 4.7px); border-top: 1.5px solid var(--vb-white); }
 .vb-value .vb-knob { --knob-size: 50px; }
 
 /* filters and amplifier */

@@ -132,14 +132,10 @@ const Arpeggiator = () => (
         <Row><Button code={131} label="ARP HOLD" aria="Arpeggio hold" led={[33]} /><Button code={130} label="● REC" aria="Pattern record" led={[34]} /></Row>
         <span class="jp-under">ROM PLAY</span>
       </div>
+      {/* MOTION CONTROL is printed as a column of this section, under its own orange heading. */}
+      <div class="jp-motion"><h3 class="jp-subtitle">MOTION<br />CONTROL</h3><Button code={138} label="1" aria="Motion control 1" led={[35]} /></div>
+      <Button code={137} label="2" aria="Motion control 2" led={[36]} />
     </div>
-  </Section>
-);
-
-const Motion = () => (
-  <Section area="motion" title={'MOTION\nCONTROL'} class="jp-dashed">
-    <Button code={138} label="1" aria="Motion control 1" led={[35]} />
-    <Button code={137} label="2" aria="Motion control 2" led={[36]} />
   </Section>
 );
 
@@ -161,10 +157,10 @@ const NUMBER_LABELS: [string, string][] = [
 const Display = () => (
   <Section area="display" title="" class="jp-bare">
       <div class="jp-display">
-        <div class="jp-dashbox"><Group title="BANK/VALUE">
+        <Group title="BANK/VALUE">
           <Button code={88} label="DOWN" aria="Bank or value down" />
           <Button code={80} label="UP" aria="Bank or value up" />
-        </Group></div>
+        </Group>
         <Button code={72} label={'PERFORM\n/PATCH'} aria="Perform or patch" led={[42]} sub="NAME" />
         <div class="jp-lcd-frame">
           <canvas id="lcd" class="jp-lcd" width="398" height="104" role="img" aria-label="Display" />
@@ -265,7 +261,7 @@ export const Face = ({ lever, onSwitch, onPot, onVolume, onGrab }: FaceEvents & 
       onInput={(e: Event) => { const t = e.target as HTMLInputElement; if (t.matches('.slider[data-fader]')) onPot(t); }}
       onPointerDownCapture={(e: Event) => { if ((e.target as HTMLElement).closest('.knob, .jp-fader')) onGrab(); }}>
       <div class="jp-left">
-        <div class="jp-brand"><span class="jp-brand-small">defuss</span><span class="jp-brand-model">JL8000</span><span class="jp-brand-sub">ANALOG MODELING SYNTHESIZER · emulated</span></div>
+        <div class="jp-brand"><span class="jp-brand-small">defuss</span><span class="jp-brand-model">JL-8000</span></div>
         <div class="jp-left-panel"><Controller /><Lfo2 /><Keyboard /><p class="jp-mod-caption">MODULATION (LFO 2) ▲</p></div>
         <div class="jp-lever-row">
           {lever}
@@ -277,7 +273,7 @@ export const Face = ({ lever, onSwitch, onPot, onVolume, onGrab }: FaceEvents & 
       </div>
       <div class="jp-main">
         <div class="jp-top"><Lfo1 /><OscCommon /><Osc1 /><Osc2 /><Filter /><Amp /></div>
-        <div class="jp-bottom"><Volume /><Arpeggiator /><Motion /><KeyPanel /><Display /><Effects /></div>
+        <div class="jp-bottom"><Volume /><Arpeggiator /><KeyPanel /><Display /><Effects /></div>
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ const Lfo = ({ n }: { n: 1 | 2 }) => {
       <Leds class="vb-shapes" items={[[`is:${L} Shape:0`, <Wave.sine />], [`is:${L} Shape:1`, <Wave.tri />], [`is:${L} Shape:2`, <Wave.saw />], [`is:${L} Shape:3`, <Wave.sqr />], [`from:${L} Shape:4`, <Pill>WAVE</Pill>]]} />
       <Buttons items={[
         { label: 'EDIT', aria: `LFO ${n} edit`, action: `menu:${id}`, lamp: `menu:${id}` },
-        { label: 'ENV\nMODE', aria: `LFO ${n} envelope mode`, action: 'toggle', params: `${L} Env Mode`, lamp: `flag:${L} Env Mode` },
+        { label: 'MODE', aria: `LFO ${n} envelope mode`, action: 'toggle', params: `${L} Env Mode`, lamp: `flag:${L} Env Mode` },
         { label: 'AMOUNT', aria: `LFO ${n} amount`, action: `amount:${id}` },
       ]} />
       <Leds class="vb-dests" items={dests.map((d, i) => [`dest:${id}:${i}`, d])} />
@@ -161,7 +161,11 @@ const Centre = () => (
         <Buttons legend={['− VALUE +', <br />, <Rule>PROGRAM</Rule>]} items={[{ label: '', aria: 'Value or program down', action: 'value:-1' }, { label: '', aria: 'Value or program up', action: 'value:1' }]} />
       </div>
     </div>
-    <div class="vb-value" style="grid-area:value"><Knob id="value" label="" data={{ 'data-value-knob': '' }} aria="Value" /></div>
+    <div class="vb-value" style="grid-area:value">
+      {/* The printed line from the VALUE / PROGRAM buttons to the knob that does the same. */}
+      <span class="vb-value-line" aria-hidden="true" />
+      <Knob id="value" label="" data={{ 'data-value-knob': '' }} aria="Value" />
+    </div>
   </>
 );
 

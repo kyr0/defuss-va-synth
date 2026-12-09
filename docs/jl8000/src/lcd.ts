@@ -7,16 +7,20 @@ import { lcdLines } from './protocol.ts';
  * VERIFIED: browser_check.py reads the firmware's display through the text twin this class keeps ("PD Dual Saws").
  */
 const PITCH = 4, DOT = 3, CHAR = 6 * PITCH, MARGIN_X = 7, MARGIN_Y = 16, LINE = 8 * PITCH + 8;
-/** Backlight and dot colours, lit and unlit: the JL8000's yellow-green; another instrument's page passes its own. */
+/** The display's colours with the backlight on and off: its background (`back`, `dark`), the dots that are set
+ *  (`on`, `onDark`) and the faint dots that are not (`off`, `offDark`). */
 export type LcdColors = { back: string; dark: string; on: string; onDark: string; off: string; offDark: string };
-const YELLOW_GREEN: LcdColors = { back: '#a9bd2e', dark: '#3c4320', on: '#1d2608', onDark: '#2c3217', off: 'rgba(29, 38, 8, 0.09)', offDark: 'rgba(0, 0, 0, 0.12)' };
+/** A positive display: dark dots on a yellow-green backlight (the Vaccine B's). */
+export const POSITIVE: LcdColors = { back: '#a9bd2e', dark: '#3c4320', on: '#1d2608', onDark: '#2c3217', off: 'rgba(29, 38, 8, 0.09)', offDark: 'rgba(0, 0, 0, 0.12)' };
+/** A negative display: green dots on black (the JL8000's). */
+export const NEGATIVE: LcdColors = { back: '#070b06', dark: '#040504', on: '#8fe04a', onDark: '#1b2614', off: 'rgba(143, 224, 74, 0.035)', offDark: 'rgba(143, 224, 74, 0.015)' };
 
 export class Lcd {
   private ddram = Array.from({ length: 40 }, () => 32);
   private cgram = Array.from({ length: 64 }, () => 0);
   private ctx: CanvasRenderingContext2D;
   private lit = false;
-  constructor(private canvas: HTMLCanvasElement, private textOut: HTMLOutputElement, private colors = YELLOW_GREEN) {
+  constructor(private canvas: HTMLCanvasElement, private textOut: HTMLOutputElement, private colors = POSITIVE) {
     const scale = Math.max(1, Math.round(globalThis.devicePixelRatio || 1));
     const { width, height } = canvas;
     canvas.width = width * scale; canvas.height = height * scale;

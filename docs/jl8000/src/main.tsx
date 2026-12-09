@@ -18,7 +18,7 @@ import { createMidiInput } from '../../shared/midi.tsx';
 import { FirmwareSetup, Footer, Header, NotFound, PresetsView, RenderView, View, renderMessage, renderTake, startRouter, type PresetActions } from '../../shared/site.tsx';
 import { Jp8000, assetBase } from './engine.ts';
 import { forgetUserFirmware, freeFirmwareUrl, loadUserFirmware, readFirmware, saveUserFirmware } from './firmware.ts';
-import { Lcd } from './lcd.ts';
+import { Lcd, NEGATIVE } from './lcd.ts';
 import { route } from './midi-input.ts';
 import { Face, Instrument, NUMBERS, SWITCH } from './panel.tsx';
 import { BLOCKS, absorb, button, complete, lit, messages, nameOf, parseDt1, performanceDt1, pot, PERFORM, REMOTE, type Block, type Performance } from './protocol.ts';
@@ -236,7 +236,7 @@ morph($('app'), (
 ));
 
 // ---- after the render: the display, the zoom, the lamps and what follows the session ----
-const lcd = new Lcd($<HTMLCanvasElement>('lcd'), $<HTMLOutputElement>('lcd-text'));
+const lcd = new Lcd($<HTMLCanvasElement>('lcd'), $<HTMLOutputElement>('lcd-text'), NEGATIVE);
 const DESIGN_WIDTH = 1660;
 const fit = () => { const zoom = Math.min(1, Math.max(0.5, ($('stage').clientWidth - 8) / DESIGN_WIDTH)); $('instrument').style.setProperty('zoom', String(zoom)); };
 addEventListener('resize', fit); fit();

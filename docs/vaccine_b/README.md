@@ -58,4 +58,4 @@ The firmware image you load stays in this browser (IndexedDB) and is never uploa
 
 ## Check it
 
-`python3 docs/vaccine_b/browser_check.py output/e2e [--firmware <your image>.bin]` drives every view and the panel in Chromium; `make e2e` runs it. Without an image it checks the panel and the views. It also measures the panel's alignments, such as SHAPE above AMOUNT and the two envelopes' knobs above each other: 19 offsets that must be 0 px. Results land in `output/e2e/vaccine-b-site.json`, with the rendered take and the exported presets.
+`python3 docs/vaccine_b/browser_check.py output/e2e [--firmware <your image>.bin]` drives every view and the panel in Chromium; `make e2e` runs it. Without an image it checks the panel and the views. It also measures the panel's alignments, such as SHAPE above AMOUNT and the two envelopes' knobs above each other: 26 offsets that must be 0 px. Results land in `output/e2e/vaccine-b-site.json`, with the rendered take and the exported presets.
