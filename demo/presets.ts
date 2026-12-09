@@ -3,10 +3,10 @@ export type Model = 'jp8000' | 'virus-b';
 export type Stage = 'attack' | 'decay' | 'sustain' | 'release';
 /** Raw parameter values, 0 to 127. */
 export type AmpEnvelope = Record<Stage, number>;
-/** mono: the LT-8000 patch's mono switch (address 0x47); undefined for the Virus B, whose key mode is not read. */
+/** mono: the JL8000 patch's mono switch (address 0x47); undefined for the Virus B, whose key mode is not read. */
 export type Program = { name: string; amp: AmpEnvelope; mono?: boolean };
 
-// VERIFIED: gearmulator's jeLib/rom.cpp reads 128 LT-8000 patches of
+// VERIFIED: gearmulator's jeLib/rom.cpp reads 128 JL8000 patches of
 // 0xa0 bytes. Bytes 0x00-0x0f are the name; until the first 14-bit parameter (0x4a) a byte's offset is its SysEx
 // parameter address (jemiditypes.h Patch: amp envelope 0x36-0x39).
 // VERIFIED: the v1.05 image holds its 128 patches from 0x562b6, and the free firmware of jp8000-firmware-oss keeps
@@ -27,7 +27,7 @@ const text = (bytes: Uint8Array) =>
 
 /**
  * The 128 programs a program change 0-127 selects after power-on. VERIFIED (offline renders of program changes
- * 0, 3, 51, 72 and 82 on the LT-8000 and 0, 1 and 126 on the Virus B): attack, release and octave follow these
+ * 0, 3, 51, 72 and 82 on the JL8000 and 0, 1 and 126 on the Virus B): attack, release and octave follow these
  * tables. An image without the table gives [].
  */
 export function readPrograms(model: Model, flash: Uint8Array): Program[] {

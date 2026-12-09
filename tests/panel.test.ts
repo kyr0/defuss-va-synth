@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { OfflineVaSynth } from '../src/transport/offline.ts';
 
-// The LT-8000's front panel through the emulator's remote SysEx (manufacturer 0x7D): the firmware's display and LED
+// The JL8000's front panel through the emulator's remote SysEx (manufacturer 0x7D): the firmware's display and LED
 // latches come out as MIDI, buttons and pots go in. VERIFIED (scratch probe, 2026-12-06): on the original vendor v1.05 image
 // and the bundled free image, button 72 toggles PERFORM/PATCH and a pot moved while EXIT is held shows its value.
 const root = new URL('../', import.meta.url);
@@ -27,7 +27,7 @@ function panel(bytes: Uint8Array, last: { lcd?: string; leds?: number[] } = {}) 
   return last;
 }
 
-test('the LT-8000 panel: display and LED messages out, buttons and pots in', async () => {
+test('the JL8000 panel: display and LED messages out, buttons and pots in', async () => {
   const synth = await OfflineVaSynth.open({ model: 'jp8000', firmware, sampleRate: RATE, assetBase: new URL('engines/', root) });
   try {
     const run = (seconds: number) => { synth.render(Math.round(seconds * RATE)); return synth.takeMidiOut(); };

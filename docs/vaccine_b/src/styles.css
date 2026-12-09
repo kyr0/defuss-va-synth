@@ -1,0 +1,226 @@
+@import 'defuss-shadcn/dist/components/core.css';
+@import 'defuss-shadcn/dist/components/button/button.css';
+@import 'defuss-shadcn/dist/components/badge/badge.css';
+@import 'defuss-shadcn/dist/components/card/card.css';
+@import 'defuss-shadcn/dist/components/input/input.css';
+@import 'defuss-shadcn/dist/components/kbd/kbd.css';
+@import 'defuss-shadcn/dist/components/knob/knob.css';
+@import 'defuss-shadcn/dist/components/label/label.css';
+@import 'defuss-shadcn/dist/components/progress/progress.css';
+@import 'defuss-shadcn/dist/components/select/select.css';
+@import 'defuss-shadcn/dist/components/table/table.css';
+
+/* The desktop unit's look, from the owner's manual's panel drawings and a photograph: a near-black panel between
+   wooden end cheeks, red section panels with rounded corners and a title tab at their top left, white legends in a
+   rounded sans, black knurled knobs with a white line over a 13-dot scale, flat black buttons set edge to edge with
+   small yellow LEDs above them, and a 16×2 backlit display. */
+:root {
+  --vb-black: #141210;
+  --vb-red: #dc2a20;
+  --vb-red-dark: #b8221a;
+  --vb-white: #f4f1ec;
+  --vb-led: #ffd23f;
+  --vb-led-off: #4a3b12;
+  --vb-wood: #6a1e14;
+  --vb-font: 'Arial Rounded MT Bold', 'Helvetica Rounded', 'Varela Round', 'Nunito', Arial, sans-serif;
+}
+body { margin: 0; background: #0f0c0b; color: var(--foreground); font-family: var(--font-sans, system-ui, sans-serif); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border); }
+.site-title { color: var(--foreground); font-weight: 700; text-decoration: none; letter-spacing: 0.01em; }
+.site-title span { color: var(--vb-red); }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.site-nav [aria-current='page'] { background: var(--accent); color: var(--accent-foreground); }
+.site-status { margin: 0 0 0 auto; color: var(--muted-foreground); font-size: 0.875rem; }
+.site-footer { padding: 1.5rem 1.25rem 2.5rem; color: var(--muted-foreground); font-size: 0.8125rem; }
+main { padding: 1rem 0.75rem 0; }
+.views { max-width: 64rem; margin: 1.25rem auto 0; }
+.view .stack { display: grid; gap: 1rem; }
+.view .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.view .narrow { width: 5rem; }
+.view .muted, .muted { color: var(--muted-foreground); }
+.view .actions { display: flex; flex-wrap: wrap; gap: 0.375rem; justify-content: flex-end; }
+.view .row .input:not(.narrow) { flex: 1 1 14rem; width: auto; }
+.view .table .input { min-width: 8rem; }
+.prose { line-height: 1.6; }
+.prose h3 { margin: 1.25rem 0 0.25rem; }
+.prose ol, .prose ul { padding-left: 1.25rem; }
+#render-audio { height: 2.25rem; }
+.vb-patch-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.125rem 0.5rem; margin: 0; padding: 0; list-style: none; }
+.vb-patch-list .btn { width: 100%; justify-content: flex-start; font-family: ui-monospace, monospace; }
+.vb-num { color: var(--muted-foreground); }
+#bank-tabs [aria-pressed='true'] { background: var(--accent); color: var(--accent-foreground); }
+
+/* ---- the instrument ---- */
+.vb-stage { overflow-x: auto; }
+.vb-instrument { --vb-btn-w: 28px; width: max-content; margin: 0 auto; color: var(--vb-white); font-family: var(--vb-font); }
+.vb-face { display: grid; grid-template-columns: 30px 1fr 30px; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 50px rgb(0 0 0 / 0.6); }
+.vb-cheek {
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.14) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, #4c140d, var(--vb-wood) 30%, #7d2618 60%, #4c140d);
+}
+.vb-panel {
+  padding: 8px 16px 16px;
+  background: radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.03) 0 1px, transparent 1.5px) 0 0 / 6px 6px, var(--vb-black);
+}
+.vb-top { display: flex; align-items: center; gap: 20px; height: 46px; }
+.vb-brand { display: flex; align-items: baseline; gap: 14px; width: 560px; flex: none; }
+.vb-logo { font: italic 900 34px/1 var(--vb-font); letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1.6px var(--vb-white); text-transform: uppercase; }
+.vb-logo span { margin-left: 6px; font-style: normal; text-transform: none; color: var(--vb-white); -webkit-text-stroke: 0; }
+.vb-tagline { font: 700 8px var(--vb-font); letter-spacing: 0.12em; color: #d9d3cc; }
+.vb-power { position: relative; margin-left: auto; display: flex; align-items: center; gap: 6px; padding-top: 10px; }
+/* ON/OFF centred over the button (the LED beside it is not part of the button). */
+.vb-power .vb-legend { top: 0; bottom: auto; right: auto; left: calc(var(--vb-btn-w) / 2); margin: 0; translate: -50% 0; }
+.vb-instrument[data-power='on'] .vb-power-led { background: #ff4b2e; box-shadow: 0 0 6px #ff4b2e; }
+.vb-instrument[data-power='booting'] .vb-power-led { background: var(--vb-led); animation: vb-flash 0.5s steps(2) infinite; }
+
+.vb-grid {
+  display: grid; gap: 8px 8px; margin-top: 4px;
+  grid-template-columns: 78px max-content max-content 84px max-content;
+  /* Row 3 ends where the PARAMETER / BANK buttons begin, so MIX and FILTERS (rows 1-3) end there and VALUE and
+     AMPLIFIER start below: the centre's top padding (10) - the nav's lift (3) + the PART pair (LED 6, gap 3,
+     button 24, 2 below) + the nav gap (14) + PARAMETER's LED and gap (9) = 65px. */
+  grid-template-rows: auto auto 65px auto;
+  grid-template-areas:
+    'left lfo1 osc mix filters'
+    'left lfo1 osc mix filters'
+    'left lfo2 centre mix filters'
+    'left lfo2 centre value amp';
+}
+.vb-sec { position: relative; margin-top: 12px; padding: 6px 8px 6px; border-radius: 0 12px 12px 12px; background: radial-gradient(circle at 60% 40%, rgb(0 0 0 / 0.05) 0 1px, transparent 1.5px) 0 0 / 5px 5px, var(--vb-red); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25); min-width: 0; }
+.vb-tab { position: absolute; top: -13px; left: 0; margin: 0; padding: 2px 16px 0 10px; border-radius: 10px 10px 0 0; background: var(--vb-red); font: 700 11.5px/11px var(--vb-font); letter-spacing: 0.04em; color: var(--vb-white); }
+.vb-body { display: grid; gap: 8px; align-content: start; height: 100%; }
+.vb-row { display: flex; align-items: flex-start; gap: 20px; }
+/* AMPLIFIER takes FILTERS' column, so the two are equally wide. */
+.vb-sec:is([aria-label='FILTERS'], [aria-label='AMPLIFIER']) { margin-left: 10px; }
+/* One padding for the LFOs, FILTERS and AMPLIFIER. */
+.vb-sec:is([aria-label^='LFO'], [aria-label='FILTERS'], [aria-label='AMPLIFIER']) { padding: 10px 14px; }
+.vb-sec[aria-label='FILTERS'] { grid-area: filters; }
+.vb-sec[aria-label='MIX'] .vb-body { justify-items: center; gap: 14px; align-content: space-evenly; }
+
+/* knobs: black and knurled, a white line, a scale of 13 white dots and its end labels */
+.vb-knob { --knob-size: 38px; --knob-thickness: 3px; --knob-color: transparent; --knob-track-color: transparent; --knob-face-gap: 4px; position: relative; display: grid; gap: 1px; justify-items: center; }
+.vb-knob .knob-dial::before { opacity: 1; inline-size: calc(100% + 10px); border: 0; background: repeating-conic-gradient(from -137deg, var(--vb-white) 0 4deg, transparent 4deg 22.5deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2.4px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2.4px)); clip-path: polygon(50% 50%, 0 100%, 0 0, 100% 0, 100% 100%); }
+.vb-knob .knob-face { inset: 4px; border: 0; background: repeating-conic-gradient(#0b0a09 0 6deg, #24211e 6deg 12deg); box-shadow: 0 0 0 2px #050404, 0 3px 4px rgb(0 0 0 / 0.65), inset 0 0 0 5px #0c0b0a, inset 0 0 0 6px #2c2825; }
+.vb-knob .knob-pointer::before { top: 4%; left: calc(50% - 1.25px); inline-size: 2.5px; block-size: 40%; background: var(--vb-white); border-radius: 1px; }
+.vb-knob .knob-label { color: var(--vb-white); font: 700 7.5px/1.1 var(--vb-font); text-align: center; text-transform: uppercase; white-space: nowrap; }
+.vb-knob .knob-value { display: none; }
+.vb-scale { position: absolute; top: calc(var(--knob-size) - 6px); left: 50%; display: flex; justify-content: space-between; width: calc(var(--knob-size) + 16px); translate: -50% 0; font: 700 5.5px var(--vb-font); color: var(--vb-white); pointer-events: none; }
+.vb-scale .vb-mid { position: absolute; top: calc(4px - var(--knob-size)); left: 50%; translate: -50% 0; }
+.vb-pill { display: inline-block; padding: 0 3px; border-radius: 5px; background: var(--vb-white); color: var(--vb-red); }
+.vb-instrument:not([data-power='on']) .vb-knob .knob-pointer::before { opacity: 0.85; }
+
+/* buttons and LEDs */
+.vb-buttons { position: relative; display: flex; gap: 2px; align-items: flex-start; padding-bottom: 2px; }
+.vb-control { display: grid; justify-items: center; gap: 3px; }
+.vb-btn { width: var(--vb-btn-w); height: 24px; padding: 0; border: 0; border-radius: 2px; background: linear-gradient(180deg, #2a2725, #0d0c0b 70%); box-shadow: 0 2px 0 #000, inset 0 1px 0 rgb(255 255 255 / 0.12); cursor: pointer; }
+.vb-btn:active { translate: 0 1px; box-shadow: 0 1px 0 #000; }
+.vb-btn:focus-visible { outline: 2px solid var(--vb-led); outline-offset: 2px; }
+.vb-instrument:not([data-power='on']) .vb-face .vb-btn:not(.vb-power-btn) { cursor: default; }
+.vb-label { font: 700 7.5px/1.1 var(--vb-font); text-align: center; white-space: pre; text-transform: uppercase; }
+.vb-legend { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; font: 700 7.5px/1.2 var(--vb-font); text-align: center; white-space: nowrap; }
+.vb-rule { display: inline-block; padding: 0 8px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; font-size: 6.5px; }
+.vb-led { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--vb-led-off); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45); }
+.vb-led.vb-none { visibility: hidden; }
+.vb-led.vb-lit { background: var(--vb-led); box-shadow: 0 0 6px var(--vb-led), inset 0 0 0 1px rgb(255 255 255 / 0.4); }
+.vb-led.vb-flash { animation: vb-flash 0.5s steps(2) infinite; }
+@keyframes vb-flash { 0% { background: var(--vb-led); box-shadow: 0 0 6px var(--vb-led); } 100% { background: var(--vb-led-off); box-shadow: none; } }
+.vb-instrument[data-power='on'] .vb-rate-led { animation: vb-pulse var(--period, 1s) ease-in-out infinite; }
+@keyframes vb-pulse { 0%, 100% { background: var(--vb-led-off); box-shadow: none; } 50% { background: var(--vb-led); box-shadow: 0 0 6px var(--vb-led); } }
+.vb-leds { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; font: 700 7px/7px var(--vb-font); text-transform: uppercase; }
+.vb-leds li { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.vb-wave { width: 16px; height: 8px; fill: none; stroke: var(--vb-white); stroke-width: 1.4; }
+
+/* the left column */
+/* Five rows on equal gaps, MASTER VOLUME's dial level with the LFO RATE dials and the TRANSPOSE buttons with the LFO 2
+   buttons: the paddings are those offsets (VERIFIED: browser_check.py measures both). */
+.vb-left { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 27.8px 0 31.3px; }
+.vb-left .vb-knob { --knob-size: 46px; }
+.vb-row-leds { grid-auto-flow: column; gap: 6px; }
+.vb-row-leds li { flex-direction: column-reverse; gap: 2px; font-size: 6px; }
+
+/* LFOs */
+.vb-sec[aria-label^='LFO'] .vb-body { grid-template-columns: auto auto; gap: 12px 8px; align-content: space-evenly; align-items: center; }
+.vb-lfo-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.vb-sec[aria-label^='LFO'] .vb-body > .vb-buttons { justify-self: end; }
+/* Each LFO button as wide as the button itself (a wider label overhangs it), so SHAPE sits exactly above AMOUNT. */
+.vb-sec[aria-label^='LFO'] .vb-control { grid-template-columns: var(--vb-btn-w); }
+/* The rate LED level with the sine LED: both start at their row's top. */
+.vb-lfo-top, .vb-shapes { align-self: start; }
+.vb-rate { position: relative; }
+.vb-rate-led { position: absolute; top: 1.5px; right: -6px; }
+.vb-shapes li:last-child { margin-top: 1px; }
+.vb-dests { font-size: 6.5px; }
+
+/* oscillators and mix */
+/* Equal cells (--cell) in both directions: the two SHAPE and two WAVE SEL knobs sit on a square, SEMITONE over EDIT
+   and SYNC, DETUNE over FM AMOUNT. */
+.vb-osc { --cell: 68px; position: relative; display: grid; grid-template-columns: repeat(4, var(--cell)); grid-auto-rows: var(--cell); justify-items: center; align-items: start; margin: 0 -6px; }
+.vb-osc > .vb-buttons { align-self: center; }
+/* Only the knobs (with their labels, not the buttons and LEDs beside them) moved onto MIX's rows: the first oscillator
+   row and LFO 1's RATE level with OSC BAL, the second row with SUB OSC. Measured offsets, which browser_check.py's
+   LAYOUT holds to the MIX knobs; a translate leaves every other control where it is. */
+.vb-osc > .vb-knob:has(#knob-osc1-shape, #knob-osc2-shape, #knob-osc2-semitone, #knob-osc2-detune) { translate: 0 9.8px; }
+.vb-osc > .vb-knob:has(#knob-osc1-wave, #knob-osc2-wave, #knob-osc2-fm) { translate: 0 12.9px; }
+.vb-sec[aria-label='LFO 1'] .vb-rate > .vb-knob { translate: 0 4px; }
+.vb-osc-rule { position: absolute; top: 2px; bottom: 6px; left: var(--cell); border-left: 1px solid rgb(255 255 255 / 0.5); }
+.vb-sec[aria-label='OSCILLATORS'] .vb-num { position: absolute; top: -2px; left: -2px; font: 700 9px var(--vb-font); color: var(--vb-white); }
+.vb-sec[aria-label='OSCILLATORS'] .vb-num2 { left: calc(var(--cell) + 4px); }
+/* LFO 1 to OSCILLATORS as wide a gap as MIX to FILTERS; MIX against OSCILLATORS. */
+.vb-sec[aria-label='OSCILLATORS'], .vb-centre { margin-left: 10px; }
+.vb-sec[aria-label='MIX'], .vb-value { margin-left: -8px; }
+
+/* the centre: display, its buttons, the value knob */
+/* The display block takes the oscillators' width rather than setting it (width 0, then at least its column): the
+   oscillators' knobs decide how wide that column is. */
+.vb-centre { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 12px; padding: 10px 16px 0 2px; width: 0; min-width: calc(100% - 10px); box-sizing: border-box; }
+/* The display with the STORE to SINGLE buttons right under its logo, beside the nav column. */
+.vb-screen { display: grid; gap: 4px; min-width: 0; }
+.vb-display { display: grid; gap: 6px; margin-left: 8px; min-width: 0; }
+.vb-lcd-frame { padding: 6px; background: #050505; border-radius: 3px; box-shadow: inset 0 0 0 1px #33302c, 0 0 0 2px #0a0908; }
+.vb-lcd { display: block; width: 100%; height: auto; }
+.vb-maker { font: italic 800 22px/1 var(--vb-font); letter-spacing: 0.02em; color: var(--vb-white); }
+.vb-maker span { font: 700 7px var(--vb-font); font-style: normal; letter-spacing: 0.12em; }
+/* The PART buttons (under their 6px LED slot and 3px gap) level with the LCD glass (inside the frame's 6px padding). */
+.vb-nav { display: grid; align-content: start; gap: 14px; margin-top: -3px; }
+/* Clear of the VALUE / PROGRAM legend in the nav column. */
+.vb-modes-row { display: flex; align-items: flex-start; gap: 10px; margin-left: -6px; padding-bottom: 14px; }
+.vb-demo { padding: 0 14px; }
+/* The VALUE knob in AMPLIFIER's box (same top margin), raised onto the AMPLIFIER knobs' row (their dials sit above
+   their labels): a measured offset that browser_check.py's LAYOUT holds. */
+.vb-value { display: grid; place-items: center; margin-top: 12px; }
+.vb-value .vb-knob { translate: 0 -4.7px; }
+.vb-value .vb-knob { --knob-size: 50px; }
+
+/* filters and amplifier */
+.vb-sec[aria-label='FILTERS'] .vb-body { gap: 12px; align-content: space-evenly; }
+.vb-selected { display: flex; gap: 20px; padding: 0 2px 2px; border-radius: 8px; box-shadow: inset 0 -1px 0 var(--vb-white); }
+/* SELECT ends the row at the section's right edge, whichever row is widest. */
+.vb-filter-buttons { align-items: flex-start; gap: 10px; justify-content: space-between; }
+/* An envelope's five knobs on equal steps, ATTACK under CUTOFF 2 (both first in their row) and RELEASE under the
+   centre of the SELECT pair (two buttons and their 2px gap, at the right edge). The same rule in AMPLIFIER, which is
+   as wide as FILTERS, puts its knobs under the filter envelope's. SUSTAIN and TIME share the ruled box (subgrid). */
+.vb-row.vb-env { --knob-size: 38px; display: grid; grid-template-columns: repeat(5, var(--knob-size)); justify-content: space-between; padding-right: calc(var(--vb-btn-w) + 1px - var(--knob-size) / 2); }
+.vb-env > .vb-joined { grid-column: span 2; display: grid; grid-template-columns: subgrid; column-gap: normal; }
+.vb-modes li { gap: 4px; }
+.vb-modes li span:nth-child(2) { width: 12px; text-align: center; }
+.vb-joined { display: flex; gap: 20px; padding-bottom: 1px; box-shadow: inset 0 -1px 0 var(--vb-white); border-radius: 0 0 6px 6px; }
+.vb-sec[aria-label='AMPLIFIER'] .vb-body { align-content: center; }
+
+/* the keys the page adds, below the unit: 49, C to C, with a bend and modulation stick */
+.vb-keybed { display: grid; grid-template-columns: 150px 1fr; gap: 14px; margin-top: 14px; padding: 10px 30px 14px; background: linear-gradient(180deg, #0a0807, #1c1714 14px); border-radius: 6px; }
+.vb-keybed-side { display: grid; align-content: start; justify-items: center; gap: 8px; }
+.vb-octave { margin: 0; font: 700 8px var(--vb-font); color: #d9d3cc; text-align: center; }
+.jp-lever { position: relative; width: 108px; height: 64px; border-radius: 32px; background: radial-gradient(ellipse at 50% 40%, #2b2522, #0a0807 70%); border: 2px solid #050404; touch-action: none; cursor: grab; }
+.jp-lever input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.jp-lever:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
+.jp-lever-knob { position: absolute; left: calc(50% - 9px + var(--x, 0) * 38px); top: calc(50% - 14px - var(--y, 0) * 14px); width: 18px; height: 28px; border-radius: 4px; background: linear-gradient(90deg, #141110, #45403c 50%, #141110); box-shadow: 0 3px 4px rgb(0 0 0 / 0.6); pointer-events: none; }
+.jp-keys { position: relative; height: 160px; --w: calc(100% / var(--whites)); }
+.jp-key { position: absolute; top: 0; padding: 0; border: 0; touch-action: none; cursor: pointer; }
+.jp-white { left: calc(var(--i) * var(--w)); width: calc(var(--w) - 2px); height: 100%; border-radius: 0 0 4px 4px; background: linear-gradient(180deg, #d8d8d2, #f7f6f1 12%, #fff 85%, #e6e4dc); box-shadow: inset 0 -6px 0 #d8d6cd, 0 2px 2px rgb(0 0 0 / 0.5); }
+.jp-black { left: calc((var(--i) + 0.5) * var(--w) - var(--w) * 0.31); width: calc(var(--w) * 0.62); height: 62%; z-index: 1; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, #000, #22252d 80%, #0b0c10); box-shadow: inset 0 -5px 0 #050608, 0 3px 4px rgb(0 0 0 / 0.6); }
+.jp-white.jp-down { background: linear-gradient(180deg, #c9c8c1, #ecebe5 20%, #f2f1ec); box-shadow: inset 0 -2px 0 #d0cec5; }
+.jp-black.jp-down { background: linear-gradient(180deg, #000, #15171c); box-shadow: inset 0 -2px 0 #050608; }

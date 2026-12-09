@@ -1,34 +1,34 @@
 # defuss-va-synth
 
-Play an LT-8000 or Virus B from its own firmware in a browser. The TypeScript host runs the emulated board in WebAssembly and compiles guest DSP instructions to Wasm at runtime. Both engines, the demo and their buildable sources ship in this archive.
+Play a JL8000 or Virus B from its own firmware in a browser. The TypeScript host runs the emulated board in WebAssembly and compiles guest DSP instructions to Wasm at runtime. Both engines, the demo and their buildable sources ship in this archive.
 
 ## Play
 
 1. Unzip the project. From the directory containing this file run `node scripts/serve.mjs` with Node 24.
-2. Open `http://127.0.0.1:4173/demo/`. The LT-8000 starts with the bundled free firmware: enable audio, then play the keyboard, the test phrase or the firmware's best-of. Load .bin takes your own 512 KiB flash image, such as an original vendor or Access ROM or an OSS LT-8000 build.
+2. Open `http://127.0.0.1:4173/demo/`. The JL8000 starts with the bundled free firmware: enable audio, then play the keyboard, the test phrase or the firmware's best-of. Load .bin takes your own 512 KiB flash image, such as an original vendor or Access ROM or an OSS JL8000 build.
 3. Play the on-screen keys, the computer keyboard, a MIDI keyboard or a two-bar test phrase. Choose the phrase above its steps: Night Transit, an original trance phrase and an original Eurodance phrase, or Beethoven's Ode to Joy as trance and Grieg's In the Hall of the Mountain King as Eurodance. A phrase sets its tempo and loads presets that suit it on the selected instrument. Start audio asks the browser for MIDI access; then choose the input and its channel, or Omni. Each layer's Program dropdown lists the 128 program names read from the loaded image; the caret buttons step through them, before or after Start audio. Knobs set modulation, velocity and levels. The envelope view shows the program's amp envelope, and dragging it edits the playing sound. Single, Split and the rack size can change while audio runs; the instruments then restart in the new setup. Export WAV renders stereo PCM in a separate worker and includes the release tail.
 
-The LT-8000 timing selector offers the cycle interpreter reference and the stock Gearmulator desktop optimizer reference. Both settings execute generated Wasm.
+The JL8000 timing selector offers the cycle interpreter reference and the stock Gearmulator desktop optimizer reference. Both settings execute generated Wasm.
 
 The demo recognizes these exact flash revisions locally. Each decompressed image is 524,288 bytes.
 
 | Instrument | SHA-256 | Native rate |
 |---|---|---:|
-| Original vendor LT-8000 v1.05 | `d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061` | 88,200 Hz |
+| Original vendor JL8000 v1.05 | `d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061` | 88,200 Hz |
 | Access Virus B 4v9 | `7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f` | 46,875 Hz |
-| Free LT-8000 firmware (bundled) | `2bdf65492e88b00cc9b60158ca965946b8e341369d743b9753eb0b41a5ca5d97` | 88,200 Hz |
+| Free JL8000 firmware (bundled) | `b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26` | 88,200 Hz |
 
-The API rejects any other image unless you set `allowUnverifiedFirmware: true`. That flag boots a 512 KiB image with an unlisted hash, such as a rebuilt firmware, as the `model` you name. An image with a listed hash must still match `model`. VERIFIED: a test boots the LT-8000 image with one padding byte changed only when the flag is set, and the result renders bit-identically to the original.
+The API rejects any other image unless you set `allowUnverifiedFirmware: true`. That flag boots a 512 KiB image with an unlisted hash, such as a rebuilt firmware, as the `model` you name. An image with a listed hash must still match `model`. VERIFIED: a test boots the JL8000 image with one padding byte changed only when the flag is set, and the result renders bit-identically to the original.
 
-`firmware/jp8000-free.bin` is an LT-8000 firmware built by jp8000-firmware-oss under GPL-3.0-or-later, with its own presets, demo songs and DSP microcode ([firmware/README.md](firmware/README.md)). `describeFirmware()` returns an image's SHA-256 and, for a listed one, its instrument and release. The demo loads the free image at start. Load .bin adds a file, and the Firmware select switches between loaded images; while audio runs, the instruments restart with the chosen one. An unlisted image boots as the selected instrument with `allowUnverifiedFirmware`, and the page marks it unverified. With the LT-8000 selected, the best-of section plays 45 demo patterns and two demo songs of the free firmware live, each on a module of its own, so the keyboard's layers keep their presets. `make best-of` rebuilds `demo/best-of.json` from a jp8000-firmware-oss checkout (`JP8000_OSS`), measuring each take's gain on the bundled image. VERIFIED: `demo/browser_check.py` plays a best-of pattern to its end, stops a song, and boots an unverified image in Chromium.
+`firmware/jp8000-free.bin` is a JL8000 firmware built by jp8000-firmware-oss under GPL-3.0-or-later, with its own presets, demo songs and DSP microcode ([firmware/README.md](firmware/README.md)). `describeFirmware()` returns an image's SHA-256 and, for a listed one, its instrument and release. The demo loads the free image at start. Load .bin adds a file, and the Firmware select switches between loaded images; while audio runs, the instruments restart with the chosen one. An unlisted image boots as the selected instrument with `allowUnverifiedFirmware`, and the page marks it unverified. With the JL8000 selected, the best-of section plays 45 demo patterns and two demo songs of the free firmware live, each on a module of its own, so the keyboard's layers keep their presets. `make best-of` rebuilds `demo/best-of.json` from a jp8000-firmware-oss checkout (`JP8000_OSS`), measuring each take's gain on the bundled image. VERIFIED: `demo/browser_check.py` plays a best-of pattern to its end, stops a song, and boots an unverified image in Chromium.
 
 Several instruments can play at once: open one `VaSynth` per instrument on the same AudioContext and connect their outputs. Each instance renders in its own worker thread. The demo's Rack setting does this for up to eight modules of the loaded instruments. Its Split mode, the default, plays two modules of the selected instrument from one keyboard, each with its own preset: a bass below the split point and a lead above it. The test phrase then plays its bass line on the lower layer and its melody over pad chords on the upper layer.
 
 Lookahead controls how many rendered frames can wait in shared memory. At 48 kHz, 2,048 frames hold 42.7 ms of audio. The diagnostics count lost output frames. A WAV export is independent of playback deadlines. See [measurements and limitations](VERIFICATION.md).
 
-## The LT-8000 site
+## The JL8000 site
 
-`docs/lt8000` is a website of the LT-8000's front panel that plays on the instrument's own firmware: every knob, slider, button, LED and the display, with a performance keyboard, Web MIDI input, presets with `.syx` export and import, and offline rendering of a recorded take to WAV. Its Demos view plays MP3 recordings of the free firmware's demo songs and sound phrases. `make docs` builds it and `make start` serves it at `http://127.0.0.1:4173/docs/lt8000/`. VERIFIED: `docs/lt8000/browser_check.py`, part of `make e2e`, drives every view and the panel in Chromium. [Its page](docs/lt8000/README.md) explains how it drives the emulated panel.
+`docs/jl8000` is a website of the JL8000's front panel that plays on the instrument's own firmware: every knob, slider, button, LED and the display, with a performance keyboard, Web MIDI input, presets with `.syx` export and import, and offline rendering of a recorded take to WAV. Its Demos view plays MP3 recordings of the free firmware's demo songs and sound phrases. `make docs` builds it and `make start` serves it at `http://127.0.0.1:4173/docs/jl8000/`; `docs/index.html`, at `/docs/`, links to it and to `docs/vaccine_b`, the [defuss Vaccine B](docs/vaccine_b/README.md): a 1999 virtual analog desktop synthesizer's panel, played on its own firmware with a ROM you supply, with the same keyboard, MIDI input, presets and offline rendering. VERIFIED: `docs/jl8000/browser_check.py`, part of `make e2e`, drives every view and the panel in Chromium. [Its page](docs/jl8000/README.md) explains how it drives the emulated panel.
 
 ## Use from TypeScript
 
@@ -67,7 +67,7 @@ try {
 
 `send` accepts channel-voice bytes with running status or framed SysEx. `schedule` accepts complete messages in integer output frames. `scheduleTimed` uses absolute AudioContext seconds live and seconds since frame zero offline. The frame queue preserves submission order at equal timestamps. `clear` removes pending MIDI. Use note-offs or all-notes-off to release sounding notes. A live call returns a promise once the producer accepts it. Firmware, instrument and sample rate belong to the instance.
 
-The instrument's MIDI out reaches the page too: assign `synth.onmidiout` live, or call `session.takeMidiOut()` offline, for whole messages in render order. What a live instrument sent before a listener was set, during `open()`'s preroll for example, is delivered when one is. The LT-8000 engine sends its display and LED latches there as SysEx with manufacturer ID 0x7D, and takes panel buttons and pots the same way (`docs/lt8000/src/protocol.ts` encodes both). VERIFIED: `tests/panel.test.ts` reads the display and LEDs, presses PERFORM/PATCH and moves the cutoff pot through the public offline API.
+The instrument's MIDI out reaches the page too: assign `synth.onmidiout` live, or call `session.takeMidiOut()` offline, for whole messages in render order. What a live instrument sent before a listener was set, during `open()`'s preroll for example, is delivered when one is. The JL8000 engine sends its display and LED latches there as SysEx with manufacturer ID 0x7D, and takes panel buttons and pots the same way (`docs/jl8000/src/protocol.ts` encodes both). VERIFIED: `tests/panel.test.ts` reads the display and LEDs, presses PERFORM/PATCH and moves the cutoff pot through the public offline API.
 
 Live startup can be cancelled with `AbortSignal`. Set `prerollFrames` explicitly when matching live and offline initial conditions. Offline opens at the board's first frame by default. Offline parity qualification bypasses the converter by requesting the native sample rate. Program changes and CC automation are available through MIDI. Full firmware-state snapshots, external audio input, JP-8080 rack and Nord Lead 2X have no qualification in this release.
 
@@ -75,9 +75,9 @@ Live startup can be cancelled with `AbortSignal`. Set `prerollFrames` explicitly
 
 The optional adapter for defuss-daw 0.2.2 adds a VA instrument per track, firmware relinking, program and CC automation, live note preview and stereo stem export. Lumen Relay is a 136 BPM example with a JP lead, JP pad and FluidSynth kick. The complete mix, isolated lead and editable projects are in [the DAW integration](integration/defuss-daw/README.md).
 
-## LT-8000 firmware analysis
+## JL8000 firmware analysis
 
-The open-source LT-8000 firmware lives in its own repository, jp8000-firmware-oss, and its images boot here with `allowUnverifiedFirmware: true`. `re/jp8000` holds the analysis it starts from. An instrumented emulator records which code the firmware runs. `make re-jp8000` turns those traces into the `symbols.txt` and `facts.txt` that repository's disassembler reads, written to `output/re/jp8000/`. It uses that repository's disassembler through `JP8000_OSS`. See [the analysis](re/jp8000/README.md).
+The open-source JL8000 firmware lives in its own repository, jp8000-firmware-oss, and its images boot here with `allowUnverifiedFirmware: true`. `re/jp8000` holds the analysis it starts from. An instrumented emulator records which code the firmware runs. `make re-jp8000` turns those traces into the `symbols.txt` and `facts.txt` that repository's disassembler reads, written to `output/re/jp8000/`. It uses that repository's disassembler through `JP8000_OSS`. See [the analysis](re/jp8000/README.md).
 
 ## Build and verify
 

@@ -33,7 +33,7 @@ self.onmessage = async ({ data }: MessageEvent<Job>) => {
       assetBase: new URL(data.assetBase),
       mode: data.mode,
     });
-    // VERIFIED (offline probe): one second after a program change the LT-8000 still answered a note 96 ms late;
+    // VERIFIED (offline probe): one second after a program change the JL8000 still answered a note 96 ms late;
     // from 1.37 s on within 4 ms. The settling time is rendered and dropped, so every module starts on the beat.
     const settle = Math.round(sampleRate * 1.5);
     const start = settle + Math.round(sampleRate * 0.1);

@@ -127,7 +127,7 @@ def main(outdir, rom_path, out_path):
     entries += [(name, 'patches', '128'), (name + 128 * 0xa0, 'performances', '64')]
     entries += [(a, 'esp', str(n)) for a, n in esp_runs(rom, glob.glob(f'{outdir}/trace*/esp/*.bin'))]
     with open(out_path, 'w') as out:
-        out.write('# LT-8000 v1.05 code entry points and data regions (re/jp8000/export-symbols.py).\n'
+        out.write('# JL8000 v1.05 code entry points and data regions (re/jp8000/export-symbols.py).\n'
                   '# address kind [arg]. Code kinds: func (call target), label (indirect jump target), code\n'
                   '# (reached only by a return) from executing the firmware; static (decodes as self-contained\n'
                   '# code, never ran). Data kinds with a count: patches, performances (records), esp (words).\n'

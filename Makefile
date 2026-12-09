@@ -83,7 +83,7 @@ bench: ## time the native-rate scores of both cores and check their PCM digests 
 	node scripts/bench.mjs jp8000 "$(JP_ROM)" jit 3 output/jp-bench.json
 	node scripts/bench.mjs jp8000 "$(JP_ROM)" desktop-jit 3 output/jp-desktop-bench.json
 	node scripts/bench.mjs virus-b "$(VIRUS_ROM)" jit 3 output/virus-bench.json
-test: ## run transport, compiler, conversion and demo score tests, and the LT-8000 analysis tools' tests
+test: ## run transport, compiler, conversion and demo score tests, and the JL8000 analysis tools' tests
 	bun run test
 	python3 -W error::ResourceWarning -m unittest discover -s re/jp8000 -p 'test_*.py'
 coverage: ## run the same behavior tests with Bun line coverage
@@ -98,10 +98,10 @@ engines: ## rebuild the two native cores from included source with Emscripten 5.
 build: ## rebuild TypeScript, demo, worker, worklet and declarations
 	bun run build
 
-docs: build ## build the LT-8000 site into docs/lt8000 (bundle and lib/, gitignored); make start serves it at /docs/lt8000/
+docs: build ## build the JL8000 site into docs/jl8000 (bundle and lib/, gitignored); make start serves it at /docs/jl8000/
 	node scripts/docs.mjs
 
-re-jp8000: ## trace and list the LT-8000 firmware into output/re/jp8000, with symbols.txt and facts.txt for jp8000-firmware-oss (JP_ROM, JP8000_OSS; needs tmp/emsdk)
+re-jp8000: ## trace and list the JL8000 firmware into output/re/jp8000, with symbols.txt and facts.txt for jp8000-firmware-oss (JP_ROM, JP8000_OSS; needs tmp/emsdk)
 	@test -f "$(JP8000_OSS)/disasm.py" || { echo "set JP8000_OSS in .env to a jp8000-firmware-oss checkout"; exit 1; }
 	@mkdir -p tmp/re output/re/jp8000/esp
 	. tmp/emsdk/emsdk_env.sh >/dev/null 2>&1 && em++ -std=c++20 -O2 -DNDEBUG -w -Ivendor/gearmulator/source/ronaldo -sNODERAWFS=1 \

@@ -92,7 +92,7 @@ test('every test phrase: two bars, playable bass gates, pads that never share a 
   expect(() => score(48000, 120, 100, 0, 'melody', songs[0]!, 25)).toThrow();
 });
 
-test('every LT-8000 split lead is polyphonic: the lead layer plays the pad chords under the melody', async () => {
+test('every JL8000 split lead is polyphonic: the lead layer plays the pad chords under the melody', async () => {
   // VERIFIED (offline renders): with its mono switch on, Sup-Jup Lead cut a held note by 33.8 dB when a second note
   // started; Bread'n Butter, Euro SAW, Rave 5th and Wurly Piano 1 kept it within 0.1 dB. Skipped without the image.
   const file = Bun.file('input/jp8000.bin');
@@ -126,7 +126,7 @@ test('MIDI input: channel filter, omni, note-on velocity 0 and system messages',
 
 test('program tables, amp edits and the measured stage times', async () => {
   const jp = new Uint8Array(512 * 1024);
-  const at = 0x562b6;              // where both LT-8000 images hold patch 1 (demo/presets.ts)
+  const at = 0x562b6;              // where both JL8000 images hold patch 1 (demo/presets.ts)
   for (let n = 0; n < 128; n++) {
     const name = n ? `Patch ${n}` : "Spit'n Slide Bs ";
     for (let i = 0; i < 16; i++) jp[at + n * 0xa0 + i] = (name.padEnd(16).charCodeAt(i));

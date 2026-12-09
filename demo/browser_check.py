@@ -65,7 +65,7 @@ def baseline(page):
     assert page.locator('#bass-steps .step').count() == 32 and page.locator('#bass-steps').is_visible()
     assert page.locator('#octave-range').inner_text() == 'C3 – C5'
     assert page.locator('.knob input[type=range]').count() == 6
-    # The bundled free firmware loads at page start: the LT-8000 plays without a file, its 128 programs listed.
+    # The bundled free firmware loads at page start: the JL8000 plays without a file, its 128 programs listed.
     page.wait_for_selector('#power:enabled')
     assert page.locator('#firmware-source').input_value() == 'Free firmware (bundled)'
     assert page.locator('#program option').count() == 128 and page.locator('#program').is_enabled()
@@ -86,7 +86,7 @@ def baseline(page):
     assert page.locator('#octave-range').inner_text() == 'C3 – C5'
     page.locator('#model').select_option('virus-b')
     assert 'Osirus' in page.locator('#model-info').inner_text()
-    # The Virus B has no bundled image, and the best-of belongs to the LT-8000.
+    # The Virus B has no bundled image, and the best-of belongs to the JL8000.
     assert page.locator('#power').is_disabled() and page.locator('#best-of').is_hidden()
     page.locator('#firmware').set_input_files({
         'name': 'bad.bin', 'mimeType': 'application/octet-stream', 'buffer': b'invalid',
@@ -156,7 +156,7 @@ def instrument(page, firmware, directory, timing, expected):
         assert abs(live['cents']) <= 15 and live['aperiodicity'] < 0.2, live
         assert live['peak'] < 1 and abs(live['levelDb']) <= 3, live
     assert key.get_attribute('aria-pressed') == 'false'
-    # After the reference measurement: program 1 of the LT-8000 is a mono slide bass, so an earlier note bends it.
+    # After the reference measurement: program 1 of the JL8000 is a mono slide bass, so an earlier note bends it.
     # MIDI input: asked for at power on; only the chosen channel plays, a zero velocity is a note-off.
     assert page.evaluate('__midiAsked') == 1
     assert 'Test keyboard' in page.locator('#midi-input').inner_text()
@@ -236,9 +236,9 @@ def held_note(page):
 
 
 def free_firmware(page, original_vendor, free_image):
-    """The bundled free firmware is the LT-8000's image from page start and sounds; its best-of plays a pattern to its
+    """The bundled free firmware is the JL8000's image from page start and sounds; its best-of plays a pattern to its
     end and a demo song until Stop. A 512 KiB image no release lists (here the free image with one byte changed, as a
-    rebuilt OSS firmware would be) loads as an unverified LT-8000 image and sounds. With the user's LT-8000 image
+    rebuilt OSS firmware would be) loads as an unverified JL8000 image and sounds. With the user's JL8000 image
     loaded as well, the Firmware select switches between them while live: each switch restarts the modules with the
     other image, the program list follows it, and each sounds."""
     page.locator('#mode-single').check()
@@ -297,7 +297,7 @@ def free_firmware(page, original_vendor, free_image):
     page.locator('#firmware').set_input_files({'name': 'rebuilt.bin', 'mimeType': 'application/octet-stream', 'buffer': bytes(rebuilt)})
     page.wait_for_selector('#power:enabled')
     assert page.locator('#firmware-source').input_value() == 'rebuilt.bin (unverified)'
-    assert 'unverified LT-8000 image' in page.locator('#status').inner_text()
+    assert 'unverified JL8000 image' in page.locator('#status').inner_text()
     page.locator('#power').click()
     page.wait_for_selector('#status-led[data-state=live], #status-led[data-state=error]', timeout=200000)
     assert page.locator('#status-led').get_attribute('data-state') == 'live', page.locator('#status').inner_text()
@@ -357,7 +357,7 @@ def split(page, firmware):
     assert page.locator('#octave-range').inner_text() == 'C3 – C5'
     # Both layers play the selected instrument with the phrase's bass and lead presets, levels balanced by their
     # measured RMS (demo/score.ts songs, demo/presets.ts splitLevels); choosing the other instrument switches both.
-    model_names = {'jp8000': 'LT-8000', 'virus-b': 'Virus B'}
+    model_names = {'jp8000': 'JL8000', 'virus-b': 'Virus B'}
     voicing = {'jp8000': ("006 Big & Dark", "030 Bread'n Butter", '−3 dB', '0 dB'),
                'virus-b': ('121 SmoothBsBC', '003 CalliopeJS', '−7 dB', '0 dB')}
     first = page.locator('#model').input_value()

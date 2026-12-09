@@ -42,8 +42,8 @@
   ],
   "scripts": {
     "build": "node scripts/esbuild.mjs",
-    "test": "bun test tests demo/score.test.ts demo/best-of.test.ts docs/lt8000/src && bun tests/esp/differential.mjs tests/esp/chip/oracle.mjs",
-    "lint": "oxlint --deny-warnings src tests/*.ts tests/transport/*.ts tests/virus/*.ts demo/*.ts docs/lt8000/src/*.ts re/jp8000/*.ts && tsc --noEmit",
+    "test": "bun test tests demo/score.test.ts demo/best-of.test.ts docs/shared docs/jl8000/src docs/vaccine_b/src && bun tests/esp/differential.mjs tests/esp/chip/oracle.mjs",
+    "lint": "oxlint --deny-warnings src tests/*.ts tests/transport/*.ts tests/virus/*.ts demo/*.ts docs/shared/*.ts docs/shared/*.tsx docs/jl8000/src/*.ts docs/jl8000/src/*.tsx docs/vaccine_b/src/*.ts docs/vaccine_b/src/*.tsx re/jp8000/*.ts && tsc --noEmit",
     "dev": "node scripts/serve.mjs"
   },
   "dependencies": {

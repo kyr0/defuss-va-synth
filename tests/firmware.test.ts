@@ -48,7 +48,7 @@ for (const [model, mode, receipt] of [['virus-b', 'jit', 'virus-b'], ['jp8000', 
   }, 300_000);
 }
 
-// A rebuilt firmware (here the LT-8000 image with its last padding byte changed) has no supported hash: it boots
+// A rebuilt firmware (here the JL8000 image with its last padding byte changed) has no supported hash: it boots
 // only with allowUnverifiedFirmware, and then as the model named. A supported revision must still be its own model.
 const jpRom = new URL('input/jp8000.bin', root);
 test.skipIf(!existsSync(jpRom))('an unverified image boots only on request, and a supported one only as its own model', async () => {
@@ -69,7 +69,7 @@ test.skipIf(!existsSync(jpRom))('an unverified image boots only on request, and 
 
 
 // The bundled free/libre firmware (firmware/jp8000-free.bin, built by jp8000-firmware-oss): its hash is a listed
-// release, so it boots as the LT-8000 like the original vendor image, and a note sounds. With the original vendor image present, both
+// release, so it boots as the JL8000 like the original vendor image, and a note sounds. With the original vendor image present, both
 // open one after the other in one process, as the demo's Firmware select switches them, and each keeps its own sound.
 const freeImage = new URL('firmware/jp8000-free.bin', root);
 const note = [{ frame: 4410, bytes: new Uint8Array([0x90, 60, 100]) }];
@@ -77,13 +77,13 @@ async function noteRender(firmware: Uint8Array) {
   const synth = await OfflineVaSynth.open({ model: 'jp8000', firmware, sampleRate: 44100, assetBase, initialEvents: note });
   try { return synth.render(44100).left; } finally { synth.close(); }
 }
-test('the bundled free firmware is a listed LT-8000 release and sounds', async () => {
+test('the bundled free firmware is a listed JL8000 release and sounds', async () => {
   const bytes = new Uint8Array(readFileSync(freeImage));
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   expect(sha256).toBe(FREE_JP8000_SHA256);
   // The pages that name the bundled image name this one (firmware/README.md kept an old hash once).
   for (const page of ['README.md', 'firmware/README.md']) expect([page, readFileSync(new URL(page, root), 'utf8').includes(sha256)]).toEqual([page, true]);
-  expect(await describeFirmware(bytes)).toEqual({ model: 'jp8000', variant: 'OSS LT-8000 free', sha256 });
+  expect(await describeFirmware(bytes)).toEqual({ model: 'jp8000', variant: 'OSS JL8000 free', sha256 });
   const rebuilt = bytes.slice();
   rebuilt[rebuilt.length - 1] ^= 1;
   expect(await describeFirmware(rebuilt)).toEqual({ sha256: createHash('sha256').update(rebuilt).digest('hex') });

@@ -28,7 +28,7 @@ function block(): void {
   pipe!.recordMicros('producer',(ended-started)*1000);
   busyMs+=ended-started;
   // MIDI out goes with each block, so the page sees a display change within one block of its audio.
-  // VERIFIED: docs/lt8000/browser_check.py follows the display and LEDs this way.
+  // VERIFIED: docs/jl8000/browser_check.py follows the display and LEDs this way.
   const sent=session!.takeMidiOut();
   if(sent.length) scope.postMessage({type:'midi',bytes:sent},[sent.buffer]);
   publishStats(ended);

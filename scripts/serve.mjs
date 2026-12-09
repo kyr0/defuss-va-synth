@@ -15,19 +15,22 @@ const server=createServer(async(req,res)=>{
     let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     if(pathname==='/'){res.writeHead(302,{...headers,Location:'/demo/'}).end();return;}
     if(pathname==='/demo/'||pathname==='/demo')pathname='/demo/index.html';
-    if(pathname==='/docs/lt8000/'||pathname==='/docs/lt8000')pathname='/docs/lt8000/index.html';
+    // A site's folder without its slash redirects to it: the page's relative links (./app.js) resolve against the slash.
+    // VERIFIED: tests/serve.test.ts; served as the page itself, /docs/jl8000 loaded /docs/app.js, a 404.
+    if(/^\/docs\/[\w-]+$/.test(pathname)){res.writeHead(301,{...headers,Location:`${pathname}/`}).end();return;}
+    if(pathname.endsWith('/'))pathname+='index.html';
     const area=pathname.split('/')[1];
     if(!['demo','dist','firmware','docs'].includes(area))throw Error();
     const file=await realpath(resolve(root,'.'+pathname));
-    // firmware/ also holds the user's own ROMs (make firmware): only the bundled free LT-8000 image is served from it.
+    // firmware/ also holds the user's own ROMs (make firmware): only the bundled free JL8000 image is served from it.
     // VERIFIED: tests/serve.test.ts gets 404 for any other file there.
     // VERIFIED: the site's copy of the free image (make docs) is the only other .bin served; browser_check.py boots it.
-    const image=['firmware/jp8000-free.bin','docs/lt8000/lib/jp8000-free.bin'].some(f=>file===resolve(root,f));
+    const image=['firmware/jp8000-free.bin','docs/jl8000/lib/jp8000-free.bin'].some(f=>file===resolve(root,f));
     const type=image?'application/octet-stream':area==='firmware'?undefined:mime[extname(file)];
     if(!file.startsWith(resolve(root,area)+sep)||!type)throw Error();
     const handle=await open(file,'r');
     // One byte range (RFC 9110), so a media element fetches the part it seeks to. VERIFIED: tests/serve.test.ts reads
-    // ranges of a demo recording; docs/lt8000/browser_check.py seeks 40 s into one.
+    // ranges of a demo recording; docs/jl8000/browser_check.py seeks 40 s into one.
     const size=(await handle.stat()).size;
     const [,from,to]=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range??'')??[];
     const ranged=Boolean(from||to);
@@ -39,7 +42,7 @@ const server=createServer(async(req,res)=>{
 });
 // VERIFIED: one line per event: ISO-8601 UTC time, level, message, key=value.
 const log=(level,message,fields={})=>console.log([new Date().toISOString(),level,message,...Object.entries(fields).map(([k,v])=>`${k}=${v}`)].join(' '));
-server.listen(port,'127.0.0.1',()=>log('INFO','listening',{url:`http://127.0.0.1:${server.address().port}/demo/`,site:`http://127.0.0.1:${server.address().port}/docs/lt8000/`}));
+server.listen(port,'127.0.0.1',()=>log('INFO','listening',{url:`http://127.0.0.1:${server.address().port}/demo/`,site:`http://127.0.0.1:${server.address().port}/docs/jl8000/`}));
 for (const signal of ['SIGTERM','SIGINT']) process.once(signal,()=>{
   log('INFO','stopping',{signal});
   server.close(()=>process.exit(0));

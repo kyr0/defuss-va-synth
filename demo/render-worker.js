@@ -180,7 +180,7 @@ var Session = class {
     this.queue.clear();
     this.stream.reset();
   }
-  /** MIDI the instrument sent since the last call (whole messages in render order), such as the LT-8000's display
+  /** MIDI the instrument sent since the last call (whole messages in render order), such as the JL8000's display
    *  and LED messages (0xF0 0x7D …); empty when there is none. VERIFIED: tests/panel.test.ts reads them offline. */
   takeMidiOut() {
     this.requireOpen();
@@ -3737,14 +3737,14 @@ async function readWasm(url) {
   if (!res.ok) throw new Error(`Could not load engine (${res.status})`);
   return new Uint8Array(await res.arrayBuffer());
 }
-var FREE_JP8000_SHA256 = "2bdf65492e88b00cc9b60158ca965946b8e341369d743b9753eb0b41a5ca5d97";
+var FREE_JP8000_SHA256 = "b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26";
 var FIRMWARE = {
-  [devices.jp8000.hash]: { model: "jp8000", variant: "Original vendor LT-8000 v1.05" },
+  [devices.jp8000.hash]: { model: "jp8000", variant: "Original vendor JL8000 v1.05" },
   [devices["virus-b"].hash]: { model: "virus-b", variant: "Access Virus B" },
-  [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS LT-8000 free" }
+  [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS JL8000 free" }
 };
 async function describeFirmware(bytes) {
-  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB LT-8000 or Virus B flash image");
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB JL8000 or Virus B flash image");
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(bytes)));
   const sha256 = Array.from(hash, (n) => n.toString(16).padStart(2, "0")).join("");
   return { ...FIRMWARE[sha256], sha256 };

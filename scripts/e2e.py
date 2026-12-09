@@ -65,8 +65,11 @@ export const offline = OfflineVaSynth.open;
 live=[a for m,p in firmware.items() for a in ('--firmware',str(p),'--expect',f"{m}={pitch['live'][m]['f0']},{pitch['live'][m]['rmsDbfs']}")]
 demo=json.loads(capture(['python3','demo/browser_check.py',*browser,*live]).strip().splitlines()[-1])
 ring=json.loads(capture(['python3','tests/transport/browser_check.py','--worklet',str(root/'dist/worklet.js'),*browser]))
-# The LT-8000 site (docs/lt8000): every route and the panel on the running firmware; an original vendor image, if present, as the user's own.
+# The JL8000 site (docs/jl8000): every route and the panel on the running firmware; an original vendor image, if present, as the user's own.
 # VERIFIED: its summary lands in output/e2e/jp8000-site.json and in consumer.json under 'site'.
-site=json.loads(capture(['python3','docs/lt8000/browser_check.py',str(out/'e2e'),*browser,*(['--firmware',str(firmware['jp8000'])] if 'jp8000' in firmware else [])]).strip().splitlines()[-1])
-(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site},indent=2)+'\n')
+site=json.loads(capture(['python3','docs/jl8000/browser_check.py',str(out/'e2e'),*browser,*(['--firmware',str(firmware['jp8000'])] if 'jp8000' in firmware else [])]).strip().splitlines()[-1])
+# The Vaccine B site (docs/vaccine_b): every route and the panel; with the user's own image, the panel on the running firmware.
+# VERIFIED: its summary lands in output/e2e/vaccine-b-site.json and in consumer.json under 'vaccineB'.
+vaccine=json.loads(capture(['python3','docs/vaccine_b/browser_check.py',str(out/'e2e'),*browser,*(['--firmware',str(firmware['virus-b'])] if 'virus-b' in firmware else [])]).strip().splitlines()[-1])
+(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site,'vaccineB':vaccine},indent=2)+'\n')
 print(out/'consumer.json')

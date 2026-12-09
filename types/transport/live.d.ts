@@ -24,7 +24,7 @@ export declare class VaSynth {
     private earlyBytes;
     /** Called with the MIDI the instrument sends (whole messages, in order), about one render block ahead of the audio.
      *  What it sent before a listener was set, such as during open()'s preroll, is kept (the newest 1 MiB) and delivered
-     *  when one is. VERIFIED: docs/lt8000/browser_check.py reads the display a 4 s preroll's boot left. */
+     *  when one is. VERIFIED: docs/jl8000/browser_check.py reads the display a 4 s preroll's boot left. */
     get onmidiout(): ((bytes: Uint8Array) => void) | undefined;
     set onmidiout(listener: ((bytes: Uint8Array) => void) | undefined);
     private midiOut;

@@ -5,7 +5,7 @@
   "mode": "jit",
   "firmwareSha256": "7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f",
   "node": "v26.13.1",
-  "javascriptSha256": "d6c3e2fa91a491d3ab2135a30de58e7693a51bdef61ed608726b605166476f9a",
+  "javascriptSha256": "c78c43cbeb1a194757229785632fa5a904166500d2c12153e849d9f78bc2ca87",
   "controls": {
     "score": {
       "scoreSha256": "53ce085d67494102af594ed94bd21b61b9c241df1c0197dc9fe3c86ed5c4c62b",

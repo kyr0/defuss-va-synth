@@ -1,4 +1,4 @@
-// Decode every even address of an LT-8000 flash image with the vendored H8S disassembler (Gearmulator's
+// Decode every even address of a JL8000 flash image with the vendored H8S disassembler (Gearmulator's
 // H8S<false,true>, the decoder the emulator itself runs) and print one record per address:
 //   <addr hex> <length> <text>
 // Length 0 marks an encoding the decoder rejects. re/jp8000/h8map.ts builds the control-flow listing from this table.

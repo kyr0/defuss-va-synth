@@ -1,18 +1,24 @@
-// Builds the LT-8000 site in docs/lt8000/: its bundle (app.js, app.css, render-worker.js) from docs/lt8000/src/, and
-// lib/ with the library's worker, worklet and LT-8000 engine and the bundled free firmware, so the folder serves as a
-// static site. Run after `bun run build` (make docs does both). The outputs are gitignored. VERIFIED: make e2e builds
-// the site with this script and docs/lt8000/browser_check.py drives the result.
+// Builds the instrument sites in docs/: each one's bundle (app.js, app.css and, where it renders offline,
+// render-worker.js) from its src/, and lib/ with the library's worker, worklet and that instrument's engine, so each
+// folder serves as a static site. The JL8000 site also gets the bundled free firmware; the Vaccine B has none, so its
+// page boots the user's own image. Run after `bun run build` (make docs does both). The outputs are gitignored.
+// VERIFIED: make e2e builds the sites with this script and each site's browser_check.py drives the result.
 import { build } from 'esbuild';
 import { copyFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const site = 'docs/lt8000';
-await build({
-  bundle: true, format: 'esm', target: 'es2022', platform: 'browser', external: ['node:*'], logLevel: 'warning',
-  entryPoints: { app: `${site}/src/main.ts`, 'render-worker': `${site}/src/render-worker.ts` }, outdir: site,
-});
-await rm(`${site}/lib`, { recursive: true, force: true });
-await mkdir(`${site}/lib`, { recursive: true });
-for (const file of ['worker.js', 'worklet.js', 'je8086_engine.mjs', 'je8086_engine.wasm']) await copyFile(`dist/${file}`, `${site}/lib/${file}`);
-await copyFile('firmware/jp8000-free.bin', `${site}/lib/jp8000-free.bin`);
-console.log(`${site}: app.js, app.css, render-worker.js and lib/ built`);
+const sites = [
+  { dir: 'docs/jl8000', engine: 'je8086', workers: ['render-worker'], extra: ['firmware/jp8000-free.bin'] },
+  { dir: 'docs/vaccine_b', engine: 'osirus', workers: ['render-worker'], extra: [] },
+];
+for (const { dir, engine, workers, extra } of sites) {
+  await build({
+    bundle: true, format: 'esm', target: 'es2022', platform: 'browser', external: ['node:*'], logLevel: 'warning',
+    entryPoints: Object.fromEntries([['app', `${dir}/src/main.tsx`], ...workers.map((w) => [w, `${dir}/src/${w}.ts`])]), outdir: dir,
+  });
+  await rm(`${dir}/lib`, { recursive: true, force: true });
+  await mkdir(`${dir}/lib`, { recursive: true });
+  for (const file of ['worker.js', 'worklet.js', `${engine}_engine.mjs`, `${engine}_engine.wasm`]) await copyFile(`dist/${file}`, `${dir}/lib/${file}`);
+  for (const file of extra) await copyFile(file, `${dir}/lib/${file.split('/').pop()}`);
+  console.log(`${dir}: ${['app.js', 'app.css', ...workers.map((w) => `${w}.js`)].join(', ')} and lib/ built`);
+}

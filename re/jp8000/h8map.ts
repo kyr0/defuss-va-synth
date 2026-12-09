@@ -1,5 +1,5 @@
 /**
- * Recursive-descent listing of the LT-8000 H8S code from the decode table that h8decode prints.
+ * Recursive-descent listing of the JL8000 H8S code from the decode table that h8decode prints.
  * Usage: node re/jp8000/h8map.ts ROM DECODE.tsv OUTDIR [TRACEDIR]
  * Writes OUTDIR/h8.lst (labelled listing, data as hex), OUTDIR/h8.json (functions, xrefs, indirect sites).
  * TRACEDIR is the output of re/jp8000/trace.ts, or several separated by commas. Their observed calls and jumps add entry points that static flow

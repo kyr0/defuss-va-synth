@@ -28,7 +28,7 @@ type Chord = readonly [step: number, notes: readonly number[]];
  * the keyboard are not moved.
  */
 export type Preset = { bass: number; lead: number; bassDb: number; leadDb: number; bassShift?: number; leadShift?: number };
-/** The preset sets a phrase names: the original vendor's LT-8000 presets, the free LT-8000 firmware's own presets, the Virus B's. */
+/** The preset sets a phrase names: the original vendor's JL8000 presets, the free JL8000 firmware's own presets, the Virus B's. */
 export type PresetSet = 'jp8000' | 'jp8000-free' | 'virus-b';
 /**
  * A two-bar test phrase in sixteenth steps: the melody, the split's bass (written an octave up, like bassline) and one
@@ -54,16 +54,16 @@ const halves = (chords: readonly (readonly number[])[]): Chord[] => chords.map((
 
 /**
  * VERIFIED (offline audition, one held note 1.5 s after the program change): with its shift every bass below sounds
- * an octave under its key, as the parts are written, and every LT-8000 lead reaches half its level within 40 ms at
+ * an octave under its key, as the parts are written, and every JL8000 lead reaches half its level within 40 ms at
  * its key or an octave under it. Mountain King's Virus B pair is the user's choice: Bassic JS, and Prodigy JS shifted
- * to the register of the LT-8000's Rave 5th, an octave under the written melody; each retriggered once in the
+ * to the register of the JL8000's Rave 5th, an octave under the written melody; each retriggered once in the
  * held-note audition. Every other Virus B lead and bass held its pitch within 40 cents, did not retrigger, faded at
  * least 6 dB within 0.3 s of the note-off and, with its shift, sounds at the written octave. When a second note
  * joined, every Virus B lead kept the first note's fundamental within 2 dB of its decay alone (Prodigy JS: 2.4 dB),
  * and every one has single byte 94 (HYPOTHESIS: key mode) = 0. Apart from Mountain King, each Virus B program is the
- * polyphonic candidate closest to the phrase's LT-8000 program in spectral centroid per f0, decay and stereo width.
+ * polyphonic candidate closest to the phrase's JL8000 program in spectral centroid per f0, decay and stereo width.
  *
- * The free LT-8000 firmware's own presets ('jp8000-free') stand in for the original vendor's on the free image: per phrase a bass
+ * The free JL8000 firmware's own presets ('jp8000-free') stand in for the original vendor's on the free image: per phrase a bass
  * and a polyphonic lead of the same style (the free LD leads are all monophonic, so the leads are PL plucks and keys).
  * VERIFIED (offline, this measurement method reproduces the original vendor entries: Big & Dark -14.8 dB, Bread'n Butter -17.7):
  * their bassDb and leadDb; every free bass but BS Fat Saws (OSC2 at -12) sounds at its key, where the original vendor's sound an

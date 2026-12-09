@@ -8,11 +8,11 @@ export interface Device {
     stats(): Record<string, number>;
     close(): void;
 }
-/** The free/libre LT-8000 firmware that firmware/jp8000-free.bin ships: built from jp8000-firmware-oss
+/** The free/libre JL8000 firmware that firmware/jp8000-free.bin ships: built from jp8000-firmware-oss
  *  (GPL-3.0-or-later; firmware/README.md names the source revision). */
-export declare const FREE_JP8000_SHA256 = "2bdf65492e88b00cc9b60158ca965946b8e341369d743b9753eb0b41a5ca5d97";
+export declare const FREE_JP8000_SHA256 = "b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26";
 /** The flash images this release boots without allowUnverifiedFirmware, by SHA-256: each instrument's supported
- *  original release and the free LT-8000 firmware. Why exact hashes rather than a format check: the board emulator
+ *  original release and the free JL8000 firmware. Why exact hashes rather than a format check: the board emulator
  *  runs whatever code an image holds, so only images whose behaviour the tests have rendered are listed
  *  (tests/firmware.test.ts). */
 export declare const FIRMWARE: Record<string, {

@@ -1,5 +1,5 @@
 /**
- * Run the LT-8000 firmware in the probe engine (re/jp8000/probe-build.py) through a MIDI scenario and save what the
+ * Run the JL8000 firmware in the probe engine (re/jp8000/probe-build.py) through a MIDI scenario and save what the
  * analysis needs: ROM coverage flags, control transfers, H8 RAM, and the ESP microcode of all four chips.
  * Usage: bun re/jp8000/trace.ts ROM PROBE_ENGINE_DIR OUTDIR [scenario]
  * scenario: midi (default: boot, all 128 programs, every controller, SysEx requests), panel (every switch and

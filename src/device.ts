@@ -33,22 +33,22 @@ async function readWasm(url: URL): Promise<Uint8Array> {
   if (!res.ok) throw new Error(`Could not load engine (${res.status})`);
   return new Uint8Array(await res.arrayBuffer());
 }
-/** The free/libre LT-8000 firmware that firmware/jp8000-free.bin ships: built from jp8000-firmware-oss
+/** The free/libre JL8000 firmware that firmware/jp8000-free.bin ships: built from jp8000-firmware-oss
  *  (GPL-3.0-or-later; firmware/README.md names the source revision). */
-export const FREE_JP8000_SHA256 = '2bdf65492e88b00cc9b60158ca965946b8e341369d743b9753eb0b41a5ca5d97';
+export const FREE_JP8000_SHA256 = 'b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26';
 /** The flash images this release boots without allowUnverifiedFirmware, by SHA-256: each instrument's supported
- *  original release and the free LT-8000 firmware. Why exact hashes rather than a format check: the board emulator
+ *  original release and the free JL8000 firmware. Why exact hashes rather than a format check: the board emulator
  *  runs whatever code an image holds, so only images whose behaviour the tests have rendered are listed
  *  (tests/firmware.test.ts). */
 export const FIRMWARE: Record<string, {model: 'jp8000' | 'virus-b'; variant: string}> = {
-  [devices.jp8000.hash]: {model: 'jp8000', variant: 'Original vendor LT-8000 v1.05'},
+  [devices.jp8000.hash]: {model: 'jp8000', variant: 'Original vendor JL8000 v1.05'},
   [devices['virus-b'].hash]: {model: 'virus-b', variant: 'Access Virus B'},
-  [FREE_JP8000_SHA256]: {model: 'jp8000', variant: 'OSS LT-8000 free'},
+  [FREE_JP8000_SHA256]: {model: 'jp8000', variant: 'OSS JL8000 free'},
 };
 /** The SHA-256 of a 512 KiB image and, when FIRMWARE lists it, its instrument and release; an unlisted image, such
  *  as a rebuilt firmware, gets neither and boots only with allowUnverifiedFirmware. */
 export async function describeFirmware(bytes: Uint8Array): Promise<{sha256: string; model?: 'jp8000' | 'virus-b'; variant?: string}> {
-  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error('Expected a 512 KiB LT-8000 or Virus B flash image');
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error('Expected a 512 KiB JL8000 or Virus B flash image');
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes)));
   const sha256 = Array.from(hash, n => n.toString(16).padStart(2, '0')).join('');
   return {...FIRMWARE[sha256], sha256};
@@ -79,7 +79,7 @@ export async function openDevice(model: Model, firmware: Uint8Array, outputRate:
   ]);
   const esp = model === 'jp8000' && mode !== 'interpreter' ? createEspJit(mode==='desktop-jit'?'desktop':'cycle') : undefined;
   const dsp = model === 'virus-b' && mode === 'jit' ? createDspJit({ realtime }) : undefined;
-  // printErr: the LT-8000 engine logs every display command there (hardwareLib/lcd.cpp); failures still throw.
+  // printErr: the JL8000 engine logs every display command there (hardwareLib/lcd.cpp); failures still throw.
   const mod: Module = await factory.default({ wasmBinary, noInitialRun: true, print(){}, printErr(){}, ...esp?.options, ...dsp?.options });
   if (model === 'virus-b') {
     if (mode === 'jit' && !mod._va_virus_jit_mode) throw new Error('Virus engine lacks its JIT entry point');
@@ -107,7 +107,7 @@ export async function openDevice(model: Model, firmware: Uint8Array, outputRate:
     const midiCapacity = 1024 * 1024;
     const midiAt = alloc(midiCapacity), pcmAt = alloc(2048 * 2 * 4);
     // MIDI out: the engine writes whole messages per call; a page that never drains them keeps the newest 1 MiB.
-    // VERIFIED: tests/panel.test.ts reads the LT-8000's LCD and LED messages from here.
+    // VERIFIED: tests/panel.test.ts reads the JL8000's LCD and LED messages from here.
     const outCapacity = 64 * 1024, outAt = alloc(outCapacity), outSizeAt = alloc(4);
     const outChunks: Uint8Array[] = [];
     let outBytes = 0, outDropped = 0;

@@ -1,6 +1,6 @@
 # defuss-daw 0.2.2 VA track adapter
 
-Listen to [Lumen Relay v1, 136 BPM](examples/lumen-relay-v1-136bpm.wav) or open its [editable project](examples/lumen-relay-v1.daw.json). The two-bar F minor arrangement has two independent LT-8000 instances and a FluidSynth GM kick. The lead opens its filter across each bar. The pad uses slower attack and release. A [portable lead track](examples/lumen-lead-v1.daw.json) and its [stereo stem](examples/lumen-lead-v1.wav) accompany the mix.
+Listen to [Lumen Relay v1, 136 BPM](examples/lumen-relay-v1-136bpm.wav) or open its [editable project](examples/lumen-relay-v1.daw.json). The two-bar F minor arrangement has two independent JL8000 instances and a FluidSynth GM kick. The lead opens its filter across each bar. The pad uses slower attack and release. A [portable lead track](examples/lumen-lead-v1.daw.json) and its [stereo stem](examples/lumen-lead-v1.wav) accompany the mix.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ npm run build
 npm start
 ```
 
-Open the localhost URL printed by the server. In the DAW, open the example using the project import control. Select the lead or pad and open its instrument inspector. Under **Firmware**, choose the extracted LT-8000 v1.05 512 KiB BIN from your ZIP. The implementation verifies the entire SHA-256 digest. Linking once supplies every track for that model in the current document. For a new track, choose **va** in the instrument engine selector. Original drum and SoundFont defaults still go through FluidSynth.
+Open the localhost URL printed by the server. In the DAW, open the example using the project import control. Select the lead or pad and open its instrument inspector. Under **Firmware**, choose the extracted JL8000 v1.05 512 KiB BIN from your ZIP. The implementation verifies the entire SHA-256 digest. Linking once supplies every track for that model in the current document. For a new track, choose **va** in the instrument engine selector. Original drum and SoundFont defaults still go through FluidSynth.
 
 The inspector edits the model, zero-based MIDI program, release tail and automation. Automation uses a JSON array in ascending DAW step order. Each point sends a channel-one program change or control change. The DAW resolves scale degrees, chord-relative notes, tempo maps and meter before the adapter timestamps MIDI.
 
@@ -27,7 +27,7 @@ The inspector edits the model, zero-based MIDI program, release tail and automat
 ]
 ```
 
-CC74 controls LT-8000 cutoff. Virus B uses CC40 for cutoff. Automation is channel-wide. Use separate tracks and VA instances for independent overlapping controller changes. The adapter sends DAW note pitch, duration and velocity. Per-note pan, bend and cutoff fields from the sample inspector have no VA-specific mapping.
+CC74 controls JL8000 cutoff. Virus B uses CC40 for cutoff. Automation is channel-wide. Use separate tracks and VA instances for independent overlapping controller changes. The adapter sends DAW note pitch, duration and velocity. Per-note pan, bend and cutoff fields from the sample inspector have no VA-specific mapping.
 
 ## Save, restore and freeze
 

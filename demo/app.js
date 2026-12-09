@@ -673,7 +673,7 @@ var init_session = __esm({
         this.queue.clear();
         this.stream.reset();
       }
-      /** MIDI the instrument sent since the last call (whole messages in render order), such as the LT-8000's display
+      /** MIDI the instrument sent since the last call (whole messages in render order), such as the JL8000's display
        *  and LED messages (0xF0 0x7D …); empty when there is none. VERIFIED: tests/panel.test.ts reads them offline. */
       takeMidiOut() {
         this.requireOpen();
@@ -781,7 +781,7 @@ var init_live = __esm({
       earlyBytes = 0;
       /** Called with the MIDI the instrument sends (whole messages, in order), about one render block ahead of the audio.
        *  What it sent before a listener was set, such as during open()'s preroll, is kept (the newest 1 MiB) and delivered
-       *  when one is. VERIFIED: docs/lt8000/browser_check.py reads the display a 4 s preroll's boot left. */
+       *  when one is. VERIFIED: docs/jl8000/browser_check.py reads the display a 4 s preroll's boot left. */
       get onmidiout() {
         return this.midiListener;
       }
@@ -4479,7 +4479,7 @@ async function readWasm(url) {
   return new Uint8Array(await res.arrayBuffer());
 }
 async function describeFirmware(bytes) {
-  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB LT-8000 or Virus B flash image");
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB JL8000 or Virus B flash image");
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(bytes)));
   const sha256 = Array.from(hash, (n) => n.toString(16).padStart(2, "0")).join("");
   return { ...FIRMWARE[sha256], sha256 };
@@ -4634,11 +4634,11 @@ var init_device = __esm({
       jp8000: { id: 4, name: "je8086", hash: "d2c7f2ccf457553c5c05b2095a187f700e481c67a4bbde1ef793f5241f7d3061" },
       "virus-b": { id: 0, name: "osirus", hash: "7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f" }
     };
-    FREE_JP8000_SHA256 = "2bdf65492e88b00cc9b60158ca965946b8e341369d743b9753eb0b41a5ca5d97";
+    FREE_JP8000_SHA256 = "b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26";
     FIRMWARE = {
-      [devices.jp8000.hash]: { model: "jp8000", variant: "Original vendor LT-8000 v1.05" },
+      [devices.jp8000.hash]: { model: "jp8000", variant: "Original vendor JL8000 v1.05" },
       [devices["virus-b"].hash]: { model: "virus-b", variant: "Access Virus B" },
-      [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS LT-8000 free" }
+      [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS JL8000 free" }
     };
   }
 });
@@ -15193,7 +15193,7 @@ var errorText = (error) => error instanceof Error ? error.message : String(error
 var assetBase = new URL("../dist/", location.href);
 var model = () => select("model").value;
 var execution = (of = model()) => of === "jp8000" && select("jp-timing").value === "desktop-jit" ? "desktop-jit" : "jit";
-var modelName = (of) => of === "jp8000" ? "LT-8000" : "Virus B";
+var modelName = (of) => of === "jp8000" ? "JL8000" : "Virus B";
 var noteSources = /* @__PURE__ */ new Map();
 var baseMin = 24;
 var baseMax = 84;
@@ -15258,7 +15258,7 @@ function state(next, detail) {
   el("status-led").dataset.state = next;
   say(
     "status",
-    !supported ? "Live audio requires localhost or HTTPS with cross-origin isolation headers." : detail ?? (filename ? filename : model() === "jp8000" ? "Loading the bundled free LT-8000 firmware\u2026" : `Load or drop a 512 KiB ${modelName(model())} .bin flash image.`)
+    !supported ? "Live audio requires localhost or HTTPS with cross-origin isolation headers." : detail ?? (filename ? filename : model() === "jp8000" ? "Loading the bundled free JL8000 firmware\u2026" : `Load or drop a 512 KiB ${modelName(model())} .bin flash image.`)
   );
   const fixed2 = active2 || busy2;
   select("model").disabled = fixed2;

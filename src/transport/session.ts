@@ -15,7 +15,7 @@ export interface DeviceOptions {
   prerollFrames?: number;
   /** Boot a 512 KiB image of `model` that is no supported revision, such as a rebuilt or patched firmware. Off by
    *  default: such an image runs code nobody qualified with this emulator.
-   *  VERIFIED: tests/firmware.test.ts boots the LT-8000 image with one padding byte changed only with this flag. */
+   *  VERIFIED: tests/firmware.test.ts boots the JL8000 image with one padding byte changed only with this flag. */
   allowUnverifiedFirmware?: boolean;
 }
 export function assetURL(value?: URL): URL {
@@ -47,7 +47,7 @@ export class Session {
   schedule(events: readonly ScheduledMidi[]): void { this.requireOpen(); this.queue.schedule(events); }
   send(bytes: Uint8Array): void { this.requireOpen(); this.stream.push(bytes, this.frame, this.queue); }
   clear(): void { this.requireOpen(); this.queue.clear(); this.stream.reset(); }
-  /** MIDI the instrument sent since the last call (whole messages in render order), such as the LT-8000's display
+  /** MIDI the instrument sent since the last call (whole messages in render order), such as the JL8000's display
    *  and LED messages (0xF0 0x7D …); empty when there is none. VERIFIED: tests/panel.test.ts reads them offline. */
   takeMidiOut(): Uint8Array { this.requireOpen(); return this.device.takeMidiOut(); }
   stats(): Record<string,number> {

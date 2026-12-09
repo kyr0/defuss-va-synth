@@ -1,4 +1,4 @@
-"""Build an instrumented LT-8000 engine for firmware analysis; vendor/ stays untouched.
+"""Build an instrumented JL8000 engine for firmware analysis; vendor/ stays untouched.
 
 Copies vendor/gearmulator to WORK/src, applies the probe patches below (each must match exactly once), builds the
 je8086_engine target and copies it to WORK/engine. The probe engine adds, per ROM byte, a flag byte:

@@ -19,8 +19,19 @@ test('the demo server serves the bundled free image and no other file of firmwar
     for (const path of ['firmware/serve-test-private.bin', 'firmware/README.md', 'firmware/../input/jp8000.bin'])
       expect([path, (await fetch(`${base}/${path}`)).status]).toEqual([path, 404]);
     expect((await fetch(`${base}/demo/best-of.json`)).headers.get('content-type')).toBe('application/json');
+    // The docs index at /docs/ links to both instrument sites.
+    const index = await fetch(`${base}/docs/`);
+    expect([index.status, index.headers.get('content-type')]).toEqual([200, 'text/html; charset=utf-8']);
+    const links = await index.text();
+    expect([links.includes('href="jl8000/"'), links.includes('href="vaccine_b/"')]).toEqual([true, true]);
+    expect((await fetch(`${base}/docs/vaccine_b/`)).status).toBe(200);
+    // A site's folder without its slash redirects to it, so the page's relative links resolve.
+    for (const site of ['jl8000', 'vaccine_b']) {
+      const bare = await fetch(`${base}/docs/${site}`, { redirect: 'manual' });
+      expect([bare.status, bare.headers.get('location')]).toEqual([301, `/docs/${site}/`]);
+    }
     // The site's demo recordings: MP3, and byte ranges, so its players can seek.
-    const song = 'docs/lt8000/demos/songs/4-pulse-engine.mp3';
+    const song = 'docs/jl8000/demos/songs/4-pulse-engine.mp3';
     const bytes = new Uint8Array(await Bun.file(new URL(song, root)).arrayBuffer());
     const whole = await fetch(`${base}/${song}`);
     expect([whole.status, whole.headers.get('content-type'), whole.headers.get('accept-ranges')]).toEqual([200, 'audio/mpeg', 'bytes']);

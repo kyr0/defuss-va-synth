@@ -1,6 +1,6 @@
 /**
  * The demo page: firmware loading, the live rack, two keyboard layers, Web MIDI input, knobs and amp envelopes.
- * Split mode opens one VaSynth per layer instead of using the LT-8000's own upper/lower performance split, so either
+ * Split mode opens one VaSynth per layer instead of using the JL8000's own upper/lower performance split, so either
  * layer can be either instrument and each layer renders on its own worker like a rack module.
  * VERIFIED: the e2e split run sounded both layers on their sides of C4 (demo/browser_check.py split).
  */
@@ -59,7 +59,7 @@ const execution = (of: Model = model()): 'jit' | 'desktop-jit' =>
   of === 'jp8000' && select('jp-timing').value === 'desktop-jit'
     ? 'desktop-jit'
     : 'jit';
-const modelName = (of: Model) => (of === 'jp8000' ? 'LT-8000' : 'Virus B');
+const modelName = (of: Model) => (of === 'jp8000' ? 'JL8000' : 'Virus B');
 const noteSources = new Map<string, number>();
 const baseMin = 24,
   baseMax = 84;
@@ -67,7 +67,7 @@ let base = 60;
 let firmware: Uint8Array | undefined;
 let filename = '';
 // One selected image per model, so a rack or a split can mix both instruments; its program table is read once.
-/** free: the image is the free LT-8000 firmware, whose own presets the phrases choose from (score.ts 'jp8000-free').
+/** free: the image is the free JL8000 firmware, whose own presets the phrases choose from (score.ts 'jp8000-free').
  *  verified: FIRMWARE lists its hash; any other image, such as an OSS build, boots with allowUnverifiedFirmware. */
 type Image = { bytes: Uint8Array; filename: string; programs: Program[]; free: boolean; verified: boolean };
 const images = new Map<Model, Image>();
@@ -154,7 +154,7 @@ function state(next: typeof phase, detail?: string) {
           (filename
             ? filename
             : model() === 'jp8000'
-              ? 'Loading the bundled free LT-8000 firmware…'
+              ? 'Loading the bundled free JL8000 firmware…'
               : `Load or drop a 512 KiB ${modelName(model())} .bin flash image.`)),
   );
   const fixed = active || busy;
@@ -310,7 +310,7 @@ function firmwareOptions() {
   el('firmware-source-control').hidden = choices.size === 0;
 }
 /** Fetches the bundled free firmware at page load, checks that it is the listed release, and makes it the
- *  LT-8000's image unless a file was chosen meanwhile: the page plays without a file, and a ROM or an OSS build is
+ *  JL8000's image unless a file was chosen meanwhile: the page plays without a file, and a ROM or an OSS build is
  *  one Load .bin away. A file read started meanwhile owns the status line (generation). */
 async function loadFreeFirmware() {
   const version = generation;
@@ -795,7 +795,7 @@ function endSequence() {
 }
 /** The part of the test phrase a module plays: the melody in single mode; bass below the split, lead above it. */
 const partOf = (layer: number): Part => (!split() ? 'melody' : layer ? 'lead' : 'bass');
-/** The phrase's presets for the selected instrument and image: the free firmware's own on the free LT-8000 image. */
+/** The phrase's presets for the selected instrument and image: the free firmware's own on the free JL8000 image. */
 function presetOf(of: Song) {
   return of.presets[model() === 'jp8000' && images.get('jp8000')?.free ? 'jp8000-free' : model()];
 }
