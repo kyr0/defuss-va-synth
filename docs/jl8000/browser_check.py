@@ -118,6 +118,13 @@ def check(page, url, out: Path, original_vendor: Path | None):
         'buttons': page.locator('[data-switch]').count(), 'lamps': page.locator('[data-led]').count(),
     }
     assert result['controls'] == {'knobs': 23, 'sliders': 16, 'buttons': 43, 'lamps': 62}, result['controls']
+    # A knob drag moves the whole range over 120px sideways, at full speed even far from the knob (the user's request):
+    # 60px, 150px below it, turns LFO 1 RATE from 0 to half its range. The power is off, so nothing hears the move.
+    dial = page.locator('#pot-lfo1-rate').locator('xpath=..').locator('.knob-dial').bounding_box()
+    cx, cy = dial['x'] + dial['width'] / 2, dial['y'] + dial['height'] / 2
+    page.mouse.move(cx, cy); page.mouse.down(); page.mouse.move(cx, cy + 150, steps=5); page.mouse.move(cx + 60, cy + 150, steps=12); page.mouse.up()
+    result['knobDrag'] = int(page.eval_on_selector('#pot-lfo1-rate', 'e => e.value'))
+    assert 60 <= result['knobDrag'] <= 68, result['knobDrag']
     for route, title in [('#/demos', 'Demos'), ('#/presets', 'Presets'), ('#/render', 'Record and render'), ('#/setup', 'Firmware and MIDI'), ('#/guide', 'How the JL8000 is used'), ('#/nowhere', None), ('#/', 'Play it like the hardware')]:
         page.click(f'a[href="{route}"]') if route != '#/nowhere' else page.goto(url + route)
         visible = page.locator('[data-view]:not([hidden])')

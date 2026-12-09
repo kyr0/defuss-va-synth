@@ -15,6 +15,9 @@ import { KNOB_BYTES, type Block, type Performance } from './protocol.ts';
  * probe). A display change less than 50 ms before the press's first reply may have come after the firmware read the
  * data (sending that reply takes 27 ms, and the worker hands over messages in batches of up to 11 ms), so a second read
  * confirms it.
+ * All the blocks a sync reads are asked at once: the firmware queues them and answers one per tick, so common (TEMPO)
+ * comes a tick after the last patch instead of two (VERIFIED: in Chromium on the original firmware the TEMPO knob, the
+ * only control common moves, followed the patch knobs by about 420 ms before).
  * VERIFIED: browser_check.py, a preset change moves the knobs within 450 ms, median of three (about 0.3 s here, 0.45 s
  * when the new performance selects the other part, whose reply comes a tick later; it was 0.5 s, and 1.5 s before).
  */
@@ -46,7 +49,7 @@ export function createKnobSync({ engine, shownPart, show, dragging }: {
         if (!jp) return;
         if (dragging()) return schedule();
         await jp.read(fromPress ? [shown, other, 'common'] : [shown, 'common'], (p) => { if (stale()) return; show(p); answered(); },
-          stale, { upper: KNOB_BYTES, lower: KNOB_BYTES }, fromPress ? 2 : 1);
+          stale, { upper: KNOB_BYTES, lower: KNOB_BYTES }, fromPress ? 3 : 2);
       } catch { /* the next sound change asks again */ }
       finally { if (early?.generation === mine) early = undefined; }
     }, delay);

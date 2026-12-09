@@ -1,4 +1,4 @@
-import { Button, Envelope, Fader, Group, Knob, Leds, Pair, Row, Section, Wave } from './controls.tsx';
+import { Button, DRAG_RADIUS, DRAG_TRAVEL, Envelope, Fader, Group, Knob, Leds, Pair, Row, Section, Wave } from './controls.tsx';
 
 /**
  * The JL8000 front panel: every section, knob, slider, button and LED of the owner's manual's panel drawing
@@ -110,7 +110,7 @@ const Amp = () => (
 /** VOLUME is the analog level after the instrument: the page's gain, not a pot the firmware reads. */
 const Volume = () => (
   <Section area="volume" title="VOLUME">
-    <div class="knob jp-knob" data-size="sm" data-origin="0" data-default="96">
+    <div class="knob jp-knob" data-size="sm" data-origin="0" data-default="96" data-radius={DRAG_RADIUS} data-travel={DRAG_TRAVEL}>
       <input class="knob-input" type="range" id="volume" name="volume" min="0" max="127" step="1" value="96" aria-label="Volume" />
       <output class="knob-value" for="volume">96</output>
     </div>

@@ -14,13 +14,18 @@
 /** A label's lines, as the panel prints them. */
 export const lines = (s: string) => s.split('\n').flatMap((line, i) => (i ? [<br />, line] : [line]));
 
+/** A drag at full speed wherever the pointer goes (defuss-shadcn slows a drag beyond data-radius px from the knob,
+ *  by default its own small width), the whole range over 120px of sideways travel (its default: 200px); Shift still
+ *  drags at a tenth of that. VERIFIED: browser_check.py drags 60px sideways, 150px below a knob, and gets half its range. */
+export const DRAG_RADIUS = 10000, DRAG_TRAVEL = 120;
+
 export type Pot = { id: string; label: string; fader: number; param: string; min?: number; max?: number; origin?: number; marks?: [string, string]; aria?: string };
 const ariaOf = (p: { label: string; aria?: string }) => p.aria ?? p.label.replace(/\n/g, ' ');
 
 export const Knob = (p: Pot) => {
   const min = p.min ?? 0, max = p.max ?? 127, origin = p.origin ?? min, id = `pot-${p.id}`;
   return (
-    <div class="knob jp-knob" data-size="sm" data-origin={origin} data-default={origin} data-marks={p.marks?.join('|')}>
+    <div class="knob jp-knob" data-size="sm" data-origin={origin} data-default={origin} data-marks={p.marks?.join('|')} data-radius={DRAG_RADIUS} data-travel={DRAG_TRAVEL}>
       <input class="knob-input" type="range" id={id} name={p.id} min={min} max={max} step="1" value={origin} data-fader={p.fader} data-param={p.param} aria-label={ariaOf(p)} />
       <label class="knob-label" for={id}>{lines(p.label)}</label>
       <output class="knob-value" for={id}>{origin}</output>

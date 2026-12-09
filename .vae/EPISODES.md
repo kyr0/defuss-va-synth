@@ -87,8 +87,6 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/main.ts:231 midi-channel change learn=none: The stand-in MIDI access has one fixed input; unplugging is not modeled.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/state.ts:43 status learn=none: A copy change; browser_check.py still drives power-on and reads the status the boot sets.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/coi.js (was docs/lt8000/coi.js) learn=none: make start sends COOP and COEP itself, so no local check exercises the worker; the file keeps its HYPOTHESIS and falsifier.
-2026-12-09T17:59:55Z s=fa820b97 DONE fp=6de782b7b05b cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+109)
-2026-12-09T17:59:55Z s=fa820b97 FINDING src/device.ts:38 FREE_JP8000_SHA256 learn=test: tests/firmware.test.ts checks the image hash against FREE_JP8000_SHA256 and both READMEs, and renders a note with it.
 2026-12-09T17:59:55Z s=fa820b97 FINDING docs/vaccine_b (new site) learn=test: site.test.ts counts the controls, checks every parameter name, the rules and that no page or label names the original; browser_check.py drives every view and th
 2026-12-09T17:59:55Z s=fa820b97 FINDING docs/vaccine_b/src/main.ts listBank learn=test: browser_check.py waits for the chosen bank's own first entry and counts distinct names.
 2026-12-09T17:59:55Z s=fa820b97 FINDING docs/vaccine_b/src/takes.test.ts learn=test: takes.test.ts encodes the verified properties.
@@ -108,3 +106,5 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:72 request learn=test: protocol.test.ts sends two overlapping requests to the real engine and gets both blocks back; MEMORY.md corrected the earlier lost-replies note (a 0.5 s window 
 2026-12-09T18:25:54Z s=fa820b97 FINDING jp8000-firmware-oss -> jl8000-firmware-oss (24 files) learn=none: A one-off rename; no rule can tell a stale project name in prose from a deliberate historical mention.
 2026-12-09T19:24:20Z s=61830ff7 DONE fp=637875d5de31 cov=95.7% paths=.vscode/settings.json,Makefile,README.md,demo/app.ts(+17)
+2026-12-09T20:19:41Z s=61830ff7 DONE fp=9cff276b321b cov=95.7% paths=.vscode/settings.json,docs/jl8000/README.md,docs/jl8000/browser_check.py,docs/jl8000/src/controls.tsx(+3)
+2026-12-09T20:19:41Z s=61830ff7 FINDING docs/jl8000/README.md:31 P (precision) learn=none: A wording imprecision in a page; no rule kind can check a timing sentence against the reply order.
