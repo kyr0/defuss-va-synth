@@ -13,3 +13,7 @@ VERIFIED: this image differs from the previous bundled one (`2bdf6549…`, commi
 `src/device.ts` lists this hash, so the image boots as the JL8000 like the original vendor release (`describeFirmware()` reports the variant `OSS JL8000 free`). `tests/firmware.test.ts` checks the hash and renders a note with it.
 
 To update it, build `make free` in jl8000-firmware-oss, copy `build/free/jl8000-free.bin` here as `jp8000-free.bin`, update the hash in this page, in `src/device.ts` and in the README's firmware table, and run `make best-of`, which measures the demo's best-of takes on the new image.
+
+## defuss LS-101 (Libertas Synth)
+
+`ls101.bin` is the 2,048-byte controller program of the defuss LS-101, for its 80C49 CPU, compiled from [controller.c](../native/ls101/controller.c) under GPL-3.0-only. `make ls101-rom` builds it and `make ls101-engine` links it into `engines/ls101_engine.wasm`. VERIFIED: the build reproduces this file byte for byte (`tests/ls101/build.test.ts`; SHA-256 `219a75f3…`), and its pin and RAM behavior matched the original vendor's ROM in every latch-relative observation (`evidence/ls101-controller.json`). [Controller and its interface](../native/ls101/README.md)

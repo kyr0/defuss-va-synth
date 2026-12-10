@@ -1,0 +1,5803 @@
+{
+  "schema": 1,
+  "referenceController": "original 80C49",
+  "controllerVerifiedBy": "MCS-48 totalCycles in the VST3 state after every render",
+  "reference": "Lemus ro-mono-101 0.1.7",
+  "sourceCommit": "650f3ca7ace2f7570725eda9ca46f98e8e4b3d1b",
+  "referenceBinarySha256": "90751855d4e4d5abfc6bc68b15db5fdc3c06a3462b9812d0cc41ea2194b6c81a",
+  "model": "ls101",
+  "wasmSha256": "67ff4ace5101a01765779ae92d9cb11c46468efaf087dde1201a0262688dbda3",
+  "scoresSha256": "689dc2d94cc2cd15ad37b53cb3211f95bb907b312b40e893d7e81fbbf8989244",
+  "host": "Pedalboard 0.9.26",
+  "numpy": "2.5.5",
+  "scipy": "1.17.0",
+  "referenceBlockFrames": 128,
+  "counts": {
+    "agree": 279,
+    "different": 6
+  },
+  "groups": {
+    "Oscillator": {
+      "agree": 25
+    },
+    "Pitch and performance": {
+      "agree": 14
+    },
+    "Pulse width": {
+      "agree": 10
+    },
+    "Mixer": {
+      "agree": 25
+    },
+    "Noise": {
+      "agree": 3
+    },
+    "Filter response": {
+      "agree": 20,
+      "different": 1
+    },
+    "Filter self-oscillation": {
+      "agree": 7
+    },
+    "Resonance onset": {
+      "agree": 11
+    },
+    "Filter tracking": {
+      "agree": 15
+    },
+    "Filter envelope": {
+      "agree": 9
+    },
+    "ADSR attack": {
+      "agree": 9
+    },
+    "ADSR decay": {
+      "agree": 9
+    },
+    "ADSR release": {
+      "agree": 9
+    },
+    "ADSR sustain": {
+      "agree": 9
+    },
+    "LFO rate": {
+      "agree": 8
+    },
+    "LFO pitch depth": {
+      "agree": 10
+    },
+    "PWM routing": {
+      "agree": 6
+    },
+    "LFO filter depth": {
+      "agree": 3
+    },
+    "Portamento": {
+      "agree": 15
+    },
+    "Keyboard priority": {
+      "agree": 3
+    },
+    "Musical patches": {
+      "agree": 1,
+      "different": 3
+    },
+    "Holdout / ADSR attack": {
+      "agree": 6
+    },
+    "Holdout / ADSR decay": {
+      "agree": 6
+    },
+    "Holdout / ADSR release": {
+      "agree": 6
+    },
+    "Holdout / ADSR sustain": {
+      "agree": 6
+    },
+    "Holdout / Pulse width": {
+      "agree": 4
+    },
+    "Holdout / Filter self-oscillation": {
+      "agree": 4
+    },
+    "Holdout / Mixer": {
+      "agree": 12
+    },
+    "Holdout / Filter envelope": {
+      "agree": 4
+    },
+    "Holdout / Portamento": {
+      "agree": 4
+    },
+    "Holdout / LFO rate": {
+      "agree": 4
+    },
+    "Holdout / Musical patches": {
+      "agree": 2,
+      "different": 2
+    }
+  },
+  "normalization": {
+    "defuss": {
+      "level": 0.06614369981301065,
+      "reslevel": 0.048692387313363096,
+      "env_hz": 65.2923665222291,
+      "sustain": 0.06297867589947202
+    },
+    "lemus": {
+      "level": 0.11401233122494837,
+      "reslevel": 0.19357301415147582,
+      "env_hz": 66.93561942464936,
+      "sustain": 0.10847416730836208
+    }
+  },
+  "rows": [
+    {
+      "id": "osc-saw-53",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 174.61508,
+          "reference": 174.61298,
+          "error": 0.02074,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.175,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.2,
+            -9.76,
+            -12.29,
+            -14.25,
+            -15.86,
+            -17.23,
+            -18.42,
+            -19.48,
+            -20.44,
+            -21.31,
+            -22.12
+          ],
+          "reference": [
+            0.0,
+            -6.04,
+            -9.58,
+            -12.09,
+            -14.06,
+            -15.66,
+            -17.04,
+            -18.24,
+            -19.3,
+            -20.26,
+            -21.14,
+            -21.96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-saw-60",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 261.62676,
+          "reference": 261.62462,
+          "error": 0.01418,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1546,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.21,
+            -9.78,
+            -12.33,
+            -14.31,
+            -15.95,
+            -17.35,
+            -18.59,
+            -19.7,
+            -20.7,
+            -21.63,
+            -22.49
+          ],
+          "reference": [
+            0.0,
+            -6.04,
+            -9.6,
+            -12.14,
+            -14.13,
+            -15.77,
+            -17.18,
+            -18.43,
+            -19.55,
+            -20.57,
+            -21.51,
+            -22.39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-saw-69",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 439.99868,
+          "reference": 439.99868,
+          "error": 0.0,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1119,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.23,
+            -9.86,
+            -12.46,
+            -14.53,
+            -16.26,
+            -17.78,
+            -19.14,
+            -20.39,
+            -21.56,
+            -22.67,
+            -23.72
+          ],
+          "reference": [
+            0.0,
+            -6.08,
+            -9.68,
+            -12.29,
+            -14.37,
+            -16.12,
+            -17.67,
+            -19.06,
+            -20.33,
+            -21.53,
+            -22.67,
+            -23.75
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-saw-76",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 659.2558,
+          "reference": 659.2625,
+          "error": 0.01761,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1105,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.29,
+            -9.99,
+            -12.71,
+            -14.93,
+            -16.85,
+            -18.57,
+            -20.18,
+            -21.69,
+            -23.15,
+            -24.56,
+            -25.95
+          ],
+          "reference": [
+            0.0,
+            -6.14,
+            -9.84,
+            -12.58,
+            -14.83,
+            -16.79,
+            -18.56,
+            -20.21,
+            -21.76,
+            -23.26,
+            -24.71,
+            -26.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-saw-84",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 1046.50118,
+          "reference": 1046.53071,
+          "error": 0.04885,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1284,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.43,
+            -10.36,
+            -13.4,
+            -16.01,
+            -18.4,
+            -20.66,
+            -22.85,
+            -25.0,
+            -27.14,
+            -29.27,
+            -31.41
+          ],
+          "reference": [
+            0.0,
+            -6.3,
+            -10.26,
+            -13.35,
+            -16.03,
+            -18.49,
+            -20.8,
+            -23.03,
+            -25.2,
+            -27.33,
+            -29.41,
+            -31.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-square-53",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 174.61508,
+          "reference": 174.61299,
+          "error": 0.02072,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0186,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.56,
+            -14.03,
+            -17.01,
+            -19.26,
+            -21.09
+          ],
+          "reference": [
+            0.0,
+            -9.56,
+            -14.04,
+            -17.02,
+            -19.28,
+            -21.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-square-60",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 261.62676,
+          "reference": 261.62462,
+          "error": 0.01418,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0413,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.58,
+            -14.1,
+            -17.13,
+            -19.47,
+            -21.41
+          ],
+          "reference": [
+            0.0,
+            -9.58,
+            -14.11,
+            -17.17,
+            -19.53,
+            -21.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-square-69",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 439.99868,
+          "reference": 439.99868,
+          "error": 0.0,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1046,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.65,
+            -14.31,
+            -17.56,
+            -20.17,
+            -22.44
+          ],
+          "reference": [
+            0.0,
+            -9.67,
+            -14.35,
+            -17.65,
+            -20.31,
+            -22.64
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-square-76",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 659.2558,
+          "reference": 659.2625,
+          "error": 0.01761,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1877,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.79,
+            -14.71,
+            -18.35,
+            -21.47,
+            -24.34
+          ],
+          "reference": [
+            0.0,
+            -9.82,
+            -14.81,
+            -18.53,
+            -21.73,
+            -24.67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-square-84",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 1046.50118,
+          "reference": 1046.53071,
+          "error": 0.04885,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.2523,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -10.16,
+            -15.8,
+            -20.44,
+            -24.78,
+            -29.05
+          ],
+          "reference": [
+            0.0,
+            -10.24,
+            -16.0,
+            -20.76,
+            -25.15,
+            -29.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub1-53",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 87.30824,
+          "reference": 87.30718,
+          "error": 0.02099,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0032,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.54,
+            -13.99,
+            -16.93,
+            -19.13,
+            -20.89
+          ],
+          "reference": [
+            0.0,
+            -9.54,
+            -13.99,
+            -16.93,
+            -19.13,
+            -20.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub1-60",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 130.81175,
+          "reference": 130.8107,
+          "error": 0.014,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.01,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.55,
+            -14.01,
+            -16.96,
+            -19.18,
+            -20.97
+          ],
+          "reference": [
+            0.0,
+            -9.55,
+            -14.01,
+            -16.97,
+            -19.2,
+            -20.99
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub1-69",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 220.00116,
+          "reference": 220.00116,
+          "error": 0.0,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0295,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.57,
+            -14.06,
+            -17.07,
+            -19.36,
+            -21.24
+          ],
+          "reference": [
+            0.0,
+            -9.58,
+            -14.08,
+            -17.09,
+            -19.4,
+            -21.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub1-76",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 329.62791,
+          "reference": 329.63127,
+          "error": 0.01763,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0632,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.6,
+            -14.16,
+            -17.27,
+            -19.7,
+            -21.74
+          ],
+          "reference": [
+            0.0,
+            -9.61,
+            -14.19,
+            -17.32,
+            -19.78,
+            -21.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub1-84",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 523.25206,
+          "reference": 523.26656,
+          "error": 0.04799,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1382,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.7,
+            -14.45,
+            -17.83,
+            -20.61,
+            -23.09
+          ],
+          "reference": [
+            0.0,
+            -9.72,
+            -14.51,
+            -17.95,
+            -20.8,
+            -23.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub2-53",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 43.65251,
+          "reference": 43.65198,
+          "error": 0.02114,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0086,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.55,
+            -13.99,
+            -16.91,
+            -19.1,
+            -20.84
+          ],
+          "reference": [
+            0.0,
+            -9.54,
+            -13.98,
+            -16.9,
+            -19.09,
+            -20.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub2-60",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 65.40774,
+          "reference": 65.4072,
+          "error": 0.01426,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0025,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.55,
+            -13.98,
+            -16.92,
+            -19.11,
+            -20.86
+          ],
+          "reference": [
+            0.0,
+            -9.54,
+            -13.98,
+            -16.92,
+            -19.11,
+            -20.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub2-69",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 110.00113,
+          "reference": 110.00113,
+          "error": 0.0,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0065,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.55,
+            -14.0,
+            -16.94,
+            -19.15,
+            -20.93
+          ],
+          "reference": [
+            0.0,
+            -9.55,
+            -14.0,
+            -16.95,
+            -19.16,
+            -20.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub2-76",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 164.81396,
+          "reference": 164.81564,
+          "error": 0.01764,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0164,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.56,
+            -14.03,
+            -16.99,
+            -19.24,
+            -21.06
+          ],
+          "reference": [
+            0.0,
+            -9.56,
+            -14.03,
+            -17.01,
+            -19.26,
+            -21.09
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-sub2-84",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 261.62676,
+          "reference": 261.63413,
+          "error": 0.04874,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0409,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -9.58,
+            -14.1,
+            -17.13,
+            -19.47,
+            -21.41
+          ],
+          "reference": [
+            0.0,
+            -9.59,
+            -14.11,
+            -17.17,
+            -19.53,
+            -21.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-subpulse-53",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 43.65254,
+          "reference": 43.65193,
+          "error": 0.02434,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.8555,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -3.01,
+            -9.55,
+            -13.98,
+            -12.56,
+            -16.91,
+            -19.09,
+            -17.01,
+            -20.85
+          ],
+          "reference": [
+            0.0,
+            -1.53,
+            -9.54,
+            -13.98,
+            -11.07,
+            -16.9,
+            -19.09,
+            -15.52,
+            -20.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-subpulse-60",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 65.40775,
+          "reference": 65.40721,
+          "error": 0.01431,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.852,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -3.01,
+            -9.55,
+            -13.98,
+            -12.56,
+            -16.92,
+            -19.11,
+            -17.02,
+            -20.87
+          ],
+          "reference": [
+            0.0,
+            -1.53,
+            -9.54,
+            -13.98,
+            -11.09,
+            -16.92,
+            -19.11,
+            -15.55,
+            -20.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-subpulse-69",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 110.00112,
+          "reference": 110.00112,
+          "error": 2e-05,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.8484,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -3.01,
+            -9.55,
+            -14.0,
+            -12.58,
+            -16.95,
+            -19.15,
+            -17.08,
+            -20.94
+          ],
+          "reference": [
+            0.0,
+            -1.54,
+            -9.55,
+            -14.0,
+            -11.11,
+            -16.95,
+            -19.16,
+            -15.61,
+            -20.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-subpulse-76",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 164.81396,
+          "reference": 164.81563,
+          "error": 0.01761,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.8442,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -3.02,
+            -9.56,
+            -14.02,
+            -12.62,
+            -17.0,
+            -19.23,
+            -17.18,
+            -21.07
+          ],
+          "reference": [
+            0.0,
+            -1.54,
+            -9.56,
+            -14.03,
+            -11.16,
+            -17.01,
+            -19.26,
+            -15.73,
+            -21.09
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osc-subpulse-84",
+      "group": "Oscillator",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 261.62676,
+          "reference": 261.63413,
+          "error": 0.04873,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        },
+        {
+          "feature": "harmonics_dB",
+          "error": 0.8345,
+          "tolerance": 2,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -3.02,
+            -9.58,
+            -14.09,
+            -12.72,
+            -17.14,
+            -19.46,
+            -17.47,
+            -21.42
+          ],
+          "reference": [
+            0.0,
+            -1.55,
+            -9.58,
+            -14.11,
+            -11.27,
+            -17.16,
+            -19.53,
+            -16.06,
+            -21.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range-0",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 220.00116,
+          "reference": 219.99896,
+          "error": 0.0173,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "range-2",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 880.00009,
+          "reference": 880.01761,
+          "error": 0.03447,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "range-3",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 1759.99991,
+          "reference": 1760.10933,
+          "error": 0.10763,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "rate-44100",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 439.99936,
+          "reference": 439.99936,
+          "error": 0.0,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "rate-96000",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 439.99868,
+          "reference": 439.99868,
+          "error": 0.0,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tune-0",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 423.90723,
+          "reference": 424.156,
+          "error": 1.01569,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tune-32",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 431.87788,
+          "reference": 432.0145,
+          "error": 0.54759,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tune-96",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 448.40711,
+          "reference": 448.30793,
+          "error": 0.38295,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tune-127",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 456.70153,
+          "reference": 456.61555,
+          "error": 0.32594,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "bend-0",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 439.99868,
+          "reference": 439.99868,
+          "error": 0.0,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "bend-32",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 547.96084,
+          "reference": 546.90124,
+          "error": 3.35095,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "bend-64",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 663.44644,
+          "reference": 665.38442,
+          "error": 5.04969,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "bend-96",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 848.46612,
+          "reference": 846.79067,
+          "error": 3.42202,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "bend-127",
+      "group": "Pitch and performance",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "pitch_Hz",
+          "dut": 1226.79309,
+          "reference": 1227.41818,
+          "error": 0.8819,
+          "tolerance": 10.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-0",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 50.0,
+          "reference": 49.99778,
+          "error": 0.00222,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-16",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 44.1711,
+          "reference": 44.12266,
+          "error": 0.04844,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-32",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 38.34406,
+          "reference": 38.24221,
+          "error": 0.10185,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-48",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 32.5213,
+          "reference": 32.36417,
+          "error": 0.15713,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-64",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 26.7068,
+          "reference": 26.49375,
+          "error": 0.21305,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-80",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 20.90848,
+          "reference": 20.6409,
+          "error": 0.26758,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-96",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 15.14596,
+          "reference": 14.83012,
+          "error": 0.31584,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-112",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 9.48582,
+          "reference": 9.14663,
+          "error": 0.33919,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-120",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 6.77534,
+          "reference": 6.46057,
+          "error": 0.31476,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-manual-127",
+      "group": "Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 4.62156,
+          "reference": 4.40529,
+          "error": 0.21626,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-saw-16",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -17.77476,
+          "reference": -18.18263,
+          "error": 0.40786,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-saw-32",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -11.76512,
+          "reference": -12.30292,
+          "error": 0.5378,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-saw-64",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -5.78797,
+          "reference": -6.39297,
+          "error": 0.605,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-saw-96",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -2.33725,
+          "reference": -2.75915,
+          "error": 0.4219,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-saw-127",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -0.00015,
+          "reference": -0.00016,
+          "error": 1e-05,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-pulse-16",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -16.07538,
+          "reference": -16.08665,
+          "error": 0.01127,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-pulse-32",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -10.06388,
+          "reference": -10.17704,
+          "error": 0.11316,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-pulse-64",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -4.0795,
+          "reference": -4.28367,
+          "error": 0.20418,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-pulse-96",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -0.61737,
+          "reference": -0.7659,
+          "error": 0.14852,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-pulse-127",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": 1.73395,
+          "reference": 1.77969,
+          "error": 0.04574,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-sub-16",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -18.45605,
+          "reference": -18.33909,
+          "error": 0.11696,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-sub-32",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -12.44067,
+          "reference": -12.41603,
+          "error": 0.02464,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-sub-64",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -6.44089,
+          "reference": -6.52211,
+          "error": 0.08122,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-sub-96",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -2.95356,
+          "reference": -3.0388,
+          "error": 0.08524,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-sub-127",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -0.56905,
+          "reference": -0.56255,
+          "error": 0.0065,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-noise-16",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -17.24102,
+          "reference": -18.00898,
+          "error": 0.76796,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-noise-32",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -11.2411,
+          "reference": -12.40204,
+          "error": 1.16095,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-noise-64",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -5.30117,
+          "reference": -6.6955,
+          "error": 1.39432,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-noise-96",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -1.90725,
+          "reference": -2.85031,
+          "error": 0.94306,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-noise-127",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": 0.36192,
+          "reference": 0.44339,
+          "error": 0.08147,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-volume-16",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -25.73074,
+          "reference": -27.08845,
+          "error": 1.35771,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-volume-32",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -17.83692,
+          "reference": -18.96393,
+          "error": 1.12701,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-volume-64",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -7.74901,
+          "reference": -8.34256,
+          "error": 0.59355,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-volume-96",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": 0.23578,
+          "reference": 0.25585,
+          "error": 0.02007,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "mix-volume-127",
+      "group": "Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": 7.31982,
+          "reference": 7.94169,
+          "error": 0.62187,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "noise-colour-53",
+      "group": "Noise",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "slope_dB_per_oct",
+          "dut": -6.26292,
+          "reference": -5.66277,
+          "error": 0.60015,
+          "tolerance": 1.5,
+          "errorUnit": "dB/octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "noise-colour-69",
+      "group": "Noise",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "slope_dB_per_oct",
+          "dut": -6.26292,
+          "reference": -5.66277,
+          "error": 0.60015,
+          "tolerance": 1.5,
+          "errorUnit": "dB/octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "noise-colour-84",
+      "group": "Noise",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "slope_dB_per_oct",
+          "dut": -6.26292,
+          "reference": -5.66277,
+          "error": 0.60015,
+          "tolerance": 1.5,
+          "errorUnit": "dB/octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "filter-38-0",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1862,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -27.19,
+            -44.19,
+            -56.46,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ],
+          "reference": [
+            0.0,
+            -26.91,
+            -43.87,
+            -56.14,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-38-64",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1573,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -27.56,
+            -44.52,
+            -56.79,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ],
+          "reference": [
+            0.0,
+            -27.32,
+            -44.25,
+            -56.51,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-38-102",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1466,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -27.73,
+            -44.68,
+            -56.93,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ],
+          "reference": [
+            0.0,
+            -27.52,
+            -44.43,
+            -56.68,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-51-0",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.3755,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -20.83,
+            -35.98,
+            -47.52,
+            -56.75,
+            -64.41,
+            -65.0,
+            -65.0
+          ],
+          "reference": [
+            0.0,
+            -20.49,
+            -35.52,
+            -47.01,
+            -56.23,
+            -63.89,
+            -65.0,
+            -65.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-51-64",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.7175,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -30.08,
+            -45.12,
+            -56.31,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ],
+          "reference": [
+            0.0,
+            -31.08,
+            -46.3,
+            -57.63,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-51-102",
+      "group": "Filter response",
+      "status": "different",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 4.2367,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": false,
+          "dut": [
+            0.0,
+            -33.9,
+            -46.85,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0,
+            -65.0
+          ],
+          "reference": [
+            0.0,
+            -27.44,
+            -43.92,
+            -55.34,
+            -64.99,
+            -65.0,
+            -65.0,
+            -65.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-64-0",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.2415,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -12.53,
+            -23.24,
+            -32.47,
+            -40.42,
+            -47.31,
+            -53.35,
+            -58.72
+          ],
+          "reference": [
+            0.0,
+            -12.38,
+            -23.03,
+            -32.23,
+            -40.16,
+            -47.03,
+            -53.05,
+            -58.39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-64-64",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 1.127,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            2.14,
+            -14.27,
+            -26.29,
+            -35.23,
+            -42.4,
+            -47.91,
+            -53.14
+          ],
+          "reference": [
+            0.0,
+            2.65,
+            -13.21,
+            -25.36,
+            -33.58,
+            -40.58,
+            -46.92,
+            -52.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-64-102",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.464,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            2.1,
+            -7.83,
+            -21.69,
+            -30.42,
+            -37.76,
+            -44.19,
+            -49.19
+          ],
+          "reference": [
+            0.0,
+            1.78,
+            -7.24,
+            -21.24,
+            -30.39,
+            -37.3,
+            -43.36,
+            -48.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-76-0",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1057,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -8.17,
+            -14.58,
+            -20.44,
+            -25.91,
+            -31.02,
+            -35.77,
+            -40.18
+          ],
+          "reference": [
+            0.0,
+            -8.04,
+            -14.46,
+            -20.33,
+            -25.8,
+            -30.91,
+            -35.65,
+            -40.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-76-64",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.6119,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -4.77,
+            -5.57,
+            -2.79,
+            -8.86,
+            -18.26,
+            -24.99,
+            -30.47
+          ],
+          "reference": [
+            0.0,
+            -4.67,
+            -5.32,
+            -2.19,
+            -8.06,
+            -17.5,
+            -24.21,
+            -29.61
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-76-102",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 1.0181,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -4.94,
+            -6.16,
+            -3.49,
+            6.37,
+            -12.59,
+            -20.58,
+            -26.47
+          ],
+          "reference": [
+            0.0,
+            -4.83,
+            -6.08,
+            -3.78,
+            9.14,
+            -12.57,
+            -20.23,
+            -25.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-89-0",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1865,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.64,
+            -10.91,
+            -14.37,
+            -17.47,
+            -20.38,
+            -23.15,
+            -25.84
+          ],
+          "reference": [
+            0.0,
+            -6.47,
+            -10.72,
+            -14.18,
+            -17.28,
+            -20.17,
+            -22.94,
+            -25.61
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-89-64",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.173,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -5.81,
+            -8.94,
+            -10.83,
+            -11.88,
+            -12.23,
+            -11.85,
+            -10.64
+          ],
+          "reference": [
+            0.0,
+            -5.76,
+            -8.85,
+            -10.71,
+            -11.73,
+            -12.05,
+            -11.61,
+            -10.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-89-102",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.073,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -5.82,
+            -8.98,
+            -10.95,
+            -12.13,
+            -12.67,
+            -12.53,
+            -11.54
+          ],
+          "reference": [
+            0.0,
+            -5.79,
+            -8.95,
+            -10.92,
+            -12.12,
+            -12.69,
+            -12.61,
+            -11.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-102-0",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.2173,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.28,
+            -9.97,
+            -12.68,
+            -14.88,
+            -16.77,
+            -18.46,
+            -20.02
+          ],
+          "reference": [
+            0.0,
+            -6.11,
+            -9.77,
+            -12.47,
+            -14.65,
+            -16.52,
+            -18.2,
+            -19.74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-102-64",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0544,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -5.99,
+            -9.45,
+            -11.86,
+            -13.67,
+            -15.09,
+            -16.22,
+            -17.14
+          ],
+          "reference": [
+            0.0,
+            -5.97,
+            -9.42,
+            -11.81,
+            -13.61,
+            -15.02,
+            -16.14,
+            -17.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-102-102",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.5445,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.0,
+            -9.46,
+            -11.87,
+            -13.69,
+            -15.12,
+            -16.28,
+            -17.22
+          ],
+          "reference": [
+            0.0,
+            -5.77,
+            -9.08,
+            -11.37,
+            -13.1,
+            -14.46,
+            -15.55,
+            -16.44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-114-0",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.1957,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.21,
+            -9.79,
+            -12.33,
+            -14.32,
+            -15.97,
+            -17.37,
+            -18.61
+          ],
+          "reference": [
+            0.0,
+            -6.04,
+            -9.59,
+            -12.13,
+            -14.11,
+            -15.75,
+            -17.15,
+            -18.38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-114-64",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0248,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.02,
+            -9.53,
+            -12.02,
+            -13.94,
+            -15.49,
+            -16.8,
+            -17.93
+          ],
+          "reference": [
+            0.0,
+            -6.01,
+            -9.52,
+            -12.0,
+            -13.91,
+            -15.46,
+            -16.77,
+            -17.89
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-114-102",
+      "group": "Filter response",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "harmonics_dB",
+          "error": 0.0835,
+          "tolerance": 3,
+          "errorUnit": "dB RMS",
+          "agree": true,
+          "dut": [
+            0.0,
+            -6.03,
+            -9.55,
+            -12.04,
+            -13.96,
+            -15.52,
+            -16.82,
+            -17.95
+          ],
+          "reference": [
+            0.0,
+            -5.98,
+            -9.48,
+            -11.95,
+            -13.86,
+            -15.41,
+            -16.72,
+            -17.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfosc-32",
+      "group": "Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 32.39497,
+          "reference": 33.02996,
+          "error": 33.60619,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "selfosc-48",
+      "group": "Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 82.48055,
+          "reference": 84.37434,
+          "error": 39.30054,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "selfosc-64",
+      "group": "Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 210.41754,
+          "reference": 212.05045,
+          "error": 13.38307,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "selfosc-80",
+      "group": "Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 541.96338,
+          "reference": 543.93128,
+          "error": 6.27482,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "selfosc-96",
+      "group": "Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 1445.3199,
+          "reference": 1482.54796,
+          "error": 44.02791,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "selfosc-112",
+      "group": "Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 4263.62853,
+          "reference": 4506.29463,
+          "error": 95.83187,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "selfosc-127",
+      "group": "Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 14684.06024,
+          "reference": 14701.57016,
+          "error": 2.06317,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "resonance-onset-64",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 0.0,
+          "reference": 0.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -240.0,
+        "lemus": -117.841
+      }
+    },
+    {
+      "id": "resonance-onset-80",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 0.0,
+          "reference": 0.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -240.0,
+        "lemus": -115.843
+      }
+    },
+    {
+      "id": "resonance-onset-90",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 0.0,
+          "reference": 0.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -240.0,
+        "lemus": -113.284
+      }
+    },
+    {
+      "id": "resonance-onset-96",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 0.0,
+          "reference": 0.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -240.0,
+        "lemus": -110.024
+      }
+    },
+    {
+      "id": "resonance-onset-100",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 0.0,
+          "reference": 0.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -240.0,
+        "lemus": -106.029
+      }
+    },
+    {
+      "id": "resonance-onset-104",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 1.0,
+          "reference": 1.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -10.789,
+        "lemus": -3.18
+      }
+    },
+    {
+      "id": "resonance-onset-108",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 1.0,
+          "reference": 1.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -5.528,
+        "lemus": -1.778
+      }
+    },
+    {
+      "id": "resonance-onset-112",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 1.0,
+          "reference": 1.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -3.388,
+        "lemus": -1.191
+      }
+    },
+    {
+      "id": "resonance-onset-116",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 1.0,
+          "reference": 1.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -2.07,
+        "lemus": -0.811
+      }
+    },
+    {
+      "id": "resonance-onset-120",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 1.0,
+          "reference": 1.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": -1.139,
+        "lemus": -0.489
+      }
+    },
+    {
+      "id": "resonance-onset-127",
+      "group": "Resonance onset",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustained",
+          "dut": 1.0,
+          "reference": 1.0,
+          "error": 0.0,
+          "tolerance": 0.0,
+          "errorUnit": "state difference",
+          "agree": true
+        }
+      ],
+      "rms_dBr": {
+        "defuss": 0.0,
+        "lemus": 0.0
+      }
+    },
+    {
+      "id": "tracking-53-0",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 166.42513,
+          "reference": 168.33813,
+          "error": 19.78645,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-53-64",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 272.9745,
+          "reference": 283.6092,
+          "error": 66.16577,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-53-127",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 444.29756,
+          "reference": 451.82285,
+          "error": 29.07719,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-60-0",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 166.42513,
+          "reference": 168.33813,
+          "error": 19.78645,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-60-64",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 334.66899,
+          "reference": 347.43729,
+          "error": 64.8213,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-60-127",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 665.69564,
+          "reference": 676.7445,
+          "error": 28.49823,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-69-0",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 166.42513,
+          "reference": 168.33813,
+          "error": 19.78645,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-69-64",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 434.90064,
+          "reference": 451.07311,
+          "error": 63.21056,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-69-127",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 1119.5651,
+          "reference": 1137.73568,
+          "error": 27.87241,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-76-0",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 166.42513,
+          "reference": 168.33813,
+          "error": 19.78645,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-76-64",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 533.19128,
+          "reference": 552.64004,
+          "error": 62.02429,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-76-127",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 1677.46297,
+          "reference": 1704.15173,
+          "error": 27.32745,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-84-0",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 166.42513,
+          "reference": 168.33813,
+          "error": 19.78645,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-84-64",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 673.00187,
+          "reference": 697.02361,
+          "error": 60.71641,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "tracking-84-127",
+      "group": "Filter tracking",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 2662.83662,
+          "reference": 2703.82436,
+          "error": 26.44503,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-0",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 0.0,
+          "reference": 0.0,
+          "error": 0.0,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-16",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 0.76489,
+          "reference": 0.82176,
+          "error": 0.05687,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-32",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 1.45982,
+          "reference": 1.53678,
+          "error": 0.07696,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-48",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 2.14174,
+          "reference": 2.21981,
+          "error": 0.07808,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-64",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 2.86764,
+          "reference": 2.92626,
+          "error": 0.05862,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-80",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 3.69455,
+          "reference": 3.70969,
+          "error": 0.01514,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-96",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 4.67942,
+          "reference": 4.63624,
+          "error": 0.04318,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-112",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 5.8793,
+          "reference": 5.80416,
+          "error": 0.07513,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "vcf-env-127",
+      "group": "Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 7.25027,
+          "reference": 7.25977,
+          "error": 0.0095,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-0",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.30153,
+          "reference": 2.4054,
+          "error": 0.10388,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-16",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 46.43583,
+          "reference": 45.50213,
+          "error": 0.9337,
+          "tolerance": 9.10043,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-32",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 115.09166,
+          "reference": 113.79667,
+          "error": 1.29499,
+          "tolerance": 22.75933,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-48",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 221.55529,
+          "reference": 219.57905,
+          "error": 1.97624,
+          "tolerance": 43.91581,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-64",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 383.36517,
+          "reference": 383.97931,
+          "error": 0.61414,
+          "tolerance": 76.79586,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-80",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 629.6789,
+          "reference": 637.60174,
+          "error": 7.92283,
+          "tolerance": 127.52035,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-96",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 1001.5733,
+          "reference": 1030.87972,
+          "error": 29.30641,
+          "tolerance": 206.17594,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-112",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 1552.80291,
+          "reference": 1639.73391,
+          "error": 86.93101,
+          "tolerance": 327.94678,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-attack-127",
+      "group": "ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2295.73956,
+          "reference": 2510.19809,
+          "error": 214.45853,
+          "tolerance": 502.03962,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-0",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 1.31277,
+          "reference": 1.39331,
+          "error": 0.08053,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-16",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 70.58366,
+          "reference": 71.23278,
+          "error": 0.64912,
+          "tolerance": 14.24656,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-32",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 178.54205,
+          "reference": 178.48817,
+          "error": 0.05388,
+          "tolerance": 35.69763,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-48",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 345.50494,
+          "reference": 345.23059,
+          "error": 0.27435,
+          "tolerance": 69.04612,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-64",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 603.33686,
+          "reference": 602.36289,
+          "error": 0.97397,
+          "tolerance": 120.47258,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-80",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 998.98462,
+          "reference": 1001.08445,
+          "error": 2.09983,
+          "tolerance": 200.21689,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-96",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 1604.53922,
+          "reference": 1618.12295,
+          "error": 13.58373,
+          "tolerance": 323.62459,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-112",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2512.50056,
+          "reference": 2573.76014,
+          "error": 61.25958,
+          "tolerance": 514.75203,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-decay-127",
+      "group": "ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 3731.77636,
+          "reference": 3939.68116,
+          "error": 207.9048,
+          "tolerance": 787.93623,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-0",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.1334,
+          "reference": 2.43335,
+          "error": 0.29995,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-16",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 70.65927,
+          "reference": 70.94248,
+          "error": 0.28321,
+          "tolerance": 14.1885,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-32",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 178.44686,
+          "reference": 178.2521,
+          "error": 0.19476,
+          "tolerance": 35.65042,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-48",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 345.22908,
+          "reference": 344.06286,
+          "error": 1.16622,
+          "tolerance": 68.81257,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-64",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 602.16832,
+          "reference": 600.82687,
+          "error": 1.34144,
+          "tolerance": 120.16537,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-80",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 997.68597,
+          "reference": 996.6917,
+          "error": 0.99427,
+          "tolerance": 199.33834,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-96",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 1601.14649,
+          "reference": 1612.41088,
+          "error": 11.26439,
+          "tolerance": 322.48218,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-112",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2506.86164,
+          "reference": 2563.58348,
+          "error": 56.72184,
+          "tolerance": 512.7167,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-release-127",
+      "group": "ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 3724.98533,
+          "reference": 3924.90523,
+          "error": 199.9199,
+          "tolerance": 784.98105,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-0",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 0.0,
+          "reference": 0.00039,
+          "error": 0.00039,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-16",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 7.78583,
+          "reference": 8.34852,
+          "error": 0.56269,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-32",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 21.67168,
+          "reference": 21.89245,
+          "error": 0.22077,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-48",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 35.35754,
+          "reference": 35.4789,
+          "error": 0.12136,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-64",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 48.84341,
+          "reference": 48.92262,
+          "error": 0.07922,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-80",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 62.12929,
+          "reference": 62.18366,
+          "error": 0.05437,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-96",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 75.21518,
+          "reference": 75.25014,
+          "error": 0.03496,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-112",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 88.10109,
+          "reference": 88.11837,
+          "error": 0.01728,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "env-sustain-127",
+      "group": "ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 100.0,
+          "reference": 100.0,
+          "error": 0.0,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-rate-24",
+      "group": "LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 1.14097,
+          "reference": 1.14101,
+          "error": 4e-05,
+          "tolerance": 0.1141,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-rate-40",
+      "group": "LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 2.13347,
+          "reference": 2.29517,
+          "error": 0.1617,
+          "tolerance": 0.22952,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-rate-56",
+      "group": "LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 3.98904,
+          "reference": 3.98917,
+          "error": 0.00013,
+          "tolerance": 0.39892,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-rate-72",
+      "group": "LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 6.34043,
+          "reference": 6.45404,
+          "error": 0.11362,
+          "tolerance": 0.6454,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-rate-88",
+      "group": "LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 10.0781,
+          "reference": 10.07815,
+          "error": 5e-05,
+          "tolerance": 1.00782,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-rate-104",
+      "group": "LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 16.43937,
+          "reference": 15.77373,
+          "error": 0.66565,
+          "tolerance": 1.57737,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-rate-120",
+      "group": "LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 26.81633,
+          "reference": 26.81707,
+          "error": 0.00074,
+          "tolerance": 2.68171,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-rate-127",
+      "group": "LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 36.68909,
+          "reference": 36.68818,
+          "error": 0.00091,
+          "tolerance": 3.66882,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-0-13",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 59.00608,
+          "reference": 59.88458,
+          "error": 0.8785,
+          "tolerance": 45.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-0-26",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 141.32705,
+          "reference": 143.66844,
+          "error": 2.34139,
+          "tolerance": 45.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-0-51",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 402.43708,
+          "reference": 405.61836,
+          "error": 3.18129,
+          "tolerance": 60.84275,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-0-76",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 898.32362,
+          "reference": 886.14294,
+          "error": 12.18067,
+          "tolerance": 132.92144,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-0-102",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 1887.9237,
+          "reference": 1848.37106,
+          "error": 39.55264,
+          "tolerance": 277.25566,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-1-13",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 47.86495,
+          "reference": 48.96843,
+          "error": 1.10348,
+          "tolerance": 45.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-1-26",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 114.67341,
+          "reference": 117.35343,
+          "error": 2.68002,
+          "tolerance": 45.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-1-51",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 326.46306,
+          "reference": 331.39144,
+          "error": 4.92838,
+          "tolerance": 49.70872,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-1-76",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 728.64017,
+          "reference": 724.00923,
+          "error": 4.63094,
+          "tolerance": 108.60138,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-depth-1-102",
+      "group": "LFO pitch depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 1534.27109,
+          "reference": 1511.77764,
+          "error": 22.49346,
+          "tolerance": 226.76665,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-route-0-32",
+      "group": "PWM routing",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_span_pp",
+          "dut": 7.66508,
+          "reference": 7.68939,
+          "error": 0.02431,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-route-0-64",
+      "group": "PWM routing",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_span_pp",
+          "dut": 15.28457,
+          "reference": 15.31689,
+          "error": 0.03231,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-route-0-96",
+      "group": "PWM routing",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_span_pp",
+          "dut": 22.74371,
+          "reference": 22.69691,
+          "error": 0.04681,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-route-2-32",
+      "group": "PWM routing",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_span_pp",
+          "dut": 9.44845,
+          "reference": 9.21874,
+          "error": 0.22971,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-route-2-64",
+      "group": "PWM routing",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_span_pp",
+          "dut": 18.81474,
+          "reference": 18.35951,
+          "error": 0.45523,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "pwm-route-2-96",
+      "group": "PWM routing",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_span_pp",
+          "dut": 27.92127,
+          "reference": 27.23713,
+          "error": 0.68414,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-filter-32",
+      "group": "LFO filter depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 490.5936,
+          "reference": 457.61041,
+          "error": 32.98319,
+          "tolerance": 68.64156,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-filter-64",
+      "group": "LFO filter depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 1512.13349,
+          "reference": 1435.14016,
+          "error": 76.99333,
+          "tolerance": 215.27102,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "lfo-filter-96",
+      "group": "LFO filter depth",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "span_cents",
+          "dut": 3635.72543,
+          "reference": 3504.70464,
+          "error": 131.0208,
+          "tolerance": 525.7057,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-0-0",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.02308,
+          "reference": 4.27219,
+          "error": 2.24911,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-0-32",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 36.84777,
+          "reference": 38.74091,
+          "error": 1.89314,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-0-64",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 121.04174,
+          "reference": 122.24987,
+          "error": 1.20813,
+          "tolerance": 24.44997,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-0-96",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 318.74312,
+          "reference": 322.40476,
+          "error": 3.66164,
+          "tolerance": 64.48095,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-0-127",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 750.60757,
+          "reference": 779.96479,
+          "error": 29.35722,
+          "tolerance": 155.99296,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-1-0",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.02308,
+          "reference": 2.12971,
+          "error": 0.10663,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-1-32",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.02308,
+          "reference": 2.13143,
+          "error": 0.10835,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-1-64",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.02308,
+          "reference": 2.13158,
+          "error": 0.1085,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-1-96",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.02308,
+          "reference": 2.13162,
+          "error": 0.10854,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-1-127",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.02308,
+          "reference": 2.13163,
+          "error": 0.10855,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-2-0",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 2.02308,
+          "reference": 4.42599,
+          "error": 2.40291,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-2-32",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 36.84777,
+          "reference": 38.74302,
+          "error": 1.89525,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-2-64",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 121.04174,
+          "reference": 122.25172,
+          "error": 1.20998,
+          "tolerance": 24.45034,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-2-96",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 318.74312,
+          "reference": 322.4056,
+          "error": 3.66248,
+          "tolerance": 64.48112,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "glide-2-127",
+      "group": "Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 750.60757,
+          "reference": 779.96115,
+          "error": 29.35357,
+          "tolerance": 155.99223,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "priority-0",
+      "group": "Keyboard priority",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "notes",
+          "dut": [
+            69,
+            60,
+            76,
+            60,
+            69
+          ],
+          "reference": [
+            69,
+            60,
+            76,
+            60,
+            69
+          ],
+          "error": 0,
+          "tolerance": 0,
+          "errorUnit": "different notes",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "priority-1",
+      "group": "Keyboard priority",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "notes",
+          "dut": [
+            69,
+            60,
+            60,
+            60,
+            69
+          ],
+          "reference": [
+            69,
+            60,
+            60,
+            60,
+            69
+          ],
+          "error": 0,
+          "tolerance": 0,
+          "errorUnit": "different notes",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "priority-2",
+      "group": "Keyboard priority",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "notes",
+          "dut": [
+            69,
+            60,
+            60,
+            60,
+            69
+          ],
+          "reference": [
+            69,
+            60,
+            60,
+            60,
+            69
+          ],
+          "error": 0,
+          "tolerance": 0,
+          "errorUnit": "different notes",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "patch-rubber",
+      "group": "Musical patches",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_band_dB",
+          "error": 3.9897,
+          "tolerance": 4,
+          "errorUnit": "dB RMS",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "patch-reed",
+      "group": "Musical patches",
+      "status": "different",
+      "checks": [
+        {
+          "feature": "time_band_dB",
+          "error": 7.2036,
+          "tolerance": 4,
+          "errorUnit": "dB RMS",
+          "agree": false
+        }
+      ]
+    },
+    {
+      "id": "patch-sweep",
+      "group": "Musical patches",
+      "status": "different",
+      "checks": [
+        {
+          "feature": "time_band_dB",
+          "error": 10.3061,
+          "tolerance": 4,
+          "errorUnit": "dB RMS",
+          "agree": false
+        }
+      ]
+    },
+    {
+      "id": "patch-pluck",
+      "group": "Musical patches",
+      "status": "different",
+      "checks": [
+        {
+          "feature": "time_band_dB",
+          "error": 4.1928,
+          "tolerance": 4,
+          "errorUnit": "dB RMS",
+          "agree": false
+        }
+      ]
+    },
+    {
+      "id": "holdout-attack-9",
+      "group": "Holdout / ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 24.10661,
+          "reference": 23.8786,
+          "error": 0.22801,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-attack-27",
+      "group": "Holdout / ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 90.19806,
+          "reference": 88.97274,
+          "error": 1.22532,
+          "tolerance": 17.79455,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-attack-43",
+      "group": "Holdout / ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 183.77341,
+          "reference": 181.80172,
+          "error": 1.97168,
+          "tolerance": 36.36034,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-attack-70",
+      "group": "Holdout / ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 464.04051,
+          "reference": 466.17293,
+          "error": 2.13242,
+          "tolerance": 93.23459,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-attack-91",
+      "group": "Holdout / ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 869.20351,
+          "reference": 889.42939,
+          "error": 20.22589,
+          "tolerance": 177.88588,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-attack-119",
+      "group": "Holdout / ADSR attack",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 1868.42027,
+          "reference": 2002.03772,
+          "error": 133.61745,
+          "tolerance": 400.40754,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-decay-9",
+      "group": "Holdout / ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 36.40206,
+          "reference": 37.17412,
+          "error": 0.77206,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-decay-27",
+      "group": "Holdout / ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 139.7392,
+          "reference": 139.80704,
+          "error": 0.06784,
+          "tolerance": 27.96141,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-decay-43",
+      "group": "Holdout / ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 285.27678,
+          "reference": 285.14558,
+          "error": 0.1312,
+          "tolerance": 57.02912,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-decay-70",
+      "group": "Holdout / ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 731.96937,
+          "reference": 731.80558,
+          "error": 0.16379,
+          "tolerance": 146.36112,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-decay-91",
+      "group": "Holdout / ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 1387.53867,
+          "reference": 1395.42107,
+          "error": 7.88239,
+          "tolerance": 279.08421,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-decay-119",
+      "group": "Holdout / ADSR decay",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 3031.83128,
+          "reference": 3140.89183,
+          "error": 109.06055,
+          "tolerance": 628.17837,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-release-9",
+      "group": "Holdout / ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 36.49609,
+          "reference": 37.37168,
+          "error": 0.87559,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-release-27",
+      "group": "Holdout / ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 139.73448,
+          "reference": 139.27888,
+          "error": 0.4556,
+          "tolerance": 27.85578,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-release-43",
+      "group": "Holdout / ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 285.05277,
+          "reference": 284.10083,
+          "error": 0.95194,
+          "tolerance": 56.82017,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-release-70",
+      "group": "Holdout / ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 730.69654,
+          "reference": 729.47772,
+          "error": 1.21882,
+          "tolerance": 145.89554,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-release-91",
+      "group": "Holdout / ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 1385.16984,
+          "reference": 1390.82023,
+          "error": 5.65039,
+          "tolerance": 278.16405,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-release-119",
+      "group": "Holdout / ADSR release",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 3026.14591,
+          "reference": 3130.57179,
+          "error": 104.42588,
+          "tolerance": 626.11436,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sustain-9",
+      "group": "Holdout / ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 1.64789,
+          "reference": 2.75794,
+          "error": 1.11005,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sustain-27",
+      "group": "Holdout / ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 17.35383,
+          "reference": 17.63558,
+          "error": 0.28174,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sustain-43",
+      "group": "Holdout / ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 31.10219,
+          "reference": 31.24497,
+          "error": 0.14278,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sustain-70",
+      "group": "Holdout / ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 53.84905,
+          "reference": 53.91785,
+          "error": 0.0688,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sustain-91",
+      "group": "Holdout / ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 71.14732,
+          "reference": 71.18806,
+          "error": 0.04074,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sustain-119",
+      "group": "Holdout / ADSR sustain",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sustain_percent",
+          "dut": 93.67579,
+          "reference": 93.68538,
+          "error": 0.00959,
+          "tolerance": 5.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-width-31",
+      "group": "Holdout / Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 38.70816,
+          "reference": 38.60971,
+          "error": 0.09845,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-width-59",
+      "group": "Holdout / Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 28.52259,
+          "reference": 28.32699,
+          "error": 0.1956,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-width-83",
+      "group": "Holdout / Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 19.82432,
+          "reference": 19.54697,
+          "error": 0.27735,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-width-109",
+      "group": "Holdout / Pulse width",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "duty_percent",
+          "dut": 10.53163,
+          "reference": 10.19256,
+          "error": 0.33907,
+          "tolerance": 4.0,
+          "errorUnit": "percentage points",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-cutoff-31",
+      "group": "Holdout / Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 30.55474,
+          "reference": 31.10695,
+          "error": 31.00891,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-cutoff-59",
+      "group": "Holdout / Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 156.95662,
+          "reference": 158.91978,
+          "error": 21.51937,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-cutoff-83",
+      "group": "Holdout / Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 648.86273,
+          "reference": 652.5509,
+          "error": 9.81256,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-cutoff-109",
+      "group": "Holdout / Filter self-oscillation",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "selfosc_Hz",
+          "dut": 3435.99664,
+          "reference": 3618.84116,
+          "error": 89.75899,
+          "tolerance": 100.0,
+          "errorUnit": "cent",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-noise-31",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -11.51518,
+          "reference": -12.65731,
+          "error": 1.14213,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-noise-59",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -5.99183,
+          "reference": -7.39522,
+          "error": 1.40339,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-noise-83",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -3.11394,
+          "reference": -4.3232,
+          "error": 1.20927,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-noise-109",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -0.86781,
+          "reference": -1.43711,
+          "error": 0.5693,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-pulse-31",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -10.3389,
+          "reference": -10.44681,
+          "error": 0.10791,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-pulse-59",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -4.77883,
+          "reference": -4.97852,
+          "error": 0.19969,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-pulse-83",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -1.85421,
+          "reference": -2.04293,
+          "error": 0.18873,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-pulse-109",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": 0.45498,
+          "reference": 0.37089,
+          "error": 0.08409,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sub-31",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -12.71601,
+          "reference": -12.68638,
+          "error": 0.02963,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sub-59",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -7.14329,
+          "reference": -7.21476,
+          "error": 0.07146,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sub-83",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -4.20178,
+          "reference": -4.29751,
+          "error": 0.09573,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-sub-109",
+      "group": "Holdout / Mixer",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "level_dBr",
+          "dut": -1.8683,
+          "reference": -1.92652,
+          "error": 0.05822,
+          "tolerance": 2.0,
+          "errorUnit": "dB",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-vcfEnv-31",
+      "group": "Holdout / Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 1.41735,
+          "reference": 1.49367,
+          "error": 0.07631,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-vcfEnv-59",
+      "group": "Holdout / Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 2.63263,
+          "reference": 2.69986,
+          "error": 0.06723,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-vcfEnv-83",
+      "group": "Holdout / Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 3.86546,
+          "reference": 3.87014,
+          "error": 0.00468,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-vcfEnv-109",
+      "group": "Holdout / Filter envelope",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "sweep_octaves",
+          "dut": 5.63532,
+          "reference": 5.56049,
+          "error": 0.07482,
+          "tolerance": 0.35,
+          "errorUnit": "octave",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-portaTime-31",
+      "group": "Holdout / Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 35.21209,
+          "reference": 37.13108,
+          "error": 1.91899,
+          "tolerance": 8.0,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-portaTime-59",
+      "group": "Holdout / Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 102.68692,
+          "reference": 103.95517,
+          "error": 1.26825,
+          "tolerance": 20.79103,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-portaTime-83",
+      "group": "Holdout / Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 218.04312,
+          "reference": 219.74384,
+          "error": 1.70071,
+          "tolerance": 43.94877,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-portaTime-109",
+      "group": "Holdout / Portamento",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_ms",
+          "dut": 459.90369,
+          "reference": 468.84714,
+          "error": 8.94345,
+          "tolerance": 93.76943,
+          "errorUnit": "ms",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-lfoRate-31",
+      "group": "Holdout / LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 1.50038,
+          "reference": 1.59112,
+          "error": 0.09075,
+          "tolerance": 0.15911,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-lfoRate-59",
+      "group": "Holdout / LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 4.35114,
+          "reference": 4.384,
+          "error": 0.03286,
+          "tolerance": 0.4384,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-lfoRate-83",
+      "group": "Holdout / LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 8.71939,
+          "reference": 8.78422,
+          "error": 0.06483,
+          "tolerance": 0.87842,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-lfoRate-109",
+      "group": "Holdout / LFO rate",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "lfo_Hz",
+          "dut": 19.15559,
+          "reference": 18.33678,
+          "error": 0.81881,
+          "tolerance": 1.83368,
+          "errorUnit": "Hz",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-patch-rubber",
+      "group": "Holdout / Musical patches",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_band_dB",
+          "error": 3.0603,
+          "tolerance": 4,
+          "errorUnit": "dB RMS",
+          "agree": true
+        }
+      ]
+    },
+    {
+      "id": "holdout-patch-reed",
+      "group": "Holdout / Musical patches",
+      "status": "different",
+      "checks": [
+        {
+          "feature": "time_band_dB",
+          "error": 6.5476,
+          "tolerance": 4,
+          "errorUnit": "dB RMS",
+          "agree": false
+        }
+      ]
+    },
+    {
+      "id": "holdout-patch-sweep",
+      "group": "Holdout / Musical patches",
+      "status": "different",
+      "checks": [
+        {
+          "feature": "time_band_dB",
+          "error": 9.4256,
+          "tolerance": 4,
+          "errorUnit": "dB RMS",
+          "agree": false
+        }
+      ]
+    },
+    {
+      "id": "holdout-patch-pluck",
+      "group": "Holdout / Musical patches",
+      "status": "agree",
+      "checks": [
+        {
+          "feature": "time_band_dB",
+          "error": 3.8662,
+          "tolerance": 4,
+          "errorUnit": "dB RMS",
+          "agree": true
+        }
+      ]
+    }
+  ]
+}

@@ -254,3 +254,8 @@ The third_party/ subdirectory contains code with other licenses. None of it is
 used by default, but certain options use it (e.g., the optional closure compiler
 flag will run closure compiler from third_party/).
 
+
+vendor/mcs48/mcs48.cpp and .h carry the BSD-3-Clause MAME notices.
+They come from https://github.com/lemus-dev/lemus (ro-mono-101-v0.1.7)
+as identified by Git commit 650f3ca7ace2f7570725eda9ca46f98e8e4b3d1b.
+See vendor/mcs48/LICENSE. The LS-101 controller firmware is separately authored.

@@ -1,13 +1,19 @@
+import { allocatePipe } from './pipe.ts';
 import { type DeviceOptions } from './session.ts';
 import { type ScheduledMidi, type TimedMidi } from './events.ts';
-export interface LiveOptions extends DeviceOptions {
+type WiredLs101 = Pick<DeviceOptions, 'firmware' | 'assetBase' | 'initialEvents' | 'prerollFrames'> & {
+    model: 'ls101';
+    mode?: never;
+    allowUnverifiedFirmware?: never;
+};
+export type LiveOptions = (DeviceOptions | WiredLs101) & {
     context: AudioContext;
     /** Output frames of producer lookahead. Higher values tolerate longer scheduling pauses. */
     latencyFrames?: number;
     /** Cancel local firmware loading and terminate its dedicated worker. */
     signal?: AbortSignal;
     bootTimeoutMs?: number;
-}
+};
 export declare class VaSynth {
     private ctx;
     readonly output: AudioWorkletNode;
@@ -28,7 +34,7 @@ export declare class VaSynth {
     get onmidiout(): ((bytes: Uint8Array) => void) | undefined;
     set onmidiout(listener: ((bytes: Uint8Array) => void) | undefined);
     private midiOut;
-    private constructor();
+    protected constructor(ctx: AudioContext, base: URL, storage: ReturnType<typeof allocatePipe>);
     static open(options: LiveOptions): Promise<VaSynth>;
     private post;
     private fail;
@@ -45,3 +51,4 @@ export declare class VaSynth {
     stats(): Record<string, number>;
     close(): Promise<void>;
 }
+export {};

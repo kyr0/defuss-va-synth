@@ -1,4 +1,4 @@
-import { OfflineVaSynth } from '../src/index.ts';
+import { OfflineVaSynth } from '../src/firmware-host.ts';
 import { score, songs, type Part } from './score.ts';
 
 type Job = {

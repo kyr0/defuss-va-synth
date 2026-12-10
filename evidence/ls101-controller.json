@@ -1,0 +1,1464 @@
+{
+  "scans": {
+    "oracleSha1": "a84bb1758582dbb800001db3663eaf3fb9d0e25d",
+    "machineCommit": "650f3ca7ace2f7570725eda9ca46f98e8e4b3d1b",
+    "scenarios": 38,
+    "sampling": "every P2 latch",
+    "observations": 1896,
+    "fieldsPerObservation": 125,
+    "replacementSha256": "219a75f35e42bcde72e82e8f2052a0e601499d5d6e63bdc847e761d1b4e0035b",
+    "rows": [
+      {
+        "id": "onsets/0/0",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/0/7",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/0/8",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/0/15",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/0/16",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/0/23",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/0/24",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/0/31",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0",
+        "observations": 36,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/1/0",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/1/7",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/1/8",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/1/15",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/1/16",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/1/23",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/1/24",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/1/31",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1",
+        "observations": 36,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/2/0",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/2/7",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/2/8",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/2/15",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/2/16",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/2/23",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/2/24",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "onsets/2/31",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2",
+        "observations": 36,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/2",
+        "observations": 162,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/3",
+        "observations": 162,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/4",
+        "observations": 162,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequencer/legato-rest",
+        "observations": 168,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequencer/battery",
+        "observations": 60,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "pedal/gated",
+        "observations": 36,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "transpose/range",
+        "observations": 42,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "mixed/233",
+        "observations": 139,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "mixed/1081",
+        "observations": 140,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "mixed/708",
+        "observations": 146,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "mixed/480",
+        "observations": 139,
+        "differences": {},
+        "first": {}
+      }
+    ],
+    "differences": {}
+  },
+  "latch": {
+    "oracleSha1": "a84bb1758582dbb800001db3663eaf3fb9d0e25d",
+    "machineCommit": "650f3ca7ace2f7570725eda9ca46f98e8e4b3d1b",
+    "scenarios": 85,
+    "sampling": "next P2 latch",
+    "observations": 2410,
+    "fieldsPerObservation": 125,
+    "replacementSha256": "219a75f35e42bcde72e82e8f2052a0e601499d5d6e63bdc847e761d1b4e0035b",
+    "rows": [
+      {
+        "id": "power-idle",
+        "observations": 1,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "keyboard/individual-0",
+        "observations": 65,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-3-17-25",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-25-3-17",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-17-25-3",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-8-9-10",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-0-15-31",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "keyboard/individual-1",
+        "observations": 65,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-3-17-25",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-25-3-17",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-17-25-3",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-8-9-10",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-0-15-31",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "keyboard/individual-2",
+        "observations": 65,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-3-17-25",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-25-3-17",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-17-25-3",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-8-9-10",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-0-15-31",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "footage/register-0",
+        "observations": 21,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "footage/register-1",
+        "observations": 21,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "footage/register-2",
+        "observations": 21,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/0",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/1",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/2",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/3",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/4",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/5",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/6",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/7",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/8",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/9",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/10",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/11",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/12",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/13",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/14",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/15",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/16",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/17",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/18",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/19",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/20",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/21",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/22",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/23",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/24",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/25",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/26",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/27",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/28",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/29",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/30",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/31",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/panel-0",
+        "observations": 9,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/pedal-0",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/panel-1",
+        "observations": 9,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/pedal-1",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/panel-2",
+        "observations": 9,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/pedal-2",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/2-latch-0",
+        "observations": 30,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/2-latch-1",
+        "observations": 46,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/3-latch-0",
+        "observations": 30,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/3-latch-1",
+        "observations": 46,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/4-latch-0",
+        "observations": 30,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/4-latch-1",
+        "observations": 46,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/length-1",
+        "observations": 16,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/length-4",
+        "observations": 28,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/length-99",
+        "observations": 230,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/length-100",
+        "observations": 230,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/length-101",
+        "observations": 232,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/tie-slur-rest-0",
+        "observations": 37,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/tie-slur-rest-1",
+        "observations": 37,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/tie-slur-rest-2",
+        "observations": 37,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/load-edits-suffix",
+        "observations": 36,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/hold-pedal",
+        "observations": 26,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/reset-persistence",
+        "observations": 18,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/empty",
+        "observations": 6,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "service/calibration",
+        "observations": 17,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "clock/random-period",
+        "observations": 524,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "debounce/0",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "debounce/7",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "debounce/15",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "debounce/25",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "debounce/31",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      }
+    ],
+    "differences": {}
+  },
+  "wall": {
+    "oracleSha1": "a84bb1758582dbb800001db3663eaf3fb9d0e25d",
+    "machineCommit": "650f3ca7ace2f7570725eda9ca46f98e8e4b3d1b",
+    "scenarios": 85,
+    "sampling": "elapsed wall time",
+    "observations": 2410,
+    "fieldsPerObservation": 125,
+    "replacementSha256": "219a75f35e42bcde72e82e8f2052a0e601499d5d6e63bdc847e761d1b4e0035b",
+    "rows": [
+      {
+        "id": "power-idle",
+        "observations": 1,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "keyboard/individual-0",
+        "observations": 65,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-3-17-25",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-25-3-17",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-17-25-3",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-8-9-10",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/0-0-15-31",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "keyboard/individual-1",
+        "observations": 65,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-3-17-25",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-25-3-17",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-17-25-3",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-8-9-10",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/1-0-15-31",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "keyboard/individual-2",
+        "observations": 65,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-3-17-25",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-25-3-17",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-17-25-3",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-8-9-10",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "priority/2-0-15-31",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "footage/register-0",
+        "observations": 21,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "footage/register-1",
+        "observations": 21,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "footage/register-2",
+        "observations": 21,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/0",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/1",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/2",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/3",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/4",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/5",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/6",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/7",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/8",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/9",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/10",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/11",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/12",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/13",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/14",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/15",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/16",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/17",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/18",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/19",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/20",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/21",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/22",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/23",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/24",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/25",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/26",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/27",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/28",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/29",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/30",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "key-transpose/31",
+        "observations": 8,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/panel-0",
+        "observations": 9,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/pedal-0",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/panel-1",
+        "observations": 9,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/pedal-1",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/panel-2",
+        "observations": 9,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "hold/pedal-2",
+        "observations": 7,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/2-latch-0",
+        "observations": 30,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/2-latch-1",
+        "observations": 46,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/3-latch-0",
+        "observations": 30,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/3-latch-1",
+        "observations": 46,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/4-latch-0",
+        "observations": 30,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "arpeggio/4-latch-1",
+        "observations": 46,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "sequence/length-1",
+        "observations": 16,
+        "differences": {
+          "ram_17": 6
+        },
+        "first": {
+          "ram_17": {
+            "observation": 3,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/length-4",
+        "observations": 28,
+        "differences": {
+          "ram_17": 15
+        },
+        "first": {
+          "ram_17": {
+            "observation": 3,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/length-99",
+        "observations": 230,
+        "differences": {
+          "ram_17": 94
+        },
+        "first": {
+          "ram_17": {
+            "observation": 3,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/length-100",
+        "observations": 230,
+        "differences": {
+          "ram_17": 89
+        },
+        "first": {
+          "ram_17": {
+            "observation": 3,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/length-101",
+        "observations": 232,
+        "differences": {
+          "ram_17": 94
+        },
+        "first": {
+          "ram_17": {
+            "observation": 3,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/tie-slur-rest-0",
+        "observations": 37,
+        "differences": {
+          "ram_17": 16
+        },
+        "first": {
+          "ram_17": {
+            "observation": 1,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/tie-slur-rest-1",
+        "observations": 37,
+        "differences": {
+          "ram_17": 14
+        },
+        "first": {
+          "ram_17": {
+            "observation": 1,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/tie-slur-rest-2",
+        "observations": 37,
+        "differences": {
+          "ram_17": 23
+        },
+        "first": {
+          "ram_17": {
+            "observation": 1,
+            "original": 76,
+            "replacement": 64
+          }
+        }
+      },
+      {
+        "id": "sequence/load-edits-suffix",
+        "observations": 36,
+        "differences": {
+          "ram_17": 8
+        },
+        "first": {
+          "ram_17": {
+            "observation": 2,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/hold-pedal",
+        "observations": 26,
+        "differences": {
+          "ram_17": 10
+        },
+        "first": {
+          "ram_17": {
+            "observation": 3,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/reset-persistence",
+        "observations": 18,
+        "differences": {
+          "ram_17": 6
+        },
+        "first": {
+          "ram_17": {
+            "observation": 2,
+            "original": 12,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "sequence/empty",
+        "observations": 6,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "service/calibration",
+        "observations": 17,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "clock/random-period",
+        "observations": 524,
+        "differences": {},
+        "first": {}
+      },
+      {
+        "id": "debounce/0",
+        "observations": 8,
+        "differences": {
+          "ram_1a": 1,
+          "gate": 1,
+          "ram_15": 1
+        },
+        "first": {
+          "ram_1a": {
+            "observation": 0,
+            "original": 12,
+            "replacement": 0
+          },
+          "gate": {
+            "observation": 6,
+            "original": 0,
+            "replacement": 1
+          },
+          "ram_15": {
+            "observation": 6,
+            "original": 64,
+            "replacement": 192
+          }
+        }
+      },
+      {
+        "id": "debounce/7",
+        "observations": 8,
+        "differences": {
+          "gate": 1
+        },
+        "first": {
+          "gate": {
+            "observation": 1,
+            "original": 1,
+            "replacement": 0
+          }
+        }
+      },
+      {
+        "id": "debounce/15",
+        "observations": 8,
+        "differences": {
+          "gate": 1,
+          "ram_13": 2
+        },
+        "first": {
+          "gate": {
+            "observation": 1,
+            "original": 1,
+            "replacement": 0
+          },
+          "ram_13": {
+            "observation": 5,
+            "original": 0,
+            "replacement": 128
+          }
+        }
+      },
+      {
+        "id": "debounce/25",
+        "observations": 8,
+        "differences": {
+          "ram_0e": 1,
+          "ram_13": 1
+        },
+        "first": {
+          "ram_0e": {
+            "observation": 0,
+            "original": 0,
+            "replacement": 25
+          },
+          "ram_13": {
+            "observation": 5,
+            "original": 0,
+            "replacement": 128
+          }
+        }
+      },
+      {
+        "id": "debounce/31",
+        "observations": 8,
+        "differences": {
+          "ram_0e": 1,
+          "gate": 1,
+          "ram_0d": 1,
+          "ram_13": 1
+        },
+        "first": {
+          "ram_0e": {
+            "observation": 0,
+            "original": 0,
+            "replacement": 31
+          },
+          "gate": {
+            "observation": 1,
+            "original": 1,
+            "replacement": 0
+          },
+          "ram_0d": {
+            "observation": 5,
+            "original": 128,
+            "replacement": 0
+          },
+          "ram_13": {
+            "observation": 5,
+            "original": 0,
+            "replacement": 128
+          }
+        }
+      }
+    ],
+    "differences": {
+      "ram_17": 375,
+      "ram_1a": 1,
+      "gate": 4,
+      "ram_15": 1,
+      "ram_13": 4,
+      "ram_0e": 2,
+      "ram_0d": 1
+    }
+  }
+}

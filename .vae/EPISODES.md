@@ -87,19 +87,7 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/main.ts:231 midi-channel change learn=none: The stand-in MIDI access has one fixed input; unplugging is not modeled.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/state.ts:43 status learn=none: A copy change; browser_check.py still drives power-on and reads the status the boot sets.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/coi.js (was docs/lt8000/coi.js) learn=none: make start sends COOP and COEP itself, so no local check exercises the worker; the file keeps its HYPOTHESIS and falsifier.
-2026-12-09T17:59:55Z s=fa820b97 FINDING docs/vaccine_b (new site) learn=test: site.test.ts counts the controls, checks every parameter name, the rules and that no page or label names the original; browser_check.py drives every view and th
-2026-12-09T17:59:55Z s=fa820b97 FINDING docs/vaccine_b/src/main.ts listBank learn=test: browser_check.py waits for the chosen bank's own first entry and counts distinct names.
-2026-12-09T17:59:55Z s=fa820b97 FINDING docs/vaccine_b/src/takes.test.ts learn=test: takes.test.ts encodes the verified properties.
-2026-12-09T17:59:55Z s=fa820b97 FINDING docs/vaccine_b/src/panel.ts AMOUNTS learn=test: site.test.ts requires every AMOUNT label to fit 16 characters.
-2026-12-09T17:59:55Z s=fa820b97 FINDING scripts/best-of-takes.py:25 best learn=verifier: The script exits non-zero when the folder holds no recordings, so a further rename fails make best-of loudly instead of writing an empty best-of.
 2026-12-09T17:59:55Z s=fa820b97 FINDING docs/jl8000/src/lcd.ts LcdColors learn=none: Colours are a look, checked by eye; both browser checks read the display text, not its colours.
-2026-12-09T18:04:42Z s=61830ff7 FAIL tests.unit,tests.e2e.1
-2026-12-09T18:14:52Z s=61830ff7 DONE fp=5931ae425a00 cov=95.7% paths=.vscode/settings.json,docs/jl8000/README.md,docs/jl8000/src/lcd.ts,docs/jl8000/src/main.tsx(+7)
-2026-12-09T18:25:54Z s=fa820b97 DONE fp=9a72764f0570 cov=95.7% paths=ARCH.md,Makefile,README.md,VERIFICATION.md(+109)
-2026-12-09T18:25:54Z s=fa820b97 FINDING src/transport/live.ts:42 VaSynth.onmidiout learn=test: docs/lt8000/browser_check.py powers on with a 4 s preroll and requires display text; it failed before the fix and passes after.
-2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:17 Jp8000 constructor learn=test: Same browser_check.py power-on assertion.
-2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:47 capture learn=memory: .vae/MEMORY.md records that RQ1 must go one block at a time (docs/lt8000/src/protocol.test.ts).
-2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/styles.css:30 [hidden] learn=test: browser_check.py waits for the render result to become visible and downloads the WAV from it.
 2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/README.md:46 B01 learn=verifier: vae.py prose flags UNKNOWN lines in README pages.
 2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/main.ts:222 enableMidi learn=test: browser_check.py plays the stand-in keyboard right after power-on, then sets None and hears nothing.
 2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/main.ts:125 armSync learn=test: browser_check.py measures three preset changes and requires each below 750 ms (464-488 ms after the fix).
@@ -108,3 +96,15 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-09T19:24:20Z s=61830ff7 DONE fp=637875d5de31 cov=95.7% paths=.vscode/settings.json,Makefile,README.md,demo/app.ts(+17)
 2026-12-09T20:19:41Z s=61830ff7 DONE fp=9cff276b321b cov=95.7% paths=.vscode/settings.json,docs/jl8000/README.md,docs/jl8000/browser_check.py,docs/jl8000/src/controls.tsx(+3)
 2026-12-09T20:19:41Z s=61830ff7 FINDING docs/jl8000/README.md:31 P (precision) learn=none: A wording imprecision in a page; no rule kind can check a timing sentence against the reply order.
+2026-12-09T22:35:37Z s=fa820b97 FAIL coverage
+2026-12-09T22:38:06Z s=fa820b97 FAIL prose,tests.unit,tests.e2e.1,coverage,ls101.engine
+2026-12-10T00:17:53Z s=61830ff7 DONE fp=3b51250fbea8 cov=89.5% paths=.vscode/settings.json,ARCH.md,Makefile,README.md(+91)
+2026-12-10T00:17:53Z s=61830ff7 FINDING src/ls101/device.ts:midi pattern branch learn=test: tests/ls101/driver.test.ts: ls101Pattern throws for 40 and 105; a raw out-of-range packet leaves the render running and the stored sequence unchanged.
+2026-12-10T00:17:53Z s=61830ff7 FINDING docs/ls101/src/main.tsx:action load + poll; native/ls101/driver.h:CMD_load learn=test: tests/ls101/driver.test.ts (Legato 0 + Load in one step leaves HOLD off; the unfixed engine gives HOLD 1) and docs/ls101/browser_check.py Hold steps.
+2026-12-10T00:17:53Z s=61830ff7 FINDING docs/ls101/src/main.tsx:action hold/arp learn=test: docs/ls101/browser_check.py: Hold on, Load clears it on the panel, one click engages it again, one more releases it.
+2026-12-10T00:17:53Z s=61830ff7 FINDING docs/ls101/src/main.tsx:presetActions.import; docs/ls101/src/state.ts:validPreset learn=test: tests/ls101/site.test.ts.
+2026-12-10T00:17:53Z s=61830ff7 FINDING Makefile:ls101-rom learn=memory: .vae/MEMORY.md ls101 build line; a Makefile text rule would pin one recipe, tests/ls101/build.test.ts covers the build itself.
+2026-12-10T00:17:53Z s=61830ff7 FINDING docs/ls101/README.md:Package API learn=none: A documentation error from the variant; no rule kind checks prose against the built file list.
+2026-12-10T00:17:53Z s=61830ff7 FINDING ARCH.md:3 learn=none: Merge artifact in prose.
+2026-12-10T00:17:53Z s=61830ff7 FINDING README.md:7 P learn=none: Prose precision.
+2026-12-10T00:17:53Z s=61830ff7 FINDING native/ls101/README.md:Reference R03 learn=none: Prose precondition.

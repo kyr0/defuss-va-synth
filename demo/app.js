@@ -4693,9 +4693,9 @@ var init_transport = __esm({
   }
 });
 
-// src/index.ts
-var src_exports = {};
-__export(src_exports, {
+// src/firmware-host.ts
+var firmware_host_exports = {};
+__export(firmware_host_exports, {
   FIRMWARE: () => FIRMWARE,
   FREE_JP8000_SHA256: () => FREE_JP8000_SHA256,
   OfflineVaSynth: () => OfflineVaSynth,
@@ -4703,8 +4703,8 @@ __export(src_exports, {
   describeFirmware: () => describeFirmware,
   identifyFirmware: () => identifyFirmware
 });
-var init_src = __esm({
-  "src/index.ts"() {
+var init_firmware_host = __esm({
+  "src/firmware-host.ts"() {
     "use strict";
     init_transport();
     init_device();
@@ -15344,7 +15344,7 @@ async function selectFile(file) {
   state("reading", file.name);
   try {
     const bytes = await readFirmware(file);
-    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562 } = await Promise.resolve().then(() => (init_src(), src_exports));
+    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562 } = await Promise.resolve().then(() => (init_firmware_host(), firmware_host_exports));
     const { model: listed, variant, sha256 } = await describeFirmware2(bytes);
     if (version !== generation) return;
     const detected = listed ?? model();
@@ -15396,7 +15396,7 @@ async function loadFreeFirmware() {
     const response = await fetch(freeFirmwareUrl);
     if (!response.ok) throw new Error(`Could not load the free firmware (${response.status})`);
     const bytes = new Uint8Array(await response.arrayBuffer());
-    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562 } = await Promise.resolve().then(() => (init_src(), src_exports));
+    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562 } = await Promise.resolve().then(() => (init_firmware_host(), firmware_host_exports));
     const { model: listed, sha256 } = await describeFirmware2(bytes);
     if (listed !== "jp8000" || sha256 !== FREE_JP8000_SHA2562) throw new Error("The bundled free firmware is not the listed release.");
     const image = { bytes, filename: "jp8000-free.bin", programs: readPrograms("jp8000", bytes), free: true, verified: true };
@@ -15453,7 +15453,7 @@ async function playBestOf() {
     if (!showcase) {
       button("best-of-play").disabled = true;
       say("best-of-status", "Starting the free firmware for the best-of\u2026");
-      const { VaSynth: Instrument } = await Promise.resolve().then(() => (init_src(), src_exports));
+      const { VaSynth: Instrument } = await Promise.resolve().then(() => (init_firmware_host(), firmware_host_exports));
       const synth2 = await Instrument.open({
         model: "jp8000",
         firmware: image.bytes.slice(),
@@ -15518,7 +15518,7 @@ async function power() {
     if (version !== generation) return;
     const controller = new AbortController();
     boot = controller;
-    const { VaSynth: Instrument } = await Promise.resolve().then(() => (init_src(), src_exports));
+    const { VaSynth: Instrument } = await Promise.resolve().then(() => (init_firmware_host(), firmware_host_exports));
     if (version !== generation) return;
     const opened = await Promise.allSettled(
       planned.map(

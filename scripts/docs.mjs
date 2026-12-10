@@ -8,6 +8,7 @@ import { copyFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const sites = [
+  { dir: 'docs/ls101', engine: 'ls101', workers: ['render-worker'], extra: ['firmware/ls101.bin'] },
   { dir: 'docs/jl8000', engine: 'je8086', workers: ['render-worker'], extra: ['firmware/jp8000-free.bin'] },
   { dir: 'docs/vaccine_b', engine: 'osirus', workers: ['render-worker'], extra: [] },
 ];
@@ -18,7 +19,7 @@ for (const { dir, engine, workers, extra } of sites) {
   });
   await rm(`${dir}/lib`, { recursive: true, force: true });
   await mkdir(`${dir}/lib`, { recursive: true });
-  for (const file of ['worker.js', 'worklet.js', `${engine}_engine.mjs`, `${engine}_engine.wasm`]) await copyFile(`dist/${file}`, `${dir}/lib/${file}`);
+  for (const file of ['worker.js', 'worklet.js', ...(engine === 'ls101' ? [] : [`${engine}_engine.mjs`]), `${engine}_engine.wasm`]) await copyFile(`dist/${file}`, `${dir}/lib/${file}`);
   for (const file of extra) await copyFile(file, `${dir}/lib/${file.split('/').pop()}`);
   console.log(`${dir}: ${['app.js', 'app.css', ...workers.map((w) => `${w}.js`)].join(', ')} and lib/ built`);
 }

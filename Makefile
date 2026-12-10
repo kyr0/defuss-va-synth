@@ -26,6 +26,7 @@ ALIVE = [ -f $(PID) ] && kill -0 "$$(cat $(PID))" 2>/dev/null
 URL   = tail -n +$$(($${n:-0}+1)) $(LOG).stdout 2>/dev/null | sed -n 's/.* url=\([^ ]*\).*/\1/p' | tail -1
 
 .PHONY: help setup start stop restart status log metrics firmware best-of docs bench test coverage lint e2e verify re-jp8000
+.PHONY: ls101-rom ls101-engine ls101-oracle
 .DEFAULT_GOAL := help
 
 help: ## list the verbs with their usage (default goal)
@@ -36,7 +37,7 @@ help: ## list the verbs with their usage (default goal)
 setup: ## install locked dependencies and the Chromium integration driver
 	bun install --frozen-lockfile
 	uv venv --allow-existing --python 3.12 tmp/venv
-	uv pip install --python tmp/venv playwright==1.62.0
+	uv pip install --python tmp/venv playwright==1.62.0 pycparser==3.0
 	tmp/venv/bin/python -m playwright install chromium
 
 # No service (library)? Replace start..log with one line: start stop restart status log: ; @echo "∅ $@: no service"
@@ -98,7 +99,7 @@ engines: ## rebuild the two native cores from included source with Emscripten 5.
 build: ## rebuild TypeScript, demo, worker, worklet and declarations
 	bun run build
 
-docs: build ## build the JL8000 site into docs/jl8000 (bundle and lib/, gitignored); make start serves it at /docs/jl8000/
+docs: build ## build the three static instrument sites under docs/
 	node scripts/docs.mjs
 
 re-jp8000: ## trace and list the JL8000 firmware into output/re/jp8000, with symbols.txt and facts.txt for jl8000-firmware-oss (JP_ROM, JP8000_OSS; needs tmp/emsdk)
@@ -123,3 +124,14 @@ re-jp8000: ## trace and list the JL8000 firmware into output/re/jp8000, with sym
 
 release-check: ## check source digests and qualify the exact public API and native modules
 	node scripts/check-release.mjs
+
+ls101-rom: ## compile the independent controller C into the physical 2 KiB ROM
+	tmp/venv/bin/python native/ls101/build_rom.py --output firmware/ls101.bin
+ls101-engine: ls101-rom ## build engines/ls101_engine.wasm: the voice, the MCS-48 CPU and firmware/ls101.bin (emsdk clang)
+	python3 scripts/build-ls101.py
+LS101_ORACLE_ARGS = --lemus "$(LEMUS)" --reference "$(LS101_ORIGINAL_ROM)" --replacement firmware/ls101.bin
+ls101-oracle: ## compare latch-relative state, elapsed-time state and all 32 key latencies on the Lemus board
+	python3 tests/ls101/rom_compare.py $(LS101_ORACLE_ARGS) --out output/ls101-oracle/scans.json --scans --strict
+	python3 tests/ls101/rom_compare.py $(LS101_ORACLE_ARGS) --out output/ls101-oracle/latch.json --boundary --strict
+	python3 tests/ls101/rom_compare.py $(LS101_ORACLE_ARGS) --out output/ls101-oracle/wall.json
+	python3 tests/ls101/timing.py $(LS101_ORACLE_ARGS) --out output/ls101-oracle/timing.json

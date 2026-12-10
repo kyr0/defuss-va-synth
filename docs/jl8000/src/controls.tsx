@@ -19,14 +19,14 @@ export const lines = (s: string) => s.split('\n').flatMap((line, i) => (i ? [<br
  *  drags at a tenth of that. VERIFIED: browser_check.py drags 60px sideways, 150px below a knob, and gets half its range. */
 export const DRAG_RADIUS = 10000, DRAG_TRAVEL = 120;
 
-export type Pot = { id: string; label: string; fader: number; param: string; min?: number; max?: number; origin?: number; marks?: [string, string]; aria?: string };
+export type Pot = { elementId?: string; initial?: number; id: string; label: string; fader: number; param: string; min?: number; max?: number; origin?: number; marks?: [string, string]; aria?: string };
 const ariaOf = (p: { label: string; aria?: string }) => p.aria ?? p.label.replace(/\n/g, ' ');
 
 export const Knob = (p: Pot) => {
-  const min = p.min ?? 0, max = p.max ?? 127, origin = p.origin ?? min, id = `pot-${p.id}`;
+  const min = p.min ?? 0, max = p.max ?? 127, origin = p.origin ?? min, id = p.elementId ?? `pot-${p.id}`;
   return (
     <div class="knob jp-knob" data-size="sm" data-origin={origin} data-default={origin} data-marks={p.marks?.join('|')} data-radius={DRAG_RADIUS} data-travel={DRAG_TRAVEL}>
-      <input class="knob-input" type="range" id={id} name={p.id} min={min} max={max} step="1" value={origin} data-fader={p.fader} data-param={p.param} aria-label={ariaOf(p)} />
+      <input class="knob-input" type="range" id={id} name={p.id} min={min} max={max} step="1" value={p.initial ?? origin} data-fader={p.fader} data-param={p.param} aria-label={ariaOf(p)} />
       <label class="knob-label" for={id}>{lines(p.label)}</label>
       <output class="knob-value" for={id}>{origin}</output>
       {p.marks && <span class="jp-marks" aria-hidden="true"><span>{lines(p.marks[0])}</span><span>{lines(p.marks[1])}</span></span>}
@@ -36,9 +36,9 @@ export const Knob = (p: Pot) => {
 
 export const Fader = (p: Pot) => (
   <div class="jp-fader">
-    <label class="jp-label" for={`pot-${p.id}`}>{lines(p.label)}</label>
+    <label class="jp-label" for={p.elementId ?? `pot-${p.id}`}>{lines(p.label)}</label>
     <div class="jp-slot">
-      <input class="slider" type="range" data-orientation="vertical" id={`pot-${p.id}`} name={p.id} min="0" max="127" step="1" value="0" data-fader={p.fader} data-param={p.param} aria-label={ariaOf(p)} />
+      <input class="slider" type="range" data-orientation="vertical" id={p.elementId ?? `pot-${p.id}`} name={p.id} min={p.min ?? 0} max={p.max ?? 127} step="1" value={p.initial ?? 0} data-fader={p.fader} data-param={p.param} aria-label={ariaOf(p)} />
     </div>
   </div>
 );

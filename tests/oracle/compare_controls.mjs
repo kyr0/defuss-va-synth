@@ -8,11 +8,11 @@ import { pathToFileURL } from "node:url";
 const [model, romPath, nativeDir, output, entryPath, mode='jit'] = process.argv.slice(2);
 const models = { jp8000: [88200, 573300], "virus-b": [46875, 304688] };
 if (!(model in models) || !romPath || !nativeDir || !output)
-    throw Error("Usage: node compare_controls.mjs jp8000|virus-b ROM NATIVE_DIR|NATIVE_RECEIPT.json REPORT.json [dist/index.js] [jit|desktop-jit]");
+    throw Error("Usage: node compare_controls.mjs jp8000|virus-b ROM NATIVE_DIR|NATIVE_RECEIPT.json REPORT.json [dist/firmware-host.js] [jit|desktop-jit]");
 
 const recorded = nativeDir?.endsWith(".json") ? JSON.parse(await readFile(nativeDir, "utf8")) : null;
 if (recorded && (recorded.model !== model || recorded.mode !== mode)) throw Error("Native digest receipt is for another model or mode");
-const entry = entryPath ? pathToFileURL(resolve(entryPath)) : new URL("../../dist/index.js", import.meta.url);
+const entry = entryPath ? pathToFileURL(resolve(entryPath)) : new URL("../../dist/firmware-host.js", import.meta.url);
 const { OfflineVaSynth } = await import(entry);
 const hash = data => createHash("sha256").update(data).digest("hex");
 const firmware = await readFile(romPath);

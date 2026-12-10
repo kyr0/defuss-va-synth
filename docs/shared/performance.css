@@ -1,0 +1,11 @@
+.jp-lever { position: relative; width: 108px; height: 64px; border-radius: 32px; background: radial-gradient(ellipse at 50% 40%, #222a3e, #070a12 70%); border: 2px solid #03050a; touch-action: none; cursor: grab; }
+.jp-lever input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.jp-lever:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
+.jp-lever-knob { position: absolute; left: calc(50% - 9px + var(--x, 0) * 38px); top: calc(50% - 14px - var(--y, 0) * 14px); width: 18px; height: 28px; border-radius: 4px; background: linear-gradient(90deg, #11151f, #3a4255 50%, #11151f); box-shadow: 0 3px 4px rgb(0 0 0 / 0.6); pointer-events: none; }
+.jp-keys { position: relative; height: 170px; --w: calc(100% / var(--whites)); }
+.jp-key { position: absolute; top: 0; padding: 0; border: 0; touch-action: none; cursor: pointer; }
+.jp-white { left: calc(var(--i) * var(--w)); width: calc(var(--w) - 2px); height: 100%; border-radius: 0 0 4px 4px; background: linear-gradient(180deg, #d8d8d2, #f7f6f1 12%, #fff 85%, #e6e4dc); box-shadow: inset 0 -6px 0 #d8d6cd, 0 2px 2px rgb(0 0 0 / 0.5); }
+.jp-black { left: calc((var(--i) + 0.5) * var(--w) - var(--w) * 0.31); width: calc(var(--w) * 0.62); height: 62%; z-index: 1; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, #000, #22252d 80%, #0b0c10); box-shadow: inset 0 -5px 0 #050608, 0 3px 4px rgb(0 0 0 / 0.6); }
+.jp-white.jp-down { background: linear-gradient(180deg, #c9c8c1, #ecebe5 20%, #f2f1ec); box-shadow: inset 0 -2px 0 #d0cec5; }
+.jp-black.jp-down { background: linear-gradient(180deg, #000, #15171c); box-shadow: inset 0 -2px 0 #050608; }
+.jp-key.jp-echo { box-shadow: inset 0 -10px 12px -6px rgb(255 106 42 / 0.75); }

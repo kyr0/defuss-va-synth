@@ -60,3 +60,6 @@ RULES.append({"id":"esp.descriptor", "kind":"command", "command":"python3 .vae/c
               "claim":"The native ESP descriptor and the host reader agree on its length."})
 RULES.append({"id":"firmware.private", "kind":"regex", "path":".gitignore", "pattern":r"(?m)^firmware/",
               "claim":"user flash images in firmware/ never enter git (input/ is ignored by input/*)"})
+
+RULES.append({"id":"ls101.engine","kind":"command","command":"python3 .vae/checks/ls101-engine.py",
+              "claim":"The released 80C49 program and WASM match the pin/RAM and ROM-enabled audio comparisons."})

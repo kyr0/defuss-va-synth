@@ -14,7 +14,7 @@ export const LOW = 36, KEYS = 49;
 const black = (n: number) => [1, 3, 6, 8, 10].includes(n % 12);
 type Send = (bytes: Uint8Array) => void;
 
-export function createKeyboard({ send, octave, setOctave, channel }: { send: Send; octave: () => number; setOctave: (o: number) => void; channel: number }) {
+export function createKeyboard({ send, octave, setOctave, channel, low = LOW, count = KEYS }: { low?: number; count?: number; send: Send; octave: () => number; setOctave: (o: number) => void; channel: number }) {
   const held = new Map<number, number>(); // pointer id → note
   const down = new Set<number>();
   const root = createRef<HTMLElement>();
@@ -60,13 +60,13 @@ export function createKeyboard({ send, octave, setOctave, channel }: { send: Sen
   const Keys = () => {
     const keys = [];
     let white = 0;
-    for (let n = LOW; n < LOW + KEYS; n++) {
+    for (let n = low; n < low + count; n++) {
       const b = black(n);
       keys.push(<button type="button" class={`jp-key ${b ? 'jp-black' : 'jp-white'}`} data-note={n} style={`--i:${b ? white - 0.5 : white}`} aria-label={noteName(n)} tabindex="-1" />);
       if (!b) white++;
     }
     return (
-      <div ref={root} class="jp-keys" style={`--whites:${white}`} role="group" aria-label={`Performance keyboard, ${KEYS} keys`}
+      <div ref={root} class="jp-keys" style={`--whites:${white}`} role="group" aria-label={`Performance keyboard, ${count} keys`}
         onPointerDown={press} onPointerMove={slide} onPointerUp={release} onPointerCancel={release}>{keys}</div>
     );
   };

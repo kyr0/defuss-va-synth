@@ -1,8 +1,9 @@
 import { Session, type DeviceOptions } from './session.ts';
 import { type TimedMidi } from './events.ts';
+import type { RenderDevice } from './session.ts';
 export declare class OfflineVaSynth extends Session {
     private readonly sampleRate;
-    private constructor();
+    protected constructor(device: RenderDevice, preroll: number, sampleRate: number);
     /** Seconds since musical frame zero, after any explicit preroll. */
     scheduleTimed(events: readonly TimedMidi[]): void;
     static open(options: DeviceOptions & {

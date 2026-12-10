@@ -1,3 +1,4 @@
+import { openLs101Device } from '../ls101/device.ts';
 import { openDevice } from '../device.ts';
 import { AudioPipe, CHUNK, CTRL } from './pipe.ts';
 import { Session } from './session.ts';
@@ -70,7 +71,9 @@ async function start(cmd:InitCommand): Promise<void> {
   if(initializing||session||closing) throw new Error('Invalid worker initialization');
   initializing=true;
   pipe=new AudioPipe(cmd.pipe);
-  const device=await openDevice(cmd.model,cmd.firmware,cmd.rate,new URL(cmd.base),cmd.mode,true,cmd.allowUnverified===true);
+  const base=new URL(cmd.base);
+  const device=cmd.model==='ls101' ? await openLs101Device(cmd.rate,base,cmd.preroll)
+    : await openDevice(cmd.model,cmd.firmware,cmd.rate,base,cmd.mode,true,cmd.allowUnverified===true);
   if(closing) { device.close(); throw new Error('Synth closed during initialization'); }
   session=new Session(device,cmd.preroll);
   if(cmd.initialEvents) session.schedule(cmd.initialEvents);

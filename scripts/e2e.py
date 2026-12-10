@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as work:
     (consumer/'check.mjs').write_text("""
 import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
-import { VaSynth, OfflineVaSynth, identifyFirmware } from 'defuss-va-synth';
+import { VaSynth, OfflineVaSynth, identifyFirmware, ls101Control } from 'defuss-va-synth';
 const base=new URL('./',import.meta.resolve('defuss-va-synth'));
 await assert.rejects(identifyFirmware(new Uint8Array(8)),/512 KiB/);
 await assert.rejects(OfflineVaSynth.open({model:'virus-b',firmware:new Uint8Array(524288),sampleRate:48000}),/Unrecognized firmware/);
@@ -44,7 +44,14 @@ for (const name of ['osirus','je8086']) {
   assert.notEqual(module._gmr_load_rom(handle,0,0),0);
   module._gmr_destroy(handle);
 }
-console.log(JSON.stringify({packagedEngines:2,bothHandlesDestroyed:true,invalidInputsRejected:true}));
+const ls=await OfflineVaSynth.open({model:'ls101',sampleRate:48000});
+ls.schedule([{frame:0,bytes:ls101Control('vcaMode',1)},{frame:47,bytes:Uint8Array.of(0x90,69,100)}]);
+const lsAudio=ls.render(4096);
+assert.deepEqual(lsAudio.left,lsAudio.right);
+assert.ok(lsAudio.left.subarray(0,47).every(x=>x===0));
+assert.ok(lsAudio.left.some(x=>Math.abs(x)>0.02));
+ls.close();
+console.log(JSON.stringify({packagedEngines:3,bothHandlesDestroyed:true,invalidInputsRejected:true,ls101ScheduledFrame:47}));
 """)
     (consumer/'check.ts').write_text('''
 import { VaSynth, type LiveOptions, type TimedMidi } from 'defuss-va-synth';
@@ -53,6 +60,7 @@ export async function play(options:LiveOptions, score:TimedMidi[]) {
     const s=await VaSynth.open(options);
     try { await s.scheduleTimed(score); } finally { await s.close(); }
 }
+export const ls101 = () => OfflineVaSynth.open({model:'ls101',sampleRate:48000});
 export const offline = OfflineVaSynth.open;
 ''')
     subprocess.run(['node',root/'node_modules/typescript/bin/tsc','--strict','--noEmit',
@@ -71,5 +79,6 @@ site=json.loads(capture(['python3','docs/jl8000/browser_check.py',str(out/'e2e')
 # The Vaccine B site (docs/vaccine_b): every route and the panel; with the user's own image, the panel on the running firmware.
 # VERIFIED: its summary lands in output/e2e/vaccine-b-site.json and in consumer.json under 'vaccineB'.
 vaccine=json.loads(capture(['python3','docs/vaccine_b/browser_check.py',str(out/'e2e'),*browser,*(['--firmware',str(firmware['virus-b'])] if 'virus-b' in firmware else [])]).strip().splitlines()[-1])
-(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site,'vaccineB':vaccine},indent=2)+'\n')
+ls101=json.loads(capture(['python3','docs/ls101/browser_check.py',str(out/'e2e'),*browser]).strip().splitlines()[-1])
+(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site,'vaccineB':vaccine,'ls101':ls101},indent=2)+'\n')
 print(out/'consumer.json')

@@ -20,7 +20,7 @@ for (const [model,engine,receipt,mode] of [
   assert.equal(report.maxAbsError,0);
   assert.equal(report.nativeSha256,report.renderedSha256);
   assert.equal(report.traceSha256,await sha('tests/oracle/'+model+'.tsv'));
-  assert.equal(report.hostSha256,await sha('dist/index.js'),'Requalify the public host');
+  assert.equal(report.hostSha256,await sha('dist/firmware-host.js'),'Requalify the firmware host');
   for (const [suffix,key] of [['.wasm','wasmSha256'],['.mjs','factorySha256']]) {
     const name=engine+'_engine'+suffix;
     assert.equal(report[key],await sha('engines/'+name),'Requalify '+name);

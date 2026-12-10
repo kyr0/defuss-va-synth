@@ -22,10 +22,9 @@ const server=createServer(async(req,res)=>{
     const area=pathname.split('/')[1];
     if(!['demo','dist','firmware','docs'].includes(area))throw Error();
     const file=await realpath(resolve(root,'.'+pathname));
-    // firmware/ also holds the user's own ROMs (make firmware): only the bundled free JL8000 image is served from it.
-    // VERIFIED: tests/serve.test.ts gets 404 for any other file there.
-    // VERIFIED: the site's copy of the free image (make docs) is the only other .bin served; browser_check.py boots it.
-    const image=['firmware/jp8000-free.bin','docs/jl8000/lib/jp8000-free.bin'].some(f=>file===resolve(root,f));
+    // Only the two bundled open firmware images and their static-site copies are public.
+    const images = ['firmware/jp8000-free.bin', 'docs/jl8000/lib/jp8000-free.bin', 'firmware/ls101.bin', 'docs/ls101/lib/ls101.bin'];
+    const image = images.some(path => file === resolve(root, path));
     const type=image?'application/octet-stream':area==='firmware'?undefined:mime[extname(file)];
     if(!file.startsWith(resolve(root,area)+sep)||!type)throw Error();
     const handle=await open(file,'r');

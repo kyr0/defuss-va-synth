@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { OfflineVaSynth } from '../dist/index.js';
+import { OfflineVaSynth } from '../dist/firmware-host.js';
 const [model, romPath, nativePath, mode='jit', jsonPath, pcmPath]=process.argv.slice(2);
 if (!['jp8000','virus-b'].includes(model)||!romPath||!nativePath||!jsonPath) throw Error('Usage: qualify.mjs jp8000|virus-b ROM REFERENCE.f32|RECEIPT.json jit|desktop-jit|interpreter REPORT.json [PRIVATE.f32]');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -42,7 +42,7 @@ for(let i=0;i<pcm.length;i++){
 }
 // Against a digest only identical bytes are measurable: equal digests mean zero error at every sample.
 if(!ref && renderedSha256!==nativeSha256){maxAbsError=null;sse=null;firstDifferentFrame=null;}
-const report={model,mode,node:process.version,firmwareSha256:sha(rom),traceSha256:sha(trace),hostSha256:sha(await readFile(new URL('../dist/index.js',import.meta.url))),factorySha256:sha(await readFile(new URL(`../dist/${model==='jp8000'?'je8086':'osirus'}_engine.mjs`,import.meta.url))),wasmSha256:sha(await readFile(new URL(`../dist/${model==='jp8000'?'je8086':'osirus'}_engine.wasm`,import.meta.url))),nativeSha256,renderedSha256,nativeSource:receipt?'receipt digest':'pcm',rate,frames,peak,firstDifferentFrame,maxAbsError,rmsError:sse===null?null:Math.sqrt(sse/pcm.length),snrDb:sse===null?null:sse?10*Math.log10(power/sse):'infinite',bitExact:renderedSha256===nativeSha256,nativeToleranceMet:maxAbsError!==null&&maxAbsError<=1e-5,bootMs:t1-t0,renderMs:dt,realtimeMultiple:(1000*frames/rate)/dt,stats};
+const report={model,mode,node:process.version,firmwareSha256:sha(rom),traceSha256:sha(trace),hostSha256:sha(await readFile(new URL('../dist/firmware-host.js',import.meta.url))),factorySha256:sha(await readFile(new URL(`../dist/${model==='jp8000'?'je8086':'osirus'}_engine.mjs`,import.meta.url))),wasmSha256:sha(await readFile(new URL(`../dist/${model==='jp8000'?'je8086':'osirus'}_engine.wasm`,import.meta.url))),nativeSha256,renderedSha256,nativeSource:receipt?'receipt digest':'pcm',rate,frames,peak,firstDifferentFrame,maxAbsError,rmsError:sse===null?null:Math.sqrt(sse/pcm.length),snrDb:sse===null?null:sse?10*Math.log10(power/sse):'infinite',bitExact:renderedSha256===nativeSha256,nativeToleranceMet:maxAbsError!==null&&maxAbsError<=1e-5,bootMs:t1-t0,renderMs:dt,realtimeMultiple:(1000*frames/rate)/dt,stats};
 if(pcmPath)await writeFile(pcmPath,new Uint8Array(pcm.buffer));
 await writeFile(jsonPath,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report));

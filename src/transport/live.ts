@@ -3,7 +3,8 @@ import type { Command, Reply } from './protocol.ts';
 import { assetURL, validatePreroll, type DeviceOptions } from './session.ts';
 import { secondsToFrames, type ScheduledMidi, type TimedMidi } from './events.ts';
 
-export interface LiveOptions extends DeviceOptions {
+type WiredLs101 = Pick<DeviceOptions,'firmware'|'assetBase'|'initialEvents'|'prerollFrames'> & {model:'ls101'; mode?:never; allowUnverifiedFirmware?:never};
+export type LiveOptions = (DeviceOptions | WiredLs101) & {
   context: AudioContext;
   /** Output frames of producer lookahead. Higher values tolerate longer scheduling pauses. */
   latencyFrames?: number;
@@ -53,7 +54,7 @@ export class VaSynth {
     while (this.earlyBytes > 1024 * 1024) this.earlyBytes -= this.early.shift()!.length;
   }
 
-  private constructor(private ctx:AudioContext,base:URL,storage:ReturnType<typeof allocatePipe>) {
+  protected constructor(private ctx:AudioContext,base:URL,storage:ReturnType<typeof allocatePipe>) {
     this.pipe=new AudioPipe(storage);
     this.output=new AudioWorkletNode(ctx,'defuss-va-output-v1',{
       numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2],processorOptions:storage,

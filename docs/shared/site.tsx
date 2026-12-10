@@ -51,7 +51,7 @@ export function download(blob: Blob, name: string) {
   a.href = URL.createObjectURL(blob); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-const syxName = (name: string) => `${name.replace(/[^\w.-]+/g, '_') || 'preset'}.syx`;
+const presetFile = (name: string, extension: string) => `${name.replace(/[^\w.-]+/g, '_') || 'preset'}.${extension}`;
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 type Preset = { id: string; name: string; saved: string };
@@ -64,8 +64,8 @@ export type PresetActions<P extends Preset> = {
 };
 
 /** The Presets view: store the current sound under a name, rename, load, export and delete presets, import .syx. */
-export function PresetsView<P extends Preset>({ library, nameLength, placeholder, description, exportName, actions }: {
-  library: Store<{ presets: P[] }>; nameLength: number; placeholder: string; description: string; exportName: string; actions: PresetActions<P>;
+export function PresetsView<P extends Preset>({ library, nameLength, placeholder, description, exportName, actions, extension = 'syx' }: {
+  library: Store<{ presets: P[] }>; nameLength: number; placeholder: string; description: string; exportName: string; extension?: string; actions: PresetActions<P>;
 }) {
   const message = createRef<HTMLElement>(), name = createRef<HTMLInputElement>();
   const say = (text: string) => { message.current!.textContent = text; };
@@ -82,7 +82,7 @@ export function PresetsView<P extends Preset>({ library, nameLength, placeholder
         <td class="table-cell muted">{new Date(p.saved).toLocaleString()}</td>
         <td class="table-cell actions">
           <button class="btn" data-size="sm" type="button" data-action="load" data-id={p.id} onClick={() => run(() => actions.load(p))}>Load</button>
-          <button class="btn" data-size="sm" data-variant="outline" type="button" data-action="export" data-id={p.id} onClick={() => download(actions.syx([p]), syxName(p.name))}>Export</button>
+          <button class="btn" data-size="sm" data-variant="outline" type="button" data-action="export" data-id={p.id} onClick={() => download(actions.syx([p]), presetFile(p.name, extension))}>Export</button>
           <button class="btn" data-size="sm" data-variant="ghost" type="button" data-action="delete" data-id={p.id}
             onClick={() => library.update((l) => ({ presets: l.presets.filter((q) => q.id !== p.id) }))}>Delete</button>
         </td>
@@ -106,15 +106,15 @@ export function PresetsView<P extends Preset>({ library, nameLength, placeholder
         </table>
       </div>
       <div class="row">
-        <label class="btn" data-variant="outline" for="preset-import">Import .syx…</label>
-        <input class="sr-only" type="file" id="preset-import" accept=".syx,.mid,application/octet-stream" onChange={(e: Event) => {
+        <label class="btn" data-variant="outline" for="preset-import">Import .{extension}…</label>
+        <input class="sr-only" type="file" id="preset-import" accept={extension === 'syx' ? '.syx,.mid,application/octet-stream' : `.${extension}`} onChange={(e: Event) => {
           const input = e.currentTarget as HTMLInputElement, file = input.files?.[0];
           input.value = '';
           if (file) run(() => actions.import(file));
         }} />
         <Reactive tag="span" store={library} render={() => (
           <button class="btn" data-variant="outline" type="button" id="preset-export-all" disabled={!library.value.presets.length}
-            onClick={() => download(actions.syx(library.value.presets), exportName)}>Export all as .syx</button>
+            onClick={() => download(actions.syx(library.value.presets), exportName)}>Export all as .{extension}</button>
         )} />
       </div>
       <p ref={message} class="muted" id="preset-message" role="status" />
@@ -175,21 +175,21 @@ export function RenderView({ description, session, prefs, onRecord, onRender }: 
 /** Renders the recorded take offline in the site's render worker (render-worker.js beside the page), with the
  *  firmware `firmware()` gives, into session.render: progress, then the WAV's URL and file name, or the failure. */
 export async function renderTake({ session, prefs, assetBase, firmware, prefix }: {
-  session: Store<RenderSession>; prefs: Store<RenderPrefs>; assetBase: URL; firmware: () => Promise<{ bytes: Uint8Array; verified: boolean }>; prefix: string;
+  session: Store<RenderSession>; prefs: Store<RenderPrefs>; assetBase: URL; firmware?: () => Promise<{ bytes: Uint8Array; verified: boolean }>; prefix: string;
 }) {
   const take = session.value.take;
   if (!take) return;
   const { sampleRate, tail } = prefs.value;
   try {
-    const image = await firmware();
+    const image = await firmware?.();
     setRender(session, { state: 'rendering', progress: 0, message: 'Rendering offline…' });
     const worker = new Worker(new URL('./render-worker.js', location.href), { type: 'module' });
-    const job = { firmware: image.bytes.slice(), verified: image.verified, assetBase: assetBase.href, take, sampleRate, tail };
+    const job = { firmware: image?.bytes.slice(), verified: image?.verified, assetBase: assetBase.href, take, sampleRate, tail };
     const started = Date.now();
     const wav = await new Promise<ArrayBuffer>((resolve, reject) => {
       worker.onmessage = ({ data }) => { if (data.error) reject(new Error(data.error)); else if (data.wav) resolve(data.wav); else setRender(session, { progress: data.progress }); };
       worker.onerror = (e) => reject(new Error(e.message || 'The render worker failed.'));
-      worker.postMessage(job, [job.firmware.buffer]);
+      worker.postMessage(job, job.firmware ? [job.firmware.buffer] : []);
     }).finally(() => worker.terminate());
     if (session.value.render.url) URL.revokeObjectURL(session.value.render.url);
     setRender(session, {

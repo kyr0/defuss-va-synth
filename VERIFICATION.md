@@ -73,3 +73,13 @@ python3 demo/browser_check.py --firmware "$JP_ZIP" --firmware "$VIRUS_ZIP"
 ```
 
 The comparator exits 2 on a tolerance failure. A new ROM or modified source requires a fresh native reference and fresh receipts.
+
+## Libertas Synth
+
+VERIFIED: The 2,048-byte ROM from `native/ls101/controller.c` boots on the unmodified Lemus MCS-48 board. The candidate matched every tested field in 1,896 scan-relative observations and 2,410 additional observations at the next P2 latch after timed panel gestures. Tests compare three DAC values, gate, portamento inhibit, clock reset, the combined lamp mask, and bytes 0a through 7f at their physical addresses. Separate fixed-time samples expose different intra-scan RAM contents and four gate observations. Across 32 keys the largest measured onset error was 0.55 ms and the largest release error was 0.075 ms.
+
+VERIFIED: Of 285 audio cases, 279 met their feature tolerances against the released Lemus ro-mono-101 0.1.7 running the original 80C49. This includes 58 of 60 holdout cases. The four main misses cover one resonant filter spectrum and three dry patches. The two holdout misses are the reed and noise-sweep variations. Both products received matched panel parameters, notes and output rates. The score records pitch in cents, timing in milliseconds, relative level and spectrum errors in dB, modulation excursions and note order. Six cases exceed those bounds. No recording of the original hardware was used in these measurements.
+
+VERIFIED: both comparisons ran on another machine, with Lemus and the original ROM, which this repository does not hold; `make ls101-oracle` reruns the controller comparison where both are present. The engine here is a rebuild of the module the audio comparison qualified: the repository's emsdk clang, the exports renamed and the code of the dropped ROM-less model removed. It renders all 285 scored cases bit for bit like the qualified module (`tests/ls101/pcm.test.ts` against `evidence/ls101-pcm.json`), and `tests/ls101/board.test.ts` replays the original ROM's recorded pin and RAM observations through it.
+
+[Controller results](evidence/ls101-controller.json) · [Timing](evidence/ls101-timing.json) · [Audio results and thresholds](evidence/ls101-lemus-audio.json) · [Qualified PCM](evidence/ls101-pcm.json) · [Build hashes](evidence/ls101-engine.json)

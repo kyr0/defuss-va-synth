@@ -1,6 +1,10 @@
 # defuss-va-synth
 
-Play a JL8000 or Virus B from its own firmware in a browser. The TypeScript host runs the emulated board in WebAssembly and compiles guest DSP instructions to Wasm at runtime. Both engines, the demo and their buildable sources ship in this archive.
+Play a JL8000 or Virus B from its own firmware in a browser. The TypeScript host runs the emulated board in WebAssembly and compiles guest DSP instructions to Wasm at runtime. A third instrument, the defuss LS-101, is a monophonic analog model on its own open controller firmware. The engines, the demo, the instrument sites and their buildable sources are all here.
+
+## defuss LS-101 · Libertas Synth
+
+The LS-101 is a monophonic analog model: an oversampled voice driven by a 2 KiB controller program for an 80C49 CPU, emulated in the same WebAssembly module. The controller is open C (`native/ls101/controller.c`), compiled to the ROM image `firmware/ls101.bin` by `make ls101-rom`; `make ls101-engine` links the engine. VERIFIED: both builds reproduce the tracked image and engine byte for byte (`tests/ls101/build.test.ts`). `make docs` and `make start` serve the instrument at `http://127.0.0.1:4173/docs/ls101/`; in code, open either factory with `model: 'ls101'`. [Instrument and API](docs/ls101/README.md) · [Controller and its interface](native/ls101/README.md) · [Measurements](VERIFICATION.md#libertas-synth)
 
 ## Play
 

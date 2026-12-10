@@ -1,10 +1,13 @@
 # Architecture
 
-The browser allocates a dedicated worker per instrument. The worker owns the Emscripten instance, DSP state, MIDI heap, compiler and sample-rate converter. The AudioWorklet owns the consumer cursor of a fixed-capacity ringbuf.js PCM queue. Offline rendering calls the same session and resampler directly.
+The browser allocates a dedicated worker per instrument. For firmware models the worker owns the Emscripten instance, DSP state, MIDI heap, compiler and sample-rate converter. The AudioWorklet owns the consumer cursor of a fixed-capacity ringbuf.js PCM queue. Offline rendering calls the same session and resampler directly.
 
 ```mermaid
 flowchart TD
   U["UI or DAW"] -->|MIDI| W["Render worker"]
+  W --> H["LS-101 controller ROM and oversampled voice"]
+  H --> D["Half-band decimator"]
+  D --> R
   W --> J["Guest DSP JIT"]
   J --> P["Native-rate device PCM"]
   P --> S["Streaming sinc converter"]
@@ -12,6 +15,14 @@ flowchart TD
   R --> A["AudioWorklet"]
   A --> O["AudioContext"]
 ```
+
+## defuss LS-101
+
+The live worker and the offline factory instantiate the same freestanding WebAssembly module: the voice (`native/ls101/voice.c`), an MCS-48 CPU (`vendor/mcs48`, BSD-3-Clause) and its board (`native/ls101/board.cpp`), which run the 2 KiB image `firmware/ls101.bin` at 400 kHz. The board latches the panel matrix at each P2 write; the program's keyboard, range and random DACs, gate and clock reset drive the voice, which runs at twice the output rate into a half-band decimator. `native/ls101/driver.h` turns MIDI and panel commands into contacts and taps on that board.
+
+Why a real ROM on an emulated CPU, where the voice could run a controller written in C: the image can be compared pin for pin and byte for byte of RAM with the original vendor's ROM on the same board emulation (`make ls101-oracle`), which a reimplementation in C cannot be, and the image is a program for the hardware's own CPU type; no physical board has run it yet (`native/ls101/README.md`). An earlier controller in C was dropped for that reason.
+
+Why `dist/firmware-host.js` is a separate bundle from `dist/index.js`: the JL8000 and Virus B release receipts pin the exact bytes of the firmware host (`scripts/check-release.mjs`), so LS-101 changes to the public entry leave them valid. VERIFIED: `dist/firmware-host.js` is byte-identical to the `dist/index.js` the receipts qualified.
 
 ## Execution
 

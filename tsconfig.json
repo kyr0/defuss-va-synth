@@ -26,11 +26,14 @@
     "docs/jl8000/src/**/*.ts",
     "docs/jl8000/src/**/*.tsx",
     "docs/vaccine_b/src/**/*.ts",
-    "docs/vaccine_b/src/**/*.tsx"
+    "docs/vaccine_b/src/**/*.tsx",
+    "docs/ls101/src/**/*.ts",
+    "docs/ls101/src/**/*.tsx"
   ],
   "exclude": [
     "demo/**/*.test.ts",
     "docs/jl8000/src/**/*.test.ts",
-    "docs/vaccine_b/src/**/*.test.ts"
+    "docs/vaccine_b/src/**/*.test.ts",
+    "docs/ls101/src/**/*.test.ts"
   ]
 }

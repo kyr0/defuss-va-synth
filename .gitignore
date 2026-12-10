@@ -54,9 +54,10 @@ node_modules/
 coverage/
 .cache/
 
-# your own flash images (make firmware); only the bundled free image and its page are tracked
+# your own flash images (make firmware); only the bundled open images and the firmware notes are tracked
 firmware/*
 !firmware/jp8000-free.bin
+!firmware/ls101.bin
 !firmware/README.md
 
 # the sites' build outputs (make docs)
@@ -70,3 +71,11 @@ docs/vaccine_b/render-worker.js
 docs/vaccine_b/lib/
 
 banks/
+sh-101.jpg
+jl-8000-ui-real.jpg
+defuss-va-synth-with-ls-101/
+
+docs/ls101/app.js
+docs/ls101/app.css
+docs/ls101/render-worker.js
+docs/ls101/lib/

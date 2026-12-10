@@ -4,7 +4,7 @@
  * layer can be either instrument and each layer renders on its own worker like a rack module.
  * VERIFIED: the e2e split run sounded both layers on their sides of C4 (demo/browser_check.py split).
  */
-import type { VaSynth } from '../src/index.ts';
+import type { VaSynth } from '../src/firmware-host.ts';
 import 'defuss-shadcn/dist/components/core.js';
 import 'defuss-shadcn/dist/components/knob/knob.js';
 import 'defuss-shadcn/dist/components/envelope/envelope.js';
@@ -257,7 +257,7 @@ async function selectFile(file?: File) {
   state('reading', file.name);
   try {
     const bytes = await readFirmware(file);
-    const { describeFirmware, FREE_JP8000_SHA256 } = await import('../src/index.ts');
+    const { describeFirmware, FREE_JP8000_SHA256 } = await import('../src/firmware-host.ts');
     const { model: listed, variant, sha256 } = await describeFirmware(bytes);
     if (version !== generation) return;
     // An image no release lists (an OSS build, a patched ROM) boots as the selected instrument, on request.
@@ -319,7 +319,7 @@ async function loadFreeFirmware() {
     const response = await fetch(freeFirmwareUrl);
     if (!response.ok) throw new Error(`Could not load the free firmware (${response.status})`);
     const bytes = new Uint8Array(await response.arrayBuffer());
-    const { describeFirmware, FREE_JP8000_SHA256 } = await import('../src/index.ts');
+    const { describeFirmware, FREE_JP8000_SHA256 } = await import('../src/firmware-host.ts');
     const { model: listed, sha256 } = await describeFirmware(bytes);
     if (listed !== 'jp8000' || sha256 !== FREE_JP8000_SHA256) throw new Error('The bundled free firmware is not the listed release.');
     const image = { bytes, filename: 'jp8000-free.bin', programs: readPrograms('jp8000', bytes), free: true, verified: true };
@@ -387,7 +387,7 @@ async function playBestOf() {
     if (!showcase) {
       button('best-of-play').disabled = true;
       say('best-of-status', 'Starting the free firmware for the best-of…');
-      const { VaSynth: Instrument } = await import('../src/index.ts');
+      const { VaSynth: Instrument } = await import('../src/firmware-host.ts');
       const synth = await Instrument.open({
         model: 'jp8000',
         firmware: image.bytes.slice(),
@@ -457,7 +457,7 @@ async function power() {
     if (version !== generation) return;
     const controller = new AbortController();
     boot = controller;
-    const { VaSynth: Instrument } = await import('../src/index.ts');
+    const { VaSynth: Instrument } = await import('../src/firmware-host.ts');
     if (version !== generation) return;
     const opened = await Promise.allSettled(
       planned.map(({ model: of }) =>

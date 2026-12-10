@@ -3,7 +3,7 @@ import { Session, assetURL, validatePreroll, type DeviceOptions } from './sessio
 import { secondsToFrames, type TimedMidi } from './events.ts';
 import type { RenderDevice } from './session.ts';
 export class OfflineVaSynth extends Session {
-  private constructor(device: RenderDevice, preroll: number, private readonly sampleRate: number) {
+  protected constructor(device: RenderDevice, preroll: number, private readonly sampleRate: number) {
     super(device, preroll);
   }
   /** Seconds since musical frame zero, after any explicit preroll. */
