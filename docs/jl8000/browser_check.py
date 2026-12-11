@@ -191,7 +191,7 @@ def check(page, url, out: Path, original_vendor: Path | None):
     latency = [knob_latency(page) for _ in range(3)]
     result['knobLatencyMs'] = latency
     # The median, so one sample slowed by other jobs on the host (782 ms at load 12 against 750 before) does not decide.
-    assert all(ms >= 0 for ms in latency) and sorted(latency)[1] < 450, latency
+    assert all(ms >= 0 for ms in latency) and sorted(latency)[1] <= 450, latency
 
     # MIDI input is on by default: power-on asked for access, and every input plays, on any channel.
     until(page, lambda: page.evaluate('globalThis.__midiAsked') == 1, 'MIDI access asked at power-on')

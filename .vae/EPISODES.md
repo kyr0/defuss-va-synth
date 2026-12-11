@@ -116,3 +116,7 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-11T01:18:22Z s=f3514ecd FINDING docs/index.html + README.md + VERIFICATION.md + docs/ls101 + firmware/README.md learn=none: Naming decision by the user.
 2026-12-11T01:18:22Z s=f3514ecd FINDING docs/ls101/browser_check.py:157 learn=none: Whether a quick Legato click inside LOAD can enter a step when the host lags; falsifier: run docs/ls101/browser_check.py under a synthetic CPU load until it rep
 2026-12-11T18:21:51Z s=f3514ecd FINDING evidence/la303-engine.json (supplied archive) learn=none: Release check output.
+2026-12-11T23:23:41Z s=f3514ecd FINDING VERIFICATION.md:LS-101 patches learn=none: LFO start phase is an artifact of when each engine starts; matching it would tune to the test.
+2026-12-11T23:23:41Z s=f3514ecd FINDING Makefile:start/status learn=none: Observed: make status prints docs=http://127.0.0.1:4173/docs/.
+2026-12-11T23:23:41Z s=f3514ecd FINDING README.md + VERIFICATION.md + docs/la303 + docs/index.html learn=none: Naming.
+2026-12-11T23:23:41Z s=f3514ecd FINDING ARCH.md:LS-101 learn=none: Prose.

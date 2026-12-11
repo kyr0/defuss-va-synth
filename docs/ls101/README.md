@@ -59,11 +59,11 @@ Read replies with `takeMidiOut()` offline or `onmidiout` live. A buffer can cont
 
 The native controller is compiled from the LS-101 C source. The WASM engine executes its 2 KiB image. The hardware interface includes a 32-contact matrix, pedal and clock, three DACs, and the P2 latch. MIDI extends the live keyboard by octave-folding outlying notes onto the physical contacts. Imported sequence steps use the physical six-bit pitch range, MIDI 41 through 104; `ls101Pattern` refuses others.
 
-VERIFIED: The comparison exercises the released ro-mono-101 0.1.7 with the supplied original ROM executing. After each render the VST3 snapshot reports how many cycles its controller executed. The suite evaluates oscillator tuning, pulse width, mixer levels, filter response and tracking, modulation, envelopes, portamento, and dry patches. Physical-unit audio calibration remains unmeasured. [Panel/ROM reference](../../native/ls101/README.md) · [Audio measurements](../../evidence/ls101-lemus-audio.json)
+VERIFIED: The comparison exercises ro-mono-101 0.1.7 with the supplied original ROM executing. After each render the VST3 snapshot reports how many cycles its controller executed. The suite evaluates oscillator tuning, pulse width, mixer levels, filter response and tracking, modulation, envelopes, portamento, and dry patches. Physical-unit audio calibration remains unmeasured. [Panel/ROM reference](../../native/ls101/README.md) · [Audio measurements](../../evidence/ls101-lemus-audio.json)
 
 ## Reproduce the audio comparison
 
-Install Pedalboard 0.9.26, NumPy 2.5.5 and SciPy 1.17.0 in a dedicated Python environment. Put the original controller image in the ROM folder selected in Lemus. Build the package with `make docs`. The comparison verifies the released Linux VST3 by SHA-256 and reads its controller snapshot. The strict option returns nonzero for any case outside tolerance.
+Install Pedalboard 0.9.26, NumPy 2.5.5 and SciPy 1.17.0 in a dedicated Python environment. Put the original controller image in the ROM folder selected in Lemus. Build the package with `make docs`. The comparison pins the released Linux VST3 by SHA-256; on macOS it takes a build of the 0.1.7 source, checked by its module metadata, and records the binary's hash. It reads the controller snapshot after every render. The strict option returns nonzero for any case outside tolerance. After a comparison that qualifies a new engine, copy its `results.json` to `evidence/ls101-lemus-audio.json` and run `bun tests/ls101/reference/pcm.mjs`, which writes the PCM hashes `tests/ls101/pcm.test.ts` requires.
 
 ```sh
 python3 tests/ls101/reference/compare.py --holdouts --plugin /path/to/ro-mono-101.vst3 --reference-rom /path/to/original-rom.bin --out output/lemus-audio

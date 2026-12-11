@@ -2,11 +2,11 @@
 
 Play a JL8000, Virus B, defuss LS-101 or defuss LA-303 in a browser or render it offline. The JL8000 and Virus B compile guest DSP instructions to WebAssembly at runtime. The LS-101 and LA-303 execute their own open controller ROMs and model their analog circuits.
 
-## defuss LA-303 · Libertas Acid
+## defuss LA-303
 
 `make docs` and `make start` serve it at `http://127.0.0.1:4173/docs/la303/`. Select a preset, enable audio and press Run/Stop. Each of the 24 presets pairs panel settings with a newly written sequencer pattern and tempo. Trance, Techno, Eurodance and Industrial have six each. The physical panel has pitch and time entry, accents, slides, seven track positions and two pattern sections. The site includes local user presets and a stereo WAV export. In code, open either factory with `model: 'la303'`. [Instrument and API](docs/la303/README.md)
 
-VERIFIED: live and offline sessions can run either the bundled 2,048-byte libre image or a supplied image on the emulated NEC controller. Its three battery-backed RAM chips hold the pattern and track data. The source tree includes the C firmware, a native-instruction compiler, the board and analog model, and a disassembler for the original ROM. [Board and build](native/la303/engine/README.md) · [Compatibility measurements](VERIFICATION.md#libertas-acid)
+VERIFIED: live and offline sessions can run either the bundled 2,048-byte libre image or a supplied image on the emulated NEC controller. Its three battery-backed RAM chips hold the pattern and track data. The source tree includes the C firmware, a native-instruction compiler, the board and analog model, and a disassembler for the original ROM. [Board and build](native/la303/engine/README.md) · [Compatibility measurements](VERIFICATION.md#defuss-la-303)
 
 The project host and the LA-303 and LS-101 controller firmware use GPL-3.0-only. The LA-303 circuit and board bundle uses AGPL-3.0-only and includes a BSD-3-Clause CPU core. The engine's complete source and build are in this repository: [native/la303](https://github.com/kyr0/defuss-va-synth/tree/main/native/la303) and [vendor/lemus-tb303](https://github.com/kyr0/defuss-va-synth/tree/main/vendor/lemus-tb303). [Third-party notices](THIRD_PARTY.txt)
 

@@ -7,29 +7,21 @@
  */
 import { LS101_PANEL, type Ls101Parameter, type Ls101Patch } from '../../../src/ls101/protocol.ts';
 import { Knob, Fader } from '../../jl8000/src/controls.tsx';
+import readouts from './readouts.json' with { type: 'json' };
 
+/* The units come from the engine's own calibration (readouts.json, scripts/ls101-readouts.mjs): attack is the time to full
+   level, decay and release the time to silence, portamento its time constant. VERIFIED: tests/ls101/readouts.test.ts. */
 export function readout(key: Ls101Parameter, value: number) {
-  const d = LS101_PANEL[key],
-    x = value / 127;
+  const d = LS101_PANEL[key];
   if (d.choices.length) return d.choices[value];
-  if (key === 'cutoff') {
-    const hz=5*2**(10.7*x+.82*x**8);
-    return hz>=1000 ? `≈${(hz/1000).toFixed(1)} kHz` : `≈${Math.round(hz)} Hz`;
-  }
-  if (key==='lfoRate') {
-    const at=[0,24,56,88,120,127], hz=[.1,1.141,3.989,10.078,26.817,36.688];
-    let i=0;while(i<4 && value>at[i+1]!) i++;
-    return `${(hz[i]!*(hz[i+1]!/hz[i]!)**((value-at[i]!)/(at[i+1]!-at[i]!))).toFixed(2)} Hz`;
-  }
-  if (key==='tune') return `${Math.round(64.5*(value-64)/(value<64?64:63))} ct`;
-  if (key==='bendVco') return `${(17.9435*x-15.1466*x*x+14.9549*x*x*x).toFixed(1)} st`;
-  if (['attack','decay','release','portaTime'].includes(key)) {
-    const t=(2**(5*x)-1)/31;
-    const time=key==='attack'?Math.log(5)*(.0008+1.58*t):key==='portaTime'?.0014+.79*t:
-      (key==='release'?.0013:.001)+(key==='release'?3.94:3.95)*t*(1+.27*t);
-    return time<1 ? `≈${Math.round(time*1000)} ms` : `≈${time.toFixed(2)} s`;
-  }
-  return `${Math.round(x * 100)}%`;
+  const table = (readouts as Record<string, unknown>)[key];
+  if (!Array.isArray(table)) return `${Math.round((value / 127) * 100)}%`;
+  const v = table[value] as number;
+  if (key === 'cutoff') return v >= 1000 ? `≈${(v / 1000).toFixed(1)} kHz` : `≈${Math.round(v)} Hz`;
+  if (key === 'lfoRate') return `${v.toFixed(2)} Hz`;
+  if (key === 'tune') return `${Math.round(v)} ct`;
+  if (key === 'bendVco') return `${v.toFixed(1)} st`;
+  return v < 1 ? `≈${Math.round(v * 1000)} ms` : `≈${v.toFixed(2)} s`;
 }
 type Actions = {
   change: (k: Ls101Parameter, v: number) => void;

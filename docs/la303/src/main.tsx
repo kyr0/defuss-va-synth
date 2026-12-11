@@ -376,7 +376,7 @@ morph($('app'), <>
     <p>Saving an existing user preset name replaces it.</p><div class="row"><button class="btn" type="button" onClick={() => $<HTMLDialogElement>('patch-dialog').close()}>Cancel</button>
       <button class="btn" type="submit" id="patch-confirm">Save</button></div>
   </form></dialog>
-  <Footer>defuss LA-303 · Libertas Acid · <a class="link" href="../">Instrument collection</a> · <a class="link" href="https://github.com/kyr0/defuss-va-synth/tree/main/native/la303">Source on GitHub</a></Footer>
+  <Footer>defuss LA-303 · <a class="link" href="../">Instrument collection</a> · <a class="link" href="https://github.com/kyr0/defuss-va-synth/tree/main/native/la303">Source on GitHub</a></Footer>
 </>);
 // Presets stored before they had ids get one; renames and deletes in the Presets view refresh the selector.
 library.set('presets', library.value.presets.map(cleanSound));

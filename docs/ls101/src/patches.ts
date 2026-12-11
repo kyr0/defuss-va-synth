@@ -6,9 +6,8 @@ import { LS101_INIT, type Ls101Patch } from '../../../src/ls101/protocol.ts';
  * settings, each written as its changes from the panel's initial position (LS101_INIT).
  * Why settings rather than recordings: a patch is the panel itself, so selecting one moves every control and the user
  * edits from there, as with a written-down patch sheet.
- * The values were chosen against the panel's measured responses that panel.tsx readout() prints: cutoff
- * 5·2^(10.7x+0.82x⁸) Hz (64 ≈ 230 Hz, 90 ≈ 1 kHz), envelope times (decay 30 ≈ 0.16 s, 60 ≈ 0.55 s, 90 ≈ 1.5 s), LFO
- * rate (24 = 1.1 Hz, 56 = 4 Hz, 88 = 10 Hz). Switches are zero-based positions: range 0-3 = 16′, 8′, 4′, 2′; LFO
+ * The values were chosen against the panel's measured responses, which panel.tsx readout() prints from the engine's
+ * calibration (readouts.json): cutoff 64 ≈ 212 Hz, 90 ≈ 1 kHz; LFO rate 24 = 1.1 Hz, 56 = 4 Hz, 88 = 10 Hz. Switches are zero-based positions: range 0-3 = 16′, 8′, 4′, 2′; LFO
  * wave triangle, square, random, noise; PWM envelope, manual, LFO; sub −1 oct square, −2 oct square, −2 oct pulse;
  * VCA envelope, gate; trigger gate + trig, gate, LFO; portamento auto, off, on.
  * VERIFIED: tests/ls101/site.test.ts plays a note on every patch in the engine: each sounds and stays below full scale.

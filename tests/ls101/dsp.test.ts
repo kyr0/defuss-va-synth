@@ -150,9 +150,10 @@ test('ADSR timings and VCA gate bypass, independent LFO wave and PWM routing', a
   expect(e).toBeGreaterThan(0.5);
   expect(e).toBeLessThan(0.95);
   s.render(100800);
-  // Sustain follows the curve calibration.h fits to the reference: x - 0.063 (1 - x)^2 of the fader position x.
+  // Sustain follows the curve calibration.h fits to the reference: the VCA passes x - 0.05211 (1 - x)^1.75 of the fader
+  // position x, held as an envelope above its 0.055 threshold.
   const x = 64 / 127;
-  expect(Math.abs(s.stats().envelope - (x - 0.063 * (1 - x) ** 2))).toBeLessThan(0.003);
+  expect(Math.abs(s.stats().envelope - (0.055 + 0.945 * (x - 0.05211 * (1 - x) ** 1.75)))).toBeLessThan(0.003);
   s.send(off(69));
   s.render(960); // the gate closes at the ROM's next panel scan, a few milliseconds later
   expect(s.stats().envelope).toBeLessThan(0.001);

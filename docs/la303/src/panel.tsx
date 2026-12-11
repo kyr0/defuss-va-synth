@@ -44,8 +44,7 @@ export function Panel({ patch, bpm, actions }: { patch: La303Patch; bpm: number;
       </div>
       <div class="la-tone">{(Object.keys(DIALS) as (keyof typeof DIALS)[]).map(name =>
         <Pot name={name} label={DIALS[name]} value={patch[name]} origin={64} />)}</div>
-      <div class="la-bass"><div class="la-jacks" aria-hidden="true"><span>CV</span><span>Gate</span><span>Headphone</span><span>Output</span><span>DC 9V</span></div>
-        <span class="la-bass-title">Libertas Acid</span></div>
+      <div class="la-bass"><div class="la-jacks" aria-hidden="true"><span>CV</span><span>Gate</span><span>Headphone</span><span>Output</span><span>DC 9V</span></div></div>
     </div>
     <div class="la-mid">
       <Pot name="tempo" label="Tempo" value={bpm} min={40} max={300} origin={120} />

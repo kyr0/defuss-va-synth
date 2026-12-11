@@ -45,8 +45,7 @@ main {padding-block:18px 0;}
 .la-jacks button {color:var(--ink);border:0;background:transparent;padding:0;text-transform:uppercase;cursor:pointer;font:inherit;}
 .la-wave-trace {font:900 1.02cqw/.75 Arial,sans-serif;letter-spacing:.07em;padding:0 .24em;border-radius:2px;}
 .la-jacks button[aria-pressed=true] .la-wave-trace {color:#f3e7d2;background:#38362e;}
-.la-logotype,.la-bass-title {font:750 clamp(22px,3.55cqw,64px)/1 Arial,sans-serif;letter-spacing:-.10em;text-transform:lowercase; margin:auto 0 .30cqw; }
-.la-bass-title {text-transform:none;font-weight:650;letter-spacing:-.075em;}
+.la-logotype {font:750 clamp(22px,3.55cqw,64px)/1 Arial,sans-serif;letter-spacing:-.10em;text-transform:lowercase; margin:auto 0 .30cqw; }
 .la-tone {display:grid;grid-template-columns:repeat(6,1fr);align-items:center;padding:0 .42cqw;}
 .la-pot {position:relative;display:grid;align-content:center;justify-items:center;min-width:0;}
 .la-face .jp-knob {--knob-size:5.48cqw; --knob-face-gap:0px;--knob-thickness:0px; display:flex;align-items:center;flex-direction:column;gap:.67cqw;color:var(--ink);font:inherit;width:auto;}
@@ -151,7 +150,7 @@ main {padding-block:18px 0;}
   .la-face {font-size:9px;}
   .la-top {min-height:88px;grid-template-columns:17% 65% 18%;}
   .la-jacks {font-size:6px;gap:2px;flex-wrap:wrap;}
-  .la-bass .la-jacks {max-width:95%;}.la-bass-title,.la-logotype {font-size:3.4cqw;}
+  .la-bass .la-jacks {max-width:95%;}.la-logotype {font-size:3.4cqw;}
   .la-face .jp-knob {--knob-size:6.3cqw;}
   .la-mid {min-height:100px;grid-template-columns:17% 22% 27% 18% 16%;}
   .la-mid .jp-knob {--knob-size:8.5cqw;}
@@ -164,7 +163,7 @@ main {padding-block:18px 0;}
   .la-maker .la-jacks {display:inline-flex;vertical-align:top;justify-content:flex-start;align-items:center;gap:5px;width:auto;}
   .la-maker .la-jacks>span,.la-bass .la-jacks {display:none;}
   .la-wave-trace {font-size:11px;line-height:1;}.la-logotype {display:block;font-size:26px;margin:2px 0 0;}
-  .la-bass {grid-column:2;grid-row:1;align-self:end;text-align:right;}.la-bass-title {font-size:24px;}
+  .la-bass {grid-column:2;grid-row:1;align-self:end;text-align:right;}
   .la-tone {grid-column:1/-1;grid-row:2;align-items:start;gap:4px;}
   .la-face .jp-knob {--knob-size:9.2cqw;gap:5px;font-size:8px;}
   .la-tone .knob-label {font-size:clamp(6px,1.85cqw,8px);letter-spacing:-.02em;}

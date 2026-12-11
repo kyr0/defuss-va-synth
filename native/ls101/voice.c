@@ -15,7 +15,8 @@ static struct {
     int cycle, stage, glide, dirty, lastClock, triggers;
     unsigned random;
     unsigned char p[128];
-    double phase, lfo, sampleHold, env, gateGain, pitch, target, externalCV, bend, mod;
+    double phase, lfo, sampleHold, env, gateGain, pitch, target, externalCV, bend, mod, pulseLow;
+    int pulseSettled;
     double filter[4], delay[31], aCoef, dCoef, rCoef, glideCoef, gateCoef, lfoInc;
     int delayAt;
     float out[BLOCK];
@@ -174,9 +175,38 @@ API(ls_pattern_add) void ls_pattern_add(int note, int legato) {
     ++s.length;
 }
 #include "calibration.h"
+/* TUNE in semitones: 1.29 at either end, with an exact centre at 64. */
+static double tuneSemitones(int p) {
+    return (p - 64) / (p < 64 ? 128. : 126.) * 1.29;
+}
+/* A control's value in its unit for the site's readouts (docs/ls101/src/readouts.json): cutoff and LFO in Hz, tune in
+   cents, bend in semitones; attack as the time to full level, decay and release as the time to silence (from full
+   level to the VCA threshold), portamento as its time constant, all in seconds. Other parameters give 0. */
+API(ls_readout) double ls_readout(int param, int value) {
+    double x = value / 127.;
+    switch (param) {
+    case P_cutoff:
+        return cutoffHz(x);
+    case P_lfoRate:
+        return lfoRate(x);
+    case P_tune:
+        return 100 * tuneSemitones(value);
+    case P_bendVco:
+        return bendSemitones(x);
+    case P_attack:
+        return attackSeconds(x) * .878985; /* ln(1.71 / 0.71) */
+    case P_decay:
+        return decaySeconds(x) * 2.900422; /* ln(1 / 0.055) */
+    case P_release:
+        return releaseSeconds(x) * 2.900422;
+    case P_portaTime:
+        return glideSeconds(x);
+    }
+    return 0;
+}
 static void coefficients(void) {
     double sr = 2. * s.rate;
-    s.gateCoef = 1 - pow2(-6.64385619 / (.0015 * sr));
+    s.gateCoef = pole(4.60517019 / (.0015 * sr));
     calibrate(sr);
     s.dirty = 0;
 }
@@ -198,7 +228,10 @@ static double pulse(double p, double dt, double duty) {
     return (p < duty ? 2. : 0.) - 2 * duty + blep(p, dt) - blep(edge, dt);
 }
 /* Four trapezoidal OTA integrators. Solve the saturating input against their instantaneous feedback
-   (two Newton iterations). At resonance > 4 the feedback sustains oscillation without mixer input. */
+   (two Newton iterations). At resonance > 4 the feedback sustains oscillation, also over a playing input.
+   VERIFIED: the hard-kneed saturation x / (1 + x^8)^(1/8) and the input drive of 0.7 (sample()) give the reference's
+   self-oscillation level within 0.4 dB from resonance 104 to 127 and its levels with a saw playing within 0.3 dB; the
+   x / sqrt(1 + x^2) knee let a playing saw quench the oscillation and rose 11 dB slower above the threshold. */
 static double lowpass(double input, double hz) {
     double z = 3.141592653589793 * clip(hz, 10, .44 * (2 * s.rate)) / (2 * s.rate);
     double z2 = z * z;
@@ -208,8 +241,9 @@ static double lowpass(double input, double hz) {
     double k = analog.resonance;
     double v = (input - k * hist) / (1 + k * g4);
     for (int i = 0; i < 2; i++) {
-        double x = input - k * (g4 * v + hist), inv = 1 / __builtin_sqrt(1 + x * x);
-        v -= (v - x * inv) / (1 + k * g4 * inv * inv * inv);
+        double x = input - k * (g4 * v + hist), x2 = x * x, x4 = x2 * x2;
+        double inv = 1 / __builtin_sqrt(__builtin_sqrt(__builtin_sqrt(1 + x4 * x4))), i2 = inv * inv, i4 = i2 * i2;
+        v -= (v - x * inv) / (1 + k * g4 * i4 * i4 * inv);
     }
     for (int i = 0; i < 4; i++) {
         double delta = g * (v - s.filter[i]);
@@ -230,7 +264,7 @@ static double sample(void) {
     } else if (old < .5 && s.lfo >= .5 && !s.clockMode)
         clockEdge(0);
     if (s.stage == 1) {
-        s.env += s.aCoef * (1.1 - s.env);
+        s.env += s.aCoef * (1.71 - s.env);
         if (s.env >= 1) {
             s.env = 1;
             s.stage = 2;
@@ -262,14 +296,15 @@ static double sample(void) {
     }
     double lever = s.bend + s.mod * unit(P_leverMod) * triangle;
     double keyboard = s.cvConnected ? 36 + 12 * s.externalCV : s.pitch;
-    double tuning = (s.p[P_tune] - 64) / (s.p[P_tune] < 64 ? 128. : 126.);
+    double tuning = tuneSemitones(s.p[P_tune]);
     /* The range DAC carries the octave switch and key transpose; the tuning, bend and modulation depths are the curves
        calibration.h fits to the reference. */
-    double pitch = keyboard + boardRange - 24 + tuning * 1.29 + analog.bend * lever +
+    double pitch = keyboard + boardRange - 24 + tuning + analog.bend * lever +
                    analog.vcoMod * modulation * (s.p[P_lfoWave] == 1 ? .73 : 1.0);
     double dt = clip(440 * pow2((pitch - 69) / 12) / (2 * s.rate), .000001, .45);
     double duty = .5, depth = .5 * unit(P_width);
-    depth*=s.p[P_pwm]==1 ? .93 : .86;
+    /* Width depth per route (manual, envelope, LFO), each a constant factor fitted at three depths. */
+    depth *= s.p[P_pwm] == 1 ? .93 : s.p[P_pwm] == 0 ? .972 : .8455;
     switch (s.p[P_pwm]) {
     case 0:
         duty -= depth * s.env;
@@ -281,19 +316,36 @@ static double sample(void) {
         duty -= depth * (triangle + 1) * .5;
         break;
     }
+    /* A pulse's mean follows its width. The coupling passes width changes at LFO rates and drops a static offset, so
+       width modulation adds a slow swing to the pulse. The free-running oscillator starts settled. */
+    double level = 2 * duty - 1;
+    if (!s.pulseSettled) {
+        s.pulseLow = level;
+        s.pulseSettled = 1;
+    }
+    s.pulseLow += analog.pulsePole * (level - s.pulseLow);
     double ph = s.phase, saw = 2 * ph - 1 - blep(ph, dt);
     double div = s.p[P_subMode] == 0 ? 2 : 4;
     double subphase = ((s.cycle % ((int)div)) + ph) / div;
     double sub = pulse(subphase, dt / div, s.p[P_subMode] == 2 ? .25 : .5);
+    /* The 25 % sub pulse carries 0.09 of the divider's square at twice its frequency: harmonics 2, 6 and 10 then stand
+       1.47 dB higher, within 0.05 dB of the reference, and the others are unchanged. */
+    if (s.p[P_subMode] == 2) {
+        double half = 2 * subphase;
+        if (half >= 1)
+            half -= 1;
+        sub += .09 * pulse(half, 2 * dt / div, .5);
+    }
     analog.noiseState += analog.noisePole * (white - analog.noiseState);
-    double mix = .3 * (unit(P_saw) * saw + .70 * unit(P_pulse) * pulse(ph, dt, duty) + .53 * unit(P_sub) * sub +
-                       unit(P_noise) * analog.noiseState * analog.noiseGain);
+    analog.noiseState2 += analog.noisePole2 * (analog.noiseState - analog.noiseState2);
+    double mix = .3 * (unit(P_saw) * saw + .70 * unit(P_pulse) * (pulse(ph, dt, duty) + level - s.pulseLow) + .53 * unit(P_sub) * sub +
+                       analog.noiseLevel * analog.noiseState2 * analog.noiseGain);
     s.phase += dt;
     if (s.phase >= 1) {
         s.phase -= 1;
         s.cycle = (s.cycle + 1) & 3;
     }
-    double octaves = unit(P_keyFollow) * (keyboard - 36) / 12 + analog.envOctaves * s.env +
+    double octaves = analog.trackSlope * (keyboard - 60) / 12 + analog.trackAt60 + analog.envOctaves * s.env +
                      analog.filterMod * modulation + 4 * unit(P_bendVcf) * lever;
     /* Thermal noise lets a resonant filter start oscillating with the mixer closed. Both injections are part of the
        qualified sound, so they stay separate: merging them would round differently. */
@@ -301,12 +353,25 @@ static double sample(void) {
         mix += 1e-7 * white;
     if (analog.resonance > 4)
         mix += 1e-7 * white;
-    double v = lowpass(mix, analog.cutoffBase * pow2(clip(octaves, -8, 16)));
-    return v * (s.p[P_vcaMode] ? s.gateGain : s.env) * analog.volume * .92;
+    double v = lowpass(.7 * analog.resonanceGain * mix, analog.cutoffBase * pow2(clip(octaves, -8, 16))) / .7;
+    /* The VCA passes the envelope above a threshold of 0.055: attacks start late and decays end in finite time, as the
+       reference's do (attack shape within 0.009 of full scale with the 1.71 charging target, tails within 0.2 dB). */
+    double vca = s.env > .055 ? (s.env - .055) / .945 : 0;
+    return v * (s.p[P_vcaMode] ? s.gateGain : vca) * analog.volume * .92;
 }
 static const double halfband[8] = {2.945012667762e-19, 0.0004103266765817, -0.002230306204573,
                                    0.007100922992971,  -0.01791719660357,  0.04010778965028,
                                    -0.09010775782741,  0.3126362213157};
+/* The output stage saturates like an analog one at its rails: linear to 0.8 of full scale, then t + (1 - t) tanh of the
+   excess, which stays below 1. Every source at full level into a self-oscillating filter peaked at 1.08; the loudest
+   scored case of the audio comparison peaks at 0.31, so the stage leaves the qualified sound untouched. */
+static double outputStage(double v) {
+    double a = __builtin_fabs(v);
+    if (a <= .8)
+        return v;
+    double e = pow2(-14.4269504 * (a - .8)), y = .8 + .2 * (1 - e) / (1 + e);
+    return v < 0 ? -y : y;
+}
 API(ls_init) void ls_init(int rate) {
     /* Fresh Wasm memory is zero-initialized. Each open creates its own instance. */
     s.rate = rate;
@@ -341,7 +406,7 @@ API(ls_render) float *ls_render(int count) {
         double v = .5 * s.delay[(s.delayAt + 15) % 31];
         for (int j = 0; j < 8; j++)
             v += halfband[j] * (s.delay[(s.delayAt + 2 * j) % 31] + s.delay[(s.delayAt + 30 - 2 * j) % 31]);
-        s.out[i] = (float)v;
+        s.out[i] = (float)outputStage(v);
         if (s.monitor)
             s.jacks[i] = (unsigned char)(cvSemitones() + 128 * s.gate);
     }

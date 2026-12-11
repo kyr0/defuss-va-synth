@@ -30,6 +30,8 @@ OWNDIR = $$( { readlink /proc/$$(cat $(PID))/cwd || lsof -a -d cwd -p $$(cat $(P
 ALIVE = [ -f $(PID) ] && kill -0 "$$(cat $(PID))" 2>/dev/null && [ "$(OWNDIR)" = "$(CURDIR)" ]
 # The URL from the newest `listening … url=…` line the service logged (after line $$n when n is set).
 URL   = tail -n +$$(($${n:-0}+1)) $(LOG).stdout 2>/dev/null | sed -n 's/.* url=\([^ ]*\).*/\1/p' | tail -1
+# The instrument sites' index from the same line (docs=), printed next to the URL.
+DOCS  = tail -n +$$(($${n:-0}+1)) $(LOG).stdout 2>/dev/null | sed -n 's/.* docs=\([^ ]*\).*/ docs=\1/p' | tail -1
 
 .PHONY: help setup start stop restart status log metrics firmware best-of docs bench test coverage lint e2e verify re-jp8000
 .PHONY: ls101-rom ls101-engine ls101-oracle
@@ -52,14 +54,14 @@ setup: ## install the mise.toml toolchain, locked dependencies and the Chromium 
 # Own process group (setsid, else job control) so stop reaps children too; redirected stdio keeps agent shells from hanging.
 start: ## run RUN detached: pid in tmp/, stdout|stderr appended to var/log/
 	@mkdir -p var/log tmp
-	@if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$$($(URL))"; exit 0; fi; \
+	@if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$$($(URL))$$($(DOCS))"; exit 0; fi; \
 	[ -n "$$RUN" ] || { echo "UNKNOWN[start] BC RUN unset"; exit 6; }; \
 	n=$$(cat $(LOG).stdout 2>/dev/null | wc -l | tr -d ' '); \
 	if command -v setsid >/dev/null 2>&1; then nohup setsid sh -c "$$RUN" >>$(LOG).stdout 2>>$(LOG).stderr </dev/null & \
 	else set -m; nohup sh -c "$$RUN" >>$(LOG).stdout 2>>$(LOG).stderr </dev/null & set +m; fi; \
 	echo $$! >$(PID); i=0; u=; \
 	while $(ALIVE) && [ -z "$$u" ] && [ $$i -lt 50 ]; do sleep 0.1; i=$$((i+1)); u=$$($(URL)); done; \
-	if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$${u:-UNKNOWN (see: make log)}"; else echo "dead; see: make log"; exit 1; fi
+	if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$${u:-UNKNOWN (see: make log)}$$($(DOCS))"; else echo "dead; see: make log"; exit 1; fi
 
 stop: ## SIGTERM the service group, SIGKILL after 5 s
 	@if $(ALIVE); then p=$$(cat $(PID)); kill -s TERM -- -$$p 2>/dev/null || kill -s TERM $$p; \
@@ -70,7 +72,7 @@ restart: stop start ## stop, then start
 
 # LSB codes (make prints them as Error N): 0 running, 1 dead with stale pid, 3 stopped.
 status: ## running | dead (stale pid) | stopped, as LSB exit codes
-	@if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$$($(URL))"; \
+	@if $(ALIVE); then echo "running pid=$$(cat $(PID)) url=$$($(URL))$$($(DOCS))"; \
 	elif [ -f $(PID) ]; then echo "not running here: pid=$$(cat $(PID)) is dead or serves another checkout; see: make log"; exit 1; \
 	else echo stopped; exit 3; fi
 

@@ -1,4 +1,4 @@
-# defuss LA-303 · Libertas Acid
+# defuss LA-303
 
 From the repository root, `make docs` and `make start` serve the site at `http://127.0.0.1:4173/docs/la303/`. The page uses the public `VaSynth` audio worklet and `OfflineVaSynth` WASM renderer. Web Audio needs a user gesture and the live renderer needs cross-origin isolation. Use the supplied server or the repository's static-site deployment.
 

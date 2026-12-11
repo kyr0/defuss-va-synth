@@ -33,6 +33,8 @@ The live worker and the offline factory instantiate the same freestanding WebAss
 
 Why a real ROM on an emulated CPU, where the voice could run a controller written in C: the image can be compared pin for pin and byte for byte of RAM with the original vendor's ROM on the same board emulation (`make ls101-oracle`), which a reimplementation in C cannot be, and the image is a program for the hardware's own CPU type; no physical board has run it yet (`native/ls101/README.md`). An earlier controller in C was dropped for that reason.
 
+Why a voice of our own, calibrated against the reference's output, rather than linking the Lemus voice: the engine stays GPL-3.0-only instead of AGPL-3.0, and it renders faster. `native/ls101/calibration.h` holds the fitted laws (cutoff, key follow, envelope times, levels, LFO); `voice.c` holds the structural findings, such as the filter's hard-kneed saturation, the VCA threshold and the pulse's coupled DC. VERIFIED: it rendered 100 times real time at 48 kHz against 9 times for a build with the Lemus voice on the development machine (2026-12-11), and it meets 281 of 285 audio cases against the reference running the original ROM (`VERIFICATION.md`).
+
 Why `dist/firmware-host.js` is a separate bundle from `dist/index.js`: the JL8000 and Virus B release receipts pin the exact bytes of the firmware host (`scripts/check-release.mjs`), so LS-101 changes to the public entry leave them valid. VERIFIED: `dist/firmware-host.js` is byte-identical to the `dist/index.js` the receipts qualified.
 
 ## Execution

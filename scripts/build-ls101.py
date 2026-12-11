@@ -1,9 +1,9 @@
 """Build the LS-101 engine: the voice, the MCS-48 CPU and its board, linked with firmware/ls101.bin into a freestanding
 WebAssembly module, with clang and wasm-ld and without an SDK or libc.
 
-VERIFIED: clang 23 of the repository's emsdk (tmp/emsdk) and the official clang 19.1.7 build both give modules that render
-the 285 scored cases of tests/ls101/reference bit for bit like the module the audio comparison qualified
-(evidence/ls101-engine.json); the default is the emsdk clang, so one pinned toolchain builds every engine.
+VERIFIED: the module clang 23 of the repository's emsdk (tmp/emsdk) links renders the 285 scored cases bit for bit like the
+module the audio comparison qualified (evidence/ls101-engine.json, tests/ls101/pcm.test.ts); the default is the emsdk
+clang, so one pinned toolchain builds every engine.
 """
 
 import argparse
@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory() as work:
     )
     image = (root / "firmware/ls101.bin").read_bytes()
     if len(image) != 2048:
-        raise ValueError("Expected 2048-byte Libertas firmware")
+        raise ValueError("Expected 2048-byte LS-101 firmware")
     Path(work, "ls101-image.h").write_text(
         "static const unsigned char ls101Image[2048]={"
         + ",".join(map(str, image))

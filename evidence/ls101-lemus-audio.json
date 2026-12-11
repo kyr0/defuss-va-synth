@@ -4,17 +4,17 @@
   "controllerVerifiedBy": "MCS-48 totalCycles in the VST3 state after every render",
   "reference": "Lemus ro-mono-101 0.1.7",
   "sourceCommit": "650f3ca7ace2f7570725eda9ca46f98e8e4b3d1b",
-  "referenceBinarySha256": "90751855d4e4d5abfc6bc68b15db5fdc3c06a3462b9812d0cc41ea2194b6c81a",
+  "referenceBinarySha256": "ccb2e7c3a878d2a663c8c958f6062dbc739b98865f9e2d804465592c585ee038",
   "model": "ls101",
-  "wasmSha256": "67ff4ace5101a01765779ae92d9cb11c46468efaf087dde1201a0262688dbda3",
+  "wasmSha256": "ac34bfbd3cd110b3aac9b8c5db22325ffb97261bc9e475f3aa02e94b9bd2b6fe",
   "scoresSha256": "689dc2d94cc2cd15ad37b53cb3211f95bb907b312b40e893d7e81fbbf8989244",
   "host": "Pedalboard 0.9.26",
   "numpy": "2.5.5",
   "scipy": "1.17.0",
   "referenceBlockFrames": 128,
   "counts": {
-    "agree": 279,
-    "different": 6
+    "agree": 281,
+    "different": 4
   },
   "groups": {
     "Oscillator": {
@@ -33,8 +33,7 @@
       "agree": 3
     },
     "Filter response": {
-      "agree": 20,
-      "different": 1
+      "agree": 21
     },
     "Filter self-oscillation": {
       "agree": 7
@@ -79,8 +78,8 @@
       "agree": 3
     },
     "Musical patches": {
-      "agree": 1,
-      "different": 3
+      "agree": 2,
+      "different": 2
     },
     "Holdout / ADSR attack": {
       "agree": 6
@@ -119,16 +118,16 @@
   },
   "normalization": {
     "defuss": {
-      "level": 0.06614369981301065,
-      "reslevel": 0.048692387313363096,
-      "env_hz": 65.2923665222291,
-      "sustain": 0.06297867589947202
+      "level": 0.06776742556805099,
+      "reslevel": 0.11278785719980886,
+      "env_hz": 66.89322783352945,
+      "sustain": 0.06444259027168171
     },
     "lemus": {
       "level": 0.11401233122494837,
-      "reslevel": 0.19357301415147582,
-      "env_hz": 66.93561942464936,
-      "sustain": 0.10847416730836208
+      "reslevel": 0.1935730141499916,
+      "env_hz": 66.93561942458703,
+      "sustain": 0.1084741673083621
     }
   },
   "rows": [
@@ -148,23 +147,23 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.175,
+          "error": 0.0355,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.2,
-            -9.76,
-            -12.29,
-            -14.25,
-            -15.86,
-            -17.23,
-            -18.42,
-            -19.48,
-            -20.44,
-            -21.31,
-            -22.12
+            -6.03,
+            -9.56,
+            -12.07,
+            -14.03,
+            -15.64,
+            -17.01,
+            -18.2,
+            -19.26,
+            -20.22,
+            -21.09,
+            -21.89
           ],
           "reference": [
             0.0,
@@ -199,23 +198,23 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.1546,
+          "error": 0.0641,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.21,
-            -9.78,
-            -12.33,
-            -14.31,
-            -15.95,
-            -17.35,
-            -18.59,
-            -19.7,
-            -20.7,
-            -21.63,
-            -22.49
+            -6.03,
+            -9.58,
+            -12.11,
+            -14.1,
+            -15.73,
+            -17.13,
+            -18.36,
+            -19.47,
+            -20.48,
+            -21.4,
+            -22.27
           ],
           "reference": [
             0.0,
@@ -250,23 +249,23 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.1119,
+          "error": 0.1437,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.23,
-            -9.86,
-            -12.46,
-            -14.53,
-            -16.26,
-            -17.78,
-            -19.14,
-            -20.39,
-            -21.56,
-            -22.67,
-            -23.72
+            -6.06,
+            -9.65,
+            -12.25,
+            -14.31,
+            -16.04,
+            -17.55,
+            -18.91,
+            -20.16,
+            -21.32,
+            -22.43,
+            -23.48
           ],
           "reference": [
             0.0,
@@ -301,23 +300,23 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.1105,
+          "error": 0.247,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.29,
-            -9.99,
-            -12.71,
-            -14.93,
-            -16.85,
-            -18.57,
-            -20.18,
-            -21.69,
-            -23.15,
-            -24.56,
-            -25.95
+            -6.11,
+            -9.79,
+            -12.5,
+            -14.7,
+            -16.62,
+            -18.34,
+            -19.94,
+            -21.45,
+            -22.9,
+            -24.32,
+            -25.7
           ],
           "reference": [
             0.0,
@@ -352,23 +351,23 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.1284,
+          "error": 0.3263,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.43,
-            -10.36,
-            -13.4,
-            -16.01,
-            -18.4,
-            -20.66,
-            -22.85,
-            -25.0,
-            -27.14,
-            -29.27,
-            -31.41
+            -6.25,
+            -10.15,
+            -13.18,
+            -15.78,
+            -18.16,
+            -20.41,
+            -22.59,
+            -24.74,
+            -26.87,
+            -29.0,
+            -31.13
           ],
           "reference": [
             0.0,
@@ -403,7 +402,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0186,
+          "error": 0.0199,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -442,7 +441,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0413,
+          "error": 0.0441,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -452,7 +451,7 @@
             -14.1,
             -17.13,
             -19.47,
-            -21.41
+            -21.4
           ],
           "reference": [
             0.0,
@@ -481,7 +480,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.1046,
+          "error": 0.1119,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -489,9 +488,9 @@
             0.0,
             -9.65,
             -14.31,
-            -17.56,
-            -20.17,
-            -22.44
+            -17.55,
+            -20.16,
+            -22.43
           ],
           "reference": [
             0.0,
@@ -520,17 +519,17 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.1877,
+          "error": 0.2029,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
             -9.79,
-            -14.71,
-            -18.35,
-            -21.47,
-            -24.34
+            -14.7,
+            -18.34,
+            -21.45,
+            -24.32
           ],
           "reference": [
             0.0,
@@ -559,17 +558,17 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.2523,
+          "error": 0.2827,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -10.16,
-            -15.8,
-            -20.44,
-            -24.78,
-            -29.05
+            -10.15,
+            -15.78,
+            -20.41,
+            -24.74,
+            -29.0
           ],
           "reference": [
             0.0,
@@ -598,7 +597,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0032,
+          "error": 0.0035,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -637,7 +636,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.01,
+          "error": 0.0107,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -676,7 +675,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0295,
+          "error": 0.0315,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -715,7 +714,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0632,
+          "error": 0.0677,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -724,8 +723,8 @@
             -9.6,
             -14.16,
             -17.27,
-            -19.7,
-            -21.74
+            -19.69,
+            -21.73
           ],
           "reference": [
             0.0,
@@ -754,17 +753,17 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.1382,
+          "error": 0.1489,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
             -9.7,
-            -14.45,
-            -17.83,
-            -20.61,
-            -23.09
+            -14.44,
+            -17.82,
+            -20.6,
+            -23.07
           ],
           "reference": [
             0.0,
@@ -793,7 +792,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0086,
+          "error": 0.0085,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -832,7 +831,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0025,
+          "error": 0.0024,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -871,7 +870,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0065,
+          "error": 0.007,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -910,7 +909,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0164,
+          "error": 0.0175,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -949,7 +948,7 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.0409,
+          "error": 0.0437,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
@@ -959,7 +958,7 @@
             -14.1,
             -17.13,
             -19.47,
-            -21.41
+            -21.4
           ],
           "reference": [
             0.0,
@@ -979,29 +978,29 @@
       "checks": [
         {
           "feature": "pitch_Hz",
-          "dut": 43.65254,
+          "dut": 43.65255,
           "reference": 43.65193,
-          "error": 0.02434,
+          "error": 0.02454,
           "tolerance": 10.0,
           "errorUnit": "cent",
           "agree": true
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.8555,
+          "error": 0.0262,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -3.01,
+            -1.58,
             -9.55,
-            -13.98,
-            -12.56,
+            -13.99,
+            -11.12,
             -16.91,
-            -19.09,
-            -17.01,
-            -20.85
+            -19.1,
+            -15.57,
+            -20.84
           ],
           "reference": [
             0.0,
@@ -1026,27 +1025,27 @@
           "feature": "pitch_Hz",
           "dut": 65.40775,
           "reference": 65.40721,
-          "error": 0.01431,
+          "error": 0.01436,
           "tolerance": 10.0,
           "errorUnit": "cent",
           "agree": true
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.852,
+          "error": 0.0218,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -3.01,
+            -1.57,
             -9.55,
             -13.98,
-            -12.56,
+            -11.13,
             -16.92,
             -19.11,
-            -17.02,
-            -20.87
+            -15.58,
+            -20.86
           ],
           "reference": [
             0.0,
@@ -1071,27 +1070,27 @@
           "feature": "pitch_Hz",
           "dut": 110.00112,
           "reference": 110.00112,
-          "error": 2e-05,
+          "error": 3e-05,
           "tolerance": 10.0,
           "errorUnit": "cent",
           "agree": true
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.8484,
+          "error": 0.0189,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -3.01,
+            -1.57,
             -9.55,
             -14.0,
-            -12.58,
-            -16.95,
+            -11.15,
+            -16.94,
             -19.15,
-            -17.08,
-            -20.94
+            -15.64,
+            -20.93
           ],
           "reference": [
             0.0,
@@ -1123,20 +1122,20 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.8442,
+          "error": 0.0205,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -3.02,
+            -1.58,
             -9.56,
-            -14.02,
-            -12.62,
-            -17.0,
-            -19.23,
-            -17.18,
-            -21.07
+            -14.03,
+            -11.18,
+            -16.99,
+            -19.24,
+            -15.74,
+            -21.06
           ],
           "reference": [
             0.0,
@@ -1168,20 +1167,20 @@
         },
         {
           "feature": "harmonics_dB",
-          "error": 0.8345,
+          "error": 0.0396,
           "tolerance": 2,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -3.02,
+            -1.58,
             -9.58,
-            -14.09,
-            -12.72,
-            -17.14,
-            -19.46,
-            -17.47,
-            -21.42
+            -14.1,
+            -11.28,
+            -17.13,
+            -19.47,
+            -16.03,
+            -21.4
           ],
           "reference": [
             0.0,
@@ -1364,9 +1363,9 @@
       "checks": [
         {
           "feature": "pitch_Hz",
-          "dut": 547.96084,
+          "dut": 546.84102,
           "reference": 546.90124,
-          "error": 3.35095,
+          "error": 0.19063,
           "tolerance": 10.0,
           "errorUnit": "cent",
           "agree": true
@@ -1380,9 +1379,9 @@
       "checks": [
         {
           "feature": "pitch_Hz",
-          "dut": 663.44644,
+          "dut": 665.47607,
           "reference": 665.38442,
-          "error": 5.04969,
+          "error": 0.23844,
           "tolerance": 10.0,
           "errorUnit": "cent",
           "agree": true
@@ -1396,9 +1395,9 @@
       "checks": [
         {
           "feature": "pitch_Hz",
-          "dut": 848.46612,
+          "dut": 846.62092,
           "reference": 846.79067,
-          "error": 3.42202,
+          "error": 0.34707,
           "tolerance": 10.0,
           "errorUnit": "cent",
           "agree": true
@@ -1412,9 +1411,9 @@
       "checks": [
         {
           "feature": "pitch_Hz",
-          "dut": 1226.79309,
+          "dut": 1227.18771,
           "reference": 1227.41818,
-          "error": 0.8819,
+          "error": 0.3251,
           "tolerance": 10.0,
           "errorUnit": "cent",
           "agree": true
@@ -1444,9 +1443,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 44.1711,
+          "dut": 44.1677,
           "reference": 44.12266,
-          "error": 0.04844,
+          "error": 0.04504,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1460,9 +1459,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 38.34406,
+          "dut": 38.33726,
           "reference": 38.24221,
-          "error": 0.10185,
+          "error": 0.09505,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1476,9 +1475,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 32.5213,
+          "dut": 32.51107,
           "reference": 32.36417,
-          "error": 0.15713,
+          "error": 0.1469,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1492,9 +1491,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 26.7068,
+          "dut": 26.69312,
           "reference": 26.49375,
-          "error": 0.21305,
+          "error": 0.19937,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1508,9 +1507,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 20.90848,
+          "dut": 20.89128,
           "reference": 20.6409,
-          "error": 0.26758,
+          "error": 0.25038,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1524,9 +1523,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 15.14596,
+          "dut": 15.12508,
           "reference": 14.83012,
-          "error": 0.31584,
+          "error": 0.29496,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1540,9 +1539,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 9.48582,
+          "dut": 9.46092,
           "reference": 9.14663,
-          "error": 0.33919,
+          "error": 0.3143,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1556,9 +1555,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 6.77534,
+          "dut": 6.74838,
           "reference": 6.46057,
-          "error": 0.31476,
+          "error": 0.28781,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1572,9 +1571,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 4.62156,
+          "dut": 4.59377,
           "reference": 4.40529,
-          "error": 0.21626,
+          "error": 0.18848,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -1588,9 +1587,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -17.77476,
+          "dut": -17.99382,
           "reference": -18.18263,
-          "error": 0.40786,
+          "error": 0.1888,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1604,9 +1603,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -11.76512,
+          "dut": -11.97322,
           "reference": -12.30292,
-          "error": 0.5378,
+          "error": 0.32969,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1620,9 +1619,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -5.78797,
+          "dut": -5.95262,
           "reference": -6.39297,
-          "error": 0.605,
+          "error": 0.44034,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1636,9 +1635,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -2.33725,
+          "dut": -2.4308,
           "reference": -2.75915,
-          "error": 0.4219,
+          "error": 0.32835,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1668,9 +1667,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -16.07538,
+          "dut": -16.29523,
           "reference": -16.08665,
-          "error": 0.01127,
+          "error": 0.20858,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1684,9 +1683,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -10.06388,
+          "dut": -10.27463,
           "reference": -10.17704,
-          "error": 0.11316,
+          "error": 0.09759,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1700,9 +1699,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -4.0795,
+          "dut": -4.25403,
           "reference": -4.28367,
-          "error": 0.20418,
+          "error": 0.02964,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1716,9 +1715,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -0.61737,
+          "dut": -0.73221,
           "reference": -0.7659,
-          "error": 0.14852,
+          "error": 0.03369,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1732,9 +1731,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": 1.73395,
+          "dut": 1.69844,
           "reference": 1.77969,
-          "error": 0.04574,
+          "error": 0.08125,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1748,9 +1747,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -18.45605,
+          "dut": -18.67737,
           "reference": -18.33909,
-          "error": 0.11696,
+          "error": 0.33828,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1764,9 +1763,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -12.44067,
+          "dut": -12.65677,
           "reference": -12.41603,
-          "error": 0.02464,
+          "error": 0.24074,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1780,9 +1779,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -6.44089,
+          "dut": -6.63617,
           "reference": -6.52211,
-          "error": 0.08122,
+          "error": 0.11405,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1796,9 +1795,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -2.95356,
+          "dut": -3.11434,
           "reference": -3.0388,
-          "error": 0.08524,
+          "error": 0.07554,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1812,9 +1811,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -0.56905,
+          "dut": -0.68369,
           "reference": -0.56255,
-          "error": 0.0065,
+          "error": 0.12114,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1828,9 +1827,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -17.24102,
+          "dut": -18.22419,
           "reference": -18.00898,
-          "error": 0.76796,
+          "error": 0.2152,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1844,9 +1843,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -11.2411,
+          "dut": -12.60124,
           "reference": -12.40204,
-          "error": 1.16095,
+          "error": 0.1992,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1860,9 +1859,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -5.30117,
+          "dut": -6.83911,
           "reference": -6.6955,
-          "error": 1.39432,
+          "error": 0.14361,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1876,9 +1875,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -1.90725,
+          "dut": -2.85997,
           "reference": -2.85031,
-          "error": 0.94306,
+          "error": 0.00966,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1892,9 +1891,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": 0.36192,
+          "dut": 0.69619,
           "reference": 0.44339,
-          "error": 0.08147,
+          "error": 0.25281,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1908,9 +1907,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -25.73074,
+          "dut": -27.06942,
           "reference": -27.08845,
-          "error": 1.35771,
+          "error": 0.01904,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1924,9 +1923,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -17.83692,
+          "dut": -18.94817,
           "reference": -18.96393,
-          "error": 1.12701,
+          "error": 0.01576,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1940,9 +1939,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -7.74901,
+          "dut": -8.33441,
           "reference": -8.34256,
-          "error": 0.59355,
+          "error": 0.00815,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1956,9 +1955,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": 0.23578,
+          "dut": 0.25569,
           "reference": 0.25585,
-          "error": 0.02007,
+          "error": 0.00016,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1972,9 +1971,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": 7.31982,
+          "dut": 7.98186,
           "reference": 7.94169,
-          "error": 0.62187,
+          "error": 0.04017,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -1988,9 +1987,9 @@
       "checks": [
         {
           "feature": "slope_dB_per_oct",
-          "dut": -6.26292,
+          "dut": -5.63178,
           "reference": -5.66277,
-          "error": 0.60015,
+          "error": 0.03099,
           "tolerance": 1.5,
           "errorUnit": "dB/octave",
           "agree": true
@@ -2004,9 +2003,9 @@
       "checks": [
         {
           "feature": "slope_dB_per_oct",
-          "dut": -6.26292,
+          "dut": -5.63178,
           "reference": -5.66277,
-          "error": 0.60015,
+          "error": 0.03099,
           "tolerance": 1.5,
           "errorUnit": "dB/octave",
           "agree": true
@@ -2020,9 +2019,9 @@
       "checks": [
         {
           "feature": "slope_dB_per_oct",
-          "dut": -6.26292,
+          "dut": -5.63178,
           "reference": -5.66277,
-          "error": 0.60015,
+          "error": 0.03099,
           "tolerance": 1.5,
           "errorUnit": "dB/octave",
           "agree": true
@@ -2036,15 +2035,15 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.1862,
+          "error": 0.0312,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -27.19,
-            -44.19,
-            -56.46,
+            -26.88,
+            -43.82,
+            -56.08,
             -65.0,
             -65.0,
             -65.0,
@@ -2070,15 +2069,15 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.1573,
+          "error": 0.019,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -27.56,
-            -44.52,
-            -56.79,
+            -27.32,
+            -44.22,
+            -56.47,
             -65.0,
             -65.0,
             -65.0,
@@ -2104,15 +2103,15 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.1466,
+          "error": 0.0187,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -27.73,
-            -44.68,
-            -56.93,
+            -27.55,
+            -44.46,
+            -56.7,
             -65.0,
             -65.0,
             -65.0,
@@ -2138,17 +2137,17 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.3755,
+          "error": 0.0471,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -20.83,
-            -35.98,
-            -47.52,
-            -56.75,
-            -64.41,
+            -20.43,
+            -35.46,
+            -46.96,
+            -56.17,
+            -63.82,
             -65.0,
             -65.0
           ],
@@ -2172,15 +2171,15 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.7175,
+          "error": 0.4443,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -30.08,
-            -45.12,
-            -56.31,
+            -30.01,
+            -45.77,
+            -57.24,
             -65.0,
             -65.0,
             -65.0,
@@ -2202,20 +2201,20 @@
     {
       "id": "filter-51-102",
       "group": "Filter response",
-      "status": "different",
+      "status": "agree",
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 4.2367,
+          "error": 0.6634,
           "tolerance": 3,
           "errorUnit": "dB RMS",
-          "agree": false,
+          "agree": true,
           "dut": [
             0.0,
-            -33.9,
-            -46.85,
-            -65.0,
-            -65.0,
+            -27.02,
+            -42.91,
+            -54.53,
+            -63.7,
             -65.0,
             -65.0,
             -65.0
@@ -2240,19 +2239,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.2415,
+          "error": 0.1087,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -12.53,
-            -23.24,
-            -32.47,
-            -40.42,
-            -47.31,
-            -53.35,
-            -58.72
+            -12.29,
+            -22.91,
+            -32.11,
+            -40.03,
+            -46.9,
+            -52.93,
+            -58.29
           ],
           "reference": [
             0.0,
@@ -2274,19 +2273,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 1.127,
+          "error": 0.25,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            2.14,
-            -14.27,
-            -26.29,
-            -35.23,
-            -42.4,
-            -47.91,
-            -53.14
+            2.55,
+            -12.92,
+            -24.87,
+            -33.48,
+            -40.53,
+            -46.6,
+            -51.96
           ],
           "reference": [
             0.0,
@@ -2308,19 +2307,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.464,
+          "error": 0.1771,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            2.1,
-            -7.83,
-            -21.69,
-            -30.42,
-            -37.76,
-            -44.19,
-            -49.19
+            1.7,
+            -7.09,
+            -21.08,
+            -30.03,
+            -37.16,
+            -43.25,
+            -48.6
           ],
           "reference": [
             0.0,
@@ -2342,19 +2341,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.1057,
+          "error": 0.1196,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -8.17,
-            -14.58,
-            -20.44,
-            -25.91,
-            -31.02,
-            -35.77,
-            -40.18
+            -7.99,
+            -14.36,
+            -20.2,
+            -25.66,
+            -30.76,
+            -35.51,
+            -39.92
           ],
           "reference": [
             0.0,
@@ -2376,19 +2375,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.6119,
+          "error": 0.1935,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -4.77,
-            -5.57,
-            -2.79,
-            -8.86,
-            -18.26,
-            -24.99,
-            -30.47
+            -4.69,
+            -5.37,
+            -2.32,
+            -7.95,
+            -17.26,
+            -23.92,
+            -29.26
           ],
           "reference": [
             0.0,
@@ -2410,19 +2409,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 1.0181,
+          "error": 0.7576,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
             -4.94,
-            -6.16,
-            -3.49,
-            6.37,
-            -12.59,
-            -20.58,
-            -26.47
+            -6.18,
+            -3.55,
+            11.04,
+            -11.68,
+            -19.89,
+            -25.77
           ],
           "reference": [
             0.0,
@@ -2444,19 +2443,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.1865,
+          "error": 0.0895,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.64,
-            -10.91,
-            -14.37,
-            -17.47,
-            -20.38,
-            -23.15,
-            -25.84
+            -6.45,
+            -10.68,
+            -14.11,
+            -17.19,
+            -20.06,
+            -22.81,
+            -25.47
           ],
           "reference": [
             0.0,
@@ -2478,19 +2477,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.173,
+          "error": 0.0682,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -5.81,
-            -8.94,
-            -10.83,
-            -11.88,
-            -12.23,
-            -11.85,
-            -10.64
+            -5.78,
+            -8.88,
+            -10.74,
+            -11.79,
+            -12.12,
+            -11.71,
+            -10.45
           ],
           "reference": [
             0.0,
@@ -2512,19 +2511,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.073,
+          "error": 0.0734,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
             -5.82,
-            -8.98,
-            -10.95,
-            -12.13,
-            -12.67,
-            -12.53,
-            -11.54
+            -8.99,
+            -10.98,
+            -12.19,
+            -12.77,
+            -12.71,
+            -11.85
           ],
           "reference": [
             0.0,
@@ -2546,19 +2545,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.2173,
+          "error": 0.0387,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.28,
-            -9.97,
-            -12.68,
-            -14.88,
-            -16.77,
-            -18.46,
-            -20.02
+            -6.1,
+            -9.75,
+            -12.44,
+            -14.61,
+            -16.48,
+            -18.14,
+            -19.68
           ],
           "reference": [
             0.0,
@@ -2580,19 +2579,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.0544,
+          "error": 0.0244,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -5.99,
-            -9.45,
-            -11.86,
-            -13.67,
-            -15.09,
-            -16.22,
-            -17.14
+            -5.98,
+            -9.43,
+            -11.82,
+            -13.63,
+            -15.05,
+            -16.18,
+            -17.1
           ],
           "reference": [
             0.0,
@@ -2614,19 +2613,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.5445,
+          "error": 0.5566,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.0,
-            -9.46,
-            -11.87,
+            -5.98,
+            -9.44,
+            -11.86,
             -13.69,
-            -15.12,
-            -16.28,
-            -17.22
+            -15.14,
+            -16.31,
+            -17.27
           ],
           "reference": [
             0.0,
@@ -2648,19 +2647,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.1957,
+          "error": 0.0171,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.21,
-            -9.79,
-            -12.33,
-            -14.32,
-            -15.97,
-            -17.37,
-            -18.61
+            -6.03,
+            -9.58,
+            -12.11,
+            -14.09,
+            -15.73,
+            -17.13,
+            -18.36
           ],
           "reference": [
             0.0,
@@ -2682,19 +2681,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.0248,
+          "error": 0.0089,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.02,
-            -9.53,
-            -12.02,
-            -13.94,
-            -15.49,
-            -16.8,
-            -17.93
+            -6.01,
+            -9.52,
+            -12.0,
+            -13.92,
+            -15.48,
+            -16.78,
+            -17.9
           ],
           "reference": [
             0.0,
@@ -2716,19 +2715,19 @@
       "checks": [
         {
           "feature": "harmonics_dB",
-          "error": 0.0835,
+          "error": 0.0675,
           "tolerance": 3,
           "errorUnit": "dB RMS",
           "agree": true,
           "dut": [
             0.0,
-            -6.03,
-            -9.55,
-            -12.04,
-            -13.96,
-            -15.52,
-            -16.82,
-            -17.95
+            -6.02,
+            -9.53,
+            -12.02,
+            -13.94,
+            -15.5,
+            -16.81,
+            -17.93
           ],
           "reference": [
             0.0,
@@ -2750,9 +2749,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 32.39497,
+          "dut": 32.99229,
           "reference": 33.02996,
-          "error": 33.60619,
+          "error": 1.97533,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -2766,9 +2765,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 82.48055,
+          "dut": 84.33136,
           "reference": 84.37434,
-          "error": 39.30054,
+          "error": 0.88208,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -2782,9 +2781,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 210.41754,
+          "dut": 211.89913,
           "reference": 212.05045,
-          "error": 13.38307,
+          "error": 1.23588,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -2798,9 +2797,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 541.96338,
+          "dut": 543.24949,
           "reference": 543.93128,
-          "error": 6.27482,
+          "error": 2.17138,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -2814,9 +2813,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 1445.3199,
+          "dut": 1481.7953,
           "reference": 1482.54796,
-          "error": 44.02791,
+          "error": 0.87914,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -2830,9 +2829,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 4263.62853,
+          "dut": 4504.63316,
           "reference": 4506.29463,
-          "error": 95.83187,
+          "error": 0.63843,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -2846,9 +2845,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 14684.06024,
+          "dut": 14754.0497,
           "reference": 14701.57016,
-          "error": 2.06317,
+          "error": 6.16891,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -2971,7 +2970,7 @@
         }
       ],
       "rms_dBr": {
-        "defuss": -10.789,
+        "defuss": -2.592,
         "lemus": -3.18
       }
     },
@@ -2991,7 +2990,7 @@
         }
       ],
       "rms_dBr": {
-        "defuss": -5.528,
+        "defuss": -1.304,
         "lemus": -1.778
       }
     },
@@ -3011,7 +3010,7 @@
         }
       ],
       "rms_dBr": {
-        "defuss": -3.388,
+        "defuss": -0.791,
         "lemus": -1.191
       }
     },
@@ -3031,7 +3030,7 @@
         }
       ],
       "rms_dBr": {
-        "defuss": -2.07,
+        "defuss": -0.48,
         "lemus": -0.811
       }
     },
@@ -3051,7 +3050,7 @@
         }
       ],
       "rms_dBr": {
-        "defuss": -1.139,
+        "defuss": -0.263,
         "lemus": -0.489
       }
     },
@@ -3082,9 +3081,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 166.42513,
+          "dut": 168.24233,
           "reference": 168.33813,
-          "error": 19.78645,
+          "error": 0.98546,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3098,9 +3097,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 272.9745,
+          "dut": 283.44056,
           "reference": 283.6092,
-          "error": 66.16577,
+          "error": 1.02968,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3114,9 +3113,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 444.29756,
+          "dut": 451.76021,
           "reference": 451.82285,
-          "error": 29.07719,
+          "error": 0.24002,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3130,9 +3129,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 166.42513,
+          "dut": 168.24233,
           "reference": 168.33813,
-          "error": 19.78645,
+          "error": 0.98546,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3146,9 +3145,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 334.66899,
+          "dut": 347.25782,
           "reference": 347.43729,
-          "error": 64.8213,
+          "error": 0.89449,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3162,9 +3161,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 665.69564,
+          "dut": 676.51345,
           "reference": 676.7445,
-          "error": 28.49823,
+          "error": 0.59116,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3178,9 +3177,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 166.42513,
+          "dut": 168.24233,
           "reference": 168.33813,
-          "error": 19.78645,
+          "error": 0.98546,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3194,9 +3193,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 434.90064,
+          "dut": 450.85424,
           "reference": 451.07311,
-          "error": 63.21056,
+          "error": 0.84022,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3210,9 +3209,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 1119.5651,
+          "dut": 1136.98105,
           "reference": 1137.73568,
-          "error": 27.87241,
+          "error": 1.14865,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3226,9 +3225,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 166.42513,
+          "dut": 168.24233,
           "reference": 168.33813,
-          "error": 19.78645,
+          "error": 0.98546,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3242,9 +3241,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 533.19128,
+          "dut": 552.36586,
           "reference": 552.64004,
-          "error": 62.02429,
+          "error": 0.85912,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3258,9 +3257,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 1677.46297,
+          "dut": 1702.6536,
           "reference": 1704.15173,
-          "error": 27.32745,
+          "error": 1.5226,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3274,9 +3273,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 166.42513,
+          "dut": 168.24233,
           "reference": 168.33813,
-          "error": 19.78645,
+          "error": 0.98546,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3290,9 +3289,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 673.00187,
+          "dut": 696.64987,
           "reference": 697.02361,
-          "error": 60.71641,
+          "error": 0.92852,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3306,9 +3305,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 2662.83662,
+          "dut": 2701.24749,
           "reference": 2703.82436,
-          "error": 26.44503,
+          "error": 1.65074,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -3340,7 +3339,7 @@
           "feature": "sweep_octaves",
           "dut": 0.76489,
           "reference": 0.82176,
-          "error": 0.05687,
+          "error": 0.05686,
           "tolerance": 0.35,
           "errorUnit": "octave",
           "agree": true
@@ -3354,9 +3353,9 @@
       "checks": [
         {
           "feature": "sweep_octaves",
-          "dut": 1.45982,
+          "dut": 1.45981,
           "reference": 1.53678,
-          "error": 0.07696,
+          "error": 0.07697,
           "tolerance": 0.35,
           "errorUnit": "octave",
           "agree": true
@@ -3370,9 +3369,9 @@
       "checks": [
         {
           "feature": "sweep_octaves",
-          "dut": 2.14174,
+          "dut": 2.14173,
           "reference": 2.21981,
-          "error": 0.07808,
+          "error": 0.07809,
           "tolerance": 0.35,
           "errorUnit": "octave",
           "agree": true
@@ -3418,9 +3417,9 @@
       "checks": [
         {
           "feature": "sweep_octaves",
-          "dut": 4.67942,
+          "dut": 4.67944,
           "reference": 4.63624,
-          "error": 0.04318,
+          "error": 0.0432,
           "tolerance": 0.35,
           "errorUnit": "octave",
           "agree": true
@@ -3434,9 +3433,9 @@
       "checks": [
         {
           "feature": "sweep_octaves",
-          "dut": 5.8793,
+          "dut": 5.87943,
           "reference": 5.80416,
-          "error": 0.07513,
+          "error": 0.07527,
           "tolerance": 0.35,
           "errorUnit": "octave",
           "agree": true
@@ -3450,9 +3449,9 @@
       "checks": [
         {
           "feature": "sweep_octaves",
-          "dut": 7.25027,
+          "dut": 7.25095,
           "reference": 7.25977,
-          "error": 0.0095,
+          "error": 0.00882,
           "tolerance": 0.35,
           "errorUnit": "octave",
           "agree": true
@@ -3466,9 +3465,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.30153,
+          "dut": 2.15588,
           "reference": 2.4054,
-          "error": 0.10388,
+          "error": 0.24952,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -3482,9 +3481,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 46.43583,
+          "dut": 45.25118,
           "reference": 45.50213,
-          "error": 0.9337,
+          "error": 0.25095,
           "tolerance": 9.10043,
           "errorUnit": "ms",
           "agree": true
@@ -3498,9 +3497,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 115.09166,
+          "dut": 113.68085,
           "reference": 113.79667,
-          "error": 1.29499,
+          "error": 0.11582,
           "tolerance": 22.75933,
           "errorUnit": "ms",
           "agree": true
@@ -3514,9 +3513,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 221.55529,
+          "dut": 219.56893,
           "reference": 219.57905,
-          "error": 1.97624,
+          "error": 0.01012,
           "tolerance": 43.91581,
           "errorUnit": "ms",
           "agree": true
@@ -3530,9 +3529,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 383.36517,
+          "dut": 383.61727,
           "reference": 383.97931,
-          "error": 0.61414,
+          "error": 0.36204,
           "tolerance": 76.79586,
           "errorUnit": "ms",
           "agree": true
@@ -3546,9 +3545,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 629.6789,
+          "dut": 638.34217,
           "reference": 637.60174,
-          "error": 7.92283,
+          "error": 0.74043,
           "tolerance": 127.52035,
           "errorUnit": "ms",
           "agree": true
@@ -3562,9 +3561,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 1001.5733,
+          "dut": 1031.66918,
           "reference": 1030.87972,
-          "error": 29.30641,
+          "error": 0.78947,
           "tolerance": 206.17594,
           "errorUnit": "ms",
           "agree": true
@@ -3578,9 +3577,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 1552.80291,
+          "dut": 1639.98463,
           "reference": 1639.73391,
-          "error": 86.93101,
+          "error": 0.25071,
           "tolerance": 327.94678,
           "errorUnit": "ms",
           "agree": true
@@ -3594,9 +3593,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2295.73956,
+          "dut": 2509.53269,
           "reference": 2510.19809,
-          "error": 214.45853,
+          "error": 0.66541,
           "tolerance": 502.03962,
           "errorUnit": "ms",
           "agree": true
@@ -3610,9 +3609,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 1.31277,
+          "dut": 1.46129,
           "reference": 1.39331,
-          "error": 0.08053,
+          "error": 0.06798,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -3626,9 +3625,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 70.58366,
+          "dut": 71.35801,
           "reference": 71.23278,
-          "error": 0.64912,
+          "error": 0.12523,
           "tolerance": 14.24656,
           "errorUnit": "ms",
           "agree": true
@@ -3642,9 +3641,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 178.54205,
+          "dut": 178.48926,
           "reference": 178.48817,
-          "error": 0.05388,
+          "error": 0.00109,
           "tolerance": 35.69763,
           "errorUnit": "ms",
           "agree": true
@@ -3658,9 +3657,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 345.50494,
+          "dut": 345.19994,
           "reference": 345.23059,
-          "error": 0.27435,
+          "error": 0.03064,
           "tolerance": 69.04612,
           "errorUnit": "ms",
           "agree": true
@@ -3674,9 +3673,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 603.33686,
+          "dut": 602.26733,
           "reference": 602.36289,
-          "error": 0.97397,
+          "error": 0.09556,
           "tolerance": 120.47258,
           "errorUnit": "ms",
           "agree": true
@@ -3690,9 +3689,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 998.98462,
+          "dut": 1001.01324,
           "reference": 1001.08445,
-          "error": 2.09983,
+          "error": 0.07121,
           "tolerance": 200.21689,
           "errorUnit": "ms",
           "agree": true
@@ -3706,9 +3705,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 1604.53922,
+          "dut": 1617.0097,
           "reference": 1618.12295,
-          "error": 13.58373,
+          "error": 1.11325,
           "tolerance": 323.62459,
           "errorUnit": "ms",
           "agree": true
@@ -3722,9 +3721,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2512.50056,
+          "dut": 2570.44595,
           "reference": 2573.76014,
-          "error": 61.25958,
+          "error": 3.31419,
           "tolerance": 514.75203,
           "errorUnit": "ms",
           "agree": true
@@ -3738,9 +3737,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 3731.77636,
+          "dut": 3934.07421,
           "reference": 3939.68116,
-          "error": 207.9048,
+          "error": 5.60695,
           "tolerance": 787.93623,
           "errorUnit": "ms",
           "agree": true
@@ -3754,9 +3753,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.1334,
+          "dut": 2.25662,
           "reference": 2.43335,
-          "error": 0.29995,
+          "error": 0.17672,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -3770,9 +3769,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 70.65927,
+          "dut": 71.3016,
           "reference": 70.94248,
-          "error": 0.28321,
+          "error": 0.35912,
           "tolerance": 14.1885,
           "errorUnit": "ms",
           "agree": true
@@ -3786,9 +3785,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 178.44686,
+          "dut": 178.32445,
           "reference": 178.2521,
-          "error": 0.19476,
+          "error": 0.07235,
           "tolerance": 35.65042,
           "errorUnit": "ms",
           "agree": true
@@ -3802,9 +3801,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 345.22908,
+          "dut": 344.35064,
           "reference": 344.06286,
-          "error": 1.16622,
+          "error": 0.28778,
           "tolerance": 68.81257,
           "errorUnit": "ms",
           "agree": true
@@ -3818,9 +3817,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 602.16832,
+          "dut": 601.22808,
           "reference": 600.82687,
-          "error": 1.34144,
+          "error": 0.40121,
           "tolerance": 120.16537,
           "errorUnit": "ms",
           "agree": true
@@ -3834,9 +3833,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 997.68597,
+          "dut": 998.91431,
           "reference": 996.6917,
-          "error": 0.99427,
+          "error": 2.22261,
           "tolerance": 199.33834,
           "errorUnit": "ms",
           "agree": true
@@ -3850,9 +3849,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 1601.14649,
+          "dut": 1614.76359,
           "reference": 1612.41088,
-          "error": 11.26439,
+          "error": 2.35271,
           "tolerance": 322.48218,
           "errorUnit": "ms",
           "agree": true
@@ -3866,9 +3865,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2506.86164,
+          "dut": 2567.05857,
           "reference": 2563.58348,
-          "error": 56.72184,
+          "error": 3.47509,
           "tolerance": 512.7167,
           "errorUnit": "ms",
           "agree": true
@@ -3882,9 +3881,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 3724.98533,
+          "dut": 3929.52809,
           "reference": 3924.90523,
-          "error": 199.9199,
+          "error": 4.62286,
           "tolerance": 784.98105,
           "errorUnit": "ms",
           "agree": true
@@ -3914,9 +3913,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 7.78583,
+          "dut": 8.48144,
           "reference": 8.34852,
-          "error": 0.56269,
+          "error": 0.13291,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -3930,9 +3929,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 21.67168,
+          "dut": 22.06154,
           "reference": 21.89245,
-          "error": 0.22077,
+          "error": 0.16909,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -3946,9 +3945,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 35.35754,
+          "dut": 35.52483,
           "reference": 35.4789,
-          "error": 0.12136,
+          "error": 0.04592,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -3962,9 +3961,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 48.84341,
+          "dut": 48.86575,
           "reference": 48.92262,
-          "error": 0.07922,
+          "error": 0.05688,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -3978,9 +3977,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 62.12929,
+          "dut": 62.07709,
           "reference": 62.18366,
-          "error": 0.05437,
+          "error": 0.10656,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -3994,9 +3993,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 75.21518,
+          "dut": 75.14883,
           "reference": 75.25014,
-          "error": 0.03496,
+          "error": 0.10131,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -4010,9 +4009,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 88.10109,
+          "dut": 88.06498,
           "reference": 88.11837,
-          "error": 0.01728,
+          "error": 0.05339,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -4042,9 +4041,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 1.14097,
+          "dut": 1.14096,
           "reference": 1.14101,
-          "error": 4e-05,
+          "error": 5e-05,
           "tolerance": 0.1141,
           "errorUnit": "Hz",
           "agree": true
@@ -4058,9 +4057,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 2.13347,
+          "dut": 2.2952,
           "reference": 2.29517,
-          "error": 0.1617,
+          "error": 4e-05,
           "tolerance": 0.22952,
           "errorUnit": "Hz",
           "agree": true
@@ -4074,9 +4073,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 3.98904,
+          "dut": 3.98915,
           "reference": 3.98917,
-          "error": 0.00013,
+          "error": 1e-05,
           "tolerance": 0.39892,
           "errorUnit": "Hz",
           "agree": true
@@ -4090,9 +4089,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 6.34043,
+          "dut": 6.45404,
           "reference": 6.45404,
-          "error": 0.11362,
+          "error": 0.0,
           "tolerance": 0.6454,
           "errorUnit": "Hz",
           "agree": true
@@ -4106,9 +4105,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 10.0781,
+          "dut": 10.07804,
           "reference": 10.07815,
-          "error": 5e-05,
+          "error": 0.00012,
           "tolerance": 1.00782,
           "errorUnit": "Hz",
           "agree": true
@@ -4122,9 +4121,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 16.43937,
+          "dut": 15.77401,
           "reference": 15.77373,
-          "error": 0.66565,
+          "error": 0.00029,
           "tolerance": 1.57737,
           "errorUnit": "Hz",
           "agree": true
@@ -4138,9 +4137,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 26.81633,
+          "dut": 26.81705,
           "reference": 26.81707,
-          "error": 0.00074,
+          "error": 2e-05,
           "tolerance": 2.68171,
           "errorUnit": "Hz",
           "agree": true
@@ -4154,9 +4153,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 36.68909,
+          "dut": 36.6881,
           "reference": 36.68818,
-          "error": 0.00091,
+          "error": 8e-05,
           "tolerance": 3.66882,
           "errorUnit": "Hz",
           "agree": true
@@ -4170,9 +4169,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 59.00608,
+          "dut": 58.98189,
           "reference": 59.88458,
-          "error": 0.8785,
+          "error": 0.90269,
           "tolerance": 45.0,
           "errorUnit": "cent",
           "agree": true
@@ -4186,9 +4185,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 141.32705,
+          "dut": 141.32677,
           "reference": 143.66844,
-          "error": 2.34139,
+          "error": 2.34166,
           "tolerance": 45.0,
           "errorUnit": "cent",
           "agree": true
@@ -4202,9 +4201,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 402.43708,
+          "dut": 402.24902,
           "reference": 405.61836,
-          "error": 3.18129,
+          "error": 3.36934,
           "tolerance": 60.84275,
           "errorUnit": "cent",
           "agree": true
@@ -4218,9 +4217,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 898.32362,
+          "dut": 897.68309,
           "reference": 886.14294,
-          "error": 12.18067,
+          "error": 11.54014,
           "tolerance": 132.92144,
           "errorUnit": "cent",
           "agree": true
@@ -4234,9 +4233,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 1887.9237,
+          "dut": 1887.86637,
           "reference": 1848.37106,
-          "error": 39.55264,
+          "error": 39.49531,
           "tolerance": 277.25566,
           "errorUnit": "cent",
           "agree": true
@@ -4250,9 +4249,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 47.86495,
+          "dut": 47.86489,
           "reference": 48.96843,
-          "error": 1.10348,
+          "error": 1.10353,
           "tolerance": 45.0,
           "errorUnit": "cent",
           "agree": true
@@ -4266,9 +4265,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 114.67341,
+          "dut": 114.67336,
           "reference": 117.35343,
-          "error": 2.68002,
+          "error": 2.68007,
           "tolerance": 45.0,
           "errorUnit": "cent",
           "agree": true
@@ -4282,9 +4281,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 326.46306,
+          "dut": 326.46302,
           "reference": 331.39144,
-          "error": 4.92838,
+          "error": 4.92842,
           "tolerance": 49.70872,
           "errorUnit": "cent",
           "agree": true
@@ -4298,9 +4297,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 728.64017,
+          "dut": 728.64011,
           "reference": 724.00923,
-          "error": 4.63094,
+          "error": 4.63088,
           "tolerance": 108.60138,
           "errorUnit": "cent",
           "agree": true
@@ -4314,9 +4313,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 1534.27109,
+          "dut": 1534.27108,
           "reference": 1511.77764,
-          "error": 22.49346,
+          "error": 22.49344,
           "tolerance": 226.76665,
           "errorUnit": "cent",
           "agree": true
@@ -4330,9 +4329,9 @@
       "checks": [
         {
           "feature": "duty_span_pp",
-          "dut": 7.66508,
+          "dut": 7.67199,
           "reference": 7.68939,
-          "error": 0.02431,
+          "error": 0.0174,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -4346,9 +4345,9 @@
       "checks": [
         {
           "feature": "duty_span_pp",
-          "dut": 15.28457,
+          "dut": 15.27785,
           "reference": 15.31689,
-          "error": 0.03231,
+          "error": 0.03904,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -4362,9 +4361,9 @@
       "checks": [
         {
           "feature": "duty_span_pp",
-          "dut": 22.74371,
+          "dut": 22.64392,
           "reference": 22.69691,
-          "error": 0.04681,
+          "error": 0.05299,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -4378,9 +4377,9 @@
       "checks": [
         {
           "feature": "duty_span_pp",
-          "dut": 9.44845,
+          "dut": 9.21826,
           "reference": 9.21874,
-          "error": 0.22971,
+          "error": 0.00049,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -4394,9 +4393,9 @@
       "checks": [
         {
           "feature": "duty_span_pp",
-          "dut": 18.81474,
+          "dut": 18.36193,
           "reference": 18.35951,
-          "error": 0.45523,
+          "error": 0.00242,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -4410,9 +4409,9 @@
       "checks": [
         {
           "feature": "duty_span_pp",
-          "dut": 27.92127,
+          "dut": 27.26538,
           "reference": 27.23713,
-          "error": 0.68414,
+          "error": 0.02826,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -4426,9 +4425,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 490.5936,
-          "reference": 457.61041,
-          "error": 32.98319,
+          "dut": 457.71781,
+          "reference": 457.61042,
+          "error": 0.10739,
           "tolerance": 68.64156,
           "errorUnit": "cent",
           "agree": true
@@ -4442,9 +4441,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 1512.13349,
+          "dut": 1440.19999,
           "reference": 1435.14016,
-          "error": 76.99333,
+          "error": 5.05983,
           "tolerance": 215.27102,
           "errorUnit": "cent",
           "agree": true
@@ -4458,9 +4457,9 @@
       "checks": [
         {
           "feature": "span_cents",
-          "dut": 3635.72543,
+          "dut": 3508.68969,
           "reference": 3504.70464,
-          "error": 131.0208,
+          "error": 3.98505,
           "tolerance": 525.7057,
           "errorUnit": "cent",
           "agree": true
@@ -4474,9 +4473,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.02308,
+          "dut": 2.02279,
           "reference": 4.27219,
-          "error": 2.24911,
+          "error": 2.2494,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4490,9 +4489,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 36.84777,
+          "dut": 38.49292,
           "reference": 38.74091,
-          "error": 1.89314,
+          "error": 0.24799,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4506,9 +4505,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 121.04174,
+          "dut": 122.97706,
           "reference": 122.24987,
-          "error": 1.20813,
+          "error": 0.72719,
           "tolerance": 24.44997,
           "errorUnit": "ms",
           "agree": true
@@ -4522,9 +4521,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 318.74312,
+          "dut": 325.29434,
           "reference": 322.40476,
-          "error": 3.66164,
+          "error": 2.88958,
           "tolerance": 64.48095,
           "errorUnit": "ms",
           "agree": true
@@ -4538,9 +4537,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 750.60757,
+          "dut": 787.39014,
           "reference": 779.96479,
-          "error": 29.35722,
+          "error": 7.42535,
           "tolerance": 155.99296,
           "errorUnit": "ms",
           "agree": true
@@ -4554,9 +4553,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.02308,
+          "dut": 2.02279,
           "reference": 2.12971,
-          "error": 0.10663,
+          "error": 0.10692,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4570,9 +4569,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.02308,
+          "dut": 2.02279,
           "reference": 2.13143,
-          "error": 0.10835,
+          "error": 0.10864,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4586,9 +4585,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.02308,
+          "dut": 2.02279,
           "reference": 2.13158,
-          "error": 0.1085,
+          "error": 0.10879,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4602,9 +4601,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.02308,
+          "dut": 2.02279,
           "reference": 2.13162,
-          "error": 0.10854,
+          "error": 0.10883,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4618,9 +4617,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.02308,
+          "dut": 2.02279,
           "reference": 2.13163,
-          "error": 0.10855,
+          "error": 0.10884,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4634,9 +4633,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 2.02308,
+          "dut": 2.02279,
           "reference": 4.42599,
-          "error": 2.40291,
+          "error": 2.4032,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4650,9 +4649,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 36.84777,
+          "dut": 38.49292,
           "reference": 38.74302,
-          "error": 1.89525,
+          "error": 0.2501,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4666,9 +4665,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 121.04174,
+          "dut": 122.97706,
           "reference": 122.25172,
-          "error": 1.20998,
+          "error": 0.72533,
           "tolerance": 24.45034,
           "errorUnit": "ms",
           "agree": true
@@ -4682,9 +4681,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 318.74312,
+          "dut": 325.29434,
           "reference": 322.4056,
-          "error": 3.66248,
+          "error": 2.88874,
           "tolerance": 64.48112,
           "errorUnit": "ms",
           "agree": true
@@ -4698,9 +4697,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 750.60757,
+          "dut": 787.39014,
           "reference": 779.96115,
-          "error": 29.35357,
+          "error": 7.42899,
           "tolerance": 155.99223,
           "errorUnit": "ms",
           "agree": true
@@ -4798,7 +4797,7 @@
       "checks": [
         {
           "feature": "time_band_dB",
-          "error": 3.9897,
+          "error": 1.7908,
           "tolerance": 4,
           "errorUnit": "dB RMS",
           "agree": true
@@ -4812,7 +4811,7 @@
       "checks": [
         {
           "feature": "time_band_dB",
-          "error": 7.2036,
+          "error": 6.0881,
           "tolerance": 4,
           "errorUnit": "dB RMS",
           "agree": false
@@ -4826,7 +4825,7 @@
       "checks": [
         {
           "feature": "time_band_dB",
-          "error": 10.3061,
+          "error": 5.2759,
           "tolerance": 4,
           "errorUnit": "dB RMS",
           "agree": false
@@ -4836,14 +4835,14 @@
     {
       "id": "patch-pluck",
       "group": "Musical patches",
-      "status": "different",
+      "status": "agree",
       "checks": [
         {
           "feature": "time_band_dB",
-          "error": 4.1928,
+          "error": 2.877,
           "tolerance": 4,
           "errorUnit": "dB RMS",
-          "agree": false
+          "agree": true
         }
       ]
     },
@@ -4854,9 +4853,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 24.10661,
+          "dut": 23.03824,
           "reference": 23.8786,
-          "error": 0.22801,
+          "error": 0.84036,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4870,9 +4869,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 90.19806,
+          "dut": 88.79225,
           "reference": 88.97274,
-          "error": 1.22532,
+          "error": 0.18049,
           "tolerance": 17.79455,
           "errorUnit": "ms",
           "agree": true
@@ -4886,9 +4885,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 183.77341,
+          "dut": 181.76546,
           "reference": 181.80172,
-          "error": 1.97168,
+          "error": 0.03626,
           "tolerance": 36.36034,
           "errorUnit": "ms",
           "agree": true
@@ -4902,9 +4901,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 464.04051,
+          "dut": 466.39516,
           "reference": 466.17293,
-          "error": 2.13242,
+          "error": 0.22223,
           "tolerance": 93.23459,
           "errorUnit": "ms",
           "agree": true
@@ -4918,9 +4917,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 869.20351,
+          "dut": 889.78061,
           "reference": 889.42939,
-          "error": 20.22589,
+          "error": 0.35122,
           "tolerance": 177.88588,
           "errorUnit": "ms",
           "agree": true
@@ -4934,9 +4933,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 1868.42027,
+          "dut": 2001.518,
           "reference": 2002.03772,
-          "error": 133.61745,
+          "error": 0.51972,
           "tolerance": 400.40754,
           "errorUnit": "ms",
           "agree": true
@@ -4950,9 +4949,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 36.40206,
+          "dut": 37.29009,
           "reference": 37.17412,
-          "error": 0.77206,
+          "error": 0.11597,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -4966,9 +4965,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 139.7392,
+          "dut": 139.81316,
           "reference": 139.80704,
-          "error": 0.06784,
+          "error": 0.00612,
           "tolerance": 27.96141,
           "errorUnit": "ms",
           "agree": true
@@ -4982,9 +4981,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 285.27678,
+          "dut": 285.16447,
           "reference": 285.14558,
-          "error": 0.1312,
+          "error": 0.01889,
           "tolerance": 57.02912,
           "errorUnit": "ms",
           "agree": true
@@ -4998,9 +4997,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 731.96937,
+          "dut": 731.7924,
           "reference": 731.80558,
-          "error": 0.16379,
+          "error": 0.01318,
           "tolerance": 146.36112,
           "errorUnit": "ms",
           "agree": true
@@ -5014,9 +5013,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 1387.53867,
+          "dut": 1394.34382,
           "reference": 1395.42107,
-          "error": 7.88239,
+          "error": 1.07724,
           "tolerance": 279.08421,
           "errorUnit": "ms",
           "agree": true
@@ -5030,9 +5029,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 3031.83128,
+          "dut": 3137.51448,
           "reference": 3140.89183,
-          "error": 109.06055,
+          "error": 3.37735,
           "tolerance": 628.17837,
           "errorUnit": "ms",
           "agree": true
@@ -5046,9 +5045,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 36.49609,
+          "dut": 36.64737,
           "reference": 37.37168,
-          "error": 0.87559,
+          "error": 0.7243,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -5062,9 +5061,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 139.73448,
+          "dut": 139.70873,
           "reference": 139.27888,
-          "error": 0.4556,
+          "error": 0.42986,
           "tolerance": 27.85578,
           "errorUnit": "ms",
           "agree": true
@@ -5078,9 +5077,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 285.05277,
+          "dut": 284.27772,
           "reference": 284.10083,
-          "error": 0.95194,
+          "error": 0.17688,
           "tolerance": 56.82017,
           "errorUnit": "ms",
           "agree": true
@@ -5094,9 +5093,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 730.69654,
+          "dut": 730.6862,
           "reference": 729.47772,
-          "error": 1.21882,
+          "error": 1.20849,
           "tolerance": 145.89554,
           "errorUnit": "ms",
           "agree": true
@@ -5110,9 +5109,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 1385.16984,
+          "dut": 1392.23493,
           "reference": 1390.82023,
-          "error": 5.65039,
+          "error": 1.4147,
           "tolerance": 278.16405,
           "errorUnit": "ms",
           "agree": true
@@ -5126,9 +5125,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 3026.14591,
+          "dut": 3134.08189,
           "reference": 3130.57179,
-          "error": 104.42588,
+          "error": 3.5101,
           "tolerance": 626.11436,
           "errorUnit": "ms",
           "agree": true
@@ -5142,9 +5141,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 1.64789,
+          "dut": 2.50458,
           "reference": 2.75794,
-          "error": 1.11005,
+          "error": 0.25336,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5158,9 +5157,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 17.35383,
+          "dut": 17.83008,
           "reference": 17.63558,
-          "error": 0.28174,
+          "error": 0.1945,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5174,9 +5173,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 31.10219,
+          "dut": 31.33041,
           "reference": 31.24497,
-          "error": 0.14278,
+          "error": 0.08544,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5190,9 +5189,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 53.84905,
+          "dut": 53.83564,
           "reference": 53.91785,
-          "error": 0.0688,
+          "error": 0.08221,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5206,9 +5205,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 71.14732,
+          "dut": 71.0797,
           "reference": 71.18806,
-          "error": 0.04074,
+          "error": 0.10836,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5222,9 +5221,9 @@
       "checks": [
         {
           "feature": "sustain_percent",
-          "dut": 93.67579,
+          "dut": 93.65951,
           "reference": 93.68538,
-          "error": 0.00959,
+          "error": 0.02587,
           "tolerance": 5.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5238,9 +5237,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 38.70816,
+          "dut": 38.70156,
           "reference": 38.60971,
-          "error": 0.09845,
+          "error": 0.09185,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5254,9 +5253,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 28.52259,
+          "dut": 28.50999,
           "reference": 28.32699,
-          "error": 0.1956,
+          "error": 0.18301,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5270,9 +5269,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 19.82432,
+          "dut": 19.80645,
           "reference": 19.54697,
-          "error": 0.27735,
+          "error": 0.25948,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5286,9 +5285,9 @@
       "checks": [
         {
           "feature": "duty_percent",
-          "dut": 10.53163,
+          "dut": 10.50752,
           "reference": 10.19256,
-          "error": 0.33907,
+          "error": 0.31496,
           "tolerance": 4.0,
           "errorUnit": "percentage points",
           "agree": true
@@ -5302,9 +5301,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 30.55474,
+          "dut": 31.07184,
           "reference": 31.10695,
-          "error": 31.00891,
+          "error": 1.95516,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -5318,9 +5317,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 156.95662,
+          "dut": 158.83344,
           "reference": 158.91978,
-          "error": 21.51937,
+          "error": 0.94082,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -5334,9 +5333,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 648.86273,
+          "dut": 651.74701,
           "reference": 652.5509,
-          "error": 9.81256,
+          "error": 2.13404,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -5350,9 +5349,9 @@
       "checks": [
         {
           "feature": "selfosc_Hz",
-          "dut": 3435.99664,
+          "dut": 3618.58393,
           "reference": 3618.84116,
-          "error": 89.75899,
+          "error": 0.12306,
           "tolerance": 100.0,
           "errorUnit": "cent",
           "agree": true
@@ -5366,9 +5365,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -11.51518,
+          "dut": -12.8574,
           "reference": -12.65731,
-          "error": 1.14213,
+          "error": 0.20009,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5382,9 +5381,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -5.99183,
+          "dut": -7.55246,
           "reference": -7.39522,
-          "error": 1.40339,
+          "error": 0.15724,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5398,9 +5397,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -3.11394,
+          "dut": -4.39594,
           "reference": -4.3232,
-          "error": 1.20927,
+          "error": 0.07274,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5414,9 +5413,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -0.86781,
+          "dut": -1.36663,
           "reference": -1.43711,
-          "error": 0.5693,
+          "error": 0.07048,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5430,9 +5429,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -10.3389,
+          "dut": -10.5504,
           "reference": -10.44681,
-          "error": 0.10791,
+          "error": 0.10359,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5446,9 +5445,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -4.77883,
+          "dut": -4.96059,
           "reference": -4.97852,
-          "error": 0.19969,
+          "error": 0.01793,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5462,9 +5461,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -1.85421,
+          "dut": -1.99607,
           "reference": -2.04293,
-          "error": 0.18873,
+          "error": 0.04686,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5478,9 +5477,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": 0.45498,
+          "dut": 0.3709,
           "reference": 0.37089,
-          "error": 0.08409,
+          "error": 1e-05,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5494,9 +5493,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -12.71601,
+          "dut": -12.93253,
           "reference": -12.68638,
-          "error": 0.02963,
+          "error": 0.24616,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5510,9 +5509,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -7.14329,
+          "dut": -7.34272,
           "reference": -7.21476,
-          "error": 0.07146,
+          "error": 0.12797,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5526,9 +5525,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -4.20178,
+          "dut": -4.3782,
           "reference": -4.29751,
-          "error": 0.09573,
+          "error": 0.08069,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5542,9 +5541,9 @@
       "checks": [
         {
           "feature": "level_dBr",
-          "dut": -1.8683,
+          "dut": -2.01124,
           "reference": -1.92652,
-          "error": 0.05822,
+          "error": 0.08471,
           "tolerance": 2.0,
           "errorUnit": "dB",
           "agree": true
@@ -5558,9 +5557,9 @@
       "checks": [
         {
           "feature": "sweep_octaves",
-          "dut": 1.41735,
+          "dut": 1.41734,
           "reference": 1.49367,
-          "error": 0.07631,
+          "error": 0.07633,
           "tolerance": 0.35,
           "errorUnit": "octave",
           "agree": true
@@ -5606,9 +5605,9 @@
       "checks": [
         {
           "feature": "sweep_octaves",
-          "dut": 5.63532,
+          "dut": 5.63541,
           "reference": 5.56049,
-          "error": 0.07482,
+          "error": 0.07492,
           "tolerance": 0.35,
           "errorUnit": "octave",
           "agree": true
@@ -5622,9 +5621,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 35.21209,
+          "dut": 36.85834,
           "reference": 37.13108,
-          "error": 1.91899,
+          "error": 0.27274,
           "tolerance": 8.0,
           "errorUnit": "ms",
           "agree": true
@@ -5638,9 +5637,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 102.68692,
+          "dut": 104.47459,
           "reference": 103.95517,
-          "error": 1.26825,
+          "error": 0.51941,
           "tolerance": 20.79103,
           "errorUnit": "ms",
           "agree": true
@@ -5654,9 +5653,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 218.04312,
+          "dut": 221.54577,
           "reference": 219.74384,
-          "error": 1.70071,
+          "error": 1.80193,
           "tolerance": 43.94877,
           "errorUnit": "ms",
           "agree": true
@@ -5670,9 +5669,9 @@
       "checks": [
         {
           "feature": "time_ms",
-          "dut": 459.90369,
+          "dut": 473.22221,
           "reference": 468.84714,
-          "error": 8.94345,
+          "error": 4.37507,
           "tolerance": 93.76943,
           "errorUnit": "ms",
           "agree": true
@@ -5686,9 +5685,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 1.50038,
+          "dut": 1.58903,
           "reference": 1.59112,
-          "error": 0.09075,
+          "error": 0.0021,
           "tolerance": 0.15911,
           "errorUnit": "Hz",
           "agree": true
@@ -5702,9 +5701,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 4.35114,
+          "dut": 4.38238,
           "reference": 4.384,
-          "error": 0.03286,
+          "error": 0.00163,
           "tolerance": 0.4384,
           "errorUnit": "Hz",
           "agree": true
@@ -5718,9 +5717,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 8.71939,
+          "dut": 8.78349,
           "reference": 8.78422,
-          "error": 0.06483,
+          "error": 0.00073,
           "tolerance": 0.87842,
           "errorUnit": "Hz",
           "agree": true
@@ -5734,9 +5733,9 @@
       "checks": [
         {
           "feature": "lfo_Hz",
-          "dut": 19.15559,
+          "dut": 18.35013,
           "reference": 18.33678,
-          "error": 0.81881,
+          "error": 0.01335,
           "tolerance": 1.83368,
           "errorUnit": "Hz",
           "agree": true
@@ -5750,7 +5749,7 @@
       "checks": [
         {
           "feature": "time_band_dB",
-          "error": 3.0603,
+          "error": 1.6387,
           "tolerance": 4,
           "errorUnit": "dB RMS",
           "agree": true
@@ -5764,7 +5763,7 @@
       "checks": [
         {
           "feature": "time_band_dB",
-          "error": 6.5476,
+          "error": 6.2794,
           "tolerance": 4,
           "errorUnit": "dB RMS",
           "agree": false
@@ -5778,7 +5777,7 @@
       "checks": [
         {
           "feature": "time_band_dB",
-          "error": 9.4256,
+          "error": 4.9804,
           "tolerance": 4,
           "errorUnit": "dB RMS",
           "agree": false
@@ -5792,7 +5791,7 @@
       "checks": [
         {
           "feature": "time_band_dB",
-          "error": 3.8662,
+          "error": 1.2872,
           "tolerance": 4,
           "errorUnit": "dB RMS",
           "agree": true

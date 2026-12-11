@@ -6,11 +6,10 @@
   "wasmImports": 0,
   "romRebuildIdentical": "tests/ls101/build.test.ts",
   "wasmRebuildIdentical": "tests/ls101/build.test.ts, where tmp/emsdk is installed",
-  "qualifiedWasmSha256": "67ff4ace5101a01765779ae92d9cb11c46468efaf087dde1201a0262688dbda3",
-  "equivalence": "The engine is not the module the audio comparison qualified: it is built with the emsdk clang, its exports are named ls_*, and the code of the ROM-less model is gone. It renders all 285 scored cases bit for bit like the qualified module (evidence/ls101-pcm.json, tests/ls101/pcm.test.ts).",
+  "qualifiedWasmSha256": "ac34bfbd3cd110b3aac9b8c5db22325ffb97261bc9e475f3aa02e94b9bd2b6fe",
+  "equivalence": "The engine is the module the audio comparison of 2026-12-11 qualified (evidence/ls101-lemus-audio.json) plus an output stage that saturates above 0.8 of full scale, which no scored case reaches (loudest 0.31), and the ls_readout export for the site: tests/ls101/pcm.test.ts requires its render of all 285 scored cases bit for bit (evidence/ls101-pcm.json).",
   "sha256": {
     "firmware/ls101.bin": "219a75f35e42bcde72e82e8f2052a0e601499d5d6e63bdc847e761d1b4e0035b",
-    "engines/ls101_engine.wasm": "4b262a36524bdd30b62e3e123030425db9be900efa9c65b00d690f09d2d7e71e"
-  },
-  "toolchainCheck": "2026-12-09: the official LLVM 19.1.7 macOS ARM64 release (tarball SHA-256 d93bf12952d89fe4ec7501c40475718b722407da6a8d651f05c995863468e570) and the emsdk clang built the variant sources into different modules; both rendered all 285 scored cases bit for bit like the qualified module."
+    "engines/ls101_engine.wasm": "f8df2c1d4bfc2bbdd5b2f6965a4ca8283874e93af0678b78f716f25301bb1dcd"
+  }
 }
