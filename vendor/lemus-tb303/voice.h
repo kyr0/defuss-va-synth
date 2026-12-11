@@ -1,0 +1,198 @@
+#pragma once
+
+#include "midi.h"
+#include "oversampler.h"
+#include "solver_stats.h"
+
+#include <memory>
+#include <vector>
+
+namespace tb303 {
+
+// Front-panel knobs as pot rotations, 0 (fully anticlockwise) to 1.
+struct Controls {
+	double tuning = 0.5;
+	double cutoff = 0.5;
+	double resonance = 0.5;
+	double envMod = 0.5;
+	double decay = 0.5;
+	double accent = 0.5;
+	double volume = 0.7;
+	bool square = false;
+};
+
+// Unit-to-unit and calibration constants: the trimmers and the parts whose values the
+// schematic leaves open. Defaults are a calibrated unit (docs/circuit.md, docs/model.md).
+struct Calibration {
+	double vcfRingHz = 500;     // TM3: ring frequency at cutoff centre, res max (service notes 400-667)
+	double q21Beta = 300;       // sets the in-loop high-pass of the C25/C27 output coupling (data-sheet typical)
+	double q21TailmA = 0.52;    // Q20 tail current: output amp gain and limiting (the bias network, SPICE)
+	double vcoScale = 1.0;      // TM5 WIDTH (1.000 = exactly 1 V/oct)
+	double tuneCents = 0;       // TM4 offset
+	double tuningRangeCents = 700; // TUNING knob end to end /2 (service notes: about a fifth)
+	double megPeakV = 10.0;     // MEG output at the top of the attack
+	double decayPotOhms = 1e6;  // VR6 DECAY end to end (1M A)
+	double megCapUF = 1.0;      // C62, the MEG's hold capacitor (1 uF electrolytic)
+	double taperAMid = 0.15;    // CUT OFF and ENV MOD (one part, 50k A): share of the track at mid rotation
+	double taperAShape = 0;     // their law: 0 exponential, 1 two straight segments meeting at mid
+	double cutoffTaperMid = 0;  // CUT OFF's own share at mid when > 0 (a unit whose CUT OFF pot differs:
+	                            // with TM3 holding cutoff centre, it sets how high full CUT OFF reaches)
+	double envModTaperMid = 0;  // ENV MOD's own share at mid when > 0 (a unit whose ENV MOD pot differs)
+	double decayTaperMid = 0.15; // DECAY (1M A): the same
+	double decayTaperShape = 0;
+	double pin1ShiftV = 0;      // the BA662's I_ABC input (pin 1) against Q31's V_EB, from nominal: how deep Q31
+	                            // starts each note in saturation, which sets how fast the VCA opens
+	double vcaSwing = 1;        // the BA662 output's swing either side of its bias, against the reverse-engineered chip's
+	double c13UF = 1.0;         // C13, the accent sweep's capacitor (1 uF electrolytic)
+	double vr4bOhms = 50e3;     // VR4-B, RESONANCE's second gang in the accent sweep (50k B)
+	// The knobs against their dials: each pot's track runs from <knob>DialLow to <knob>DialHigh of
+	// the knob's turn (0 and 1: the dial is the track), before its law (taperA, taperB).
+	double cutoffDialLow = 0, cutoffDialHigh = 1, resDialLow = 0, resDialHigh = 1;
+	double envModDialLow = 0, envModDialHigh = 1, decayDialLow = 0, decayDialHigh = 1;
+	double accentDialLow = 0, accentDialHigh = 1;
+	// The top of the range. ladderIMax: where Q11's saturation soft-limits the ladder current (its
+	// collector nearing node E, ~0.65 mA estimated). resLossI: a loss in the resonance loop growing
+	// with the ladder current, the loop's gain over 1 + (I / resLossI)^2 (0: none).
+	double ladderIMax = 0.65e-3, resLossI = 0;
+	double r72Ohms = 100e3;     // R72, the accent sweep's wiper into the cutoff summing node
+	// The hiss a note carries: the BA662's input noise (nV/sqrt(Hz), white; 0: none). It goes through
+	// the VCA with the signal, so it comes and goes with each note.
+	double vcaNoiseNv = 0;
+};
+
+// The unit Lemus plays: the defaults above with the trims and open part values fitted to a real
+// TB-303 (Din Sync's reference recordings, 400 notes; tools/compare/dinsync_fit.py, docs/model.md).
+// `model` is the plugin's model version (plugin/PluginProcessor.h): a session keeps the unit it was
+// saved with. 1: as fitted 2026-10 (to 0.2.8). 2 (2026-12): the knobs against their dials. From
+// model 2 the plugin ships this unit with TM3 at the service notes' 2.0 ms (its factory trims), not at
+// the fitted ring below; tb303render --unit is the unit as fitted.
+constexpr int kLatestModel = 2;
+inline Calibration unitCalibration(int model = kLatestModel)
+{
+	Calibration c;
+	c.vcfRingHz = 400;        // TM3 at a 2.5 ms ring, the slow end of the service tolerance
+	c.q21Beta = 385;
+	c.megPeakV = 9.3;
+	c.decayPotOhms = 860e3;   // within a 1M pot's tolerance
+	// The A-taper pots as two straight segments: CUT OFF and ENV MOD 21.5 % of the track at mid
+	// rotation, DECAY 14 %.
+	c.taperAMid = 0.215;
+	c.taperAShape = 1;
+	c.decayTaperMid = 0.14;
+	c.decayTaperShape = 1;
+	// Pin 1 80 mV lower against Q31's V_EB (both within their spreads): the VCA opens within
+	// ~1.5 ms of the sound starting, as on Din Sync's and acidvoice.com's units, not over ~8 ms.
+	c.pin1ShiftV = -0.08;
+	// The VCA's output saturates ~1 V either side of its bias, a fifth of the reverse-engineered
+	// chip's swing: both real units flatten their loudest accents so (plain notes don't reach it).
+	c.vcaSwing = 0.2;
+	// VR4-B, RESONANCE's second gang, 25 % under its 50k (a carbon track's tolerance): the accent
+	// sweep charges C13 faster and reaches as high as acidvoice.com's unit's (it was 1.3-2.3
+	// semitones short), and Din Sync's accented notes' first 150 ms come closer too.
+	c.vr4bOhms = 37.5e3;
+	if (model >= 2) {
+		// Every knob against its dial, fitted to both measured units (docs/model.md, "The knobs
+		// against their dials"): CUT OFF's, RESONANCE's and ACCENT's tracks start ~16-18 % into the
+		// knob's turn, DECAY's at once (ENV MOD's: below); RESONANCE's and ACCENT's end at 90 and 84 %.
+		// Refitted with them (Din Sync's 400 notes, score 4.89 -> 3.75): CUT OFF's law (and ENV MOD's
+		// until its own, below), DECAY's, and TM3 at a 2.65 ms ring at the knob's centre (#275000: 2.7 ms).
+		c.vcfRingHz = 376.7;
+		c.taperAMid = 0.2424;
+		c.decayTaperMid = 0.178;
+		c.cutoffDialLow = 0.18;
+		c.resDialLow = 0.18;
+		c.resDialHigh = 0.90;
+		c.accentDialLow = 0.16;
+		c.accentDialHigh = 0.84;
+		// The resonance near the top of the range: both measured units' whistle at 10-16 kHz (every
+		// knob 100 %) stands 4-6 dB under the schematic's, which SPICE and the model agree on, while
+		// at low cutoffs full RESONANCE matches within 0.1 dB. Fitted to Din Sync's note (score
+		// 3.75 -> 3.69); mechanism not known.
+		c.resLossI = 1.1e-3;
+		// The accent at CUT OFF 0, too dark on all three real units: refitted with Din Sync's 400 notes
+		// and both units' accents (score 3.69 -> 3.64, the accent's brightness 13.9 -> 12.7 dB RMS):
+		// the sweep's R72 14 % under its 100k, the MEG's peak 9.58 V. What is left (its 30-120 ms, 10-18 dB dark) no part on the schematic gives.
+		c.r72Ohms = 86e3;
+		c.megPeakV = 9.583;
+		// The hiss a note carries: both units' notes hiss white, 14 dB over the recordings' floor between
+		// notes (#275000; the VCA lets it through with the note), at the same level against the note on
+		// both (within 1 dB at 2-16 kHz) with 16 nV/sqrt(Hz) at the BA662's input.
+		c.vcaNoiseNv = 16;
+		// ENV MOD against its dial, apart from CUT OFF's (Din Sync's plain notes at full RESONANCE rang 3-4.5
+		// semitones high at ENV MOD 25-50 % and every knob near half was 4-8 dB too bright at 0.6-3.2 kHz on
+		// Din Sync's and ADSR Sounds' units): fitted to the A/B scan's measures on Din Sync's and #275000's
+		// scenes, its track starts 16 % into the knob's turn and ends at 90 %, as CUT OFF's, RESONANCE's and
+		// ACCENT's do, with the A law's printed 15 % at mid.
+		c.envModTaperMid = 0.15;
+		c.envModDialLow = 0.16;
+		c.envModDialHigh = 0.90;
+		// The accent sweep at high RESONANCE, too high on both measured units with model 1's VR4-B
+		// (Din Sync's accents at RESONANCE 100 % 5.5-7.5 semitones over the recording in their first
+		// 50 ms): VR4-B back at its printed 50k and C13 20 % over its 1 uF (an electrolytic's
+		// tolerance) bring them to 2.2-4 semitones, and #275000's from 4-6.5 to 1.5-4.
+		c.vr4bOhms = 50e3;
+		c.c13UF = 1.2;
+	}
+	return c;
+}
+
+// How high CUT OFF reaches with calibration c: the ladder's ring at full CUT OFF, at rest (no env
+// mod, MEG or accent), TM3 set as c calibrates it. The plugin's probe reads the same.
+double fullCutOffHz(const Calibration &c);
+
+// The 303's main board from the CPU latch onwards: pitch DAC and slide, VCO and wave
+// shaper, VCF, the envelope and accent circuits, VCA and output stage. Runs internally at
+// 2, 4 or 8 times the host rate (whichever lands at or above 176.4 kHz) and decimates.
+class Voice {
+public:
+	Voice();
+	~Voice();
+	void prepare(double hostRate);
+	void reset();
+	void setControls(const Controls &c) { m_controls = c; }
+	const Controls &controls() const { return m_controls; }
+	void setCalibration(const Calibration &c);
+	const Calibration &calibration() const { return m_cal; }
+
+	// CPU lines. `triggers` increases when a note starts with GATE raised; if it changed
+	// without GATE falling in between, the gate is dropped for one control step so the
+	// envelopes restart (two MIDI notes touching end to start).
+	void setLines(const CpuLines &lines, unsigned triggers);
+
+	// Renders n host-rate samples. Output is the OUTPUT jack voltage / 2.72 V. Given tap buffers
+	// (n samples each), also the volts at two check points, one sample per host sample: s1 the
+	// WAVEFORM switch's common (the saw at Q28's source, or the square), tp6 the VCF output (AC).
+	void render(float *out, int n, float *s1 = nullptr, float *tp6 = nullptr);
+
+	double internalRate() const { return m_rate; }
+	double latencySamples() const;
+
+	// Probes for the editor and tests, updated each render.
+	struct Probe {
+		double cvVolts = 0, vcoHz = 0, vcfHz = 0, meg = 0, veg = 0, gate = 0, accentSweep = 0;
+		// Every iterative solve since prepare(), by solver (solver_stats.h) and all together, and
+		// how many times a non-finite output made the voice restart its circuit (render()).
+		SolverStats solvers[kSolverCount];
+		SolverStats solver;
+		long restarts = 0;
+	};
+	Probe probe() const;
+
+	struct Impl;
+
+private:
+	Controls m_controls;
+	Calibration m_cal;
+	CpuLines m_lines;
+	unsigned m_triggers = 0;
+	bool m_retrigger = false;
+	bool m_needsReset = false, m_inWarmup = false;
+	long m_restarts = 0;
+	double m_hostRate = 44100, m_rate = 176400;
+	int m_factor = 4;
+	Decimator m_decimator;
+	std::vector<float> m_work;
+	std::unique_ptr<Impl> m_impl;
+};
+
+} // namespace tb303

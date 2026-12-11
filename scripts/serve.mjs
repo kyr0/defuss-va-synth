@@ -17,13 +17,13 @@ const server=createServer(async(req,res)=>{
     if(pathname==='/demo/'||pathname==='/demo')pathname='/demo/index.html';
     // A site's folder without its slash redirects to it: the page's relative links (./app.js) resolve against the slash.
     // VERIFIED: tests/serve.test.ts; served as the page itself, /docs/jl8000 loaded /docs/app.js, a 404.
-    if(/^\/docs\/[\w-]+$/.test(pathname)){res.writeHead(301,{...headers,Location:`${pathname}/`}).end();return;}
+    if(pathname==='/docs'||/^\/docs\/[\w-]+$/.test(pathname)){res.writeHead(301,{...headers,Location:`${pathname}/`}).end();return;}
     if(pathname.endsWith('/'))pathname+='index.html';
     const area=pathname.split('/')[1];
     if(!['demo','dist','firmware','docs'].includes(area))throw Error();
     const file=await realpath(resolve(root,'.'+pathname));
-    // Only the two bundled open firmware images and their static-site copies are public.
-    const images = ['firmware/jp8000-free.bin', 'docs/jl8000/lib/jp8000-free.bin', 'firmware/ls101.bin', 'docs/ls101/lib/ls101.bin'];
+    // Only the bundled open firmware images and their static-site copies are public.
+    const images = ['firmware/jp8000-free.bin', 'docs/jl8000/lib/jp8000-free.bin', 'firmware/ls101.bin', 'docs/ls101/lib/ls101.bin', 'firmware/la303.bin', 'docs/la303/lib/la303.bin'];
     const image = images.some(path => file === resolve(root, path));
     const type=image?'application/octet-stream':area==='firmware'?undefined:mime[extname(file)];
     if(!file.startsWith(resolve(root,area)+sep)||!type)throw Error();
@@ -41,7 +41,7 @@ const server=createServer(async(req,res)=>{
 });
 // VERIFIED: one line per event: ISO-8601 UTC time, level, message, key=value.
 const log=(level,message,fields={})=>console.log([new Date().toISOString(),level,message,...Object.entries(fields).map(([k,v])=>`${k}=${v}`)].join(' '));
-server.listen(port,'127.0.0.1',()=>log('INFO','listening',{url:`http://127.0.0.1:${server.address().port}/demo/`,site:`http://127.0.0.1:${server.address().port}/docs/jl8000/`}));
+server.listen(port,'127.0.0.1',()=>log('INFO','listening',{url:`http://127.0.0.1:${server.address().port}/demo/`,site:`http://127.0.0.1:${server.address().port}/docs/jl8000/`,docs:`http://127.0.0.1:${server.address().port}/docs/`}));
 for (const signal of ['SIGTERM','SIGINT']) process.once(signal,()=>{
   log('INFO','stopping',{signal});
   server.close(()=>process.exit(0));

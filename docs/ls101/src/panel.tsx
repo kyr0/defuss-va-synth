@@ -90,7 +90,7 @@ export function Instrument({ patch, actions, keys, lever, menu }: {
         <div class="ls-keygroup"><div>{keycap('down','Down')}{keycap('updown','U & D')}{keycap('up','Up')}</div><small>Arpeggio</small></div>
         <div class="ls-keygroup"><div>{keycap('hold','Hold')}{keycap('transpose-key','Key transpose')}</div><small>Legato / Rest</small></div>
         {menu}
-        <div class="ls-signature"><span>defuss</span><h1 id="instrument-name">LS-101</h1><small>Libertas Synth</small></div>
+        <div class="ls-signature"><span>defuss</span><h1 id="instrument-name">LS-101</h1></div>
       </div>
       <div class="ls-lower">
         <div class="ls-wheelhouse">

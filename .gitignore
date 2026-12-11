@@ -58,6 +58,7 @@ coverage/
 firmware/*
 !firmware/jp8000-free.bin
 !firmware/ls101.bin
+!firmware/la303.bin
 !firmware/README.md
 
 # the sites' build outputs (make docs)
@@ -79,3 +80,10 @@ docs/ls101/app.js
 docs/ls101/app.css
 docs/ls101/render-worker.js
 docs/ls101/lib/
+
+docs/la303/app.js
+docs/la303/app.css
+docs/la303/render-worker.js
+docs/la303/lib/
+
+defuss-va-synth-with-303/

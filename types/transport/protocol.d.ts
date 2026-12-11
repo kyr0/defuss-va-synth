@@ -3,7 +3,7 @@ import type { PipeStorage } from './pipe.ts';
 import type { ExecutionMode, SynthModel } from './session.ts';
 export interface InitCommand {
     op: 'init';
-    model: SynthModel | 'ls101';
+    model: SynthModel | 'ls101' | 'la303';
     firmware: Uint8Array;
     rate: number;
     base: string;

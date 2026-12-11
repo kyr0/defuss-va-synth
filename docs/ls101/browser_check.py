@@ -80,14 +80,25 @@ def check(page, url, out):
     assert sound['peak'] > 0.02, sound
 
     # Physical panel entry and clocked playback, independent of the animation timer.
+    # VERIFIED: a key the controller still sees held when LOAD starts becomes the first step (probe 2026-12-11: it left a
+    # 1-step sequence). The gate output closes once the controller has scanned the release, so wait for it before LOAD.
+    expect(page.locator('#voice-status')).to_have_text('Gate closed')
     page.click('#load')
     expect(page.locator('#load')).to_have_attribute('aria-pressed', 'true')
-    page.keyboard.press('a')
+    # Hold the physical note until the running controller acknowledges its scan.
+    # A synthetic down/up within one frame can miss a matrix scan on a loaded host.
+    status = page.locator('#sequence-status')
+    page.keyboard.down('a')
+    expect(status).to_have_text('Load · 1 / 100')
+    page.keyboard.up('a')
     page.click('#tie')
+    expect(status).to_have_text('Load · 2 / 100')
     page.click('#rest')
+    expect(status).to_have_text('Load · 3 / 100')
     page.click('#legato')
-    page.keyboard.press('d')
-    expect(page.locator('#sequence-status')).to_have_text('Load · 4 / 100')
+    page.keyboard.down('d')
+    expect(status).to_have_text('Load · 4 / 100')
+    page.keyboard.up('d')
     page.click('#load')
     page.click('#play')
     expect(page.locator('#sequence-status')).to_contain_text('Step')
@@ -106,6 +117,7 @@ def check(page, url, out):
     page.evaluate('globalThis.__midiSend([0x90,67,100])')
     expect(page.locator('#transpose-status')).to_have_text('Transpose 7 st')
     page.evaluate('globalThis.__midiSend([0x80,67,0])')
+    expect(page.locator('#voice-status')).to_have_text('Gate closed')
     # Legato is the HOLD contact held while loading: ending entry with it pending leaves HOLD off. Load clears HOLD, so
     # each Hold click toggles the device's own state.
     page.click('#load')

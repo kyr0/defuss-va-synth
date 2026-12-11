@@ -1,5 +1,51 @@
 # Verification
 
+## Libertas Acid
+
+VERIFIED: the LA-303 runs one uCOM-43 board and one analog voice in WebAssembly. Both the libre firmware and the original 2,048-byte ROM can drive those same components. The voice, the firmware and the physical-synth comparisons below measure different properties.
+
+| Comparison | Inputs and observations |
+|---|---|
+| Libre firmware against the original | The stock Lemus CPU and board execute each image. The runner compares pitch/accent strobes, gate and slide edges, panel LEDs, physical RAM nibbles and selected internal addresses. The report retains individual failures and their first differing observations. [Controller measurements](evidence/la303-controller.json) |
+| Native circuit against WebAssembly | Both implementations receive the same MIDI and panel inputs at six output rates. A separate set sequences all 24 factory arrangements through the physical board. The report distinguishes per-frame PCM, 2 ms pin timing and timbre measurements. [Audio measurements](evidence/la303-audio.json) |
+| Recordings of the original instrument against LA-303 | The Din Sync recordings expose 400 notes with documented settings. Three recordings from a second instrument, published by Acidvoice, probe the resonant filter. The report identifies the assumed controls, per-metric errors and the repeated-note variability of the physical unit. [Hardware measurements](evidence/la303-hardware.json) |
+
+VERIFIED: `make la303-oracle` and `make la303-audio` replay the recorded original-ROM fixtures using the included native sources. Set `LA303_ORIGINAL_ROM` to an extracted 2,048-byte reference image to repeat the live comparison. Both write to `output/la303/` and report without failing. With `--strict` the underlying Python commands exit non-zero for any case outside its tolerance, which the shipped ROM does (136/202 controller cases, 0/24 libre factory PCM). `make la303-evidence` re-measures the two original-ROM evidence files below; it needs that image (raw or MAME ZIP). The byte-exact C rebuild and full headless browser checks run under `make verify`. [Runner instructions](tests/la303/reference/README.md) · [Hardware recording protocol](tests/la303/hardware/README.md)
+
+### Released measurements
+
+VERIFIED: libre ROM `ae8c9d2fef4127cc`, WASM `62120ec06f014f2f`. The original ROM, replayed against its own captures, matched in 202/202 scenarios. A blank ROM failed all of them. [Positive and negative controls](evidence/la303-oracle-controls.json) · [Build hashes](evidence/la303-engine.json)
+
+| Observable | Released result |
+|---|---|
+| Complete controller scenarios, all external assertions and 2 ms edge tolerance | 136/202 |
+| Pitch/accent values and order | 202/202, 184/202 within 2 ms |
+| Gate values and order | 202/202, 162/202 within 2 ms |
+| Slide values and order | 185/202, 165/202 within 2 ms |
+| The same panel and clock inputs sampled at 384 kHz | 201/202 reproduce the full pitch/accent, gate and slide streams, 161/202 within 2 ms |
+| Raw output pin snapshots and LED mask snapshots | 825/845 pins, 732/845 LEDs |
+| Track RAM (IC5) and pattern RAM (IC3/4) | 845/845 track snapshots, 845/845 pattern snapshots |
+| TIME review and real-time entry, full gestural scenarios | 4/8; 8/8 stored-song comparisons |
+| Live TAP programming at 384 kHz, complete pitch/accent, gate and slide streams | 5/5 match the original values and order, 1/5 match within 2 ms |
+| 384 kHz detailed pin tests | 10/10 timed streams, 10/10 latch pulse-width cases |
+| Direct native/WASM voice | 108/108 within tolerance and bit-identical in the released run, 2,212,328 frames; against a native build with Apple clang the PCM differs in the 7th significant digit |
+| Original ROM on WASM, factory sequencer | 24/24 PCM within tolerance, 24/24 pin streams within 2 ms |
+| Libre ROM on native board, same arrangements at 384 kHz | 21/24 complete pin streams within 2 ms |
+| Libre ROM on WASM, 48 kHz factory renders | 0/24 within the phase-sensitive PCM tolerance, 8/24 sampled pin streams within 2 ms |
+
+VERIFIED: across the 24 libre factory renders, median 10 ms RMS-envelope error was 8.46%, median time-frequency magnitude error 4.97% and median long-term magnitude-spectrum error 0.79%. The 384 kHz run resolves brief latch pulses that can fall between 48 kHz samples. The controller JSON also lists the mismatches for each of the 19 observed internal RAM addresses.
+
+VERIFIED: the Din Sync hardware comparison found median absolute errors of 5.95 cents in pitch, 1.03 dB in level after a single gain alignment, and 5.54 dB in harmonic shape. This unit contributed to the upstream model calibration. On the second instrument's resonant takes, the modeled resonant peak sat 702 cents (60 % cutoff) and 285 cents (100 % cutoff) above the recording. Its publisher documented only a subset of its control positions.
+
+VERIFIED: in the 384 kHz rerun, the one scenario outside 201/202 is a train of 0.25 ms DIN pulses: the libre firmware played one note and the original none. At 48 kHz neither played a note.
+
+VERIFIED: across two cycles of all 24 presets on the WASM board at 48 kHz, the five control fields, sampled at the quarter and three-quarter point of each step, agreed at all 1,432 checkpoints; these samples do not test edge timing. Across 572 one-third-octave bands of the same renders, the median absolute level difference between the original and the libre ROM was 0.039 dB. On the native board at 192 kHz, all 3,355 ordered per-signal values matched; gate edges differed by up to 2.89 ms. [Per-preset audio and pin results](evidence/la303-preset-cycles.json)
+
+Physical pattern and track memory were compared on the emulated board. UNKNOWN: whether the libre program runs on a replacement controller in an original instrument; it is untested.
+<!-- end LA-303 release measurements -->
+
+## JL8000 and Virus B
+
 The two firmware fixtures entered the same fixed MIDI score in a native Linux x86-64 executable and the public Wasm offline API. The comparator checks every interleaved float32 value without alignment, normalization or resampling. The native harness separately repeats the score, removes all MIDI, suppresses note-off and changes the instrument-specific filter cutoff. The detailed receipts are in `tests/oracle/`.
 
 | Port | Reference | Native rate | Stereo frames | Maximum sample error |
@@ -74,7 +120,7 @@ python3 demo/browser_check.py --firmware "$JP_ZIP" --firmware "$VIRUS_ZIP"
 
 The comparator exits 2 on a tolerance failure. A new ROM or modified source requires a fresh native reference and fresh receipts.
 
-## Libertas Synth
+## defuss LS-101
 
 VERIFIED: The 2,048-byte ROM from `native/ls101/controller.c` boots on the unmodified Lemus MCS-48 board. The candidate matched every tested field in 1,896 scan-relative observations and 2,410 additional observations at the next P2 latch after timed panel gestures. Tests compare three DAC values, gate, portamento inhibit, clock reset, the combined lamp mask, and bytes 0a through 7f at their physical addresses. Separate fixed-time samples expose different intra-scan RAM contents and four gate observations. Across 32 keys the largest measured onset error was 0.55 ms and the largest release error was 0.075 ms.
 

@@ -1,4 +1,4 @@
-# defuss LS-101 · Libertas Synth
+# defuss LS-101
 
 The instrument models a classic monophonic analog synthesizer of the original vendor, its voice and its performance controller, in WebAssembly, on an open controller program (`firmware/ls101.bin`, compiled from `native/ls101/controller.c`). `make docs` builds this site and `make start` serves it at `http://127.0.0.1:4173/docs/ls101/`; press **Power** and play the keyboard.
 

@@ -1,6 +1,7 @@
 """Pack the published library, install it in a fresh consumer and run the actual browser bundles."""
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -30,7 +31,7 @@ with tempfile.TemporaryDirectory() as work:
     (consumer/'check.mjs').write_text("""
 import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
-import { VaSynth, OfflineVaSynth, identifyFirmware, ls101Control } from 'defuss-va-synth';
+import { VaSynth, OfflineVaSynth, identifyFirmware, ls101Control, LA303_PRESETS, la303Patch, la303Pattern, la303Command } from 'defuss-va-synth';
 const base=new URL('./',import.meta.resolve('defuss-va-synth'));
 await assert.rejects(identifyFirmware(new Uint8Array(8)),/512 KiB/);
 await assert.rejects(OfflineVaSynth.open({model:'virus-b',firmware:new Uint8Array(524288),sampleRate:48000}),/Unrecognized firmware/);
@@ -51,7 +52,21 @@ assert.deepEqual(lsAudio.left,lsAudio.right);
 assert.ok(lsAudio.left.subarray(0,47).every(x=>x===0));
 assert.ok(lsAudio.left.some(x=>Math.abs(x)>0.02));
 ls.close();
-console.log(JSON.stringify({packagedEngines:3,bothHandlesDestroyed:true,invalidInputsRejected:true,ls101ScheduledFrame:47}));
+await assert.rejects(OfflineVaSynth.open({model:'la303',firmware:new Uint8Array(2047),sampleRate:48000}),/2048 bytes/);
+const la=await OfflineVaSynth.open({model:'la303',sampleRate:48000});
+const preset=LA303_PRESETS[0];
+try {
+  la.render(4800);
+  for (const msg of la303Patch(preset.patch)) la.send(msg);
+  la.send(la303Pattern(0,0,0,preset.steps,preset.triplet));
+  la.send(la303Command('tempo',preset.bpm));
+  la.send(la303Command('run',1));
+  const {left,right}=la.render(48000);
+  assert.deepEqual(left,right);
+  assert.ok(left.every(Number.isFinite) && left.some(v=>Math.abs(v)>0.02));
+  assert.ok(la.stats().strobes>=4);
+} finally {la.close();}
+console.log(JSON.stringify({packagedEngines:4,bothHandlesDestroyed:true,invalidInputsRejected:true,ls101ScheduledFrame:47,la303FactoryPatterns:LA303_PRESETS.length}));
 """)
     (consumer/'check.ts').write_text('''
 import { VaSynth, type LiveOptions, type TimedMidi } from 'defuss-va-synth';
@@ -61,6 +76,7 @@ export async function play(options:LiveOptions, score:TimedMidi[]) {
     try { await s.scheduleTimed(score); } finally { await s.close(); }
 }
 export const ls101 = () => OfflineVaSynth.open({model:'ls101',sampleRate:48000});
+export const la303 = (firmware?:Uint8Array) => OfflineVaSynth.open({model:'la303',sampleRate:48000,firmware});
 export const offline = OfflineVaSynth.open;
 ''')
     subprocess.run(['node',root/'node_modules/typescript/bin/tsc','--strict','--noEmit',
@@ -80,5 +96,10 @@ site=json.loads(capture(['python3','docs/jl8000/browser_check.py',str(out/'e2e')
 # VERIFIED: its summary lands in output/e2e/vaccine-b-site.json and in consumer.json under 'vaccineB'.
 vaccine=json.loads(capture(['python3','docs/vaccine_b/browser_check.py',str(out/'e2e'),*browser,*(['--firmware',str(firmware['virus-b'])] if 'virus-b' in firmware else [])]).strip().splitlines()[-1])
 ls101=json.loads(capture(['python3','docs/ls101/browser_check.py',str(out/'e2e'),*browser]).strip().splitlines()[-1])
-(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site,'vaccineB':vaccine,'ls101':ls101},indent=2)+'\n')
+la303_image=os.environ.get('LA303_ORIGINAL_ROM')
+if la303_image and Path(la303_image).stat().st_size!=2048:
+    raise SystemExit('LA303_ORIGINAL_ROM must be the raw 2,048-byte controller image, not an archive')
+la303=json.loads(capture(['python3','docs/la303/browser_check.py',str(out/'e2e'),*browser,
+                          *(['--firmware',la303_image] if la303_image else [])]).strip().splitlines()[-1])
+(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site,'vaccineB':vaccine,'ls101':ls101,'la303':la303},indent=2)+'\n')
 print(out/'consumer.json')

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * defuss LS-101 (Libertas Synth), 80C49 controller
+ * defuss LS-101, 80C49 controller
  * The byte globals bind to physical CPU registers. Each task called by main
  * is a leaf: a second hardware stack entry would alias the key bitmap.
  */

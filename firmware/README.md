@@ -14,6 +14,12 @@ VERIFIED: this image differs from the previous bundled one (`2bdf6549…`, commi
 
 To update it, build `make free` in jl8000-firmware-oss, copy `build/free/jl8000-free.bin` here as `jp8000-free.bin`, update the hash in this page, in `src/device.ts` and in the README's firmware table, and run `make best-of`, which measures the demo's best-of takes on the new image.
 
-## defuss LS-101 (Libertas Synth)
+## defuss LS-101
 
 `ls101.bin` is the 2,048-byte controller program of the defuss LS-101, for its 80C49 CPU, compiled from [controller.c](../native/ls101/controller.c) under GPL-3.0-only. `make ls101-rom` builds it and `make ls101-engine` links it into `engines/ls101_engine.wasm`. VERIFIED: the build reproduces this file byte for byte (`tests/ls101/build.test.ts`; SHA-256 `219a75f3…`), and its pin and RAM behavior matched the original vendor's ROM in every latch-relative observation (`evidence/ls101-controller.json`). [Controller and its interface](../native/ls101/README.md)
+
+## defuss LA-303 (Libertas Acid)
+
+VERIFIED: `la303.bin` is a 2,048-byte standalone uCOM-43 controller image. Build it with `make la303-rom` using Python 3, pycparser 3 and a C preprocessor. Rebuild the WASM from that image with `make la303-engine ZIG=/path/to/zig` using Zig 0.14.1. The source and compiler are in `native/la303/firmware/`. The `GPL-3.0-only` image runs on the stock Lemus TB-303 board. Tests exercise the port latches and the external battery memory. Recorded differences are in the [controller comparison](../evidence/la303-controller.json).
+
+To disassemble your own `d650c-133.ic8`, run `make la303-disasm LA303_ORIGINAL_ROM=/path/to/d650c-133.ic8` ([details](../native/la303/analysis/README.md)). The listing in `output/la303/` contains ROM bytes. Keep it with your reference materials. The distributable codebase includes the disassembler, its behavioral annotations and the libre firmware.

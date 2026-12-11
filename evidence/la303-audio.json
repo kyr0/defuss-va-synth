@@ -1,0 +1,4716 @@
+{
+  "schema": 2,
+  "native": "Lemus factory circuit with measured full-cutoff law at 2300 Hz and factory TM3 at 500 Hz",
+  "lemus": "295a68f5f30896d67d532f4cdf606d0aaae00189",
+  "directStimulusSha256": "080999b41a98a5e4f1ee84d53a77d0a1cd0c6ddb7ff9e90a87761914de3e3f55",
+  "thresholds": {
+    "residualDb": -36.0,
+    "peakDifference": 0.02,
+    "levelDifferenceDb": 0.2
+  },
+  "residualDbFloor": -300,
+  "pinTimingToleranceMs": 2,
+  "factoryBankSha256": "a41b7c3a69136b563165545556ebdf23842d3351f13deec7c287e1f5d543395a",
+  "wasmSha256": "62120ec06f014f2f9c8934128613ef83f68df14f8ffbfe1c68a785c0bca5dff8",
+  "directMidi": {
+    "passed": 108,
+    "total": 108,
+    "bitIdentical": 108,
+    "frames": 2212328,
+    "cases": [
+      {
+        "id": "rate-32000-wave-0",
+        "rate": 32000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 11680,
+        "referenceRms": 0.034913338,
+        "candidateRms": 0.034913338,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-32000-wave-1",
+        "rate": 32000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 11680,
+        "referenceRms": 0.031709485,
+        "candidateRms": 0.031709485,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-44100-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 16097,
+        "referenceRms": 0.03490351,
+        "candidateRms": 0.03490351,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-44100-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 16097,
+        "referenceRms": 0.031724366,
+        "candidateRms": 0.031724366,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-48000-wave-0",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03490396,
+        "candidateRms": 0.03490396,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-48000-wave-1",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03172624,
+        "candidateRms": 0.03172624,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-88200-wave-0",
+        "rate": 88200,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 32193,
+        "referenceRms": 0.034899047,
+        "candidateRms": 0.034899047,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-88200-wave-1",
+        "rate": 88200,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 32193,
+        "referenceRms": 0.03174967,
+        "candidateRms": 0.03174967,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-96000-wave-0",
+        "rate": 96000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 35040,
+        "referenceRms": 0.034900583,
+        "candidateRms": 0.034900583,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-96000-wave-1",
+        "rate": 96000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 35040,
+        "referenceRms": 0.031747761,
+        "candidateRms": 0.031747761,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-192000-wave-0",
+        "rate": 192000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 70080,
+        "referenceRms": 0.034899197,
+        "candidateRms": 0.034899197,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "rate-192000-wave-1",
+        "rate": 192000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 70080,
+        "referenceRms": 0.031760461,
+        "candidateRms": 0.031760461,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-tune-0",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.030180457,
+        "candidateRms": 0.030180457,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-tune-16",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.031235295,
+        "candidateRms": 0.031235295,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-tune-48",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.033484711,
+        "candidateRms": 0.033484711,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-tune-64",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03490396,
+        "candidateRms": 0.03490396,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-tune-96",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.036860736,
+        "candidateRms": 0.036860736,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-tune-127",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03912328,
+        "candidateRms": 0.03912328,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-cutoff-0",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.031690443,
+        "candidateRms": 0.031690443,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-cutoff-16",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.031690443,
+        "candidateRms": 0.031690443,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-cutoff-48",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.033699164,
+        "candidateRms": 0.033699164,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-cutoff-64",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034258683,
+        "candidateRms": 0.034258683,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-cutoff-96",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.035451166,
+        "candidateRms": 0.035451166,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-cutoff-127",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.035894992,
+        "candidateRms": 0.035894992,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-resonance-0",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.088562039,
+        "candidateRms": 0.088562039,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-resonance-16",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.088562039,
+        "candidateRms": 0.088562039,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-resonance-48",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.044211993,
+        "candidateRms": 0.044211993,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-resonance-64",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.037473212,
+        "candidateRms": 0.037473212,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-resonance-96",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.031708335,
+        "candidateRms": 0.031708335,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-resonance-127",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.036017728,
+        "candidateRms": 0.036017728,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-envMod-0",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034825038,
+        "candidateRms": 0.034825038,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-envMod-16",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034825038,
+        "candidateRms": 0.034825038,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-envMod-48",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034886799,
+        "candidateRms": 0.034886799,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-envMod-64",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034920868,
+        "candidateRms": 0.034920868,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-envMod-96",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03524234,
+        "candidateRms": 0.03524234,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-envMod-127",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.035456555,
+        "candidateRms": 0.035456555,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-decay-0",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034764017,
+        "candidateRms": 0.034764017,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-decay-16",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034831596,
+        "candidateRms": 0.034831596,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-decay-48",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034891856,
+        "candidateRms": 0.034891856,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-decay-64",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034908762,
+        "candidateRms": 0.034908762,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-decay-96",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034954558,
+        "candidateRms": 0.034954558,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-decay-127",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034965589,
+        "candidateRms": 0.034965589,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-accent-0",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.022496716,
+        "candidateRms": 0.022496716,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-accent-16",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.022496716,
+        "candidateRms": 0.022496716,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-accent-48",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.024619528,
+        "candidateRms": 0.024619528,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-accent-64",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.027438512,
+        "candidateRms": 0.027438512,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-accent-96",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03490396,
+        "candidateRms": 0.03490396,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-accent-127",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.038393664,
+        "candidateRms": 0.038393664,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-volume-1",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 9.0883e-05,
+        "candidateRms": 9.0883e-05,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-volume-16",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.001733193,
+        "candidateRms": 0.001733193,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-volume-48",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.008072155,
+        "candidateRms": 0.008072155,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-volume-64",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.013508008,
+        "candidateRms": 0.013508008,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-volume-96",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03301979,
+        "candidateRms": 0.03301979,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sweep-volume-127",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.098417831,
+        "candidateRms": 0.098417831,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-24-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.025674,
+        "candidateRms": 0.025674,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-24-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.017342723,
+        "candidateRms": 0.017342723,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-30-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.029107605,
+        "candidateRms": 0.029107605,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-30-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.022803617,
+        "candidateRms": 0.022803617,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-36-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.032329018,
+        "candidateRms": 0.032329018,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-36-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.028381158,
+        "candidateRms": 0.028381158,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-38-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.033229243,
+        "candidateRms": 0.033229243,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-38-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.029888517,
+        "candidateRms": 0.029888517,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-43-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.037268394,
+        "candidateRms": 0.037268394,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-43-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.033976031,
+        "candidateRms": 0.033976031,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-48-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.040072849,
+        "candidateRms": 0.040072849,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-48-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.037933247,
+        "candidateRms": 0.037933247,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-60-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.046362697,
+        "candidateRms": 0.046362697,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-60-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.046536105,
+        "candidateRms": 0.046536105,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-72-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.051034812,
+        "candidateRms": 0.051034812,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-72-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.056168353,
+        "candidateRms": 0.056168353,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-84-wave-0",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.046903477,
+        "candidateRms": 0.046903477,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "pitch-84-wave-1",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 18522,
+        "referenceRms": 0.051979435,
+        "candidateRms": 0.051979435,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-44100-63",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 20948,
+        "referenceRms": 0.036041459,
+        "candidateRms": 0.036041459,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-44100-99",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 20948,
+        "referenceRms": 0.036041459,
+        "candidateRms": 0.036041459,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-44100-100",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 20948,
+        "referenceRms": 0.037793597,
+        "candidateRms": 0.037793597,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-44100-127",
+        "rate": 44100,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 20948,
+        "referenceRms": 0.037793597,
+        "candidateRms": 0.037793597,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-48000-63",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 22800,
+        "referenceRms": 0.036041615,
+        "candidateRms": 0.036041615,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-48000-99",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 22800,
+        "referenceRms": 0.036041615,
+        "candidateRms": 0.036041615,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-48000-100",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 22800,
+        "referenceRms": 0.03779371,
+        "candidateRms": 0.03779371,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-48000-127",
+        "rate": 48000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 22800,
+        "referenceRms": 0.03779371,
+        "candidateRms": 0.03779371,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-96000-63",
+        "rate": 96000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 45600,
+        "referenceRms": 0.03603443,
+        "candidateRms": 0.03603443,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-96000-99",
+        "rate": 96000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 45600,
+        "referenceRms": 0.03603443,
+        "candidateRms": 0.03603443,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-96000-100",
+        "rate": 96000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 45600,
+        "referenceRms": 0.037784622,
+        "candidateRms": 0.037784622,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "overlap-96000-127",
+        "rate": 96000,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 45600,
+        "referenceRms": 0.037784622,
+        "candidateRms": 0.037784622,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-00",
+        "rate": 48000,
+        "name": "Glass Meridian",
+        "genre": "Trance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034854941,
+        "candidateRms": 0.034854941,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-01",
+        "rate": 48000,
+        "name": "Blue Parallax",
+        "genre": "Trance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.029263999,
+        "candidateRms": 0.029263999,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-02",
+        "rate": 48000,
+        "name": "Orbit in E",
+        "genre": "Trance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.038021304,
+        "candidateRms": 0.038021304,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-03",
+        "rate": 48000,
+        "name": "Violet Triplet",
+        "genre": "Trance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.034195661,
+        "candidateRms": 0.034195661,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-04",
+        "rate": 48000,
+        "name": "Low Tide",
+        "genre": "Trance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.029133205,
+        "candidateRms": 0.029133205,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-05",
+        "rate": 48000,
+        "name": "Skyline Echo",
+        "genre": "Trance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.037737553,
+        "candidateRms": 0.037737553,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-06",
+        "rate": 48000,
+        "name": "Switchyard",
+        "genre": "Techno",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.038527691,
+        "candidateRms": 0.038527691,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-07",
+        "rate": 48000,
+        "name": "Basement Relay",
+        "genre": "Techno",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03202822,
+        "candidateRms": 0.03202822,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-08",
+        "rate": 48000,
+        "name": "Ratchet Teeth",
+        "genre": "Techno",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.036173337,
+        "candidateRms": 0.036173337,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-09",
+        "rate": 48000,
+        "name": "Concrete Fold",
+        "genre": "Techno",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.035280444,
+        "candidateRms": 0.035280444,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-10",
+        "rate": 48000,
+        "name": "Three Phase",
+        "genre": "Techno",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.029219482,
+        "candidateRms": 0.029219482,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-11",
+        "rate": 48000,
+        "name": "Sub Channel",
+        "genre": "Techno",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.037911178,
+        "candidateRms": 0.037911178,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-12",
+        "rate": 48000,
+        "name": "Night Shuttle",
+        "genre": "Eurodance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.039301872,
+        "candidateRms": 0.039301872,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-13",
+        "rate": 48000,
+        "name": "Neon Chorus",
+        "genre": "Eurodance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.042652468,
+        "candidateRms": 0.042652468,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-14",
+        "rate": 48000,
+        "name": "Metro Bounce",
+        "genre": "Eurodance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.048557851,
+        "candidateRms": 0.048557851,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-15",
+        "rate": 48000,
+        "name": "Silver Lining",
+        "genre": "Eurodance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.038524377,
+        "candidateRms": 0.038524377,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-16",
+        "rate": 48000,
+        "name": "Pulse Parade",
+        "genre": "Eurodance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.038849023,
+        "candidateRms": 0.038849023,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-17",
+        "rate": 48000,
+        "name": "Lift Ticket",
+        "genre": "Eurodance",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.044539532,
+        "candidateRms": 0.044539532,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-18",
+        "rate": 48000,
+        "name": "Shear Press",
+        "genre": "Industrial",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.033871893,
+        "candidateRms": 0.033871893,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-19",
+        "rate": 48000,
+        "name": "Cold Rivet",
+        "genre": "Industrial",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.036806365,
+        "candidateRms": 0.036806365,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-20",
+        "rate": 48000,
+        "name": "Flywheel",
+        "genre": "Industrial",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.036936043,
+        "candidateRms": 0.036936043,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-21",
+        "rate": 48000,
+        "name": "Break Contact",
+        "genre": "Industrial",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.036260705,
+        "candidateRms": 0.036260705,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-22",
+        "rate": 48000,
+        "name": "Arc Furnace",
+        "genre": "Industrial",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.030660828,
+        "candidateRms": 0.030660828,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "factory-23",
+        "rate": 48000,
+        "name": "Rail Hammer",
+        "genre": "Industrial",
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 17520,
+        "referenceRms": 0.03895642,
+        "candidateRms": 0.03895642,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "nativeFactoryPins384k": {
+    "byPin": {
+      "strobe": {
+        "referenceEvents": 303,
+        "candidateEvents": 303,
+        "valueMatchedCases": 24,
+        "timingMatchedCases": 24,
+        "comparedEventsInValueMatchedCases": 303,
+        "absoluteDeltaFrames": {
+          "median": 142,
+          "p95": 524,
+          "maximum": 689
+        }
+      },
+      "gate": {
+        "referenceEvents": 488,
+        "candidateEvents": 488,
+        "valueMatchedCases": 24,
+        "timingMatchedCases": 21,
+        "comparedEventsInValueMatchedCases": 488,
+        "absoluteDeltaFrames": {
+          "median": 246.0,
+          "p95": 649,
+          "maximum": 932
+        },
+        "falling": {
+          "events": 244,
+          "earlyBeyond2ms": 0,
+          "lateBeyond2ms": 3,
+          "signedDeltaFrames": {
+            "minimum": -649,
+            "median": 297.0,
+            "maximum": 932
+          }
+        },
+        "rising": {
+          "events": 244,
+          "earlyBeyond2ms": 0,
+          "lateBeyond2ms": 0,
+          "signedDeltaFrames": {
+            "minimum": -689,
+            "median": -7.0,
+            "maximum": 642
+          }
+        }
+      },
+      "slide": {
+        "referenceEvents": 606,
+        "candidateEvents": 606,
+        "valueMatchedCases": 24,
+        "timingMatchedCases": 24,
+        "comparedEventsInValueMatchedCases": 606,
+        "absoluteDeltaFrames": {
+          "median": 142.0,
+          "p95": 541,
+          "maximum": 689
+        }
+      }
+    },
+    "pinValuesMatch": 24,
+    "pinTimingMatches": 21,
+    "total": 24,
+    "cases": [
+      {
+        "id": "sequence-00",
+        "name": "Glass Meridian",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 490,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 682,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 32,
+            "candidate": 32,
+            "values": true,
+            "maxDeltaFrames": 490,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-01",
+        "name": "Blue Parallax",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 642,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 686,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 30,
+            "values": true,
+            "maxDeltaFrames": 642,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-02",
+        "name": "Orbit in E",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 388,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 713,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 30,
+            "values": true,
+            "maxDeltaFrames": 388,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-03",
+        "name": "Violet Triplet",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 500,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 828,
+            "within2ms": false
+          },
+          "slide": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 500,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false
+      },
+      {
+        "id": "sequence-04",
+        "name": "Low Tide",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 328,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 932,
+            "within2ms": false
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 30,
+            "values": true,
+            "maxDeltaFrames": 328,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false
+      },
+      {
+        "id": "sequence-05",
+        "name": "Skyline Echo",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 449,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 588,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 30,
+            "values": true,
+            "maxDeltaFrames": 449,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-06",
+        "name": "Switchyard",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 632,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 706,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 632,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-07",
+        "name": "Basement Relay",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 453,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 730,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 453,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-08",
+        "name": "Ratchet Teeth",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 689,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 689,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 28,
+            "values": true,
+            "maxDeltaFrames": 689,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-09",
+        "name": "Concrete Fold",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 325,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 622,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 325,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-10",
+        "name": "Three Phase",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 11,
+            "candidate": 11,
+            "values": true,
+            "maxDeltaFrames": 604,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 781,
+            "within2ms": false
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 605,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false
+      },
+      {
+        "id": "sequence-11",
+        "name": "Sub Channel",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 646,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 719,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 646,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-12",
+        "name": "Night Shuttle",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 9,
+            "candidate": 9,
+            "values": true,
+            "maxDeltaFrames": 547,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 736,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 547,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-13",
+        "name": "Neon Chorus",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 635,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 635,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 635,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-14",
+        "name": "Metro Bounce",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 10,
+            "candidate": 10,
+            "values": true,
+            "maxDeltaFrames": 486,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 703,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 486,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-15",
+        "name": "Silver Lining",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 612,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 723,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 30,
+            "values": true,
+            "maxDeltaFrames": 612,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-16",
+        "name": "Pulse Parade",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 598,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 659,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 28,
+            "values": true,
+            "maxDeltaFrames": 599,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-17",
+        "name": "Lift Ticket",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 9,
+            "candidate": 9,
+            "values": true,
+            "maxDeltaFrames": 649,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 686,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 649,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-18",
+        "name": "Shear Press",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 541,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 686,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 541,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-19",
+        "name": "Cold Rivet",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 564,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 716,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 565,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-20",
+        "name": "Flywheel",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 361,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 501,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 28,
+            "values": true,
+            "maxDeltaFrames": 362,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-21",
+        "name": "Break Contact",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 11,
+            "candidate": 11,
+            "values": true,
+            "maxDeltaFrames": 500,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 588,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 500,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-22",
+        "name": "Arc Furnace",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 490,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 649,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 490,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      },
+      {
+        "id": "sequence-23",
+        "name": "Rail Hammer",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 7,
+            "candidate": 7,
+            "values": true,
+            "maxDeltaFrames": 544,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 676,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 544,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true
+      }
+    ],
+    "rate": 384000,
+    "candidateSha256": "ae8c9d2fef4127ccebb6ea6998646664b82f6735852b793c104fd9caa9e21e9c",
+    "slideCountsAfterSamplingAt48k": {
+      "reference": [
+        540,
+        538,
+        544,
+        534,
+        534,
+        536,
+        536,
+        540
+      ],
+      "candidate": [
+        546,
+        528,
+        520,
+        520,
+        534,
+        546,
+        556,
+        550
+      ]
+    }
+  },
+  "embeddedSequencer": {
+    "byPin": {
+      "strobe": {
+        "referenceEvents": 303,
+        "candidateEvents": 303,
+        "valueMatchedCases": 24,
+        "timingMatchedCases": 24,
+        "comparedEventsInValueMatchedCases": 303,
+        "absoluteDeltaFrames": {
+          "median": 18,
+          "p95": 70,
+          "maximum": 87
+        }
+      },
+      "gate": {
+        "referenceEvents": 488,
+        "candidateEvents": 488,
+        "valueMatchedCases": 24,
+        "timingMatchedCases": 20,
+        "comparedEventsInValueMatchedCases": 488,
+        "absoluteDeltaFrames": {
+          "median": 31.0,
+          "p95": 82,
+          "maximum": 138
+        },
+        "falling": {
+          "events": 244,
+          "earlyBeyond2ms": 0,
+          "lateBeyond2ms": 4,
+          "signedDeltaFrames": {
+            "minimum": -61,
+            "median": 38.0,
+            "maximum": 138
+          }
+        },
+        "rising": {
+          "events": 244,
+          "earlyBeyond2ms": 0,
+          "lateBeyond2ms": 0,
+          "signedDeltaFrames": {
+            "minimum": -87,
+            "median": 0.0,
+            "maximum": 81
+          }
+        }
+      },
+      "slide": {
+        "referenceEvents": 544,
+        "candidateEvents": 548,
+        "valueMatchedCases": 14,
+        "timingMatchedCases": 9,
+        "comparedEventsInValueMatchedCases": 304,
+        "absoluteDeltaFrames": {
+          "median": 24.0,
+          "p95": 10458,
+          "maximum": 23589
+        }
+      }
+    },
+    "pinValuesMatch": 14,
+    "pinTimingMatches": 8,
+    "total": 24,
+    "cases": [
+      {
+        "id": "sequence-00",
+        "name": "Glass Meridian",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 62,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 86,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 30,
+            "values": true,
+            "maxDeltaFrames": 10464,
+            "within2ms": false
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 8.47379971,
+        "stftMagnitudeErrorPercent": 3.99938364,
+        "meanSpectrumErrorPercent": 0.55592609,
+        "frames": 105496,
+        "referenceRms": 0.030671487,
+        "candidateRms": 0.030792208,
+        "bitIdentical": false,
+        "residualDb": -1.4746,
+        "peakDifference": 0.371685825,
+        "levelDifferenceDb": 0.03412,
+        "passed": false
+      },
+      {
+        "id": "sequence-01",
+        "name": "Blue Parallax",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 81,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 83,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 26,
+            "candidate": 28,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 26,
+              "reference": null,
+              "candidate": [
+                91261,
+                1
+              ]
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 3.81320943,
+        "stftMagnitudeErrorPercent": 2.90354602,
+        "meanSpectrumErrorPercent": 0.44900287,
+        "frames": 102997,
+        "referenceRms": 0.027977626,
+        "candidateRms": 0.027997385,
+        "bitIdentical": false,
+        "residualDb": -5.5486,
+        "peakDifference": 0.207623397,
+        "levelDifferenceDb": 0.00613,
+        "passed": false
+      },
+      {
+        "id": "sequence-02",
+        "name": "Orbit in E",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 50,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 88,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 26,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 26,
+              "reference": [
+                94830,
+                1
+              ],
+              "candidate": null
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 9.7110377,
+        "stftMagnitudeErrorPercent": 4.42823549,
+        "meanSpectrumErrorPercent": 0.7386722,
+        "frames": 106800,
+        "referenceRms": 0.032683189,
+        "candidateRms": 0.032823566,
+        "bitIdentical": false,
+        "residualDb": -0.9294,
+        "peakDifference": 0.386307642,
+        "levelDifferenceDb": 0.03723,
+        "passed": false
+      },
+      {
+        "id": "sequence-03",
+        "name": "Violet Triplet",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 63,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 103,
+            "within2ms": false
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 13688,
+            "within2ms": false
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 4.12920066,
+        "stftMagnitudeErrorPercent": 3.82045936,
+        "meanSpectrumErrorPercent": 0.81672262,
+        "frames": 105943,
+        "referenceRms": 0.032798723,
+        "candidateRms": 0.032900792,
+        "bitIdentical": false,
+        "residualDb": -6.0483,
+        "peakDifference": 0.174180338,
+        "levelDifferenceDb": 0.02699,
+        "passed": false
+      },
+      {
+        "id": "sequence-04",
+        "name": "Low Tide",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 54,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 120,
+            "within2ms": false
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 26,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 22,
+              "reference": null,
+              "candidate": [
+                86519,
+                1
+              ]
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 3.23858607,
+        "stftMagnitudeErrorPercent": 2.77909273,
+        "meanSpectrumErrorPercent": 0.48843921,
+        "frames": 109527,
+        "referenceRms": 0.024485576,
+        "candidateRms": 0.024570449,
+        "bitIdentical": false,
+        "residualDb": -12.7004,
+        "peakDifference": 0.088549201,
+        "levelDifferenceDb": 0.03006,
+        "passed": false
+      },
+      {
+        "id": "sequence-05",
+        "name": "Skyline Echo",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 57,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 73,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 28,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 28,
+              "reference": [
+                89559,
+                1
+              ],
+              "candidate": null
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 9.97638032,
+        "stftMagnitudeErrorPercent": 4.77790903,
+        "meanSpectrumErrorPercent": 0.66973111,
+        "frames": 101214,
+        "referenceRms": 0.03076149,
+        "candidateRms": 0.030721364,
+        "bitIdentical": false,
+        "residualDb": 0.7145,
+        "peakDifference": 0.396639369,
+        "levelDifferenceDb": 0.01134,
+        "passed": false
+      },
+      {
+        "id": "sequence-06",
+        "name": "Switchyard",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 80,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 86,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 10569,
+            "within2ms": false
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 4.90111207,
+        "stftMagnitudeErrorPercent": 7.05606331,
+        "meanSpectrumErrorPercent": 2.0411238,
+        "frames": 106143,
+        "referenceRms": 0.026082122,
+        "candidateRms": 0.0261673,
+        "bitIdentical": false,
+        "residualDb": -1.4982,
+        "peakDifference": 0.352079745,
+        "levelDifferenceDb": 0.02832,
+        "passed": false
+      },
+      {
+        "id": "sequence-07",
+        "name": "Basement Relay",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 87,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 138,
+            "within2ms": false
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 11061,
+            "within2ms": false
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 17.62425294,
+        "stftMagnitudeErrorPercent": 9.45112027,
+        "meanSpectrumErrorPercent": 1.11125831,
+        "frames": 110954,
+        "referenceRms": 0.018613682,
+        "candidateRms": 0.018606457,
+        "bitIdentical": false,
+        "residualDb": -0.7749,
+        "peakDifference": 0.163279713,
+        "levelDifferenceDb": 0.00337,
+        "passed": false
+      },
+      {
+        "id": "sequence-08",
+        "name": "Ratchet Teeth",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 57,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 78,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 28,
+            "values": true,
+            "maxDeltaFrames": 57,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 9.91254918,
+        "stftMagnitudeErrorPercent": 18.83286508,
+        "meanSpectrumErrorPercent": 5.4932752,
+        "frames": 100636,
+        "referenceRms": 0.027347773,
+        "candidateRms": 0.027501735,
+        "bitIdentical": false,
+        "residualDb": 0.2958,
+        "peakDifference": 0.311490431,
+        "levelDifferenceDb": 0.04876,
+        "passed": false
+      },
+      {
+        "id": "sequence-09",
+        "name": "Concrete Fold",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 39,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 77,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 39,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 5.08287465,
+        "stftMagnitudeErrorPercent": 3.69147499,
+        "meanSpectrumErrorPercent": 0.53687053,
+        "frames": 102770,
+        "referenceRms": 0.026050341,
+        "candidateRms": 0.026105371,
+        "bitIdentical": false,
+        "residualDb": -3.4473,
+        "peakDifference": 0.347209878,
+        "levelDifferenceDb": 0.01833,
+        "passed": false
+      },
+      {
+        "id": "sequence-10",
+        "name": "Three Phase",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 11,
+            "candidate": 11,
+            "values": true,
+            "maxDeltaFrames": 75,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 97,
+            "within2ms": false
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 75,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 8.43957937,
+        "stftMagnitudeErrorPercent": 4.62740805,
+        "meanSpectrumErrorPercent": 0.85344183,
+        "frames": 105311,
+        "referenceRms": 0.021236228,
+        "candidateRms": 0.021294746,
+        "bitIdentical": false,
+        "residualDb": -3.3137,
+        "peakDifference": 0.196452628,
+        "levelDifferenceDb": 0.0239,
+        "passed": false
+      },
+      {
+        "id": "sequence-11",
+        "name": "Sub Channel",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 82,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 90,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 16,
+            "candidate": 18,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 16,
+              "reference": null,
+              "candidate": [
+                96572,
+                1
+              ]
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 9.18364985,
+        "stftMagnitudeErrorPercent": 5.39767549,
+        "meanSpectrumErrorPercent": 0.43950231,
+        "frames": 114720,
+        "referenceRms": 0.027178349,
+        "candidateRms": 0.027182009,
+        "bitIdentical": false,
+        "residualDb": -5.5891,
+        "peakDifference": 0.235134011,
+        "levelDifferenceDb": 0.00117,
+        "passed": false
+      },
+      {
+        "id": "sequence-12",
+        "name": "Night Shuttle",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 9,
+            "candidate": 9,
+            "values": true,
+            "maxDeltaFrames": 68,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 93,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 68,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 9.79491618,
+        "stftMagnitudeErrorPercent": 6.56306355,
+        "meanSpectrumErrorPercent": 1.1519235,
+        "frames": 106800,
+        "referenceRms": 0.028856116,
+        "candidateRms": 0.028955256,
+        "bitIdentical": false,
+        "residualDb": -2.8012,
+        "peakDifference": 0.249307543,
+        "levelDifferenceDb": 0.02979,
+        "passed": false
+      },
+      {
+        "id": "sequence-13",
+        "name": "Neon Chorus",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 79,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 80,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 80,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 4.65637321,
+        "stftMagnitudeErrorPercent": 5.15303213,
+        "meanSpectrumErrorPercent": 0.7682388,
+        "frames": 102997,
+        "referenceRms": 0.037148634,
+        "candidateRms": 0.037157368,
+        "bitIdentical": false,
+        "residualDb": -3.1862,
+        "peakDifference": 0.411368616,
+        "levelDifferenceDb": 0.00204,
+        "passed": false
+      },
+      {
+        "id": "sequence-14",
+        "name": "Metro Bounce",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 10,
+            "candidate": 10,
+            "values": true,
+            "maxDeltaFrames": 62,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 88,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 18,
+            "candidate": 20,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 18,
+              "reference": null,
+              "candidate": [
+                91994,
+                1
+              ]
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 5.0248672,
+        "stftMagnitudeErrorPercent": 4.50269886,
+        "meanSpectrumErrorPercent": 1.11946115,
+        "frames": 109527,
+        "referenceRms": 0.036765896,
+        "candidateRms": 0.03679638,
+        "bitIdentical": false,
+        "residualDb": -4.2704,
+        "peakDifference": 0.313525939,
+        "levelDifferenceDb": 0.0072,
+        "passed": false
+      },
+      {
+        "id": "sequence-15",
+        "name": "Silver Lining",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 77,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 89,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 24,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 24,
+              "reference": [
+                88867,
+                1
+              ],
+              "candidate": null
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 12.82190868,
+        "stftMagnitudeErrorPercent": 6.24132089,
+        "meanSpectrumErrorPercent": 0.89162248,
+        "frames": 112425,
+        "referenceRms": 0.03468344,
+        "candidateRms": 0.0348637,
+        "bitIdentical": false,
+        "residualDb": -0.8591,
+        "peakDifference": 0.321586385,
+        "levelDifferenceDb": 0.04503,
+        "passed": false
+      },
+      {
+        "id": "sequence-16",
+        "name": "Pulse Parade",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 81,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 86,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 26,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 26,
+              "reference": [
+                88001,
+                1
+              ],
+              "candidate": null
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 7.37462868,
+        "stftMagnitudeErrorPercent": 5.44785805,
+        "meanSpectrumErrorPercent": 0.38793351,
+        "frames": 99503,
+        "referenceRms": 0.033769333,
+        "candidateRms": 0.033758425,
+        "bitIdentical": false,
+        "residualDb": -1.8677,
+        "peakDifference": 0.37904048,
+        "levelDifferenceDb": 0.00281,
+        "passed": false
+      },
+      {
+        "id": "sequence-17",
+        "name": "Lift Ticket",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 9,
+            "candidate": 9,
+            "values": true,
+            "maxDeltaFrames": 82,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 86,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 83,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 9.59094037,
+        "stftMagnitudeErrorPercent": 5.58827057,
+        "meanSpectrumErrorPercent": 0.846907,
+        "frames": 106584,
+        "referenceRms": 0.036235132,
+        "candidateRms": 0.03625743,
+        "bitIdentical": false,
+        "residualDb": 0.0438,
+        "peakDifference": 0.265898492,
+        "levelDifferenceDb": 0.00534,
+        "passed": false
+      },
+      {
+        "id": "sequence-18",
+        "name": "Shear Press",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 70,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 88,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 22,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 22,
+              "reference": [
+                107786,
+                1
+              ],
+              "candidate": null
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 15.65594205,
+        "stftMagnitudeErrorPercent": 8.99222927,
+        "meanSpectrumErrorPercent": 1.82619547,
+        "frames": 120529,
+        "referenceRms": 0.022625351,
+        "candidateRms": 0.022633786,
+        "bitIdentical": false,
+        "residualDb": -2.5065,
+        "peakDifference": 0.296799337,
+        "levelDifferenceDb": 0.00324,
+        "passed": false
+      },
+      {
+        "id": "sequence-19",
+        "name": "Cold Rivet",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 72,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 91,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 73,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 9.47105491,
+        "stftMagnitudeErrorPercent": 14.28668406,
+        "meanSpectrumErrorPercent": 3.47549032,
+        "frames": 115510,
+        "referenceRms": 0.025998421,
+        "candidateRms": 0.026026952,
+        "bitIdentical": false,
+        "residualDb": 0.4966,
+        "peakDifference": 0.306768164,
+        "levelDifferenceDb": 0.00953,
+        "passed": false
+      },
+      {
+        "id": "sequence-20",
+        "name": "Flywheel",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 39,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 62,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 20,
+            "candidate": 26,
+            "values": false,
+            "maxDeltaFrames": null,
+            "within2ms": false,
+            "firstDifferent": {
+              "index": 20,
+              "reference": null,
+              "candidate": [
+                101789,
+                1
+              ]
+            }
+          }
+        },
+        "pinValuesMatch": false,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 3.38300204,
+        "stftMagnitudeErrorPercent": 1.88507295,
+        "meanSpectrumErrorPercent": 0.26565466,
+        "frames": 128073,
+        "referenceRms": 0.025585618,
+        "candidateRms": 0.025580752,
+        "bitIdentical": false,
+        "residualDb": -12.4433,
+        "peakDifference": 0.296727498,
+        "levelDifferenceDb": 0.00165,
+        "passed": false
+      },
+      {
+        "id": "sequence-21",
+        "name": "Break Contact",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 11,
+            "candidate": 11,
+            "values": true,
+            "maxDeltaFrames": 63,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 63,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 64,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 2.95534688,
+        "stftMagnitudeErrorPercent": 4.15370798,
+        "meanSpectrumErrorPercent": 0.71585174,
+        "frames": 108830,
+        "referenceRms": 0.0229247,
+        "candidateRms": 0.022894318,
+        "bitIdentical": false,
+        "residualDb": -8.9352,
+        "peakDifference": 0.223043603,
+        "levelDifferenceDb": 0.01152,
+        "passed": false
+      },
+      {
+        "id": "sequence-22",
+        "name": "Arc Furnace",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 62,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 82,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 23589,
+            "within2ms": false
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": false,
+        "envelopeErrorPercent": 10.26994942,
+        "stftMagnitudeErrorPercent": 5.41055663,
+        "meanSpectrumErrorPercent": 1.90081071,
+        "frames": 119095,
+        "referenceRms": 0.026691288,
+        "candidateRms": 0.02668096,
+        "bitIdentical": false,
+        "residualDb": -1.4583,
+        "peakDifference": 0.311819714,
+        "levelDifferenceDb": 0.00336,
+        "passed": false
+      },
+      {
+        "id": "sequence-23",
+        "name": "Rail Hammer",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 7,
+            "candidate": 7,
+            "values": true,
+            "maxDeltaFrames": 62,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 84,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 62,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 3.8658119,
+        "stftMagnitudeErrorPercent": 4.04989072,
+        "meanSpectrumErrorPercent": 0.49427474,
+        "frames": 62154,
+        "referenceRms": 0.023990777,
+        "candidateRms": 0.023987858,
+        "bitIdentical": false,
+        "residualDb": -12.8673,
+        "peakDifference": 0.234997978,
+        "levelDifferenceDb": 0.00106,
+        "passed": false
+      }
+    ],
+    "shapeError": {
+      "envelopeErrorPercent": {
+        "min": 2.95534688,
+        "median": 8.45668954,
+        "max": 17.62425294
+      },
+      "stftMagnitudeErrorPercent": {
+        "min": 1.88507295,
+        "median": 4.96547058,
+        "max": 18.83286508
+      },
+      "meanSpectrumErrorPercent": {
+        "min": 0.26565466,
+        "median": 0.79248071,
+        "max": 5.4932752
+      }
+    },
+    "passedPcm": 0,
+    "frames": 2564538
+  },
+  "originalPositiveControl": {
+    "byPin": {
+      "strobe": {
+        "referenceEvents": 303,
+        "candidateEvents": 303,
+        "valueMatchedCases": 24,
+        "timingMatchedCases": 24,
+        "comparedEventsInValueMatchedCases": 303,
+        "absoluteDeltaFrames": {
+          "median": 0,
+          "p95": 0,
+          "maximum": 0
+        }
+      },
+      "gate": {
+        "referenceEvents": 488,
+        "candidateEvents": 488,
+        "valueMatchedCases": 24,
+        "timingMatchedCases": 24,
+        "comparedEventsInValueMatchedCases": 488,
+        "absoluteDeltaFrames": {
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "falling": {
+          "events": 244,
+          "earlyBeyond2ms": 0,
+          "lateBeyond2ms": 0,
+          "signedDeltaFrames": {
+            "minimum": 0,
+            "median": 0.0,
+            "maximum": 0
+          }
+        },
+        "rising": {
+          "events": 244,
+          "earlyBeyond2ms": 0,
+          "lateBeyond2ms": 0,
+          "signedDeltaFrames": {
+            "minimum": 0,
+            "median": 0.0,
+            "maximum": 0
+          }
+        }
+      },
+      "slide": {
+        "referenceEvents": 544,
+        "candidateEvents": 544,
+        "valueMatchedCases": 24,
+        "timingMatchedCases": 24,
+        "comparedEventsInValueMatchedCases": 544,
+        "absoluteDeltaFrames": {
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        }
+      }
+    },
+    "pinValuesMatch": 24,
+    "pinTimingMatches": 24,
+    "total": 24,
+    "cases": [
+      {
+        "id": "sequence-00",
+        "name": "Glass Meridian",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 30,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 105496,
+        "referenceRms": 0.030671487,
+        "candidateRms": 0.030671487,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-01",
+        "name": "Blue Parallax",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 102997,
+        "referenceRms": 0.027977626,
+        "candidateRms": 0.027977626,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-02",
+        "name": "Orbit in E",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 28,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 106800,
+        "referenceRms": 0.032683189,
+        "candidateRms": 0.032683189,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-03",
+        "name": "Violet Triplet",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 105943,
+        "referenceRms": 0.032798723,
+        "candidateRms": 0.032798723,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-04",
+        "name": "Low Tide",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 109527,
+        "referenceRms": 0.024485576,
+        "candidateRms": 0.024485576,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-05",
+        "name": "Skyline Echo",
+        "genre": "Trance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 30,
+            "candidate": 30,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 101214,
+        "referenceRms": 0.03076149,
+        "candidateRms": 0.03076149,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-06",
+        "name": "Switchyard",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 106143,
+        "referenceRms": 0.026082122,
+        "candidateRms": 0.026082122,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-07",
+        "name": "Basement Relay",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 110954,
+        "referenceRms": 0.018613682,
+        "candidateRms": 0.018613682,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-08",
+        "name": "Ratchet Teeth",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 28,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 100636,
+        "referenceRms": 0.027347773,
+        "candidateRms": 0.027347773,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-09",
+        "name": "Concrete Fold",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 102770,
+        "referenceRms": 0.026050341,
+        "candidateRms": 0.026050341,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-10",
+        "name": "Three Phase",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 11,
+            "candidate": 11,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 105311,
+        "referenceRms": 0.021236228,
+        "candidateRms": 0.021236228,
+        "bitIdentical": false,
+        "residualDb": -242.5388,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-11",
+        "name": "Sub Channel",
+        "genre": "Techno",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 1e-08,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 114720,
+        "referenceRms": 0.027178349,
+        "candidateRms": 0.027178349,
+        "bitIdentical": false,
+        "residualDb": -201.2497,
+        "peakDifference": 1e-09,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-12",
+        "name": "Night Shuttle",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 9,
+            "candidate": 9,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 106800,
+        "referenceRms": 0.028856116,
+        "candidateRms": 0.028856116,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-13",
+        "name": "Neon Chorus",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 102997,
+        "referenceRms": 0.037148634,
+        "candidateRms": 0.037148634,
+        "bitIdentical": false,
+        "residualDb": -271.382,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-14",
+        "name": "Metro Bounce",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 10,
+            "candidate": 10,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 109527,
+        "referenceRms": 0.036765896,
+        "candidateRms": 0.036765896,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-15",
+        "name": "Silver Lining",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 15,
+            "candidate": 15,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 28,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 112425,
+        "referenceRms": 0.03468344,
+        "candidateRms": 0.03468344,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-16",
+        "name": "Pulse Parade",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 26,
+            "candidate": 26,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 28,
+            "candidate": 28,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 99503,
+        "referenceRms": 0.033769333,
+        "candidateRms": 0.033769333,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-17",
+        "name": "Lift Ticket",
+        "genre": "Eurodance",
+        "pins": {
+          "strobe": {
+            "reference": 9,
+            "candidate": 9,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 106584,
+        "referenceRms": 0.036235132,
+        "candidateRms": 0.036235132,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-18",
+        "name": "Shear Press",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 13,
+            "candidate": 13,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 18,
+            "candidate": 18,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 24,
+            "candidate": 24,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 120529,
+        "referenceRms": 0.022625351,
+        "candidateRms": 0.022625351,
+        "bitIdentical": false,
+        "residualDb": -234.3811,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-19",
+        "name": "Cold Rivet",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 115510,
+        "referenceRms": 0.025998421,
+        "candidateRms": 0.025998421,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-20",
+        "name": "Flywheel",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 128073,
+        "referenceRms": 0.025585618,
+        "candidateRms": 0.025585618,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-21",
+        "name": "Break Contact",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 11,
+            "candidate": 11,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 20,
+            "candidate": 20,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 108830,
+        "referenceRms": 0.0229247,
+        "candidateRms": 0.0229247,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-22",
+        "name": "Arc Furnace",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 16,
+            "candidate": 16,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 22,
+            "candidate": 22,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 119095,
+        "referenceRms": 0.026691288,
+        "candidateRms": 0.026691288,
+        "bitIdentical": true,
+        "residualDb": -300.0,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      },
+      {
+        "id": "sequence-23",
+        "name": "Rail Hammer",
+        "genre": "Industrial",
+        "pins": {
+          "strobe": {
+            "reference": 7,
+            "candidate": 7,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "gate": {
+            "reference": 12,
+            "candidate": 12,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          },
+          "slide": {
+            "reference": 14,
+            "candidate": 14,
+            "values": true,
+            "maxDeltaFrames": 0,
+            "within2ms": true
+          }
+        },
+        "pinValuesMatch": true,
+        "pinTimingMatches": true,
+        "envelopeErrorPercent": 0.0,
+        "stftMagnitudeErrorPercent": 0.0,
+        "meanSpectrumErrorPercent": 0.0,
+        "frames": 62154,
+        "referenceRms": 0.023990777,
+        "candidateRms": 0.023990777,
+        "bitIdentical": false,
+        "residualDb": -226.2566,
+        "peakDifference": 0.0,
+        "levelDifferenceDb": 0.0,
+        "passed": true
+      }
+    ],
+    "shapeError": {
+      "envelopeErrorPercent": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "stftMagnitudeErrorPercent": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1e-08
+      },
+      "meanSpectrumErrorPercent": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      }
+    },
+    "passedPcm": 24,
+    "frames": 2564538
+  }
+}

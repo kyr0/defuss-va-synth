@@ -3,8 +3,8 @@ import type { Command, Reply } from './protocol.ts';
 import { assetURL, validatePreroll, type DeviceOptions } from './session.ts';
 import { secondsToFrames, type ScheduledMidi, type TimedMidi } from './events.ts';
 
-type WiredLs101 = Pick<DeviceOptions,'firmware'|'assetBase'|'initialEvents'|'prerollFrames'> & {model:'ls101'; mode?:never; allowUnverifiedFirmware?:never};
-export type LiveOptions = (DeviceOptions | WiredLs101) & {
+type WiredAnalog = Pick<DeviceOptions,'firmware'|'assetBase'|'initialEvents'|'prerollFrames'> & {model:'ls101' | 'la303'; mode?:never; allowUnverifiedFirmware?:never};
+export type LiveOptions = (DeviceOptions | WiredAnalog) & {
   context: AudioContext;
   /** Output frames of producer lookahead. Higher values tolerate longer scheduling pauses. */
   latencyFrames?: number;

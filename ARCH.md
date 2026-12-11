@@ -6,6 +6,9 @@ The browser allocates a dedicated worker per instrument. For firmware models the
 flowchart TD
   U["UI or DAW"] -->|MIDI| W["Render worker"]
   W --> H["LS-101 controller ROM and oversampled voice"]
+  W --> T["LA-303 uCOM-43 and board"]
+  T --> V["LA-303 analog voice"]
+  V --> R
   H --> D["Half-band decimator"]
   D --> R
   W --> J["Guest DSP JIT"]
@@ -15,6 +18,14 @@ flowchart TD
   R --> A["AudioWorklet"]
   A --> O["AudioContext"]
 ```
+
+## defuss LA-303
+
+VERIFIED: one standalone WASM module owns the NEC uCOM-43 core, its board, the tempo clock and the circuit solver. Each output sample advances board time. The controller reads the panel and RAM through its real ports. Its pitch DAC, gate, accent and slide lines drive the circuit. Direct MIDI performance also drives the modeled voice so a DAW can play a note without editing a pattern. Switching ROMs uses the same instruction decoder and wiring.
+
+Why a controller program on an emulated uCOM-43 rather than a sequencer written in TypeScript: the pattern and track memory, the panel gestures and their timing then follow from the same pins and RAM as on the original board, and the same module can run the original image as a differential reference. VERIFIED: that reference reproduced its own captures in 202/202 scenarios and a blank ROM in none (`evidence/la303-oracle-controls.json`), so a libre-ROM mismatch measures the firmware, not the board model.
+
+VERIFIED: the host encodes a pattern as two rows of sixteen nibbles in the 3,072-nibble battery RAM. Both the browser and the offline API address the same bytes. Live rendering uses the shared worker and AudioWorklet. Each instance has its own RAM, control state and voice. The browser holds a selected private ROM in memory and stores user presets and battery data locally. The site's footer links the engine's source in this repository on GitHub.
 
 ## defuss LS-101
 

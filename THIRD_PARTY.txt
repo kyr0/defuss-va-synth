@@ -259,3 +259,10 @@ vendor/mcs48/mcs48.cpp and .h carry the BSD-3-Clause MAME notices.
 They come from https://github.com/lemus-dev/lemus (ro-mono-101-v0.1.7)
 as identified by Git commit 650f3ca7ace2f7570725eda9ca46f98e8e4b3d1b.
 See vendor/mcs48/LICENSE. The LS-101 controller firmware is separately authored.
+
+The defuss LA-303 circuit, board and MIDI driver incorporate Lemus at Git commit
+295a68f5f30896d67d532f4cdf606d0aaae00189 (https://github.com/lemus-dev/lemus).
+The LA-303 WASM engine is distributed under AGPL-3.0. The uCOM-43 CPU retains its
+MAME BSD-3-Clause notice. Source, license texts and the Zig 0.14.1 linked runtime
+notices are in vendor/lemus-tb303. The separately authored LA-303 firmware is
+GPL-3.0-only. Its complete source and compiler are in native/la303/firmware.

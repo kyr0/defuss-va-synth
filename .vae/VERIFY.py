@@ -63,3 +63,9 @@ RULES.append({"id":"firmware.private", "kind":"regex", "path":".gitignore", "pat
 
 RULES.append({"id":"ls101.engine","kind":"command","command":"python3 .vae/checks/ls101-engine.py",
               "claim":"The released 80C49 program and WASM match the pin/RAM and ROM-enabled audio comparisons."})
+RULES.append({"id":"la303.engine","kind":"command","command":"python3 .vae/checks/la303-engine.py",
+              "claim":"The released LA-303 ROM, circuit, WASM and preset catalog are the measured artifacts."})
+RULES.append({"id":"package.no-bytecode","kind":"command","command":"sh -c '! bun pm pack --dry-run 2>/dev/null | grep -q __pycache__'",
+              "claim":"The published tarball carries no Python bytecode: package.json files excludes **/__pycache__ (host-dependent .pyc)."})
+RULES.append({"id":"la303.build","kind":"command","command":"make la303-check",
+              "claim":"firmware/la303.bin rebuilds byte for byte from controller.c and its pre-optimizer stream matches the linked ROM on the NEC core."})

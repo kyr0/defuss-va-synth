@@ -1,3 +1,4 @@
+import { openLa303Device } from '../la303/device.ts';
 import { openLs101Device } from '../ls101/device.ts';
 import { openDevice } from '../device.ts';
 import { AudioPipe, CHUNK, CTRL } from './pipe.ts';
@@ -72,7 +73,8 @@ async function start(cmd:InitCommand): Promise<void> {
   initializing=true;
   pipe=new AudioPipe(cmd.pipe);
   const base=new URL(cmd.base);
-  const device=cmd.model==='ls101' ? await openLs101Device(cmd.rate,base,cmd.preroll)
+  const device=cmd.model==='la303' ? await openLa303Device(cmd.rate,base,cmd.firmware.byteLength ? cmd.firmware : undefined)
+    : cmd.model==='ls101' ? await openLs101Device(cmd.rate,base,cmd.preroll)
     : await openDevice(cmd.model,cmd.firmware,cmd.rate,base,cmd.mode,true,cmd.allowUnverified===true);
   if(closing) { device.close(); throw new Error('Synth closed during initialization'); }
   session=new Session(device,cmd.preroll);

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { rmSync, writeFileSync } from 'node:fs';
 
 // The demo server reads firmware/ for the bundled free image, and the same folder holds the user's own ROMs
-// (make firmware): only the two bundled open images may leave it.
+// (make firmware): only the bundled open images may leave it.
 test('the demo server serves the open images and no other file of firmware/', async () => {
   const root = new URL('../', import.meta.url);
   const privateImage = new URL('firmware/serve-test-private.bin', root);
@@ -16,23 +16,27 @@ test('the demo server serves the open images and no other file of firmware/', as
     const free = await fetch(`${base}/firmware/jp8000-free.bin`);
     expect(free.status).toBe(200);
     expect((await free.arrayBuffer()).byteLength).toBe(512 * 1024);
-    for (const path of ['firmware/ls101.bin', 'docs/ls101/lib/ls101.bin']) {
-      const response = await fetch(`${base}/${path}`);
-      expect(response.status).toBe(200);
-      expect(response.headers.get('content-type')).toBe('application/octet-stream');
-      expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array(await Bun.file(new URL('firmware/ls101.bin', root)).arrayBuffer()));
+    for (const instrument of ['ls101','la303']) {
+      const expected = new Uint8Array(await Bun.file(new URL(`firmware/${instrument}.bin`, root)).arrayBuffer());
+      for (const path of [`firmware/${instrument}.bin`, `docs/${instrument}/lib/${instrument}.bin`]) {
+        const response = await fetch(`${base}/${path}`);
+        expect([response.status,response.headers.get('content-type')]).toEqual([200,'application/octet-stream']);
+        expect(new Uint8Array(await response.arrayBuffer())).toEqual(expected);
+      }
     }
     for (const path of ['firmware/serve-test-private.bin', 'firmware/README.md', 'firmware/../input/jp8000.bin'])
       expect([path, (await fetch(`${base}/${path}`)).status]).toEqual([path, 404]);
     expect((await fetch(`${base}/demo/best-of.json`)).headers.get('content-type')).toBe('application/json');
-    // The docs index at /docs/ links to both instrument sites.
+    // Each site has a discoverable index entry.
     const index = await fetch(`${base}/docs/`);
     expect([index.status, index.headers.get('content-type')]).toEqual([200, 'text/html; charset=utf-8']);
     const links = await index.text();
-    expect([links.includes('href="jl8000/"'), links.includes('href="vaccine_b/"')]).toEqual([true, true]);
+    for (const instrument of ['jl8000','vaccine_b','ls101','la303']) expect(links).toContain(`href="${instrument}/"`);
     expect((await fetch(`${base}/docs/vaccine_b/`)).status).toBe(200);
     // A site's folder without its slash redirects to it, so the page's relative links resolve.
-    for (const site of ['jl8000', 'vaccine_b', 'ls101']) {
+    const bareIndex = await fetch(`${base}/docs`, { redirect: 'manual' });
+    expect([bareIndex.status, bareIndex.headers.get('location')]).toEqual([301, '/docs/']);
+    for (const site of ['jl8000', 'vaccine_b', 'ls101', 'la303']) {
       const bare = await fetch(`${base}/docs/${site}`, { redirect: 'manual' });
       expect([bare.status, bare.headers.get('location')]).toEqual([301, `/docs/${site}/`]);
     }

@@ -88,23 +88,31 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/lt8000/src/state.ts:43 status learn=none: A copy change; browser_check.py still drives power-on and reads the status the boot sets.
 2026-12-09T17:28:40Z s=fa820b97 FINDING docs/coi.js (was docs/lt8000/coi.js) learn=none: make start sends COOP and COEP itself, so no local check exercises the worker; the file keeps its HYPOTHESIS and falsifier.
 2026-12-09T17:59:55Z s=fa820b97 FINDING docs/jl8000/src/lcd.ts LcdColors learn=none: Colours are a look, checked by eye; both browser checks read the display text, not its colours.
-2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/README.md:46 B01 learn=verifier: vae.py prose flags UNKNOWN lines in README pages.
-2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/main.ts:222 enableMidi learn=test: browser_check.py plays the stand-in keyboard right after power-on, then sets None and hears nothing.
-2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/main.ts:125 armSync learn=test: browser_check.py measures three preset changes and requires each below 750 ms (464-488 ms after the fix).
-2026-12-09T18:25:54Z s=fa820b97 FINDING docs/lt8000/src/engine.ts:72 request learn=test: protocol.test.ts sends two overlapping requests to the real engine and gets both blocks back; MEMORY.md corrected the earlier lost-replies note (a 0.5 s window 
 2026-12-09T18:25:54Z s=fa820b97 FINDING jp8000-firmware-oss -> jl8000-firmware-oss (24 files) learn=none: A one-off rename; no rule can tell a stale project name in prose from a deliberate historical mention.
-2026-12-09T19:24:20Z s=61830ff7 DONE fp=637875d5de31 cov=95.7% paths=.vscode/settings.json,Makefile,README.md,demo/app.ts(+17)
-2026-12-09T20:19:41Z s=61830ff7 DONE fp=9cff276b321b cov=95.7% paths=.vscode/settings.json,docs/jl8000/README.md,docs/jl8000/browser_check.py,docs/jl8000/src/controls.tsx(+3)
 2026-12-09T20:19:41Z s=61830ff7 FINDING docs/jl8000/README.md:31 P (precision) learn=none: A wording imprecision in a page; no rule kind can check a timing sentence against the reply order.
-2026-12-09T22:35:37Z s=fa820b97 FAIL coverage
-2026-12-09T22:38:06Z s=fa820b97 FAIL prose,tests.unit,tests.e2e.1,coverage,ls101.engine
-2026-12-10T00:17:53Z s=61830ff7 DONE fp=3b51250fbea8 cov=89.5% paths=.vscode/settings.json,ARCH.md,Makefile,README.md(+91)
-2026-12-10T00:17:53Z s=61830ff7 FINDING src/ls101/device.ts:midi pattern branch learn=test: tests/ls101/driver.test.ts: ls101Pattern throws for 40 and 105; a raw out-of-range packet leaves the render running and the stored sequence unchanged.
-2026-12-10T00:17:53Z s=61830ff7 FINDING docs/ls101/src/main.tsx:action load + poll; native/ls101/driver.h:CMD_load learn=test: tests/ls101/driver.test.ts (Legato 0 + Load in one step leaves HOLD off; the unfixed engine gives HOLD 1) and docs/ls101/browser_check.py Hold steps.
-2026-12-10T00:17:53Z s=61830ff7 FINDING docs/ls101/src/main.tsx:action hold/arp learn=test: docs/ls101/browser_check.py: Hold on, Load clears it on the panel, one click engages it again, one more releases it.
-2026-12-10T00:17:53Z s=61830ff7 FINDING docs/ls101/src/main.tsx:presetActions.import; docs/ls101/src/state.ts:validPreset learn=test: tests/ls101/site.test.ts.
-2026-12-10T00:17:53Z s=61830ff7 FINDING Makefile:ls101-rom learn=memory: .vae/MEMORY.md ls101 build line; a Makefile text rule would pin one recipe, tests/ls101/build.test.ts covers the build itself.
 2026-12-10T00:17:53Z s=61830ff7 FINDING docs/ls101/README.md:Package API learn=none: A documentation error from the variant; no rule kind checks prose against the built file list.
 2026-12-10T00:17:53Z s=61830ff7 FINDING ARCH.md:3 learn=none: Merge artifact in prose.
 2026-12-10T00:17:53Z s=61830ff7 FINDING README.md:7 P learn=none: Prose precision.
 2026-12-10T00:17:53Z s=61830ff7 FINDING native/ls101/README.md:Reference R03 learn=none: Prose precondition.
+2026-12-11T01:18:22Z s=f3514ecd FINDING scripts/e2e.py:LA303_ORIGINAL_ROM learn=none: A config contract, validated at the start of e2e; no test pins an env value.
+2026-12-11T01:18:22Z s=f3514ecd FINDING src/la303/protocol.ts:Command learn=none: Type-level; tsc --noEmit covers it.
+2026-12-11T01:18:22Z s=f3514ecd FINDING docs/la303/src/audio.ts:poll learn=none: UNKNOWN how to induce a render-worker failure in Chromium without mocks, so no test.
+2026-12-11T01:18:22Z s=f3514ecd FINDING tests/la303/reference/render.mjs learn=none: Dead code removal; make la303-audio re-ran with equal results.
+2026-12-11T01:18:22Z s=f3514ecd FINDING tests/la303/reference/board.cpp + native/la303/analysis/observe.cpp learn=none: Not changed: the comparison applies 0.3 to both ROMs alike, engine.cpp must stay byte-identical to the qualified WASM, and merging the hosts would re-measure ev
+2026-12-11T01:18:22Z s=f3514ecd FINDING package.json:test learn=none: Local untracked folders only; observed directly.
+2026-12-11T01:18:22Z s=f3514ecd FINDING VERIFICATION.md:22-23 B02/P08 learn=none: Prose against evidence/la303-controller.json.
+2026-12-11T01:18:22Z s=f3514ecd FINDING VERIFICATION.md:41 L03 learn=none: Prose against evidence/la303-preset-cycles.json.
+2026-12-11T01:18:22Z s=f3514ecd FINDING VERIFICATION.md:39 B02 learn=none: evidence primaryPins384k.cases['external-0.25ms'].
+2026-12-11T01:18:22Z s=f3514ecd FINDING native/la303/engine/README.md:3 L03 learn=none: Prose.
+2026-12-11T01:18:22Z s=f3514ecd FINDING tests/la303/reference/README.md:6 R03 learn=none: Prose.
+2026-12-11T01:18:22Z s=f3514ecd FINDING tests/la303/hardware/README.md:22 B02 learn=none: Prose against evidence/la303-hardware.json.
+2026-12-11T01:18:22Z s=f3514ecd FINDING ARCH.md:24 R01 learn=none: Prose against evidence/la303-oracle-controls.json.
+2026-12-11T01:18:22Z s=f3514ecd FINDING README.md:7,11 + docs/la303/README.md:17 + analysis/README.md + firmware/README.md P01/P08 learn=none: Prose.
+2026-12-11T01:18:22Z s=f3514ecd FINDING native/la303/analysis/README.md:11,70 B01 learn=none: vae.py prose B01.
+2026-12-11T01:18:22Z s=f3514ecd FINDING VERIFICATION.md:37 B03 learn=none: evidence/la303-hardware.json acidvoice takes.
+2026-12-11T01:18:22Z s=f3514ecd FINDING native/la303/*/README.md R03/A01 learn=none: Prose; every command exists.
+2026-12-11T01:18:22Z s=f3514ecd FINDING native/la303/romtools/README.md + analysis/README.md T07 learn=none: Prose.
+2026-12-11T01:18:22Z s=f3514ecd FINDING Makefile:ALIVE learn=none: Observed with lsof; make status now says the pid is dead or serves another checkout. A test would need a second checkout's live server.
+2026-12-11T01:18:22Z s=f3514ecd FINDING docs/index.html + README.md + VERIFICATION.md + docs/ls101 + firmware/README.md learn=none: Naming decision by the user.
+2026-12-11T01:18:22Z s=f3514ecd FINDING docs/ls101/browser_check.py:157 learn=none: Whether a quick Legato click inside LOAD can enter a step when the host lags; falsifier: run docs/ls101/browser_check.py under a synthetic CPU load until it rep
+2026-12-11T18:21:51Z s=f3514ecd FINDING evidence/la303-engine.json (supplied archive) learn=none: Release check output.

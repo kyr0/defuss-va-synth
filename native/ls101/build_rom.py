@@ -1,4 +1,4 @@
-"""Small MCS-48 backend for the unsigned-byte C translation unit used by Libertas Synth.
+"""Small MCS-48 backend for the unsigned-byte C translation unit used by the defuss LS-101.
 Register bindings, I/O intrinsics and the page-3 lookup are the target ABI. Unsupported C is rejected.
 """
 

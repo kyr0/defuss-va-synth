@@ -1,10 +1,38 @@
 # defuss-va-synth
 
-Play a JL8000 or Virus B from its own firmware in a browser. The TypeScript host runs the emulated board in WebAssembly and compiles guest DSP instructions to Wasm at runtime. A third instrument, the defuss LS-101, is a monophonic analog model on its own open controller firmware. The engines, the demo, the instrument sites and their buildable sources are all here.
+Play a JL8000, Virus B, defuss LS-101 or defuss LA-303 in a browser or render it offline. The JL8000 and Virus B compile guest DSP instructions to WebAssembly at runtime. The LS-101 and LA-303 execute their own open controller ROMs and model their analog circuits.
 
-## defuss LS-101 · Libertas Synth
+## defuss LA-303 · Libertas Acid
 
-The LS-101 is a monophonic analog model: an oversampled voice driven by a 2 KiB controller program for an 80C49 CPU, emulated in the same WebAssembly module. The controller is open C (`native/ls101/controller.c`), compiled to the ROM image `firmware/ls101.bin` by `make ls101-rom`; `make ls101-engine` links the engine. VERIFIED: both builds reproduce the tracked image and engine byte for byte (`tests/ls101/build.test.ts`). `make docs` and `make start` serve the instrument at `http://127.0.0.1:4173/docs/ls101/`; in code, open either factory with `model: 'ls101'`. [Instrument and API](docs/ls101/README.md) · [Controller and its interface](native/ls101/README.md) · [Measurements](VERIFICATION.md#libertas-synth)
+`make docs` and `make start` serve it at `http://127.0.0.1:4173/docs/la303/`. Select a preset, enable audio and press Run/Stop. Each of the 24 presets pairs panel settings with a newly written sequencer pattern and tempo. Trance, Techno, Eurodance and Industrial have six each. The physical panel has pitch and time entry, accents, slides, seven track positions and two pattern sections. The site includes local user presets and a stereo WAV export. In code, open either factory with `model: 'la303'`. [Instrument and API](docs/la303/README.md)
+
+VERIFIED: live and offline sessions can run either the bundled 2,048-byte libre image or a supplied image on the emulated NEC controller. Its three battery-backed RAM chips hold the pattern and track data. The source tree includes the C firmware, a native-instruction compiler, the board and analog model, and a disassembler for the original ROM. [Board and build](native/la303/engine/README.md) · [Compatibility measurements](VERIFICATION.md#libertas-acid)
+
+The project host and the LA-303 and LS-101 controller firmware use GPL-3.0-only. The LA-303 circuit and board bundle uses AGPL-3.0-only and includes a BSD-3-Clause CPU core. The engine's complete source and build are in this repository: [native/la303](https://github.com/kyr0/defuss-va-synth/tree/main/native/la303) and [vendor/lemus-tb303](https://github.com/kyr0/defuss-va-synth/tree/main/vendor/lemus-tb303). [Third-party notices](THIRD_PARTY.txt)
+
+`la303Midi(data, channel)` adapts one Web MIDI message for `send()`: notes and controllers pass, and the clock, Start, Continue and Stop bytes reach the engine, which follows them after `la303Command('sync', 1)`.
+
+```ts
+import { OfflineVaSynth, LA303_PRESETS, la303Patch, la303Pattern, la303Command } from 'defuss-va-synth';
+
+const bass = await OfflineVaSynth.open({ model: 'la303', sampleRate: 48000 });
+try {
+  const p = LA303_PRESETS[0];
+  bass.render(4800); // settle the power-on scan
+  for (const control of la303Patch(p.patch)) bass.send(control);
+  bass.send(la303Pattern(0, 0, 0, p.steps, p.triplet));
+  bass.send(la303Command('tempo', p.bpm));
+  bass.send(la303Command('run', 1));
+  const { left, right } = bass.render(96000);
+  console.log(left.length, right.length);
+} finally {
+  bass.close();
+}
+```
+
+## defuss LS-101
+
+The LS-101 is a monophonic analog model: an oversampled voice driven by a 2 KiB controller program for an 80C49 CPU, emulated in the same WebAssembly module. The controller is open C (`native/ls101/controller.c`), compiled to the ROM image `firmware/ls101.bin` by `make ls101-rom`; `make ls101-engine` links the engine. VERIFIED: both builds reproduce the tracked image and engine byte for byte (`tests/ls101/build.test.ts`). `make docs` and `make start` serve the instrument at `http://127.0.0.1:4173/docs/ls101/`; in code, open either factory with `model: 'ls101'`. [Instrument and API](docs/ls101/README.md) · [Controller and its interface](native/ls101/README.md) · [Measurements](VERIFICATION.md#defuss-ls-101)
 
 ## Play
 

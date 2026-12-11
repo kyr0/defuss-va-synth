@@ -4,13 +4,18 @@ import type { LiveOptions as FirmwareLiveOptions, DeviceOptions as FirmwareOptio
 export { identifyFirmware, describeFirmware, FIRMWARE, FREE_JP8000_SHA256 } from './firmware-host.js';
 export type { ExecutionMode, TimedMidi, ScheduledMidi } from './firmware-host.js';
 export * from './ls101/protocol.js';
+export * from './la303/protocol.js';
+export * from './la303/presets.js';
 type Ls101Options = Pick<FirmwareOptions, 'assetBase' | 'initialEvents' | 'prerollFrames'> & {
     model: 'ls101';
     firmware?: Uint8Array;
     mode?: never;
 };
-export type SynthModel = FirmwareModel | 'ls101';
-export type DeviceOptions = FirmwareOptions | Ls101Options;
+type La303Options = Omit<Ls101Options, 'model'> & {
+    model: 'la303';
+};
+export type SynthModel = FirmwareModel | 'ls101' | 'la303';
+export type DeviceOptions = FirmwareOptions | Ls101Options | La303Options;
 export type LiveOptions = DeviceOptions & Pick<FirmwareLiveOptions, 'context' | 'latencyFrames' | 'signal' | 'bootTimeoutMs'>;
 export declare class VaSynth extends FirmwareLive {
     static open(options: LiveOptions): Promise<VaSynth>;

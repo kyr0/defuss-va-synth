@@ -1,0 +1,8 @@
+Lemus, https://github.com/lemus-dev/lemus
+Git commit 295a68f5f30896d67d532f4cdf606d0aaae00189.
+The .cpp and .h files here are unmodified copies from machines/tb303/core/.
+The CPU core (ucom43.cpp and ucom43.h) is BSD-3-Clause, see NOTICES.txt.
+The remaining instrument source is distributed under AGPL-3.0, see LICENSE.
+The original firmware and panel artwork are not part of this source.
+The distributed WASM links C/C++ runtime code from Zig 0.14.1; its published
+runtime notices are reproduced in runtime-licenses/.

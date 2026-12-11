@@ -1,0 +1,545 @@
+{
+  "factoryPresets": 24,
+  "loopsPerPreset": 2,
+  "vcoVcfVca": "Stock shipped WASM voice with original versus embedded libre code running on the same board. Separate native timing check uses unmodified upstream Lemus board 295a68f5f30896d67d532f4cdf606d0aaae00189.",
+  "originalRomSha256": "13287a395f529c1a722d36e96b1bfa01cadce5f787747066a609e6309bdf6794",
+  "libreRomSha256": "ae8c9d2fef4127ccebb6ea6998646664b82f6735852b793c104fd9caa9e21e9c",
+  "engineSha256": "62120ec06f014f2f9c8934128613ef83f68df14f8ffbfe1c68a785c0bca5dff8",
+  "application48k": {
+    "totalQuarterAndThreeQuarterStepChecks": 1432,
+    "probeFields": [
+      "pitch DAC",
+      "gate",
+      "accent",
+      "slide",
+      "cumulative strobe count"
+    ],
+    "logicDifferences": 0,
+    "maximumAbsoluteDbDifferences": {
+      "peakDbDifference": 0.12283369308124929,
+      "rmsDbDifference": 0.057933940102624495,
+      "firstDifferenceDbDifference": 0.1544765384810955
+    },
+    "thirdOctavePsd": {
+      "method": {
+        "sampleRate": 48000,
+        "cyclesPerPreset": 2,
+        "welchWindow": "periodic Hann, 4096 samples, 2048 overlap, power spectral density, no detrending",
+        "bands": "1/3-octave, centres 1000*2^(k/3) Hz for k=-16..12",
+        "referenceBandCutoffDb": -45,
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      },
+      "summary": {
+        "pairedBands": 572,
+        "medianAbsDb": 0.038843501290820676,
+        "p95AbsDb": 0.31302529440870097,
+        "maxAbsDb": 1.0300312084045302
+      }
+    },
+    "referenceRmsRangeFS": [
+      0.019254954319310996,
+      0.04120009896883233
+    ],
+    "libreRmsRangeFS": [
+      0.019368991304117286,
+      0.04130152894425966
+    ]
+  },
+  "native192k": {
+    "samplesPerSecond": 192000,
+    "comparedObservations": 3355,
+    "allFivePerSignalValueSequencesMatchForAll24": true,
+    "perSignal": {
+      "pitchDAC": {
+        "matchedArrangements": 24,
+        "mismatch": [],
+        "referenceEdges": 468,
+        "libreEdges": 468,
+        "worstMs": 1.833333,
+        "medianMs": 0.458333,
+        "p95Ms": 1.380208
+      },
+      "gate": {
+        "matchedArrangements": 24,
+        "mismatch": [],
+        "referenceEdges": 892,
+        "libreEdges": 892,
+        "worstMs": 2.885417,
+        "medianMs": 0.661458,
+        "p95Ms": 1.713542
+      },
+      "accent": {
+        "matchedArrangements": 24,
+        "mismatch": [],
+        "referenceEdges": 316,
+        "libreEdges": 316,
+        "worstMs": 1.776042,
+        "medianMs": 0.507812,
+        "p95Ms": 1.364583
+      },
+      "slide": {
+        "matchedArrangements": 24,
+        "mismatch": [],
+        "referenceEdges": 1115,
+        "libreEdges": 1115,
+        "worstMs": 1.833333,
+        "medianMs": 0.473958,
+        "p95Ms": 1.354167
+      },
+      "strobedPitchDAC": {
+        "matchedArrangements": 24,
+        "mismatch": [],
+        "referenceEdges": 564,
+        "libreEdges": 564,
+        "worstMs": 1.833333,
+        "medianMs": 0.484375,
+        "p95Ms": 1.380208
+      }
+    }
+  },
+  "listeningFile": {
+    "name": "defuss-la303-factory-466bd3af11.wav",
+    "sha256": "466bd3af1160d7b53f515ac80387c8e2bbd6d7aba3b3145868700dd014022f76",
+    "identicalIndependentRenderings": 2,
+    "sampleRate": 48000,
+    "channels": 2,
+    "bits": 16,
+    "frames": 766038,
+    "durationSeconds": 15.959125
+  },
+  "perPreset": [
+    {
+      "name": "Glass Meridian",
+      "genre": "Trance",
+      "retainedBands": 25,
+      "reference": {
+        "peak": 0.30708587169647217,
+        "rms": 0.033004943904055034,
+        "normalizedFirstDifferenceRms": 0.08496735500551929
+      },
+      "libre": {
+        "peak": 0.3072463572025299,
+        "rms": 0.033098586156226795,
+        "normalizedFirstDifferenceRms": 0.08506054715593926
+      },
+      "medianAbsDb": 0.034048816834366835,
+      "p95AbsDb": 0.32073397538813464,
+      "maxAbsDb": 0.3718673495481657
+    },
+    {
+      "name": "Blue Parallax",
+      "genre": "Trance",
+      "retainedBands": 21,
+      "reference": {
+        "peak": 0.2008466124534607,
+        "rms": 0.030026508248329555,
+        "normalizedFirstDifferenceRms": 0.05643695869789798
+      },
+      "libre": {
+        "peak": 0.20057372748851776,
+        "rms": 0.03012102533830317,
+        "normalizedFirstDifferenceRms": 0.05639369092328005
+      },
+      "medianAbsDb": 0.02955993293897922,
+      "p95AbsDb": 0.13118183959323768,
+      "maxAbsDb": 0.18668550109626209
+    },
+    {
+      "name": "Orbit in E",
+      "genre": "Trance",
+      "retainedBands": 24,
+      "reference": {
+        "peak": 0.30777400732040405,
+        "rms": 0.034487489513771966,
+        "normalizedFirstDifferenceRms": 0.06683422429096528
+      },
+      "libre": {
+        "peak": 0.3077768087387085,
+        "rms": 0.034597291182898324,
+        "normalizedFirstDifferenceRms": 0.06686561206303877
+      },
+      "medianAbsDb": 0.047676135333099515,
+      "p95AbsDb": 0.6763595704084887,
+      "maxAbsDb": 0.8872608769636846
+    },
+    {
+      "name": "Violet Triplet",
+      "genre": "Trance",
+      "retainedBands": 25,
+      "reference": {
+        "peak": 0.3054817020893097,
+        "rms": 0.03458436658327391,
+        "normalizedFirstDifferenceRms": 0.09802550533884918
+      },
+      "libre": {
+        "peak": 0.30498090386390686,
+        "rms": 0.03465438458735431,
+        "normalizedFirstDifferenceRms": 0.0981130400214329
+      },
+      "medianAbsDb": 0.022922578088628024,
+      "p95AbsDb": 0.25857357852821006,
+      "maxAbsDb": 0.3354374156072669
+    },
+    {
+      "name": "Low Tide",
+      "genre": "Trance",
+      "retainedBands": 19,
+      "reference": {
+        "peak": 0.15037043392658234,
+        "rms": 0.026252435862438934,
+        "normalizedFirstDifferenceRms": 0.030791834105185486
+      },
+      "libre": {
+        "peak": 0.1497713029384613,
+        "rms": 0.026315225547017814,
+        "normalizedFirstDifferenceRms": 0.03078623268643515
+      },
+      "medianAbsDb": 0.0325837808428381,
+      "p95AbsDb": 0.11621679575245578,
+      "maxAbsDb": 0.48216060715457426
+    },
+    {
+      "name": "Skyline Echo",
+      "genre": "Trance",
+      "retainedBands": 27,
+      "reference": {
+        "peak": 0.30750206112861633,
+        "rms": 0.032587271763961895,
+        "normalizedFirstDifferenceRms": 0.10711637627144353
+      },
+      "libre": {
+        "peak": 0.30748099088668823,
+        "rms": 0.03267219349721177,
+        "normalizedFirstDifferenceRms": 0.10718271496012631
+      },
+      "medianAbsDb": 0.03808497102161611,
+      "p95AbsDb": 0.310595937225949,
+      "maxAbsDb": 0.6265695135237342
+    },
+    {
+      "name": "Switchyard",
+      "genre": "Techno",
+      "retainedBands": 28,
+      "reference": {
+        "peak": 0.30883991718292236,
+        "rms": 0.027243069870198682,
+        "normalizedFirstDifferenceRms": 0.15676819514595197
+      },
+      "libre": {
+        "peak": 0.3102657198905945,
+        "rms": 0.027343552560421237,
+        "normalizedFirstDifferenceRms": 0.15646995611808479
+      },
+      "medianAbsDb": 0.04940008900329343,
+      "p95AbsDb": 0.4164015847053092,
+      "maxAbsDb": 0.7010833776430718
+    },
+    {
+      "name": "Basement Relay",
+      "genre": "Techno",
+      "retainedBands": 20,
+      "reference": {
+        "peak": 0.1630268692970276,
+        "rms": 0.019254954319310996,
+        "normalizedFirstDifferenceRms": 0.03117321130124971
+      },
+      "libre": {
+        "peak": 0.1651080995798111,
+        "rms": 0.019368991304117286,
+        "normalizedFirstDifferenceRms": 0.031166236954234393
+      },
+      "medianAbsDb": 0.05901535489370447,
+      "p95AbsDb": 0.09178238436939522,
+      "maxAbsDb": 0.16727365297191044
+    },
+    {
+      "name": "Ratchet Teeth",
+      "genre": "Techno",
+      "retainedBands": 28,
+      "reference": {
+        "peak": 0.2627052664756775,
+        "rms": 0.028591632942367683,
+        "normalizedFirstDifferenceRms": 0.26672685598226376
+      },
+      "libre": {
+        "peak": 0.2629410922527313,
+        "rms": 0.02876157075865965,
+        "normalizedFirstDifferenceRms": 0.2663734786124162
+      },
+      "medianAbsDb": 0.05615745579984778,
+      "p95AbsDb": 0.1649577772540142,
+      "maxAbsDb": 0.36970515648196367
+    },
+    {
+      "name": "Concrete Fold",
+      "genre": "Techno",
+      "retainedBands": 24,
+      "reference": {
+        "peak": 0.3073791563510895,
+        "rms": 0.02701839792045015,
+        "normalizedFirstDifferenceRms": 0.08271430284203142
+      },
+      "libre": {
+        "peak": 0.3072001039981842,
+        "rms": 0.02708451252338024,
+        "normalizedFirstDifferenceRms": 0.0827821749089938
+      },
+      "medianAbsDb": 0.02848500411621476,
+      "p95AbsDb": 0.3301520397232305,
+      "maxAbsDb": 0.38298241173900427
+    },
+    {
+      "name": "Three Phase",
+      "genre": "Techno",
+      "retainedBands": 23,
+      "reference": {
+        "peak": 0.20155756175518036,
+        "rms": 0.02234410701258877,
+        "normalizedFirstDifferenceRms": 0.060573335105022476
+      },
+      "libre": {
+        "peak": 0.20122365653514862,
+        "rms": 0.022408870484377515,
+        "normalizedFirstDifferenceRms": 0.0605388952116257
+      },
+      "medianAbsDb": 0.022924492129950305,
+      "p95AbsDb": 0.16917485329992799,
+      "maxAbsDb": 0.40611399936754783
+    },
+    {
+      "name": "Sub Channel",
+      "genre": "Techno",
+      "retainedBands": 18,
+      "reference": {
+        "peak": 0.2563474178314209,
+        "rms": 0.02800719978896596,
+        "normalizedFirstDifferenceRms": 0.02149988214199183
+      },
+      "libre": {
+        "peak": 0.2559147775173187,
+        "rms": 0.02796980519727193,
+        "normalizedFirstDifferenceRms": 0.021478607452102092
+      },
+      "medianAbsDb": 0.03407133187097022,
+      "p95AbsDb": 0.21962127761605657,
+      "maxAbsDb": 0.24951934762247763
+    },
+    {
+      "name": "Night Shuttle",
+      "genre": "Eurodance",
+      "retainedBands": 22,
+      "reference": {
+        "peak": 0.24142083525657654,
+        "rms": 0.032321319963077376,
+        "normalizedFirstDifferenceRms": 0.036470370910091594
+      },
+      "libre": {
+        "peak": 0.24485920369625092,
+        "rms": 0.03240581220871533,
+        "normalizedFirstDifferenceRms": 0.03660334186768545
+      },
+      "medianAbsDb": 0.08985547956077636,
+      "p95AbsDb": 0.38366720026753115,
+      "maxAbsDb": 0.45091575223223057
+    },
+    {
+      "name": "Neon Chorus",
+      "genre": "Eurodance",
+      "retainedBands": 26,
+      "reference": {
+        "peak": 0.3086412847042084,
+        "rms": 0.03959188256670885,
+        "normalizedFirstDifferenceRms": 0.07799891410476964
+      },
+      "libre": {
+        "peak": 0.3084557354450226,
+        "rms": 0.0397554278786177,
+        "normalizedFirstDifferenceRms": 0.07825279387240226
+      },
+      "medianAbsDb": 0.053171364709248534,
+      "p95AbsDb": 0.22790819861003384,
+      "maxAbsDb": 0.27688207789454006
+    },
+    {
+      "name": "Metro Bounce",
+      "genre": "Eurodance",
+      "retainedBands": 22,
+      "reference": {
+        "peak": 0.30134475231170654,
+        "rms": 0.04120009896883233,
+        "normalizedFirstDifferenceRms": 0.03536457229427983
+      },
+      "libre": {
+        "peak": 0.29804205894470215,
+        "rms": 0.04130152894425966,
+        "normalizedFirstDifferenceRms": 0.03524477308112263
+      },
+      "medianAbsDb": 0.03944458732737166,
+      "p95AbsDb": 0.3414072585543035,
+      "maxAbsDb": 0.7707392719672137
+    },
+    {
+      "name": "Silver Lining",
+      "genre": "Eurodance",
+      "retainedBands": 22,
+      "reference": {
+        "peak": 0.2808564603328705,
+        "rms": 0.03672284403047365,
+        "normalizedFirstDifferenceRms": 0.04848370806150187
+      },
+      "libre": {
+        "peak": 0.28149521350860596,
+        "rms": 0.03680665646421406,
+        "normalizedFirstDifferenceRms": 0.048477325413618724
+      },
+      "medianAbsDb": 0.022227003728994735,
+      "p95AbsDb": 0.19046200515206654,
+      "maxAbsDb": 0.21576768271685803
+    },
+    {
+      "name": "Pulse Parade",
+      "genre": "Eurodance",
+      "retainedBands": 24,
+      "reference": {
+        "peak": 0.3081577718257904,
+        "rms": 0.035355063335732025,
+        "normalizedFirstDifferenceRms": 0.06599929379065736
+      },
+      "libre": {
+        "peak": 0.30813780426979065,
+        "rms": 0.035591665946302684,
+        "normalizedFirstDifferenceRms": 0.06604008009560378
+      },
+      "medianAbsDb": 0.0556231623317921,
+      "p95AbsDb": 0.24114485725025625,
+      "maxAbsDb": 0.44993825875907917
+    },
+    {
+      "name": "Lift Ticket",
+      "genre": "Eurodance",
+      "retainedBands": 22,
+      "reference": {
+        "peak": 0.232057586312294,
+        "rms": 0.04096044050171638,
+        "normalizedFirstDifferenceRms": 0.03570806972887778
+      },
+      "libre": {
+        "peak": 0.23025061190128326,
+        "rms": 0.04104830617681264,
+        "normalizedFirstDifferenceRms": 0.035706375120052
+      },
+      "medianAbsDb": 0.028521886053169604,
+      "p95AbsDb": 0.11213572742039078,
+      "maxAbsDb": 0.2960240411163872
+    },
+    {
+      "name": "Shear Press",
+      "genre": "Industrial",
+      "retainedBands": 26,
+      "reference": {
+        "peak": 0.28231310844421387,
+        "rms": 0.023648082453864214,
+        "normalizedFirstDifferenceRms": 0.10231341564860405
+      },
+      "libre": {
+        "peak": 0.28066664934158325,
+        "rms": 0.023645489598955637,
+        "normalizedFirstDifferenceRms": 0.10227983712096345
+      },
+      "medianAbsDb": 0.023970668940564398,
+      "p95AbsDb": 0.07173290177440395,
+      "maxAbsDb": 0.16490841237047876
+    },
+    {
+      "name": "Cold Rivet",
+      "genre": "Industrial",
+      "retainedBands": 28,
+      "reference": {
+        "peak": 0.2631673812866211,
+        "rms": 0.026984108469756997,
+        "normalizedFirstDifferenceRms": 0.2694727625257752
+      },
+      "libre": {
+        "peak": 0.2633918523788452,
+        "rms": 0.02707728868380813,
+        "normalizedFirstDifferenceRms": 0.2701394997654268
+      },
+      "medianAbsDb": 0.059108796953464035,
+      "p95AbsDb": 0.3927502876682994,
+      "maxAbsDb": 0.5070018201011538
+    },
+    {
+      "name": "Flywheel",
+      "genre": "Industrial",
+      "retainedBands": 22,
+      "reference": {
+        "peak": 0.3056211471557617,
+        "rms": 0.026945693951910127,
+        "normalizedFirstDifferenceRms": 0.040336491521156724
+      },
+      "libre": {
+        "peak": 0.3054605722427368,
+        "rms": 0.0269624482520978,
+        "normalizedFirstDifferenceRms": 0.04035422075163977
+      },
+      "medianAbsDb": 0.010812145916182684,
+      "p95AbsDb": 0.03657265011807002,
+      "maxAbsDb": 0.05068186380963264
+    },
+    {
+      "name": "Break Contact",
+      "genre": "Industrial",
+      "retainedBands": 22,
+      "reference": {
+        "peak": 0.2858467996120453,
+        "rms": 0.023575859838143066,
+        "normalizedFirstDifferenceRms": 0.05993672311951548
+      },
+      "libre": {
+        "peak": 0.285639226436615,
+        "rms": 0.02359447795048331,
+        "normalizedFirstDifferenceRms": 0.05981591158719432
+      },
+      "medianAbsDb": 0.03864338558194734,
+      "p95AbsDb": 0.19453726507046862,
+      "maxAbsDb": 0.2666853803799858
+    },
+    {
+      "name": "Arc Furnace",
+      "genre": "Industrial",
+      "retainedBands": 28,
+      "reference": {
+        "peak": 0.26397961378097534,
+        "rms": 0.02734766789200621,
+        "normalizedFirstDifferenceRms": 0.1980568485216749
+      },
+      "libre": {
+        "peak": 0.2624625265598297,
+        "rms": 0.027412136125689383,
+        "normalizedFirstDifferenceRms": 0.19926128574045837
+      },
+      "medianAbsDb": 0.043297658331360844,
+      "p95AbsDb": 0.3169897010390382,
+      "maxAbsDb": 1.0300312084045302
+    },
+    {
+      "name": "Rail Hammer",
+      "genre": "Industrial",
+      "retainedBands": 26,
+      "reference": {
+        "peak": 0.25065433979034424,
+        "rms": 0.025757772366925332,
+        "normalizedFirstDifferenceRms": 0.0557373779925067
+      },
+      "libre": {
+        "peak": 0.2507292628288269,
+        "rms": 0.025878144205194086,
+        "normalizedFirstDifferenceRms": 0.05475486440057515
+      },
+      "medianAbsDb": 0.05047986791461824,
+      "p95AbsDb": 0.30337748427370786,
+      "maxAbsDb": 0.411381576957347
+    }
+  ]
+}

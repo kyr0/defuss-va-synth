@@ -1,0 +1,398 @@
+{
+  "comparison": "Physical TB-303 recordings versus the factory-trimmed LA-303 WASM voice, driven by MIDI",
+  "wasmSha256": "62120ec06f014f2f9c8934128613ef83f68df14f8ffbfe1c68a785c0bca5dff8",
+  "renderSampleRateHz": 44100,
+  "dinSync": {
+    "publisher": "Din Sync, TB-303 reference recordings for x0xb0x builders (February 2010)",
+    "publishedControls": "https://dinsync.blogspot.com/2010/02/tb-303-reference-recordings-for-x0xb0x.html",
+    "audioSource": "https://privat.bahnhof.se/wb447909/dinsync/files/x0x-reference.zip",
+    "zipSha256": "f6aaeb3361f87ed1f215af1e17905562a11f978b8ed350a8e9e2be514917a450",
+    "nRecordings": 25,
+    "nNotes": 400,
+    "nDistinctSettingsIncludingWaveformAndAccent": 336,
+    "sourceRelationship": "Upstream fitted components to this physical unit. All measurements here use the stock 2.3 kHz full-cutoff trim.",
+    "midiControls": "Nearest 7-bit detent for the published rotation. Tuning center 64, volume 76, plain velocity 80, accented 127. Source tuning, volume and trimmers are unknown.",
+    "method": "Low C, 1.325 s gate every 3 s. Acoustic alignment in each signal uses 2 ms RMS at −26 dB of local peak. Pitch from late partials. Envelope = 550–950 ms RMS minus 20–100 ms RMS. Relative level = 20–1200 ms RMS. Harmonic shape = mean absolute difference of normalized late harmonic levels (first 24, reference ≥ −45 dB, modeled floor −70 dB). All level differences use 20 log10 amplitude. Signed differences are WASM minus hardware.",
+    "singleGainOffsetRemovedDb": -6.73,
+    "all": {
+      "pitchCents": {
+        "n": 400,
+        "medianSigned": -5.95,
+        "medianAbsolute": 5.95,
+        "p90Absolute": 6.28
+      },
+      "envelopeDb": {
+        "n": 400,
+        "medianSigned": 0.91,
+        "medianAbsolute": 0.91,
+        "p90Absolute": 1.95
+      },
+      "relativeLevelDb": {
+        "n": 400,
+        "medianSigned": 0.0,
+        "medianAbsolute": 1.03,
+        "p90Absolute": 3.41
+      },
+      "harmonicShapeDb": {
+        "n": 400,
+        "medianSigned": 5.54,
+        "medianAbsolute": 5.54,
+        "p90Absolute": 9.08
+      }
+    },
+    "selectedTakes": [
+      {
+        "take": "A1-13",
+        "sweep": "cutoff",
+        "knobsPercent": {
+          "cutoff": 100,
+          "resonance": 0,
+          "envmod": 0,
+          "decay": 0,
+          "accent": 0
+        },
+        "waveform": "saw",
+        "accented": false,
+        "hardwarePitchHz": 65.619,
+        "wasmPitchHz": 65.407,
+        "hardwareLateMinusEarlyDb": -4.45,
+        "wasmLateMinusEarlyDb": -3.66,
+        "pitchCents": -5.596422113408748,
+        "envelopeDb": 0.7983817865826701,
+        "relativeLevelDb": -0.01680006704251724,
+        "harmonicShapeDb": 4.489078781244423
+      },
+      {
+        "take": "B3-11",
+        "sweep": "envmod",
+        "knobsPercent": {
+          "cutoff": 25,
+          "resonance": 25,
+          "envmod": 75,
+          "decay": 25,
+          "accent": 25
+        },
+        "waveform": "square",
+        "accented": false,
+        "hardwarePitchHz": 65.62,
+        "wasmPitchHz": 65.397,
+        "hardwareLateMinusEarlyDb": -14.99,
+        "wasmLateMinusEarlyDb": -11.87,
+        "pitchCents": -5.897994021143565,
+        "envelopeDb": 3.1257524294384886,
+        "relativeLevelDb": 4.346180310965398,
+        "harmonicShapeDb": 3.744627573857475
+      },
+      {
+        "take": "C5-05",
+        "sweep": "accent",
+        "knobsPercent": {
+          "cutoff": 50,
+          "resonance": 50,
+          "envmod": 50,
+          "decay": 50,
+          "accent": 50
+        },
+        "waveform": "saw",
+        "accented": false,
+        "hardwarePitchHz": 65.62,
+        "wasmPitchHz": 65.393,
+        "hardwareLateMinusEarlyDb": -6.24,
+        "wasmLateMinusEarlyDb": -4.43,
+        "pitchCents": -6.003772627572041,
+        "envelopeDb": 1.8132989651629998,
+        "relativeLevelDb": -0.3003410581736894,
+        "harmonicShapeDb": 6.146527023064189
+      },
+      {
+        "take": "C5-06",
+        "sweep": "accent",
+        "knobsPercent": {
+          "cutoff": 50,
+          "resonance": 50,
+          "envmod": 50,
+          "decay": 50,
+          "accent": 50
+        },
+        "waveform": "saw",
+        "accented": true,
+        "hardwarePitchHz": 65.639,
+        "wasmPitchHz": 65.406,
+        "hardwareLateMinusEarlyDb": -7.91,
+        "wasmLateMinusEarlyDb": -6.48,
+        "pitchCents": -6.148322268059331,
+        "envelopeDb": 1.4303426993917867,
+        "relativeLevelDb": 0.1294342482713553,
+        "harmonicShapeDb": 6.572588318243825
+      },
+      {
+        "take": "E2-16",
+        "sweep": "resonance",
+        "knobsPercent": {
+          "cutoff": 100,
+          "resonance": 100,
+          "envmod": 100,
+          "decay": 100,
+          "accent": 100
+        },
+        "waveform": "square",
+        "accented": true,
+        "hardwarePitchHz": 65.643,
+        "wasmPitchHz": 65.407,
+        "hardwareLateMinusEarlyDb": -8.98,
+        "wasmLateMinusEarlyDb": -8.38,
+        "pitchCents": -6.241096216065946,
+        "envelopeDb": 0.5967782503747792,
+        "relativeLevelDb": -0.8599706247104635,
+        "harmonicShapeDb": 11.414387237895603
+      }
+    ],
+    "bySweptKnob": {
+      "cutoff": {
+        "pitchCents": {
+          "n": 80,
+          "medianSigned": -5.83,
+          "medianAbsolute": 5.83,
+          "p90Absolute": 6.1
+        },
+        "envelopeDb": {
+          "n": 80,
+          "medianSigned": 0.82,
+          "medianAbsolute": 0.84,
+          "p90Absolute": 2.2
+        },
+        "relativeLevelDb": {
+          "n": 80,
+          "medianSigned": -0.17,
+          "medianAbsolute": 0.76,
+          "p90Absolute": 2.26
+        },
+        "harmonicShapeDb": {
+          "n": 80,
+          "medianSigned": 5.54,
+          "medianAbsolute": 5.54,
+          "p90Absolute": 8.87
+        }
+      },
+      "resonance": {
+        "pitchCents": {
+          "n": 80,
+          "medianSigned": -5.9,
+          "medianAbsolute": 5.9,
+          "p90Absolute": 6.2
+        },
+        "envelopeDb": {
+          "n": 80,
+          "medianSigned": 0.94,
+          "medianAbsolute": 0.94,
+          "p90Absolute": 1.52
+        },
+        "relativeLevelDb": {
+          "n": 80,
+          "medianSigned": 0.16,
+          "medianAbsolute": 0.88,
+          "p90Absolute": 1.77
+        },
+        "harmonicShapeDb": {
+          "n": 80,
+          "medianSigned": 6.62,
+          "medianAbsolute": 6.62,
+          "p90Absolute": 9.27
+        }
+      },
+      "envmod": {
+        "pitchCents": {
+          "n": 80,
+          "medianSigned": -6.01,
+          "medianAbsolute": 6.01,
+          "p90Absolute": 6.3
+        },
+        "envelopeDb": {
+          "n": 80,
+          "medianSigned": 1.08,
+          "medianAbsolute": 1.08,
+          "p90Absolute": 5.4
+        },
+        "relativeLevelDb": {
+          "n": 80,
+          "medianSigned": 0.0,
+          "medianAbsolute": 1.34,
+          "p90Absolute": 3.93
+        },
+        "harmonicShapeDb": {
+          "n": 80,
+          "medianSigned": 4.77,
+          "medianAbsolute": 4.77,
+          "p90Absolute": 6.54
+        }
+      },
+      "decay": {
+        "pitchCents": {
+          "n": 80,
+          "medianSigned": -5.99,
+          "medianAbsolute": 5.99,
+          "p90Absolute": 6.3
+        },
+        "envelopeDb": {
+          "n": 80,
+          "medianSigned": 0.89,
+          "medianAbsolute": 0.89,
+          "p90Absolute": 1.46
+        },
+        "relativeLevelDb": {
+          "n": 80,
+          "medianSigned": 0.19,
+          "medianAbsolute": 1.13,
+          "p90Absolute": 3.83
+        },
+        "harmonicShapeDb": {
+          "n": 80,
+          "medianSigned": 5.8,
+          "medianAbsolute": 5.8,
+          "p90Absolute": 11.41
+        }
+      },
+      "accent": {
+        "pitchCents": {
+          "n": 80,
+          "medianSigned": -6.05,
+          "medianAbsolute": 6.05,
+          "p90Absolute": 6.35
+        },
+        "envelopeDb": {
+          "n": 80,
+          "medianSigned": 0.95,
+          "medianAbsolute": 0.95,
+          "p90Absolute": 1.84
+        },
+        "relativeLevelDb": {
+          "n": 80,
+          "medianSigned": 0.01,
+          "medianAbsolute": 1.15,
+          "p90Absolute": 3.79
+        },
+        "harmonicShapeDb": {
+          "n": 80,
+          "medianSigned": 5.51,
+          "medianAbsolute": 5.51,
+          "p90Absolute": 7.06
+        }
+      }
+    },
+    "earlyAccentLiftErrorDb": {
+      "n": 200,
+      "medianSigned": 0.22,
+      "medianAbsolute": 0.45,
+      "p90Absolute": 1.33
+    },
+    "physicalRetakesAgainstFirstMatchingTake": {
+      "pitchCents": {
+        "n": 64,
+        "medianSigned": 0.09,
+        "medianAbsolute": 0.09,
+        "p90Absolute": 0.17
+      },
+      "envelopeDb": {
+        "n": 64,
+        "medianSigned": 0.02,
+        "medianAbsolute": 0.23,
+        "p90Absolute": 0.64
+      },
+      "relativeLevelDb": {
+        "n": 64,
+        "medianSigned": 0.08,
+        "medianAbsolute": 0.08,
+        "p90Absolute": 0.19
+      },
+      "harmonicShapeDb": {
+        "n": 64,
+        "medianSigned": 0.2,
+        "medianAbsolute": 0.2,
+        "p90Absolute": 1.98
+      }
+    }
+  },
+  "acidvoice": {
+    "publisher": "Acidvoice, original Roland TB-303 side of the TB-3 comparison",
+    "page": "https://www.acidvoice.com/tb-3-vs-tb-303.htm",
+    "publishedControls": "https://www.acidvoice.com/images/TB3_Sounds/tb3-accent-problem.png",
+    "sources": {
+      "303_60": {
+        "url": "https://www.acidvoice.com/clone/TB3/303_60.mp3",
+        "sha256": "63049eec8a166f7d098b649bb2777b341c15c84779c30f27247684161bcb284b"
+      },
+      "303_0_0": {
+        "url": "https://www.acidvoice.com/clone/TB3/303_0_0.mp3",
+        "sha256": "6677fbf03f12f4ac946657d1e51b84352eb99057a03f26a4ce626d937352d05a"
+      },
+      "303_100": {
+        "url": "https://www.acidvoice.com/clone/TB3/303_100.mp3",
+        "sha256": "18ca2f17b431a7ee56b484effed1004981c424802af08340db954680d06aca45"
+      }
+    },
+    "sourceRelationship": "A second physical unit. Upstream has consulted these recordings. No per-unit trim or ear-matched dial adjustment is applied here.",
+    "method": "Unaccented first B-flat 2, MIDI 46. FFT of a Hann-windowed 12–50 ms interval after onset. Peak = strongest saw-whitened harmonic, third and up, within 60 dB of the strongest partial. Peak frequencies resolve individual harmonics. Harmonic-number ranges show sensitivity to early windows of 8–45, 12–50 and 16–55 ms. Low-resonance take reports pitch and harmonic shape only.",
+    "unknowns": "The publisher labels cutoff, resonance and accent. The test assumes saw, center tuning, zero env mod, 65% decay and MIDI volume 76. The first-note pitch was measured in the audio. The MP3s have unknown input gain and component trims. The measurements compare pitches and relative spectra.",
+    "takes": [
+      {
+        "clip": "303_60",
+        "cutoffPercent": 60,
+        "resonancePercent": 100,
+        "accentPercent": 100,
+        "physicalOnsetMs": 14.63,
+        "physicalPitchHz": 116.55,
+        "wasmPitchHz": 116.58,
+        "harmonicShapeDb": 9.76,
+        "comparedHarmonics": 15,
+        "physicalPeakHarmonicWindowRange": [
+          6,
+          6
+        ],
+        "wasmPeakHarmonicWindowRange": [
+          9,
+          9
+        ],
+        "physicalPeakHarmonic": 6,
+        "wasmPeakHarmonic": 9,
+        "physicalPeakHz": 699.3,
+        "wasmPeakHz": 1049.2,
+        "peakDifferenceCents": 702.4
+      },
+      {
+        "clip": "303_0_0",
+        "cutoffPercent": 0,
+        "resonancePercent": 0,
+        "accentPercent": 100,
+        "physicalOnsetMs": 14.49,
+        "physicalPitchHz": 116.47,
+        "wasmPitchHz": 116.43,
+        "harmonicShapeDb": 1.46,
+        "comparedHarmonics": 6
+      },
+      {
+        "clip": "303_100",
+        "cutoffPercent": 100,
+        "resonancePercent": 100,
+        "accentPercent": 100,
+        "physicalOnsetMs": 14.6,
+        "physicalPitchHz": 116.54,
+        "wasmPitchHz": 116.55,
+        "harmonicShapeDb": 1.24,
+        "comparedHarmonics": 24,
+        "physicalPeakHarmonicWindowRange": [
+          28,
+          28
+        ],
+        "wasmPeakHarmonicWindowRange": [
+          33,
+          34
+        ],
+        "physicalPeakHarmonic": 28,
+        "wasmPeakHarmonic": 33,
+        "physicalPeakHz": 3263.2,
+        "wasmPeakHz": 3846.3,
+        "peakDifferenceCents": 284.6
+      }
+    ]
+  }
+}

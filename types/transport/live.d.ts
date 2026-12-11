@@ -1,12 +1,12 @@
 import { allocatePipe } from './pipe.ts';
 import { type DeviceOptions } from './session.ts';
 import { type ScheduledMidi, type TimedMidi } from './events.ts';
-type WiredLs101 = Pick<DeviceOptions, 'firmware' | 'assetBase' | 'initialEvents' | 'prerollFrames'> & {
-    model: 'ls101';
+type WiredAnalog = Pick<DeviceOptions, 'firmware' | 'assetBase' | 'initialEvents' | 'prerollFrames'> & {
+    model: 'ls101' | 'la303';
     mode?: never;
     allowUnverifiedFirmware?: never;
 };
-export type LiveOptions = (DeviceOptions | WiredLs101) & {
+export type LiveOptions = (DeviceOptions | WiredAnalog) & {
     context: AudioContext;
     /** Output frames of producer lookahead. Higher values tolerate longer scheduling pauses. */
     latencyFrames?: number;
