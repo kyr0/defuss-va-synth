@@ -1,7 +1,7 @@
 import { createStore } from 'defuss-store';
 import { attachPersistence } from 'defuss-store/persist';
 import { createMemoryStorage, createWebStorage } from 'defuss-store/storage';
-import { BLOCKS, type Block, type Performance } from './protocol.ts';
+import { BLOCKS, type Block, type Performance } from '../../../src/jl8000/protocol.ts';
 
 /** Preferences and the preset library live in this browser's localStorage, validated on every read and write;
  *  the session (power, MIDI, recording, render) lives in memory. VERIFIED: browser_check.py reads stored presets

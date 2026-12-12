@@ -1,6 +1,6 @@
 import type { Jp8000 } from './engine.ts';
 import { NUMBERS, SWITCH } from './panel.tsx';
-import { KNOB_BYTES, type Block, type Performance } from './protocol.ts';
+import { KNOB_BYTES, type Block, type Performance } from '../../../src/jl8000/protocol.ts';
 
 /**
  * After a sound change, read the temporary performance and move the knobs and sliders to it: the knobs' bytes of the

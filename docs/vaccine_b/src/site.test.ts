@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { VALUE_LISTS } from './param-table.ts';
+import { VALUE_LISTS } from '../../../src/virus/param-table.ts';
 import { attributes } from '../../shared/vnode.ts';
 import { Face } from './panel.tsx';
 import { AMOUNTS, MENUS, definableTarget, lamp, targets, type Ui } from './rules.ts';

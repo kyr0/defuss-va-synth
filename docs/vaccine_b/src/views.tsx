@@ -1,7 +1,7 @@
 import { Reactive } from 'defuss-morph';
 import type { Store } from 'defuss-store';
 import { View } from '../../shared/site.tsx';
-import { BANK_NAMES } from './protocol.ts';
+import { BANK_NAMES } from '../../../src/virus/protocol.ts';
 
 /** The Vaccine B site's own views below the instrument; Presets, Record & render and the setting parts are shared.
  *  VERIFIED: browser_check.py opens every view and lists a bank's 128 patches in the Patches view. */

@@ -1,5 +1,5 @@
-import { PARAM_DEFS, VALUE_LISTS, type ParamDef } from './param-table.ts';
-import { PAGE_A, PAGE_B, type Page } from './protocol.ts';
+import { PARAM_DEFS, VALUE_LISTS, type ParamDef } from '../../../src/virus/param-table.ts';
+import { PAGE_A, PAGE_B, type Page } from '../../../src/virus/protocol.ts';
 
 export type { ParamDef };
 const byName = new Map(PARAM_DEFS.map((p) => [p.name, p]));

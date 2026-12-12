@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { OfflineVaSynth } from '../../../src/transport/offline.ts';
-import { bankSelect, EDIT, messages, nameOf, PAGE_A, PAGE_B, paramChange, parseSingle, programChange, requestSingle, singleDump } from './protocol.ts';
+import { bankSelect, EDIT, messages, nameOf, PAGE_A, PAGE_B, paramChange, parseSingle, programChange, requestSingle, singleDump } from '../../../src/virus/protocol.ts';
 
 const root = new URL('../../../', import.meta.url);
 const rom = new URL('input/virus-b.bin', root);

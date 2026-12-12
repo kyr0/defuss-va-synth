@@ -21,7 +21,7 @@ import { forgetUserFirmware, freeFirmwareUrl, loadUserFirmware, readFirmware, sa
 import { Lcd, NEGATIVE } from './lcd.ts';
 import { route } from './midi-input.ts';
 import { Face, Instrument, NUMBERS, SWITCH } from './panel.tsx';
-import { BLOCKS, absorb, button, complete, lit, messages, nameOf, parseDt1, performanceDt1, pot, PERFORM, REMOTE, type Block, type Performance } from './protocol.ts';
+import { BLOCKS, absorb, button, complete, lit, messages, nameOf, parseDt1, performanceDt1, pot, PERFORM, REMOTE, type Block, type Performance } from '../../../src/jl8000/protocol.ts';
 import { isPerformance, library, prefs, session, type Preset } from './state.ts';
 import { createKnobSync } from './sync.ts';
 import { Recorder } from './takes.ts';

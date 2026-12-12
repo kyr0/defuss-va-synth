@@ -1,7 +1,7 @@
 import { createStore } from 'defuss-store';
 import { attachPersistence } from 'defuss-store/persist';
 import { createMemoryStorage, createWebStorage } from 'defuss-store/storage';
-import { NAME_LENGTH } from './protocol.ts';
+import { NAME_LENGTH } from '../../../src/virus/protocol.ts';
 
 /** Preferences and the preset library live in this browser's localStorage, validated on every read and write; the
  *  session (power, patch, MIDI, recording, render) lives in memory. VERIFIED: browser_check.py stores a preset and

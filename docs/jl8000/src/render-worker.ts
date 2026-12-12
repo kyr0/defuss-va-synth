@@ -1,6 +1,6 @@
 import { OfflineVaSynth } from '../../../src/index.ts';
 import { wav } from '../../../demo/score.ts';
-import { button, decode, lit, messages, performanceDt1, remoteChannel } from './protocol.ts';
+import { button, decode, lit, messages, performanceDt1, remoteChannel } from '../../../src/jl8000/protocol.ts';
 import { renderPlan, type RenderJob } from './takes.ts';
 
 /**

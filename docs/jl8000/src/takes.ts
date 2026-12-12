@@ -1,4 +1,4 @@
-import type { Performance } from './protocol.ts';
+import type { Performance } from '../../../src/jl8000/protocol.ts';
 import type { Take } from './state.ts';
 
 /** What the render worker needs: the firmware, the take and the output format. */

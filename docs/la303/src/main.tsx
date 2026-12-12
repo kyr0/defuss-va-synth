@@ -21,7 +21,7 @@ import { MODES, Panel, WHITE, type Browser, type Dial } from './panel.tsx';
 import { createAudio, assetBase } from './audio.ts';
 import { createEditor } from './editor.tsx';
 import { bindContacts } from './contacts.ts';
-import { createOverlap } from './overlap.ts';
+import { createOverlap } from '../../../src/la303/overlap.ts';
 
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
 const err = (e: unknown) => e instanceof Error ? e.message : String(e);

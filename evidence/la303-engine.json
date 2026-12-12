@@ -18,6 +18,7 @@
     "native/la303/romtools/verify.py": "701be4dddde069c88f22e33ddc51fef7a5c406095f5774e5601f50192ab96b74",
     "scripts/build-la303.py": "3ec344cc36eccd9edd9c4a47882a73f462539b5878bd6e9e9af084034c77c4c3",
     "src/la303/device.ts": "8c9a6894c3806bd12b6c1ff89cd33e8bf4e6ca6b5fc186fccffad776c4caf98e",
+    "src/la303/overlap.ts": "b4b486670b996803932ea85af4b167c6f2ba2eac4ebde3ed6fae5bb369ecf333",
     "src/la303/pattern-library.ts": "39e37f299209a879661b8c5b4568a15d2379d9003d1e6325d5e4dd07e9285c61",
     "src/la303/patterns.ts": "f94c32c811aa64a783278fc8af7c4293347b9b206c9daa5ed01d10912c400e1d",
     "src/la303/presets.ts": "3048a26efa961b0b4296a3418e4a8eb365336b8e48e0786c74bee3d43da6410d",

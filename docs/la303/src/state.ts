@@ -5,7 +5,7 @@
 import { createStore } from 'defuss-store';
 import { attachPersistence } from 'defuss-store/persist';
 import { createMemoryStorage, createWebStorage } from 'defuss-store/storage';
-import { OVERLAPS, type Overlap } from './overlap.ts';
+import { OVERLAPS, type Overlap } from '../../../src/la303/overlap.ts';
 import { LA303_CONTROLS as CONTROLS, isLa303Patch, isLa303Step, type La303Patch, type La303Step } from '../../../src/la303/protocol.ts';
 
 export { CONTROLS };

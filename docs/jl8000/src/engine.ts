@@ -1,5 +1,5 @@
 import type { VaSynth } from '../../../src/index.ts';
-import { BLOCKS, absorb, complete, decode, messages, performanceDt1, remoteChannel, rq1, type Block, type Out, type Performance } from './protocol.ts';
+import { BLOCKS, absorb, complete, decode, messages, performanceDt1, remoteChannel, rq1, type Block, type Out, type Performance } from '../../../src/jl8000/protocol.ts';
 
 /** Where the page finds the library's worker, worklet and engine (copied there by `make docs`). */
 export const assetBase = new URL('./lib/', location.href);

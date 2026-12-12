@@ -1,5 +1,5 @@
 import type { VaSynth } from '../../../src/index.ts';
-import { EDIT, messages, parseSingle, requestSingle, type Single } from './protocol.ts';
+import { EDIT, messages, parseSingle, requestSingle, type Single } from '../../../src/virus/protocol.ts';
 
 /** Where the page finds the library's worker, worklet and engine (copied there by `make docs`). */
 export const assetBase = new URL('./lib/', location.href);

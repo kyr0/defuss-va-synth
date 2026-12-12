@@ -1,5 +1,5 @@
 import type { OfflineVaSynth } from '../../../src/index.ts';
-import { EDIT, singleDump } from './protocol.ts';
+import { EDIT, singleDump } from '../../../src/virus/protocol.ts';
 import type { Take } from './state.ts';
 
 /** What the render worker needs: the firmware, the take and the output format. */

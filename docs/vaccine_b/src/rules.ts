@@ -1,4 +1,4 @@
-import { PARAM_DEFS } from './param-table.ts';
+import { PARAM_DEFS } from '../../../src/virus/param-table.ts';
 import { param, offset, valueText, type ParamDef } from './params.ts';
 
 /**

@@ -1,5 +1,5 @@
 import { FONT } from './lcd-font.ts';
-import { lcdLines } from './protocol.ts';
+import { lcdLines } from '../../../src/jl8000/protocol.ts';
 
 /**
  * The 16×2 display, dot for dot: each character a 5×8 matrix from the character ROM, codes 0-15 from the CG RAM

@@ -4,7 +4,7 @@ import { OfflineVaSynth } from '../../../src/transport/offline.ts';
 import {
   BLOCKS, KNOB_BYTES, LED_PLACE, absorb, button, complete, decode, dt1, lcdLines, lit, messages, nameOf, parseDt1, performanceDt1, pot, remoteChannel, requests, rq1,
   type Performance,
-} from './protocol.ts';
+} from '../../../src/jl8000/protocol.ts';
 import { Face } from './panel.tsx';
 import { attributes } from '../../shared/vnode.ts';
 

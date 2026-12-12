@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as work:
     (consumer/'check.mjs').write_text("""
 import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
-import { VaSynth, OfflineVaSynth, identifyFirmware, ls101Control, LA303_PRESETS, la303Patch, la303Pattern, la303Command } from 'defuss-va-synth';
+import { VaSynth, OfflineVaSynth, identifyFirmware, ls101Control, LA303_PRESETS, la303Patch, la303Pattern, la303Command, INSTRUMENTS } from 'defuss-va-synth';
 const base=new URL('./',import.meta.resolve('defuss-va-synth'));
 await assert.rejects(identifyFirmware(new Uint8Array(8)),/512 KiB/);
 await assert.rejects(OfflineVaSynth.open({model:'virus-b',firmware:new Uint8Array(524288),sampleRate:48000}),/Unrecognized firmware/);
@@ -66,10 +66,19 @@ try {
   assert.ok(left.every(Number.isFinite) && left.some(v=>Math.abs(v)>0.02));
   assert.ok(la.stats().strobes>=4);
 } finally {la.close();}
-console.log(JSON.stringify({packagedEngines:4,bothHandlesDestroyed:true,invalidInputsRejected:true,ls101ScheduledFrame:47,la303FactoryPatterns:LA303_PRESETS.length}));
+// The instrument facade from the installed package: the JL8000 finds its bundled free image next to the bundle.
+const sounding={};
+for (const model of ['ls101','la303','jp8000']) {
+  const [left,right]=await INSTRUMENTS[model].render({sampleRate:48000,frames:24000,midi:[{frame:2400,bytes:Uint8Array.of(0x90,57,100)}],events:[{frame:0,param:INSTRUMENTS[model].spec.params[0].name,value:INSTRUMENTS[model].spec.params[0].default}]});
+  assert.equal(left.length,24000); assert.equal(right.length,24000);
+  let peak=0; for (const v of left.subarray(2400)) peak=Math.max(peak,Math.abs(v));
+  assert.ok(peak>0.02,model); sounding[model]=Number(peak.toFixed(3));
+}
+await assert.rejects(INSTRUMENTS['virus-b'].render({sampleRate:48000,frames:128}),/firmware/);
+console.log(JSON.stringify({packagedEngines:4,bothHandlesDestroyed:true,invalidInputsRejected:true,ls101ScheduledFrame:47,la303FactoryPatterns:LA303_PRESETS.length,instrumentPeaks:sounding}));
 """)
     (consumer/'check.ts').write_text('''
-import { VaSynth, type LiveOptions, type TimedMidi } from 'defuss-va-synth';
+import { VaSynth, INSTRUMENTS, type Instrument, type InstrumentParam, type LiveInstrument, type LiveOptions, type TimedMidi } from 'defuss-va-synth';
 import { OfflineVaSynth } from 'defuss-va-synth/offline';
 export async function play(options:LiveOptions, score:TimedMidi[]) {
     const s=await VaSynth.open(options);
@@ -78,11 +87,20 @@ export async function play(options:LiveOptions, score:TimedMidi[]) {
 export const ls101 = () => OfflineVaSynth.open({model:'ls101',sampleRate:48000});
 export const la303 = (firmware?:Uint8Array) => OfflineVaSynth.open({model:'la303',sampleRate:48000,firmware});
 export const offline = OfflineVaSynth.open;
+export const knobs = (i: Instrument): readonly InstrumentParam[] => i.spec.params;
+export async function producer(context: AudioContext): Promise<LiveInstrument> {
+    const live = await INSTRUMENTS.la303.live(context, { params: { cutoff: 40 }, overlap: 'slide' });
+    live.receive(Uint8Array.of(0x90, 45, 100), performance.now() + 10);
+    live.set('resonance', 90);
+    return live;
+}
 ''')
     subprocess.run(['node',root/'node_modules/typescript/bin/tsc','--strict','--noEmit',
                     '--module','NodeNext','--target','ES2022','check.ts'],cwd=consumer,check=True)
     text=capture(['node','check.mjs'],consumer)
     package_result=json.loads(text.strip().splitlines()[-1])
+    # VERIFIED: the live facade of the installed package, in Chromium; its summary lands in output/e2e/instrument-live.json.
+    instruments=json.loads(capture(['python3','tests/instrument/browser_check.py',str(out/'e2e'),'--package',str(consumer/'node_modules/defuss-va-synth'),*browser]).strip().splitlines()[-1])
     for name in ('yin.mjs','pitch.mjs'):
         shutil.copy(root/'tests/e2e'/name,consumer/name)
     pitch=json.loads(capture(['node','pitch.mjs',*[f'{m}={p}' for m,p in firmware.items()]],consumer).strip().splitlines()[-1]) if firmware else {'firmware':'absent'}
@@ -101,5 +119,5 @@ if la303_image and Path(la303_image).stat().st_size!=2048:
     raise SystemExit('LA303_ORIGINAL_ROM must be the raw 2,048-byte controller image, not an archive')
 la303=json.loads(capture(['python3','docs/la303/browser_check.py',str(out/'e2e'),*browser,
                           *(['--firmware',la303_image] if la303_image else [])]).strip().splitlines()[-1])
-(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site,'vaccineB':vaccine,'ls101':ls101,'la303':la303},indent=2)+'\n')
+(out/'consumer.json').write_text(json.dumps({'package':package_result,'pitch':pitch,'demo':demo,'transport':ring,'site':site,'vaccineB':vaccine,'ls101':ls101,'la303':la303,'instruments':instruments},indent=2)+'\n')
 print(out/'consumer.json')

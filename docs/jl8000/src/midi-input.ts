@@ -1,5 +1,5 @@
 import { fromInput } from '../../../demo/midi.ts';
-import { PERFORM, REMOTE } from './protocol.ts';
+import { PERFORM, REMOTE } from '../../../src/jl8000/protocol.ts';
 
 /**
  * A channel message from an external keyboard, routed like the JL8000's own keyboard: notes, controllers, bend

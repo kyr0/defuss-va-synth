@@ -1,6 +1,6 @@
 {
   "name": "defuss-va-synth",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "WebAssembly virtual analog instruments for live and offline synthesis: JL8000, Vaccine B, LS-101 and LA-303",
   "type": "module",
   "license": "(GPL-3.0-only AND AGPL-3.0-only)",

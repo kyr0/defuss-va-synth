@@ -100,6 +100,15 @@ The phrases quote no copyrighted song, because the repository publishes them. Ni
 
 VERIFIED: one second after a program change, the JL8000 answered a note 96 ms late, while from 1.37 seconds on it answered within 4 ms. The Virus B answered within 8.4 ms. The export worker therefore renders 1.5 seconds after the program change and drops them, so every layer starts on the beat.
 
+## Instrument facade
+
+`src/instrument.ts` puts the four models behind the processor shape of defuss-audio-processors (`spec`, `render`, `live`). The README's "Use as producers in defuss-audio-processors" section describes the use. Each parameter is MIDI that the device already takes. This avoids a second control path into the engines, and the device's own qualification covers it.
+
+- JL8000: a DT1 writes the patch byte to the upper and the lower patch, as the panel does with both parts selected. Why not the panel's pots: a pot reaches the byte through the firmware's knob curve. VERIFIED: in an offline probe, a pot set to the place of value 105 stored 112. The names, ranges and value names come from Gearmulator's je8086 parameter descriptions, from the pinned 2.2.2 archive. The defaults are the bundled free image's power-on values, read back by RQ1 in `tests/instrument.test.ts`.
+- Vaccine B: a parameter change goes to the edit buffer. VERIFIED: in offline probes, a note at frame 0 was lost and one at 0.1 s sounded. A change sent before the first edit-buffer request changed the sound but never showed in a read. Changes after the request did, even in the same block. So the facade boots 0.25 s and sends a request at open before it sets anything. The JL8000 keeps its 2 s boot.
+- LS-101 and LA-303: open applies every default, so `default` is the value they start with. The LA-303's defaults are the circuit's power-on knobs, rounded to whole steps.
+- Offline, events are queued one 128-frame block ahead. A long automation then never fills the 8,192-event queue, and on one frame the parameters come before the MIDI. Live, a `performance.now()` time becomes a context time through `getOutputTimestamp()`, which is how that package maps the times of its MIDI cables.
+
 ## Time and buffers
 
 A stable bounded MIDI heap holds up to 8,192 events and 1 MiB of packet data. Validation precedes insertion. Event boundaries split the renderer before the affected interval. Immediate events reach the first unrendered frame. Already queued PCM sets a lower bound on live control latency. The worker tracks output frames separately from device-rate frames and records late deliveries. Seconds-based submissions round once to the output sample grid. A live producer underrun shifts the audible time of previously queued musical events. New absolute-time submissions use the most recent audio-thread clock mapping.

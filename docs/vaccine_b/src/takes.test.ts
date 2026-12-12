@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { OfflineVaSynth } from '../../../src/transport/offline.ts';
-import { EDIT, messages, parseSingle, programChange, requestSingle } from './protocol.ts';
+import { EDIT, messages, parseSingle, programChange, requestSingle } from '../../../src/virus/protocol.ts';
 import { BOOT, MAX_SECONDS, Recorder, renderPlan, renderTake } from './takes.ts';
 import type { Take } from './state.ts';
 

@@ -4,9 +4,10 @@
  * few milliseconds, so every note slid and the line faded out, unlike the sequencer, where only a step marked SLIDE
  * glides. In 'retrigger' mode a note that starts while others sound first releases them, so it restarts the envelopes
  * as an unslid step does; the sustain pedal (CC 64) still slides, since the engine holds note-offs while it is down.
- * Why here rather than in the engine: the engine's MIDI input is qualified against the reference as it is, and 'slide'
- * keeps exactly that. VERIFIED: overlap.test.ts; offline, twelve overlapping notes fell from 0.16 to 0.01 peak in slide
- * mode and stayed at 0.15-0.16 as separate notes (probe 2026-12-12).
+ * Why in the host rather than in the engine: the engine's MIDI input is qualified against the reference as it is, and
+ * 'slide' keeps exactly that. The instrument facade (src/instrument.ts) and the LA-303 site both filter through it.
+ * VERIFIED: tests/la303/overlap.test.ts; offline, twelve overlapping notes fell from 0.16 to 0.01 peak in slide mode
+ * and stayed at 0.15-0.16 as separate notes (probe 2026-12-12).
  */
 export type Overlap = 'retrigger' | 'slide';
 export const OVERLAPS: readonly Overlap[] = ['retrigger', 'slide'];

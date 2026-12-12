@@ -99,9 +99,47 @@ try {
 
 `send` accepts channel-voice bytes with running status or framed SysEx. `schedule` accepts complete messages in integer output frames. `scheduleTimed` uses absolute AudioContext seconds live and seconds since frame zero offline. The frame queue preserves submission order at equal timestamps. `clear` removes pending MIDI. Use note-offs or all-notes-off to release sounding notes. A live call returns a promise once the producer accepts it. Firmware, instrument and sample rate belong to the instance.
 
-The instrument's MIDI out reaches the page too: assign `synth.onmidiout` live, or call `session.takeMidiOut()` offline, for whole messages in render order. What a live instrument sent before a listener was set, during `open()`'s preroll for example, is delivered when one is. The JL8000 engine sends its display and LED latches there as SysEx with manufacturer ID 0x7D, and takes panel buttons and pots the same way (`docs/jl8000/src/protocol.ts` encodes both). VERIFIED: `tests/panel.test.ts` reads the display and LEDs, presses PERFORM/PATCH and moves the cutoff pot through the public offline API.
+The instrument's MIDI out reaches the page too: assign `synth.onmidiout` live, or call `session.takeMidiOut()` offline, for whole messages in render order. What a live instrument sent before a listener was set, during `open()`'s preroll for example, is delivered when one is. The JL8000 engine sends its display and LED latches there as SysEx with manufacturer ID 0x7D, and takes panel buttons and pots the same way (`src/jl8000/protocol.ts` encodes both). VERIFIED: `tests/panel.test.ts` reads the display and LEDs, presses PERFORM/PATCH and moves the cutoff pot through the public offline API.
 
 Live startup can be cancelled with `AbortSignal`. Set `prerollFrames` explicitly when matching live and offline initial conditions. Offline opens at the board's first frame by default. Offline parity qualification bypasses the converter by requesting the native sample rate. Program changes and CC automation are available through MIDI. Full firmware-state snapshots, external audio input, JP-8080 rack and Nord Lead 2X have no qualification in this release.
+
+## Use as producers in defuss-audio-processors
+
+`INSTRUMENTS` gives each instrument the shape [defuss-audio-processors](https://github.com/kyr0/defuss-audio-processors) gives its processors: a `spec`, `render` and `live`. `jl8000`, `vaccineB`, `ls101` and `la303` name the same objects. A host that plays those processors can play these as producers, with MIDI and parameters in and stereo out. The spec is a generator (`inputs: 0`, `outputs: 2`). Its `params` have the fields of that package's `ParamSpec`: whole numbers from `min` to `max`, a `default` and, for a choice, `values`. Each also has a `label`. Offline, `render` returns `[left, right]`. Its `events` take that package's `ParamEvent` and `ResetEvent`, and `midi` takes whole messages on output frames. Live, `node` is the stereo output and `receive(data, time)` takes the bytes and `performance.now()` time of a MIDI cable. `set(name, value)` moves a parameter.
+
+```ts
+import { INSTRUMENTS } from 'defuss-va-synth';
+
+const la303 = INSTRUMENTS.la303;
+const [left, right] = await la303.render({
+  sampleRate: 48000, frames: 96000, tail: 0.5,
+  params: { cutoff: 40, resonance: 100 },
+  events: [{ frame: 48000, param: 'cutoff', value: 90 }],
+  midi: [{ frame: 0, bytes: Uint8Array.of(0x90, 45, 110) }, { frame: 24000, bytes: Uint8Array.of(0x80, 45, 0) }],
+});
+
+const live = await la303.live(context, { params: { cutoff: 40 } });
+live.node.connect(context.destination);
+live.receive(Uint8Array.of(0x90, 45, 110), performance.now() + 50);
+live.set('cutoff', 90);
+console.log(await live.values());
+```
+
+| Model | Parameters | Sent as | Value after open | Firmware |
+|---|---|---|---|---|
+| `jp8000`, defuss JL8000 | 59: each patch byte from the LFO 1 waveform to the oscillator shift, and the key mode | DT1 to both patches | `default`: the bundled free image's power-on performance | bundled free image, or `firmware` |
+| `virus-b`, defuss Vaccine B | 197 single parameters of pages A and B | the edit buffer's parameter change | the user's program: read it with `values()` | `firmware` is required |
+| `ls101`, defuss LS-101 | 30 panel controls | CC | `default`, applied at open | built in |
+| `la303`, defuss LA-303 | 8 knobs | panel SysEx | `default`, applied at open | built in, or a 2,048-byte `firmware` |
+
+- A message from a cable moves onto channel 1, so notes play whatever channel they come on. `channel` picks another one, and `0` keeps each message's own channel. The LS-101 and the LA-303 sequencers follow the real-time bytes F8, FA, FB and FC. The JL8000 and Vaccine B engines drop them. Anything the instrument does not take is dropped rather than thrown.
+- On the LA-303, `overlap` decides what a note that starts while another sounds does. `'retrigger'` is the default, as on its site (see [defuss LA-303](#defuss-la-303)).
+- A `ResetEvent` sends all notes off and all sound off (CC 123 and 120) on the instrument's channel, or on all 16 with `channel: 0`.
+- A parameter value is rounded and clamped to its range, as that package's modules clamp theirs. An unknown name or a value that is not finite throws.
+- `values()` reads every parameter back from the JL8000 or the Vaccine B. VERIFIED: the JL8000 answers each request after 210 to 360 ms. On the LS-101 and the LA-303 it returns what was set.
+- `instrument.messages(name, value)` returns the MIDI that sets a parameter, for a host that records or sends MIDI itself.
+
+Why a facade over `VaSynth` rather than modules for that package's rack: the JL8000 and the Vaccine B emulate their CPUs in a Worker of their own, which the rack's single AudioWorklet node cannot host. An AudioNode output, frame-stamped MIDI and parameters by name are what both packages already share. VERIFIED: `tests/instrument.test.ts` renders every model offline and reads the JL8000 and Vaccine B parameters back from the engines. `tests/instrument/browser_check.py` plays the packed library live in Chromium, where a note timed 400 ms ahead is silent 200 ms later and sounds 700 ms later. The Vaccine B checks need your image in `input/`.
 
 ## Use in defuss-daw
 

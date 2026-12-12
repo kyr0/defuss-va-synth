@@ -300,7 +300,7 @@ def exercise(page, url, out, image):
     expect(page.locator('#step-slide')).to_be_checked()
 
     page.locator('[data-route=setup]').click()
-    # Overlapping MIDI notes retrigger by default (docs/la303/src/overlap.test.ts measures both modes offline).
+    # Overlapping MIDI notes retrigger by default (tests/la303/overlap.test.ts measures both modes offline).
     expect(page.locator('#midi-overlap')).to_have_value('retrigger')
     page.locator('#midi-overlap').select_option('slide')
     page.locator('#midi-channel').select_option('2')
