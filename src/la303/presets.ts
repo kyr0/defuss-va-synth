@@ -40,12 +40,25 @@ function readStep(token: string): La303Step {
   };
 }
 
-function preset(genre: La303Preset['genre'], name: string, bpm: number, tone: Tone, score: string, triplet = false): La303Preset {
+/** The steps of a score: one token per step, `|` between beats. `!` accent, `>` slide to the following note, `~` extend
+ *  the last note, `-` rest. Throws for a token outside the keyboard, a tie without a note before it, or more steps than
+ *  a pattern holds (16, or 15 in triplet time). */
+export function phrase(score: string, triplet = false, name = score): readonly La303Step[] {
   const tokens = score.replaceAll('|', ' ').trim().split(/\s+/);
   const steps = tokens.map(token => Object.freeze(readStep(token)));
-  if (steps.length > (triplet ? 15 : 16)) throw new Error('Factory pattern exceeds memory: ' + name);
+  if (!steps.length || steps.length > (triplet ? 15 : 16)) throw new Error('Factory pattern exceeds memory: ' + name);
+  let held = false;
+  for (const step of steps) {
+    if (step.time === 'tie' && !held) throw new Error('A tie needs a note before it: ' + name);
+    held = step.time !== 'rest';
+  }
+  return Object.freeze(steps);
+}
+
+function preset(genre: La303Preset['genre'], name: string, bpm: number, tone: Tone, score: string, triplet = false): La303Preset {
+  const steps = phrase(score, triplet, name);
   return Object.freeze({
-    genre, name, bpm, triplet, steps: Object.freeze(steps),
+    genre, name, bpm, triplet, steps,
     patch: Object.freeze({ tune: 64, volume: 102, waveform: 0, ...tone }),
   });
 }

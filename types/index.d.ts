@@ -6,6 +6,7 @@ export type { ExecutionMode, TimedMidi, ScheduledMidi } from './firmware-host.js
 export * from './ls101/protocol.js';
 export * from './la303/protocol.js';
 export * from './la303/presets.js';
+export * from './la303/patterns.js';
 type Ls101Options = Pick<FirmwareOptions, 'assetBase' | 'initialEvents' | 'prerollFrames'> & {
     model: 'ls101';
     firmware?: Uint8Array;

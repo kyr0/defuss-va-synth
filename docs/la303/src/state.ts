@@ -5,6 +5,7 @@
 import { createStore } from 'defuss-store';
 import { attachPersistence } from 'defuss-store/persist';
 import { createMemoryStorage, createWebStorage } from 'defuss-store/storage';
+import { OVERLAPS, type Overlap } from './overlap.ts';
 import { LA303_CONTROLS as CONTROLS, isLa303Patch, isLa303Step, type La303Patch, type La303Step } from '../../../src/la303/protocol.ts';
 
 export { CONTROLS };
@@ -15,7 +16,7 @@ export const session = createStore({
   status: 'Audio off', firmware: '', midi: 'off' as 'off' | 'asking' | 'on' | 'unavailable' | 'denied',
   midiInputs: [] as { id: string; name: string }[],
 });
-export const prefs = createStore({ midiInput: '', midiChannel: 0 });
+export const prefs = createStore({ midiInput: '', midiChannel: 0, overlap: 'retrigger' as Overlap });
 export const library = createStore({ presets: [] as UserSound[] });
 const storage = createWebStorage('local', { fallback: createMemoryStorage() });
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
@@ -57,6 +58,13 @@ export function mergePresets(current: readonly UserSound[], incoming: readonly U
   if (names.size > 300) throw new Error('The preset library holds up to 300 patches.');
   return [...names.values()];
 }
+attachPersistence(prefs, {
+  key: 'defuss-la303:prefs', storage, version: 1,
+  validate(value): value is {midiInput: string; midiChannel: number; overlap: Overlap} {
+    return record(value) && typeof value.midiInput === 'string' && int(value.midiChannel, 0, 16) &&
+      OVERLAPS.includes(value.overlap as Overlap);
+  },
+});
 attachPersistence(library, {
   key: 'defuss-la303:presets', storage, version: 1,
   validate(value): value is {presets: UserSound[]} {

@@ -1,7 +1,9 @@
 import { noteKeys } from '../../../demo/score.ts';
 
-type Actions = {contact(index: number, down: boolean): void; note(note: number, down: boolean): void; run(): void; live(): boolean};
-/** Model separate switch contacts, including concurrent touches. The controller scans a matrix. */
+type Actions = {contact(index: number, down: boolean): void; note(note: number, down: boolean, accent?: boolean): void; run(): void; live(): boolean;
+  /** Switches audio on; resolves true when the board runs. */ wake(): Promise<boolean>};
+/** Model separate switch contacts, including concurrent touches. The controller scans a matrix. A press while audio is
+ *  off switches it on and reaches the board once it runs; if audio cannot start, the press is dropped. */
 export function bindContacts(actions: Actions) {
   type Switch = {button: HTMLButtonElement; owners: Set<string>; high: boolean; last: number; edges: boolean[]; timer?: number};
   const keys = new Map<number, Switch>();
@@ -11,7 +13,7 @@ export function bindContacts(actions: Actions) {
     const state: Switch = {button, owners:new Set(), high:false, last:-Infinity, edges:[]};
     keys.set(index, state);
     const deliver = () => {
-      if (!state.edges.length || state.timer !== undefined) return;
+      if (!state.edges.length || state.timer !== undefined || !actions.live()) return;
       const wait = state.last + 48 - performance.now();
       if (wait > 0) {
         state.timer = window.setTimeout(() => {state.timer = undefined; deliver();}, Math.ceil(wait));
@@ -23,10 +25,16 @@ export function bindContacts(actions: Actions) {
       deliver();
     };
     const down = (owner: string) => {
-      if (!actions.live() || state.owners.has(owner)) return;
+      if (state.owners.has(owner)) return;
       const open = state.owners.size === 0;
       state.owners.add(owner);
-      if (open) {state.edges.push(true); deliver();}
+      if (!open) return;
+      state.edges.push(true);
+      if (actions.live()) deliver();
+      else void actions.wake().then(live => {
+        if (live) deliver();
+        else { state.edges.length = 0; state.owners.clear(); button.removeAttribute('data-held'); button.setAttribute('aria-pressed','false'); }
+      });
     };
     const up = (owner: string) => {
       if (state.owners.delete(owner) && !state.owners.size) {state.edges.push(false); deliver();}
@@ -65,7 +73,8 @@ export function bindContacts(actions: Actions) {
     if (e.code === 'Space' && !(e.target as Element)?.closest('button,a')) { e.preventDefault(); actions.run(); return; }
     const key = noteKeys.get(e.code);
     if (key === undefined) return;
-    e.preventDefault(); notes.set(e.code, 36 + key); actions.note(36 + key, true);
+    // Shift accents the note, as velocity 100 and up does over MIDI.
+    e.preventDefault(); notes.set(e.code, 36 + key); actions.note(36 + key, true, e.shiftKey);
   });
   window.addEventListener('keyup', e => {
     const note = notes.get(e.code);

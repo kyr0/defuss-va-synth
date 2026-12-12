@@ -65,6 +65,16 @@ def layout(page, width, height):
     for selector in ('.la-black .la-contact', '.la-black .la-lamp'):
         tops = page.locator(selector).evaluate_all('(nodes) => nodes.map(n => n.getBoundingClientRect().top)')
         assert len(tops) == 5 and max(tops) - min(tops) < 1, (width, selector, tops)
+    # The upper row of buttons shares one centre line and the lower row one baseline, from PATTERN CLEAR to BACK and
+    # from RUN/STOP to WRITE/NEXT, the pattern keys included (a phone stacks the keys above the other columns).
+    if box['panel']['width'] > 560:
+        rows = page.evaluate('''() => {
+          const at = (s) => [...document.querySelectorAll(s)].map(n => n.getBoundingClientRect());
+          return {high: at('.la-high > .la-contact, .la-black .la-contact').map(r => r.top + r.height / 2),
+                  low: at('.la-low > .la-contact, .la-white > .la-contact').map(r => r.bottom)};
+        }''')
+        assert len(rows['high']) == 9 and max(rows['high']) - min(rows['high']) < 1.5, (width, rows['high'])
+        assert len(rows['low']) == 15 and max(rows['low']) - min(rows['low']) < 1.5, (width, rows['low'])
     return box
 
 
@@ -115,6 +125,13 @@ def exercise(page, url, out, image):
     expect(page.locator('#step-grid button')).to_have_count(16)
     groups = page.locator('#patch optgroup').evaluate_all("groups => groups.map(g => [g.label,g.children.length])")
     assert groups == [[g,6] for g in ['Trance','Techno','Eurodance','Industrial']], groups
+    styles = page.locator('#pattern optgroup').evaluate_all("groups => groups.map(g => g.label)")
+    assert {'Trance · Goa', 'Techno · Acid Techno', 'House · Acid House', 'Eurodance · Classic Eurodance'} <= set(styles), styles
+    assert page.locator('#pattern option:not([disabled])').count() >= 200
+    expect(page.locator('#pattern option:checked')).to_have_text('Glass Meridian')
+    # The jack legends are gone: the waveform switch and the logotype on the left, the two selectors on the right.
+    assert page.locator('.la-maker').evaluate('(n) => [...n.querySelectorAll("span, strong")].map(e => e.textContent).filter(Boolean)') == ['Waveform', 'defuss']
+    assert page.locator('.la-bass label').all_text_contents() == ['Sound', 'Pattern']
     desktop = layout(page, 1550, 920)
     page.locator('.la-face').screenshot(path=str(out/'la303-face.png'))
     layout(page, 769, 920)
@@ -136,8 +153,45 @@ def exercise(page, url, out, image):
     expect(page.locator('#p-tune')).to_have_value('64')
     page.locator('#patch').select_option('f0')
     page.locator('#wave').click()
-    expect(page.locator('#wave')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('#wave')).to_have_attribute('aria-checked','true')
     page.locator('#wave').click()
+    expect(page.locator('#wave')).to_have_attribute('aria-checked','false')
+    # The arrows step through each list and wrap; a sound keeps the pattern, a pattern keeps the sound. From an
+    # edited sound the next one is the first.
+    expect(page.locator('#patch')).to_have_value('edited')
+    page.locator('#patch-next').click()
+    expect(page.locator('#patch')).to_have_value('f0')
+    page.locator('#patch-next').click()
+    expect(page.locator('#patch')).to_have_value('f1')
+    expect(page.locator('#wave')).to_have_attribute('aria-checked','true')
+    page.locator('#patch-prev').click()
+    page.locator('#patch-prev').click()
+    expect(page.locator('#patch')).to_have_value('f23')
+    page.locator('#patch-next').click()
+    expect(page.locator('#patch')).to_have_value('f0')
+    first = page.locator('#step-grid strong').all_text_contents()
+    page.locator('#pattern-next').click()
+    expect(page.locator('#patch')).to_have_value('f0')
+    assert page.locator('#step-grid strong').all_text_contents() != first
+    page.locator('#pattern-prev').click()
+    expect(page.locator('#pattern option:checked')).to_have_text('Glass Meridian')
+    expect(page.locator('.la-tempo .knob-value')).to_have_text('138 BPM')
+    assert page.locator('#step-grid strong').all_text_contents() == first
+    # A double click on the readout under a knob types its value.
+    page.locator('.la-resonance .knob-value').dblclick()
+    page.locator('.la-resonance .knob-editor input').fill('33')
+    page.locator('.la-resonance .knob-editor input').press('Enter')
+    expect(page.locator('#p-resonance')).to_have_value('33')
+    expect(page.locator('#patch')).to_have_value('edited')
+    expect(page.locator('.la-mode .knob-value')).to_have_text('Pattern play')
+    page.locator('#patch').select_option('f0')
+
+    # A panel press while audio is off switches it on and then reaches the board: pattern key 2, then 1.
+    page.locator('[data-contact="2"]').click()
+    expect(page.locator('#power')).to_have_attribute('aria-pressed','true', timeout=20000)
+    expect(page.locator('#pattern-location')).to_contain_text('A2')
+    page.locator('[data-contact="0"]').click()
+    expect(page.locator('#pattern-location')).to_contain_text('A1')
 
     page.locator('#run').click()  # A single user gesture starts audio and the transport.
     expect(page.locator('#power')).to_have_attribute('aria-pressed','true')
@@ -173,7 +227,7 @@ def exercise(page, url, out, image):
     page.locator('#p-tempo').focus()
     tempo = int(page.locator('#p-tempo').input_value())
     page.keyboard.press('ArrowUp')
-    expect(page.locator('#v-tempo')).to_have_text(f'{tempo + 1} BPM')
+    expect(page.locator('.la-tempo .knob-value')).to_have_text(f'{tempo + 1} BPM')
     page.locator('#p-track').focus()
     page.keyboard.press('ArrowUp')
     page.keyboard.press('ArrowUp')
@@ -202,6 +256,7 @@ def exercise(page, url, out, image):
     page.locator('[data-contact="0"]').click()
     expect(page.locator('#pattern-location')).to_contain_text('A1')
     page.locator('#patch').select_option('f6')
+    page.locator('#pattern').select_option(label='Switchyard')
     page.locator('[data-step="2"]').click()
     page.locator('#step-note').select_option('11')
     page.locator('#step-accent').check()
@@ -228,14 +283,22 @@ def exercise(page, url, out, image):
     page.locator('#patch-name').fill('Browser Acid')
     page.locator('#patch-confirm').click()
     expect(page.locator('#patch option:checked')).to_have_text('Browser Acid')
+    expect(page.locator('#pattern option:checked')).to_have_text('Browser Acid')
     page.locator('#patch').select_option('f22')
+    page.locator('#pattern').select_option(label='Glass Meridian')
+    expect(page.locator('#step-grid button')).to_have_count(16)
     page.locator('#patch').select_option(label='Browser Acid')
+    expect(page.locator('#step-grid button')).to_have_count(16)
+    page.locator('#pattern').select_option(label='Browser Acid')
     expect(page.locator('#step-grid button')).to_have_count(12)
     page.locator('[data-step="2"]').click()
     expect(page.locator('#step-note')).to_have_value('11')
     expect(page.locator('#step-slide')).to_be_checked()
 
     page.locator('[data-route=setup]').click()
+    # Overlapping MIDI notes retrigger by default (docs/la303/src/overlap.test.ts measures both modes offline).
+    expect(page.locator('#midi-overlap')).to_have_value('retrigger')
+    page.locator('#midi-overlap').select_option('slide')
     page.locator('#midi-channel').select_option('2')
     page.evaluate('__midiSend([176,74,7])')
     assert page.locator('#p-cutoff').input_value() != '7'
@@ -284,6 +347,7 @@ def exercise(page, url, out, image):
     expect(page.locator('#patch option[value^="u:"]')).to_have_count(1)
     page.locator('[data-route=setup]').click()
     page.locator('#patch').select_option(label='Browser Acid')
+    page.locator('#pattern').select_option(label='Browser Acid')
     page.locator('#render-bars').select_option('2')
     page.locator('#render-rate').select_option('48000')
     page.locator('#render-wav').click()
@@ -307,6 +371,7 @@ def exercise(page, url, out, image):
     # Check both physical locations, then carry the result across power, firmware and page reloads.
     page.locator('[data-route=play]').click()
     page.locator('#patch').select_option('f0')
+    page.locator('#pattern').select_option(label='Glass Meridian')
     page.locator('button[data-mode="3"]').click()
     page.locator('[data-contact="19"]').click()
     wait_value(page, "!!document.querySelector('[data-led=\"17\"][data-lit]')")
@@ -343,6 +408,9 @@ def exercise(page, url, out, image):
     expect(page.locator('#firmware-name')).to_have_text('Built-in libre firmware')
 
     page.reload()
+    page.locator('[data-route=setup]').click()
+    expect(page.locator('#midi-overlap')).to_have_value('slide')
+    page.locator('#midi-overlap').select_option('retrigger')
     page.locator('[data-route=play]').click()
     assert_pitch_ram(page, [8, 8])
     assert_first_two_steps(page, 'G♯')
@@ -353,10 +421,10 @@ def exercise(page, url, out, image):
     assert_first_two_steps(page, 'G♯')
     page.locator('#power').click()
     expect(page.locator('#power')).to_have_attribute('aria-pressed','false')
-    page.locator('#patch').select_option(label='Browser Acid')
-    page.locator('#delete-preset').click()
-    expect(page.locator('#patch option[value^="u:"]')).to_have_count(0)
     page.locator('[data-route=presets]').click()
+    page.locator('#preset-list [data-action=delete]').click()
+    expect(page.locator('#patch option[value^="u:"]')).to_have_count(0)
+    expect(page.locator('#pattern option[value^="u:"]')).to_have_count(0)
     page.locator('#preset-import').set_input_files(bank_path)
     expect(page.locator('#patch option:checked')).to_have_text('Browser Acid')
     page.locator('[data-route=setup]').click()

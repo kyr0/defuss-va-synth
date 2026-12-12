@@ -120,3 +120,7 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-11T23:23:41Z s=f3514ecd FINDING Makefile:start/status learn=none: Observed: make status prints docs=http://127.0.0.1:4173/docs/.
 2026-12-11T23:23:41Z s=f3514ecd FINDING README.md + VERIFICATION.md + docs/la303 + docs/index.html learn=none: Naming.
 2026-12-11T23:23:41Z s=f3514ecd FINDING ARCH.md:LS-101 learn=none: Prose.
+2026-12-12T01:14:14Z s=f3514ecd FINDING native/la303/firmware/controller.c (no change) learn=none: The probe used the original ROM locally; it is not redistributable, so the oracle fixtures remain the binding check.
+2026-12-12T01:14:14Z s=f3514ecd FINDING docs/jl8000/src/controls.tsx:Pot learn=none: Additive optional props.
+2026-12-12T01:14:14Z s=f3514ecd FINDING docs/la303/README.md + README.md + Guide learn=none: Prose.
+2026-12-12T01:14:14Z s=f3514ecd FINDING docs/la303/src/main.tsx:note + contacts.ts learn=none: Velocity >= 100 is accent in vendor/lemus-tb303/midi.h (kAccentVelocity).
