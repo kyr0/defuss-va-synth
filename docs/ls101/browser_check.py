@@ -67,6 +67,17 @@ def check(page, url, out):
     page.set_viewport_size({'width': 1360, 'height': 960})
     factory = page.locator('#patch optgroup option').count()
     assert factory == 47, factory
+    # The arrows step through the list and wrap around: from the first patch back to the last.
+    first = page.locator('#patch option:not([disabled])').first.get_attribute('value')
+    last = page.locator('#patch option:not([disabled])').last.get_attribute('value')
+    page.select_option('#patch', first)
+    page.click('#patch-next')
+    second = page.locator('#patch').input_value()
+    assert second not in (first, last), second
+    page.click('#patch-prev')
+    expect(page.locator('#patch')).to_have_value(first)
+    page.click('#patch-prev')
+    expect(page.locator('#patch')).to_have_value(last)
     page.select_option('#patch', 'Sub foundation')
     page.locator('#bassline-demo').evaluate('async a => { await a.play(); a.pause(); }')
     assert 15 < page.locator('#bassline-demo').evaluate('a=>a.duration') < 16

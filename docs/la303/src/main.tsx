@@ -249,8 +249,8 @@ function fileAction(e: Event, work: (file: File) => Promise<void>) {
 function setControls() {
   const live = audio.live;
   const power = $<HTMLButtonElement>('power');
-  power.disabled = busy; power.setAttribute('aria-pressed',String(live));
-  power.textContent = busy ? 'Please wait…' : live ? 'Audio on' : 'Enable audio';
+  power.disabled = busy; power.setAttribute('aria-checked',String(live)); power.setAttribute('aria-busy',String(busy));
+  power.title = busy ? 'Please wait…' : live ? 'Switch audio off' : 'Switch audio on';
   $<HTMLButtonElement>('run').disabled = busy;
   for (const id of ['firmware-file','firmware-forget']) $<HTMLInputElement>(id).disabled = busy || live;
 }
@@ -354,10 +354,7 @@ knobFormats.format('la303-track', v => 'Track ' + (Math.round(v) + 1) + ' · ' +
 morph($('app'), <>
   <Header name="LA-303" routes={routes} session={session}/>
   <main>
-    <div class="la-strip">
-      <button class="btn la-audio" id="power" type="button" aria-pressed="false" onClick={() => void power()}>Enable audio</button>
-    </div>
-    <div class="la-unit"><Panel patch={patch} bpm={bpm} actions={{dial,toggleRun:() => void toggleRun(),wave:() => dial('waveform',1 - patch.waveform),
+    <div class="la-unit"><Panel patch={patch} bpm={bpm} actions={{dial,toggleRun:() => void toggleRun(),wave:() => dial('waveform',1 - patch.waveform),power:() => void power(),
       choose, step, save:openSave}}/></div>
     <div class="la-readouts"><span id="wave-state">Sawtooth</span><span id="voice-state">Audio off</span></div>
     <View id="play"><Editor/></View>
@@ -384,7 +381,7 @@ morph($('app'), <>
         <button type="button" class="btn" id="export-memory" onClick={async () => {
           try {
             if (audio.live) ram = await audio.readMemory(revision);
-            if (!ram) throw new Error('Enable audio once to read the controller memory.');
+            if (!ram) throw new Error('Switch the power on once to read the controller memory.');
             binaryFile('LA-303-memory-' + Date.now() + '.json',{format:'defuss-la303-memory',version:1,data:packRam(ram)});
           } catch (e) {report(e);}
         }}>Export memory</button></div>
@@ -407,7 +404,7 @@ morph($('app'), <>
     <PresetsView library={library} actions={presetActions} nameLength={64} placeholder="Preset name" exportName="la303-presets.json"
       extension="json" description="User presets hold a sound, its tempo and its pattern. They stay in this browser; exchange them as a JSON bank."/>
     <View id="guide" title="Playing the LA-303" content="la-guide">
-      <h3>Play</h3><p>Press Run / Stop to hear the selected pattern; any panel button switches audio on. Space toggles transport.
+      <h3>Play</h3><p>Press Run / Stop to hear the selected pattern; any panel button switches audio on, and the Power switch at the top left switches it on or off. Space toggles transport.
         With audio on, A W S E D F T G Y H U J K play a chromatic octave from C2; hold Shift for an accent. The waveform switch is above the defuss mark.</p>
       <h3>Sounds and patterns</h3><p>Sound sets the tone knobs, the waveform and the volume. Pattern writes a library pattern, sorted by genre and style,
         to the selected pattern slot and sets its tempo. The arrows step through either list; the disk saves sound, pattern and tempo as a user preset.</p>

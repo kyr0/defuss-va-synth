@@ -19,9 +19,6 @@ button,select,input { font:inherit; }
 main {padding-block:18px 0;}
 .site-footer {padding-block:14px 35px;color:var(--muted);font-size:12px;}
 .site-footer a,.view a {color:var(--acid);}
-.la-strip {display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 15px;}
-.la-strip .la-audio {margin-left:auto;background:#ede2ca;color:#201f1b;border:1px solid #d6c6a8;}
-.la-strip .la-audio[aria-pressed=true] {background:#333a30;color:#d9e3ce;border-color:#63745b;}
 .btn,.la-settings select,.la-editor select,.la-dialog input {min-height:32px;}
 .btn,select,input {accent-color:#e1c494;}
 .btn {cursor:pointer;}
@@ -37,7 +34,14 @@ main {padding-block:18px 0;}
 .la-top {display:grid;grid-template-columns:24% 47.8% 28.2%;min-height:9.2cqw;align-items:stretch;padding:.80cqw .48cqw .85cqw;}
 .la-maker,.la-bass {display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-width:0;}
 .la-maker {border-right:2px solid #403d33;}.la-bass {border-left:2px solid #403d33;}
+.la-switches {display:flex;align-items:flex-start;justify-content:center;gap:1.6cqw;}
 .la-wave {display:grid;justify-items:center;gap:.45cqw;margin-top:.2cqw;}
+.la-switch-legend {font-size:.78em;}
+/* The power lamp lights while audio runs and blinks while it starts. */
+.la-power:has(.la-switch[aria-checked=true]) .la-power-lamp {background:radial-gradient(at 39% 31%,#fff3da 0%,#ffb071 22%,#ed5238 60%,#a5262a 90%);box-shadow:0 0 .5cqw #f4694180,inset 0 -1px 1px #8f3528;}
+.la-power:has(.la-switch[aria-busy=true]) .la-power-lamp {animation:la-blink .5s steps(2) infinite;}
+@keyframes la-blink {50% {opacity:.35;}}
+.la-switch:disabled {cursor:progress;}
 .la-wave-row {display:flex;align-items:center;gap:.6cqw;}
 .la-wave-icon {width:1.55cqw;min-width:12px;height:auto;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;}
 /* A slide switch: the thumb sits under the waveform it selects, sawtooth left and square right. */
@@ -193,7 +197,8 @@ main {padding-block:18px 0;}
 }
 @container (max-width:550px) {
   .la-top {grid-template-columns:1fr;}
-  .la-maker {flex-direction:row;align-items:center;justify-content:space-between;}
+  .la-maker {flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;}
+  .la-switches {gap:10px;}
   .la-wave {grid-auto-flow:column;align-items:center;gap:6px;margin:0;}
   .la-logotype {font-size:26px;margin:0;}
   .la-bass {grid-column:1;grid-row:2;padding:0;}
@@ -228,8 +233,6 @@ main {padding-block:18px 0;}
   .site-header .btn {padding:3px 6px;}
   .site-header,.site-footer,main {padding-inline:9px;}
   .site-status {flex-basis:100%;}
-  .la-strip {gap:5px;margin-bottom:10px;}
-  .la-strip .btn {padding:3px 7px;min-height:30px;}
   .card-content {padding:10px;}
   .la-step {padding:4px;min-height:49px;}.la-step[data-accent] {padding-top:2px;}
   .la-readouts {font-size:10px;}

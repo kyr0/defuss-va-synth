@@ -18,7 +18,7 @@ export const DIALS = {tune:'Tuning',cutoff:'Cut off freq',resonance:'Resonance',
 export type Dial = Control | 'tempo' | 'track' | 'mode';
 export type Browser = 'patch' | 'pattern';
 type Actions = {
-  dial: (name: Dial, value: number) => void; toggleRun: () => void; wave: () => void;
+  dial: (name: Dial, value: number) => void; toggleRun: () => void; wave: () => void; power: () => void;
   choose: (which: Browser, value: string) => void; step: (which: Browser, by: number) => void; save: () => void;
 };
 
@@ -57,6 +57,16 @@ export function Panel({ patch, bpm, actions }: { patch: La303Patch; bpm: number;
   return <section class="la-face" aria-labelledby="model-name" onInput={onInput}>
     <div class="la-top">
       <div class="la-maker">
+        <div class="la-switches">
+        <div class="la-wave la-power">
+          <span class="la-wave-name">Power</span>
+          <div class="la-wave-row">
+            <span class="la-switch-legend" aria-hidden="true">Off</span>
+            <button type="button" role="switch" id="power" class="la-switch" onClick={actions.power}
+              title="Switch audio on" aria-label="Power" aria-checked="false"><span class="la-switch-thumb" aria-hidden="true"></span></button>
+            <span class="la-switch-legend" aria-hidden="true">On</span><i class="la-lamp la-power-lamp" aria-hidden="true" />
+          </div>
+        </div>
         <div class="la-wave">
           <span class="la-wave-name">Waveform</span>
           <div class="la-wave-row">
@@ -66,6 +76,7 @@ export function Panel({ patch, bpm, actions }: { patch: La303Patch; bpm: number;
               <span class="la-switch-thumb" aria-hidden="true"></span></button>
             <svg class="la-wave-icon" viewBox="0 0 16 10" role="img" aria-label="Square"><path d="M1 9V1H8V9H15V1" /></svg>
           </div>
+        </div>
         </div>
         <strong class="la-logotype">defuss</strong>
       </div>

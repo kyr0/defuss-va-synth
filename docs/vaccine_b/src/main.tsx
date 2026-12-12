@@ -99,6 +99,9 @@ function paint(except?: Element) {
       const def = targets(input.dataset.params!, input.dataset.by, single)[0]!;
       knobs().value(input.closest<HTMLElement>('.knob')!, toKnob(def, single[offset(def)]!));
     }
+    for (const input of face.querySelectorAll<HTMLInputElement>('.knob-input[data-definable], .knob-input[data-value-knob]')) {
+      if (input !== except && ui.power) knobs().value(input.closest<HTMLElement>('.knob')!, freePosition(input));
+    }
   } finally { painting = false; }
   for (const el of face.querySelectorAll<HTMLElement>('[data-lamp]')) {
     const state = lamp(el.dataset.lamp!, single, ui);
@@ -120,6 +123,23 @@ function setParams(defs: ParamDef[], value: number, except?: Element) {
   paint(except);
 }
 const valueOf = (def: ParamDef) => single?.[offset(def)] ?? def.min;
+/** The last value a DEFINABLE knob sent to a MIDI controller, by controller number. */
+const softControllers = new Map<number, number>();
+/** Where a knob without a parameter of its own stands: a DEFINABLE knob at its destination's value (or the last value it
+ *  sent to a controller), VALUE at what it edits - the menu parameter, the LFO amount, the store slot, or on the patch
+ *  page the program. Before, both stayed at 0 whatever they controlled. VERIFIED: browser_check.py assigns DEFINABLE 1
+ *  to Patch Volume and finds it at Patch Volume's value, and VALUE at the program after VALUE +. */
+function freePosition(input: HTMLInputElement): number {
+  if (input.dataset.definable) {
+    const target = definableTarget(VALUE_LISTS.softknobDest![valueOf(param(input.dataset.definable))] ?? 'Off');
+    if (target && 'def' in target) return toKnob(target.def, valueOf(target.def));
+    return target ? softControllers.get(target.cc) ?? 0 : 0;
+  }
+  if (storing) return storing.program;
+  const target = valueTarget();
+  return target ? toKnob(target[0]!, valueOf(target[0]!)) : session.value.patch?.program ?? 0;
+}
+let programAt: ReturnType<typeof setTimeout> | undefined;
 function turnKnob(input: HTMLInputElement) {
   if (painting) return;
   if (input.id === 'volume') return setVolume(Number(input.value));
@@ -132,13 +152,20 @@ function turnKnob(input: HTMLInputElement) {
   } else if (input.dataset.definable) {
     const destination = VALUE_LISTS.softknobDest![valueOf(param(input.dataset.definable))] ?? 'Off';
     const target = definableTarget(destination);
-    if (target && 'cc' in target) { send(Uint8Array.of(0xb0, target.cc, knob)); flash(input.getAttribute('aria-label')!.toUpperCase(), `${destination} ${knob}`); }
+    if (target && 'cc' in target) { softControllers.set(target.cc, knob); send(Uint8Array.of(0xb0, target.cc, knob)); flash(input.getAttribute('aria-label')!.toUpperCase(), `${destination} ${knob}`); }
     else if (target) { setParams([target.def], toParam(target.def, knob), input); flash(...paramLines(target.def, valueOf(target.def))); }
     else flash(input.getAttribute('aria-label')!.toUpperCase(), destination);
   } else if (input.dataset.valueKnob !== undefined) {
     const target = valueTarget();
     if (storing) { storing.program = knob; refresh(); }
     else if (target) { setParams(target, toParam(target[0]!, knob), input); refresh(); }
+    else {
+      // On the patch page VALUE selects the program, as −/+ do; the patch loads once the knob rests.
+      const bank = session.value.patch?.bank ?? 1;
+      flash(`CH1 SINGLE  ${slot(bank, knob)}`, '');
+      clearTimeout(programAt);
+      programAt = setTimeout(() => void selectPatch(bank, knob), 150);
+    }
   }
 }
 let transposeAt = 0;
@@ -393,7 +420,11 @@ const lcd = new Lcd($<HTMLCanvasElement>('lcd'), $<HTMLOutputElement>('lcd-text'
 const DESIGN_WIDTH = $('instrument').offsetWidth;
 const fit = () => { const zoom = Math.min(1, Math.max(0.5, ($('stage').clientWidth - 8) / DESIGN_WIDTH)); $('instrument').style.setProperty('zoom', String(zoom)); };
 addEventListener('resize', fit); fit();
-knobs().value($('volume').closest<HTMLElement>('.knob')!, prefs.value.volume);
+// The stored volume is the knob's authored value: the knob component starts after this script and reads it then. A value
+// written into the knob before it starts was lost, and the knob drew 0 while the gain played the stored volume.
+// VERIFIED: browser_check.py reloads a stored volume of 50 and finds the knob at 50.
+$('volume').setAttribute('value', String(prefs.value.volume));
+queueMicrotask(() => knobs().value($('volume').closest<HTMLElement>('.knob')!, prefs.value.volume));
 session.subscribe((s) => s.power, (power) => {
   $('power').setAttribute('aria-pressed', String(power === 'on'));
   $('instrument').dataset.power = power;

@@ -129,14 +129,18 @@ def exercise(page, url, out, image):
     assert {'Trance · Goa', 'Techno · Acid Techno', 'House · Acid House', 'Eurodance · Classic Eurodance'} <= set(styles), styles
     assert page.locator('#pattern option:not([disabled])').count() >= 200
     expect(page.locator('#pattern option:checked')).to_have_text('Glass Meridian')
-    # The jack legends are gone: the waveform switch and the logotype on the left, the two selectors on the right.
-    assert page.locator('.la-maker').evaluate('(n) => [...n.querySelectorAll("span, strong")].map(e => e.textContent).filter(Boolean)') == ['Waveform', 'defuss']
+    # The jack legends are gone: the power and waveform switches and the logotype on the left, the two selectors on the right.
+    assert page.locator('.la-maker').evaluate('(n) => [...n.querySelectorAll("span, strong")].map(e => e.textContent).filter(Boolean)') == ['Power', 'Off', 'On', 'Waveform', 'defuss']
     assert page.locator('.la-bass label').all_text_contents() == ['Sound', 'Pattern']
     desktop = layout(page, 1550, 920)
     page.locator('.la-face').screenshot(path=str(out/'la303-face.png'))
     layout(page, 769, 920)
     mobile = layout(page, 390, 844)
     expect(page.locator('#wave')).to_be_visible()
+    # The power switch sits on the panel, left of the waveform switch, off until audio runs.
+    power, wave_box = page.locator('.la-maker #power').bounding_box(), page.locator('#wave').bounding_box()
+    assert power['x'] + power['width'] < wave_box['x'], (power, wave_box)
+    expect(page.locator('#power')).to_have_attribute('aria-checked','false')
     page.locator('.la-face').screenshot(path=str(out/'la303-mobile.png'))
     layout(page, 320, 740)
     layout(page, 1360, 960)
@@ -188,13 +192,13 @@ def exercise(page, url, out, image):
 
     # A panel press while audio is off switches it on and then reaches the board: pattern key 2, then 1.
     page.locator('[data-contact="2"]').click()
-    expect(page.locator('#power')).to_have_attribute('aria-pressed','true', timeout=20000)
+    expect(page.locator('#power')).to_have_attribute('aria-checked','true', timeout=20000)
     expect(page.locator('#pattern-location')).to_contain_text('A2')
     page.locator('[data-contact="0"]').click()
     expect(page.locator('#pattern-location')).to_contain_text('A1')
 
     page.locator('#run').click()  # A single user gesture starts audio and the transport.
-    expect(page.locator('#power')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('#power')).to_have_attribute('aria-checked','true')
     wait_value(page, "document.querySelector('#run').getAttribute('aria-pressed')==='true' && __midiAsked===1")
     wait_value(page, "globalThis.__tap.at > 8192 && __pitch(.18).peak>.02", timeout=10000)
     loop = page.evaluate('__pitch(.18)')
@@ -385,14 +389,14 @@ def exercise(page, url, out, image):
     page.locator('button[data-mode="2"]').click()
     page.locator('[data-route=setup]').click()
     page.locator('#power').click()
-    expect(page.locator('#power')).to_have_attribute('aria-pressed','false')
+    expect(page.locator('#power')).to_have_attribute('aria-checked','false')
     expect(page.locator('[data-lit]')).to_have_count(0)
     page.locator('#firmware-file').set_input_files({'name':'bad.bin','mimeType':'application/octet-stream','buffer':b'bad'})
     expect(page.locator('#status')).to_contain_text('2,048')
     page.locator('#firmware-file').set_input_files(image)
     expect(page.locator('#firmware-name')).to_have_text(image.name)
     page.locator('#power').click()
-    expect(page.locator('#power')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('#power')).to_have_attribute('aria-checked','true')
     page.locator('[data-route=play]').click()
     assert_pitch_ram(page, [8, 8])
     assert_first_two_steps(page, 'G♯')
@@ -402,7 +406,7 @@ def exercise(page, url, out, image):
     supplied_peak = page.evaluate('__pitch(.18).peak')
     page.locator('#run').click()
     page.locator('#power').click()
-    expect(page.locator('#power')).to_have_attribute('aria-pressed','false')
+    expect(page.locator('#power')).to_have_attribute('aria-checked','false')
     page.locator('[data-route=setup]').click()
     page.locator('#firmware-forget').click()
     expect(page.locator('#firmware-name')).to_have_text('Built-in libre firmware')
@@ -415,12 +419,12 @@ def exercise(page, url, out, image):
     assert_pitch_ram(page, [8, 8])
     assert_first_two_steps(page, 'G♯')
     page.locator('#power').click()
-    expect(page.locator('#power')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('#power')).to_have_attribute('aria-checked','true')
     page.wait_for_timeout(300)
     assert_pitch_ram(page, [8, 8])
     assert_first_two_steps(page, 'G♯')
     page.locator('#power').click()
-    expect(page.locator('#power')).to_have_attribute('aria-pressed','false')
+    expect(page.locator('#power')).to_have_attribute('aria-checked','false')
     page.locator('[data-route=presets]').click()
     page.locator('#preset-list [data-action=delete]').click()
     expect(page.locator('#patch option[value^="u:"]')).to_have_count(0)

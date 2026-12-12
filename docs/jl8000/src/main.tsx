@@ -240,7 +240,11 @@ const lcd = new Lcd($<HTMLCanvasElement>('lcd'), $<HTMLOutputElement>('lcd-text'
 const DESIGN_WIDTH = 1660;
 const fit = () => { const zoom = Math.min(1, Math.max(0.5, ($('stage').clientWidth - 8) / DESIGN_WIDTH)); $('instrument').style.setProperty('zoom', String(zoom)); };
 addEventListener('resize', fit); fit();
-knobs().value($('volume').closest<HTMLElement>('.knob')!, prefs.value.volume);
+// The stored volume is the knob's authored value: the knob component starts after this script and reads it then. A value
+// written into the knob before it starts was lost, and the knob drew 96 whatever volume the gain played.
+// VERIFIED: a stored volume of 50 reloads as 50 on the knob (probe 2026-12-12).
+$('volume').setAttribute('value', String(prefs.value.volume));
+queueMicrotask(() => knobs().value($('volume').closest<HTMLElement>('.knob')!, prefs.value.volume));
 /** Each lamp shows the share of its LED numbers that are lit (one number: on or off); power-off zeroes them. */
 const lamps = [...document.querySelectorAll<HTMLElement>('[data-led]')].map((el) => ({ el, leds: el.dataset.led!.split(' ').map(Number) }));
 function paintLeds() {

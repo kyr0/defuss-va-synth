@@ -32,6 +32,11 @@ def lit(page, spec):
     return page.evaluate("s => [...document.querySelectorAll('[data-lamp]')].find((e) => e.dataset.lamp === s).className", spec)
 
 
+def knob(page, element_id):
+    """Where a knob's dial stands (defuss-shadcn's own value), not only its input."""
+    return page.evaluate("id => globalThis.df$.shadcn.knob.value(document.getElementById(id).closest('.knob'))", element_id)
+
+
 def click(page, action):
     page.click(f'button[data-action="{action}"]')
     page.wait_for_timeout(150)
@@ -118,6 +123,19 @@ def check(page, url, out: Path, rom: Path | None):
         else:
             expect(visible).to_contain_text('No such page')
     result['routes'] = 7
+    # MASTER VOLUME draws the stored volume after a reload (it drew 0 while the gain played the stored 96).
+    assert knob(page, 'volume') == 96
+    page.locator('#volume').focus()
+    page.keyboard.press('Home')
+    for _ in range(50):
+        page.keyboard.press('ArrowUp')
+    page.reload()
+    until(page, lambda: knob(page, 'volume') == 50, 'stored volume on the knob')
+    page.locator('#volume').focus()
+    page.keyboard.press('End')
+    for _ in range(31):
+        page.keyboard.press('ArrowDown')
+    assert knob(page, 'volume') == 96
     # Without an image there is nothing to boot: POWER says so.
     page.click('#power')
     expect(page.locator('#status')).to_contain_text('Load your firmware image first')
@@ -168,9 +186,30 @@ def check(page, url, out: Path, rom: Path | None):
     click(page, 'amount:lfo1')
     until(page, lambda: 'vb-flash' in lit(page, 'dest:lfo1:0'), 'LFO 1 amount destination flashes')
     click(page, 'single')
-    # VALUE + selects the next program, PARAMETER > the next bank.
+    # DEFINABLE 1 stands at its destination's value: assign Patch Volume in the CTRL menu with the VALUE knob (which
+    # stands at the parameter it edits), then compare with Patch Volume in the EDIT menu.
+    click(page, 'menu:ctrl')
+    for _ in range(12):
+        click(page, 'parameter:1')
+    until(page, lambda: lcd(page).startswith('Soft Knob-1'), 'Soft Knob-1 in the CTRL menu')
+    value = page.locator('#knob-value')
+    value.focus()
+    value.press('Home')
+    for _ in range(15):
+        value.press('ArrowUp')
+    until(page, lambda: 'PatchVolume' in lcd(page), 'Soft Knob-1 to Patch Volume')
+    assert knob(page, 'knob-value') == 15
+    click(page, 'menu:edit')
+    until(page, lambda: lcd(page).startswith('Patch Volume'), 'Patch Volume in the EDIT menu')
+    patch_volume = int(lcd(page).split()[-1])
+    assert knob(page, 'knob-value') == patch_volume
+    click(page, 'single')
+    until(page, lambda: knob(page, 'knob-definable1') == patch_volume, 'DEFINABLE 1 at Patch Volume')
+    # VALUE + selects the next program, PARAMETER > the next bank; the VALUE knob stands at the program.
+    assert knob(page, 'knob-value') == 0
     click(page, 'value:1')
     until(page, lambda: 'A001' in lcd(page), 'next program')
+    until(page, lambda: knob(page, 'knob-value') == 1, 'VALUE at program 1')
     click(page, 'parameter:1')
     until(page, lambda: 'B001' in lcd(page), 'next bank')
     result['programs'] = lcd(page)

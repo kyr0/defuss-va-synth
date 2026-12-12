@@ -124,3 +124,4 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-12T01:14:14Z s=f3514ecd FINDING docs/jl8000/src/controls.tsx:Pot learn=none: Additive optional props.
 2026-12-12T01:14:14Z s=f3514ecd FINDING docs/la303/README.md + README.md + Guide learn=none: Prose.
 2026-12-12T01:14:14Z s=f3514ecd FINDING docs/la303/src/main.tsx:note + contacts.ts learn=none: Velocity >= 100 is accent in vendor/lemus-tb303/midi.h (kAccentVelocity).
+2026-12-12T02:01:06Z s=f3514ecd FINDING docs/jl8000/src/main.tsx (volume) learn=none: Same root cause as the Vaccine B volume; the JL8000 check keeps its volume test.
