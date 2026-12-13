@@ -6,7 +6,8 @@ import { BOOT, MAX_SECONDS, Recorder, renderPlan, renderTake } from './takes.ts'
 import type { Take } from './state.ts';
 
 const root = new URL('../../../', import.meta.url);
-const rom = new URL('input/virus-b.bin', root);
+// The bundled free firmware, which the site boots by default, and the user's own image (make firmware) when present.
+const images = [new URL('firmware/vaccine-b-free.bin', root), new URL('input/virus-b.bin', root)].filter((image) => existsSync(image));
 const RATE = 44100;
 
 test('a take is timed from its start and bounded', () => {
@@ -17,9 +18,8 @@ test('a take is timed from its start and bounded', () => {
   expect(() => renderPlan({ seconds: MAX_SECONDS + 1 }, RATE, 0)).toThrow(RangeError);
 });
 
-// The user's own image (make firmware); without it this test is skipped.
-test.skipIf(!existsSync(rom))('a take renders on its own patch, the same each time', async () => {
-  const firmware = new Uint8Array(readFileSync(rom));
+for (const image of images) test(`a take renders on its own patch, the same each time (${image.pathname.split('/').pop()})`, async () => {
+  const firmware = new Uint8Array(readFileSync(image));
   const open = () => OfflineVaSynth.open({ model: 'virus-b', firmware, sampleRate: RATE, assetBase: new URL('engines/', root), prerollFrames: BOOT * RATE });
   const editBuffer = (synth: OfflineVaSynth) => {
     synth.takeMidiOut(); synth.send(requestSingle(0, EDIT)); synth.render(RATE * 0.2);

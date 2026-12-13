@@ -57,6 +57,7 @@ coverage/
 # your own flash images (make firmware); only the bundled open images and the firmware notes are tracked
 firmware/*
 !firmware/jp8000-free.bin
+!firmware/vaccine-b-free.bin
 !firmware/ls101.bin
 !firmware/la303.bin
 !firmware/README.md

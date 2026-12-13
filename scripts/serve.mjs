@@ -23,7 +23,7 @@ const server=createServer(async(req,res)=>{
     if(!['demo','dist','firmware','docs'].includes(area))throw Error();
     const file=await realpath(resolve(root,'.'+pathname));
     // Only the bundled open firmware images and their static-site copies are public.
-    const images = ['firmware/jp8000-free.bin', 'docs/jl8000/lib/jp8000-free.bin', 'firmware/ls101.bin', 'docs/ls101/lib/ls101.bin', 'firmware/la303.bin', 'docs/la303/lib/la303.bin'];
+    const images = ['firmware/jp8000-free.bin', 'docs/jl8000/lib/jp8000-free.bin', 'firmware/vaccine-b-free.bin', 'docs/vaccine_b/lib/vaccine-b-free.bin', 'firmware/ls101.bin', 'docs/ls101/lib/ls101.bin', 'firmware/la303.bin', 'docs/la303/lib/la303.bin'];
     const image = images.some(path => file === resolve(root, path));
     const type=image?'application/octet-stream':area==='firmware'?undefined:mime[extname(file)];
     if(!file.startsWith(resolve(root,area)+sep)||!type)throw Error();

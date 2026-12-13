@@ -28,8 +28,9 @@ type Chord = readonly [step: number, notes: readonly number[]];
  * the keyboard are not moved.
  */
 export type Preset = { bass: number; lead: number; bassDb: number; leadDb: number; bassShift?: number; leadShift?: number };
-/** The preset sets a phrase names: the original vendor's JL8000 presets, the free JL8000 firmware's own presets, the Virus B's. */
-export type PresetSet = 'jp8000' | 'jp8000-free' | 'virus-b';
+/** The preset sets a phrase names: the original vendor's JL8000 presets, the free JL8000 firmware's own presets, the
+ *  Virus B's, the free Virus B firmware's own presets. */
+export type PresetSet = 'jp8000' | 'jp8000-free' | 'virus-b' | 'virus-b-free';
 /**
  * A two-bar test phrase in sixteenth steps: the melody, the split's bass (written an octave up, like bassline) and one
  * pad chord per half bar, voiced so it shares no key with the melody notes of its half bar.
@@ -69,6 +70,17 @@ const halves = (chords: readonly (readonly number[])[]): Chord[] => chords.map((
  * their bassDb and leadDb; every free bass but BS Fat Saws (OSC2 at -12) sounds at its key, where the original vendor's sound an
  * octave lower (OSC2 at -12 or oscillator shift -1), so they take bassShift -12.
  *
+ * The free Virus B firmware's own presets ('virus-b-free') stand in for the Virus B's on the free image: per phrase a BS
+ * bass and a polyphonic lead from bank A, the 128 singles a program change selects there (demo/presets.ts). Its LD
+ * leads are monophonic but LD SawUni and LD Stab (single byte 94, key mode, 0 on both), and its PL plucks lie in bank B,
+ * so the leads are those two and PD pads with a short release. VERIFIED (offline audition, 2026-12-12): every chosen
+ * lead sounds within 5 cents of its key and every bass within 5 cents of an octave under it (each has its
+ * sub-oscillator on), drifting less than 10 cents while held, so none takes a shift; every bass falls more than 40 dB
+ * and every lead at least 6 dB within 0.3 s of the note-off; every lead reaches half its level within 40 ms, and a
+ * fifth that joins a held note leaves that note's fundamental within 0.6 dB of the note alone (a fresh boot each).
+ * The method above measured their bassDb and leadDb; on the Virus B it gave Night Transit's SmoothBs -13.2 dB and
+ * Calliope -20.3 (entered: -20.2).
+ *
  * The demo's test phrases. Night Transit and the two style studies are original to this demo; the two classics are
  * public-domain melodies (Beethoven, Symphony No. 9; Grieg, Peer Gynt) in arrangements written here. No phrase quotes
  * a copyrighted song.
@@ -87,6 +99,7 @@ export const songs: readonly Song[] = [
       jp8000: { bass: 6, lead: 30, bassDb: -14.8, leadDb: -17.8 }, // Big & Dark, Bread'n Butter
       'jp8000-free': { bass: 121, lead: 87, bassDb: -22.4, leadDb: -19.1 }, // BS Fat Saws, PL Detuned Keys
       'virus-b': { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 }, // SmoothBs, Calliope
+      'virus-b-free': { bass: 100, lead: 24, bassDb: -23.6, leadDb: -17.3 }, // BS SawUni, PD SoftSaw
     },
   },
   {
@@ -110,6 +123,7 @@ export const songs: readonly Song[] = [
       jp8000: { bass: 4, lead: 39, bassDb: -13.4, leadDb: -20.4 }, // Juno Sub Bass, Euro SAW
       'jp8000-free': { bass: 51, lead: 65, bassDb: -14.7, leadDb: -23.7, bassShift: -12 }, // BS Sub Sine, PL SSaw Pluck
       'virus-b': { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 }, // SmoothBs, Rough
+      'virus-b-free': { bass: 89, lead: 34, bassDb: -25.4, leadDb: -20.8 }, // BS Sub, PD HiStrng
     },
   },
   {
@@ -133,6 +147,7 @@ export const songs: readonly Song[] = [
       jp8000: { bass: 19, lead: 38, bassDb: -18.2, leadDb: -17.3 }, // JP-303, Waspy Synth
       'jp8000-free': { bass: 52, lead: 66, bassDb: -24.6, leadDb: -23.6, bassShift: -12 }, // BS Acid, PL Trance Pluck
       'virus-b': { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 }, // Hybrid, Anabolic
+      'virus-b-free': { bass: 107, lead: 61, bassDb: -24.6, leadDb: -18.8 }, // BS Ladder, LD SawUni
     },
   },
   {
@@ -156,6 +171,7 @@ export const songs: readonly Song[] = [
       jp8000: { bass: 10, lead: 46, bassDb: -17.2, leadDb: -18.5 }, // Juice Bass, Rave 5th
       'jp8000-free': { bass: 58, lead: 86, bassDb: -16.5, leadDb: -24.7, bassShift: -12 }, // BS Pluck Bass, PL Chord Hit
       'virus-b': { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 }, // Bassic, Prodigy (the user's choice)
+      'virus-b-free': { bass: 92, lead: 87, bassDb: -25.7, leadDb: -21.0 }, // BS Pluck, LD Stab
     },
   },
   {
@@ -178,6 +194,7 @@ export const songs: readonly Song[] = [
       jp8000: { bass: 14, lead: 49, bassDb: -13.1, leadDb: -21.1 }, // Hard Core Bass, Wurly Piano 1
       'jp8000-free': { bass: 122, lead: 125, bassDb: -20.7, leadDb: -21.6, bassShift: -12 }, // BS Electro, PL Bright Keys
       'virus-b': { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 }, // Uprite, Hover
+      'virus-b-free': { bass: 128, lead: 7, bassDb: -27.1, leadDb: -21.9 }, // BS Analog, PD Strings
     },
   },
 ];

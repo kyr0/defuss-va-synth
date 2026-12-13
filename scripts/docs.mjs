@@ -1,7 +1,7 @@
 // Builds the instrument sites in docs/: each one's bundle (app.js, app.css and, where it renders offline,
 // render-worker.js) from its src/, and lib/ with the library's worker, worklet and that instrument's engine, so each
-// folder serves as a static site. The JL8000 site also gets the bundled free firmware; the Vaccine B has none, so its
-// page boots the user's own image. Run after `bun run build` (make docs does both). The outputs are gitignored.
+// folder serves as a static site. The JL8000 and Vaccine B sites also get their bundled free firmware, which each page
+// boots unless the user loaded an image of their own. Run after `bun run build` (make docs does both). The outputs are gitignored.
 // VERIFIED: make e2e builds the sites with this script and each site's browser_check.py drives the result.
 import { build } from 'esbuild';
 import { copyFile, mkdir, rm } from 'node:fs/promises';
@@ -11,7 +11,7 @@ const sites = [
   { dir: 'docs/la303', engine: 'la303', workers: ['render-worker'], extra: ['firmware/la303.bin'] },
   { dir: 'docs/ls101', engine: 'ls101', workers: ['render-worker'], extra: ['firmware/ls101.bin'] },
   { dir: 'docs/jl8000', engine: 'je8086', workers: ['render-worker'], extra: ['firmware/jp8000-free.bin'] },
-  { dir: 'docs/vaccine_b', engine: 'osirus', workers: ['render-worker'], extra: [] },
+  { dir: 'docs/vaccine_b', engine: 'osirus', workers: ['render-worker'], extra: ['firmware/vaccine-b-free.bin'] },
 ];
 for (const { dir, engine, workers, extra } of sites) {
   await build({

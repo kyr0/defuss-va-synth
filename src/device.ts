@@ -36,14 +36,18 @@ async function readWasm(url: URL): Promise<Uint8Array> {
 /** The free/libre JL8000 firmware that firmware/jp8000-free.bin ships: built from jl8000-firmware-oss
  *  (GPL-3.0-or-later; firmware/README.md names the source revision). */
 export const FREE_JP8000_SHA256 = 'b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26';
+/** The free/libre Virus B firmware that firmware/vaccine-b-free.bin ships: built from vaccine-b-firmware-oss
+ *  (GPL-3.0-or-later; firmware/README.md names the source revision). */
+export const FREE_VIRUS_B_SHA256 = '39c3c847c58dcc02719bfb8589de782d6f9b183eb1705ee6d80c960896013e0a';
 /** The flash images this release boots without allowUnverifiedFirmware, by SHA-256: each instrument's supported
- *  original release and the free JL8000 firmware. Why exact hashes rather than a format check: the board emulator
+ *  original release and its free firmware. Why exact hashes rather than a format check: the board emulator
  *  runs whatever code an image holds, so only images whose behaviour the tests have rendered are listed
  *  (tests/firmware.test.ts). */
 export const FIRMWARE: Record<string, {model: 'jp8000' | 'virus-b'; variant: string}> = {
   [devices.jp8000.hash]: {model: 'jp8000', variant: 'Original vendor JL8000 v1.05'},
   [devices['virus-b'].hash]: {model: 'virus-b', variant: 'Access Virus B'},
   [FREE_JP8000_SHA256]: {model: 'jp8000', variant: 'OSS JL8000 free'},
+  [FREE_VIRUS_B_SHA256]: {model: 'virus-b', variant: 'OSS Vaccine B free'},
 };
 /** The SHA-256 of a 512 KiB image and, when FIRMWARE lists it, its instrument and release; an unlisted image, such
  *  as a rebuilt firmware, gets neither and boots only with allowUnverifiedFirmware. */

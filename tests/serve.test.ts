@@ -13,9 +13,14 @@ test('the demo server serves the open images and no other file of firmware/', as
     let line = '';
     while (!line.includes('url=')) line += new TextDecoder().decode((await reader.read()).value);
     const base = line.match(/url=(http:\/\/127\.0\.0\.1:\d+)\//)![1];
-    const free = await fetch(`${base}/firmware/jp8000-free.bin`);
-    expect(free.status).toBe(200);
-    expect((await free.arrayBuffer()).byteLength).toBe(512 * 1024);
+    for (const image of ['jp8000-free.bin', 'vaccine-b-free.bin']) {
+      const free = await fetch(`${base}/firmware/${image}`);
+      expect([image, free.status]).toEqual([image, 200]);
+      expect((await free.arrayBuffer()).byteLength).toBe(512 * 1024);
+    }
+    // The Vaccine B site's copy (make docs) boots by default there.
+    const site = await fetch(`${base}/docs/vaccine_b/lib/vaccine-b-free.bin`);
+    expect(new Uint8Array(await site.arrayBuffer())).toEqual(new Uint8Array(await Bun.file(new URL('firmware/vaccine-b-free.bin', root)).arrayBuffer()));
     for (const instrument of ['ls101','la303']) {
       const expected = new Uint8Array(await Bun.file(new URL(`firmware/${instrument}.bin`, root)).arrayBuffer());
       for (const path of [`firmware/${instrument}.bin`, `docs/${instrument}/lib/${instrument}.bin`]) {

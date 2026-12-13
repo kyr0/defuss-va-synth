@@ -14,6 +14,20 @@ VERIFIED: this image differs from the previous bundled one (`2bdf6549…`, commi
 
 To update it, build `make free` in jl8000-firmware-oss, copy `build/free/jl8000-free.bin` here as `jp8000-free.bin`, update the hash in this page, in `src/device.ts` and in the README's firmware table, and run `make best-of`, which measures the demo's best-of takes on the new image.
 
+## The free Vaccine B firmware
+
+`vaccine-b-free.bin` is a complete 512 KiB flash image for the Virus B board that this package emulates. [vaccine-b-firmware-oss](https://github.com/kyr0/vaccine-b-firmware-oss) builds it from that repository alone, without the original vendor's image: its clean-room DSP program, its own presets and its own version tag. VERIFIED: banks A and B hold its 256 own singles, named by category (PD pads, LD leads, BS basses, PL plucks, DR drums, ARP arpeggios), and the four banks after them hold init singles.
+
+| | |
+|---|---|
+| Source | vaccine-b-firmware-oss at commit [`2a83acd91062`](https://github.com/kyr0/vaccine-b-firmware-oss/commit/2a83acd91062878fc91dcea56b3397d11a138c7c), built with `python3 free/build.py` on 2026-12-13 |
+| SHA-256 | `39c3c847c58dcc02719bfb8589de782d6f9b183eb1705ee6d80c960896013e0a` |
+| License | GPL-3.0-or-later; the source is the repository above at that commit |
+
+`src/device.ts` lists this hash, so the image boots as the Virus B like the original vendor release, without `allowUnverifiedFirmware` (`describeFirmware()` reports the variant `OSS Vaccine B free`). Why a listed hash rather than the flag: a listed image is one whose sound the tests have rendered, while the flag boots any 512 KiB image as the instrument named. VERIFIED: `tests/firmware.test.ts` checks the hash and renders a note with it, the JIT and the interpreter giving the same PCM. The demo and the Vaccine B site boot it unless you load an image of your own, and the demo's phrases then play its own presets (`demo/score.ts`, `virus-b-free`). The `vaccineB` producer (`src/instrument.ts`) opens it when no `firmware` is given; VERIFIED: `tests/instrument.test.ts` plays and reads it back that way.
+
+To update it, build it in vaccine-b-firmware-oss with `python3 free/build.py`, copy `build/free/vaccine-b-free.bin` here as `vaccine-b-free.bin`, and update the hash in this page, in `src/device.ts` and in the README's firmware table. The release receipts pin the bytes of the firmware host, which holds that hash, so requalify them (`scripts/qualify.mjs` and `tests/oracle/compare_controls.mjs`, then `scripts/check-release.mjs`). Rerun the tests, and measure the levels of the `virus-b-free` phrase presets again as `demo/score.ts` describes.
+
 ## defuss LS-101
 
 `ls101.bin` is the 2,048-byte controller program of the defuss LS-101, for its 80C49 CPU, compiled from [controller.c](../native/ls101/controller.c) under GPL-3.0-only. `make ls101-rom` builds it and `make ls101-engine` links it into `engines/ls101_engine.wasm`. VERIFIED: the build reproduces this file byte for byte (`tests/ls101/build.test.ts`; SHA-256 `219a75f3…`), and its pin and RAM behavior matched the original vendor's ROM in every latch-relative observation (`evidence/ls101-controller.json`). [Controller and its interface](../native/ls101/README.md)

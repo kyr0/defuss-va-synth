@@ -86,8 +86,11 @@ def baseline(page):
     assert page.locator('#octave-range').inner_text() == 'C3 – C5'
     page.locator('#model').select_option('virus-b')
     assert 'Osirus' in page.locator('#model-info').inner_text()
-    # The Virus B has no bundled image, and the best-of belongs to the JL8000.
-    assert page.locator('#power').is_disabled() and page.locator('#best-of').is_hidden()
+    # The Virus B boots its own bundled free image, whose presets the phrase chooses in split mode (demo/score.ts
+    # 'virus-b-free'); the best-of belongs to the JL8000.
+    assert page.locator('#firmware-source').input_value() == 'Free firmware (bundled)'
+    assert page.locator('#power').is_enabled() and page.locator('#best-of').is_hidden()
+    assert (program(page), program(page, '-2')) == ('100 BS SawUni', '024 PD SoftSaw')
     page.locator('#firmware').set_input_files({
         'name': 'bad.bin', 'mimeType': 'application/octet-stream', 'buffer': b'invalid',
     })
@@ -235,12 +238,12 @@ def held_note(page):
     return sound
 
 
-def free_firmware(page, original_vendor, free_image):
+def free_firmware(page, original_vendor, free_image, original_virus=None):
     """The bundled free firmware is the JL8000's image from page start and sounds; its best-of plays a pattern to its
     end and a demo song until Stop. A 512 KiB image no release lists (here the free image with one byte changed, as a
     rebuilt OSS firmware would be) loads as an unverified JL8000 image and sounds. With the user's JL8000 image
     loaded as well, the Firmware select switches between them while live: each switch restarts the modules with the
-    other image, the program list follows it, and each sounds."""
+    other image, the program list follows it, and each sounds. Then the same for the Virus B (free_virus)."""
     page.locator('#mode-single').check()
     page.wait_for_selector('#power:enabled')
     assert page.locator('#model').input_value() == 'jp8000'
@@ -305,6 +308,45 @@ def free_firmware(page, original_vendor, free_image):
     assert 0 < result['unverified']['peak'] < 1, result
     page.locator('#power').click()
     page.wait_for_selector('#status-led[data-state=ready]')
+    result['virusB'] = free_virus(page, original_virus)
+    return result
+
+
+def free_virus(page, original_virus):
+    """The bundled free Vaccine B image is the Virus B's from page start: it lists its own programs, the phrase picks
+    its own lead, and a held note sounds. With the user's Virus B image loaded as well, the Firmware select switches
+    to it while live, the program list follows, and it sounds as the listed Access Virus B."""
+    page.locator('#model').select_option('virus-b')
+    page.wait_for_selector('#power:enabled')
+    assert page.locator('#firmware-source').input_value() == 'Free firmware (bundled)'
+    free_names = page.locator('#program option').all_inner_texts()
+    assert len(free_names) == 128 and free_names[0] == '001 PD Narrow', free_names[:4]
+    assert program(page) == '024 PD SoftSaw'
+    result = {'freePrograms': free_names[:3]}
+    if original_virus:
+        page.locator('#firmware').set_input_files(original_virus)
+        page.wait_for_selector('#power:enabled')
+        assert 'Access Virus B' in page.locator('#status').inner_text()
+        assert page.locator('#firmware-source option').count() == 2
+        result['originalPrograms'] = page.locator('#program option').all_inner_texts()[:3]
+        assert result['originalPrograms'] != result['freePrograms']
+        page.locator('#firmware-source').select_option('Free firmware (bundled)')
+        assert page.locator('#program option').all_inner_texts()[:3] == result['freePrograms']
+    page.locator('#power').click()
+    page.wait_for_selector('#status-led[data-state=live], #status-led[data-state=error]', timeout=200000)
+    assert page.locator('#status-led').get_attribute('data-state') == 'live', page.locator('#status').inner_text()
+    result['free'] = held_note(page)
+    assert 0 < result['free']['peak'] < 1, result
+    if original_virus:
+        page.locator('#firmware-source').select_option(Path(original_virus).name)
+        page.wait_for_selector('#status-led[data-state=booting]', timeout=20000)   # the restart began
+        page.wait_for_selector('#status-led[data-state=live]', timeout=200000)
+        assert page.locator('#program option').all_inner_texts()[:3] == result['originalPrograms']
+        result['original'] = held_note(page)
+        assert 0 < result['original']['peak'] < 1, result
+    page.locator('#power').click()
+    page.wait_for_selector('#status-led[data-state=ready]')
+    page.locator('#model').select_option('jp8000')
     return result
 
 
@@ -461,7 +503,8 @@ def main():
             page.reload()
             page.wait_for_selector('#note-60', state='attached')
             original_vendor = next((f for f in args.firmware if f.name.startswith('jp8000')), None)
-            switched = free_firmware(page, original_vendor, args.repo / 'firmware' / 'jp8000-free.bin')
+            original_virus = next((f for f in args.firmware if f.name.startswith('virus-b')), None)
+            switched = free_firmware(page, original_vendor, args.repo / 'firmware' / 'jp8000-free.bin', original_virus)
             racked = layered = None
             if len(args.firmware) > 1:
                 page.reload()

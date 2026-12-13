@@ -4623,7 +4623,7 @@ async function openDevice(model2, firmware2, outputRate, assets, mode = "jit", r
     throw error;
   }
 }
-var devices, FREE_JP8000_SHA256, FIRMWARE;
+var devices, FREE_JP8000_SHA256, FREE_VIRUS_B_SHA256, FIRMWARE;
 var init_device = __esm({
   "src/device.ts"() {
     "use strict";
@@ -4635,10 +4635,12 @@ var init_device = __esm({
       "virus-b": { id: 0, name: "osirus", hash: "7cced72a1465feca71163117934082386da5799eedd48150be2fa6e00962242f" }
     };
     FREE_JP8000_SHA256 = "b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26";
+    FREE_VIRUS_B_SHA256 = "39c3c847c58dcc02719bfb8589de782d6f9b183eb1705ee6d80c960896013e0a";
     FIRMWARE = {
       [devices.jp8000.hash]: { model: "jp8000", variant: "Original vendor JL8000 v1.05" },
       [devices["virus-b"].hash]: { model: "virus-b", variant: "Access Virus B" },
-      [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS JL8000 free" }
+      [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS JL8000 free" },
+      [FREE_VIRUS_B_SHA256]: { model: "virus-b", variant: "OSS Vaccine B free" }
     };
   }
 });
@@ -4698,6 +4700,7 @@ var firmware_host_exports = {};
 __export(firmware_host_exports, {
   FIRMWARE: () => FIRMWARE,
   FREE_JP8000_SHA256: () => FREE_JP8000_SHA256,
+  FREE_VIRUS_B_SHA256: () => FREE_VIRUS_B_SHA256,
   OfflineVaSynth: () => OfflineVaSynth,
   VaSynth: () => VaSynth,
   describeFirmware: () => describeFirmware,
@@ -14851,8 +14854,10 @@ var songs = [
       // Big & Dark, Bread'n Butter
       "jp8000-free": { bass: 121, lead: 87, bassDb: -22.4, leadDb: -19.1 },
       // BS Fat Saws, PL Detuned Keys
-      "virus-b": { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 }
+      "virus-b": { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 },
       // SmoothBs, Calliope
+      "virus-b-free": { bass: 100, lead: 24, bassDb: -23.6, leadDb: -17.3 }
+      // BS SawUni, PD SoftSaw
     }
   },
   {
@@ -14908,8 +14913,10 @@ var songs = [
       // Juno Sub Bass, Euro SAW
       "jp8000-free": { bass: 51, lead: 65, bassDb: -14.7, leadDb: -23.7, bassShift: -12 },
       // BS Sub Sine, PL SSaw Pluck
-      "virus-b": { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 }
+      "virus-b": { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 },
       // SmoothBs, Rough
+      "virus-b-free": { bass: 89, lead: 34, bassDb: -25.4, leadDb: -20.8 }
+      // BS Sub, PD HiStrng
     }
   },
   {
@@ -14965,8 +14972,10 @@ var songs = [
       // JP-303, Waspy Synth
       "jp8000-free": { bass: 52, lead: 66, bassDb: -24.6, leadDb: -23.6, bassShift: -12 },
       // BS Acid, PL Trance Pluck
-      "virus-b": { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 }
+      "virus-b": { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 },
       // Hybrid, Anabolic
+      "virus-b-free": { bass: 107, lead: 61, bassDb: -24.6, leadDb: -18.8 }
+      // BS Ladder, LD SawUni
     }
   },
   {
@@ -15022,8 +15031,10 @@ var songs = [
       // Juice Bass, Rave 5th
       "jp8000-free": { bass: 58, lead: 86, bassDb: -16.5, leadDb: -24.7, bassShift: -12 },
       // BS Pluck Bass, PL Chord Hit
-      "virus-b": { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 }
+      "virus-b": { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 },
       // Bassic, Prodigy (the user's choice)
+      "virus-b-free": { bass: 92, lead: 87, bassDb: -25.7, leadDb: -21 }
+      // BS Pluck, LD Stab
     }
   },
   {
@@ -15078,8 +15089,10 @@ var songs = [
       // Hard Core Bass, Wurly Piano 1
       "jp8000-free": { bass: 122, lead: 125, bassDb: -20.7, leadDb: -21.6, bassShift: -12 },
       // BS Electro, PL Bright Keys
-      "virus-b": { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 }
+      "virus-b": { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 },
       // Uprite, Hover
+      "virus-b-free": { bass: 128, lead: 7, bassDb: -27.1, leadDb: -21.9 }
+      // BS Analog, PD Strings
     }
   }
 ];
@@ -15203,7 +15216,7 @@ var filename = "";
 var images = /* @__PURE__ */ new Map();
 var loaded = /* @__PURE__ */ new Map();
 var FREE_LABEL = "Free firmware (bundled)";
-var freeFirmwareUrl = new URL("../firmware/jp8000-free.bin", location.href);
+var FREE_FIRMWARE = { jp8000: "jp8000-free.bin", "virus-b": "vaccine-b-free.bin" };
 var phase = "empty";
 var generation = 0;
 var live;
@@ -15258,7 +15271,7 @@ function state(next, detail) {
   el("status-led").dataset.state = next;
   say(
     "status",
-    !supported ? "Live audio requires localhost or HTTPS with cross-origin isolation headers." : detail ?? (filename ? filename : model() === "jp8000" ? "Loading the bundled free JL8000 firmware\u2026" : `Load or drop a 512 KiB ${modelName(model())} .bin flash image.`)
+    !supported ? "Live audio requires localhost or HTTPS with cross-origin isolation headers." : detail ?? (filename ? filename : `Loading the bundled free ${modelName(model())} firmware\u2026`)
   );
   const fixed2 = active2 || busy2;
   select("model").disabled = fixed2;
@@ -15344,7 +15357,7 @@ async function selectFile(file) {
   state("reading", file.name);
   try {
     const bytes = await readFirmware(file);
-    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562 } = await Promise.resolve().then(() => (init_firmware_host(), firmware_host_exports));
+    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562, FREE_VIRUS_B_SHA256: FREE_VIRUS_B_SHA2562 } = await Promise.resolve().then(() => (init_firmware_host(), firmware_host_exports));
     const { model: listed, variant, sha256 } = await describeFirmware2(bytes);
     if (version !== generation) return;
     const detected = listed ?? model();
@@ -15352,7 +15365,8 @@ async function selectFile(file) {
       select("model").value = detected;
       resetControls();
     }
-    addImage(detected, listed ? file.name : `${file.name} (unverified)`, bytes, file.name, sha256 === FREE_JP8000_SHA2562, !!listed);
+    const free = sha256 === FREE_JP8000_SHA2562 || sha256 === FREE_VIRUS_B_SHA2562;
+    addImage(detected, listed ? file.name : `${file.name} (unverified)`, bytes, file.name, free, !!listed);
     state(
       "ready",
       listed ? `${file.name} \xB7 ${variant} \xB7 Local memory` : `${file.name} \xB7 unverified ${modelName(detected)} image, no listed release \xB7 Local memory`
@@ -15373,12 +15387,12 @@ function useImage(of, label) {
   const image = loaded.get(of)?.get(label);
   if (!image) return;
   images.set(of, image);
+  firmwareOptions();
   if (of === model()) {
     firmware = image.bytes;
     filename = image.filename;
+    loadPresets();
   }
-  firmwareOptions();
-  loadPresets();
   rackInfo();
 }
 function firmwareOptions() {
@@ -15393,18 +15407,27 @@ async function loadFreeFirmware() {
   const version = generation;
   state("reading", FREE_LABEL);
   try {
-    const response = await fetch(freeFirmwareUrl);
-    if (!response.ok) throw new Error(`Could not load the free firmware (${response.status})`);
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562 } = await Promise.resolve().then(() => (init_firmware_host(), firmware_host_exports));
-    const { model: listed, sha256 } = await describeFirmware2(bytes);
-    if (listed !== "jp8000" || sha256 !== FREE_JP8000_SHA2562) throw new Error("The bundled free firmware is not the listed release.");
-    const image = { bytes, filename: "jp8000-free.bin", programs: readPrograms("jp8000", bytes), free: true, verified: true };
-    loaded.set("jp8000", new Map([[FREE_LABEL, image], ...loaded.get("jp8000") ?? []]));
-    if (!images.has("jp8000")) useImage("jp8000", FREE_LABEL);
-    else firmwareOptions();
+    const { describeFirmware: describeFirmware2, FREE_JP8000_SHA256: FREE_JP8000_SHA2562, FREE_VIRUS_B_SHA256: FREE_VIRUS_B_SHA2562 } = await Promise.resolve().then(() => (init_firmware_host(), firmware_host_exports));
+    const hashes = { jp8000: FREE_JP8000_SHA2562, "virus-b": FREE_VIRUS_B_SHA2562 };
+    await Promise.all(
+      Object.keys(FREE_FIRMWARE).map(async (of) => {
+        const response = await fetch(new URL(`../firmware/${FREE_FIRMWARE[of]}`, location.href));
+        if (!response.ok) throw new Error(`Could not load the free ${modelName(of)} firmware (${response.status})`);
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const { model: listed, sha256 } = await describeFirmware2(bytes);
+        if (listed !== of || sha256 !== hashes[of])
+          throw new Error(`The bundled free ${modelName(of)} firmware is not the listed release.`);
+        const image = { bytes, filename: FREE_FIRMWARE[of], programs: readPrograms(of, bytes), free: true, verified: true };
+        loaded.set(of, new Map([[FREE_LABEL, image], ...loaded.get(of) ?? []]));
+        if (!images.has(of)) useImage(of, FREE_LABEL);
+        else firmwareOptions();
+      })
+    );
     if (version === generation)
-      state(firmware ? "ready" : "empty", model() === "jp8000" ? `${FREE_LABEL} \xB7 GPL-3.0-or-later \xB7 512 KiB` : void 0);
+      state(
+        firmware ? "ready" : "empty",
+        images.get(model()) === loaded.get(model())?.get(FREE_LABEL) ? `${FREE_LABEL} \xB7 GPL-3.0-or-later \xB7 512 KiB` : void 0
+      );
   } catch (error) {
     if (version === generation) state("error", errorText(error));
   }
@@ -15823,7 +15846,7 @@ function endSequence() {
 }
 var partOf = (layer) => !split() ? "melody" : layer ? "lead" : "bass";
 function presetOf(of) {
-  return of.presets[model() === "jp8000" && images.get("jp8000")?.free ? "jp8000-free" : model()];
+  return of.presets[images.get(model())?.free ? `${model()}-free` : model()];
 }
 var shiftOf = (of, part) => {
   const preset = presetOf(of);

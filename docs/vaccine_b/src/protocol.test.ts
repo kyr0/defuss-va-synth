@@ -4,7 +4,8 @@ import { OfflineVaSynth } from '../../../src/transport/offline.ts';
 import { bankSelect, EDIT, messages, nameOf, PAGE_A, PAGE_B, paramChange, parseSingle, programChange, requestSingle, singleDump } from '../../../src/virus/protocol.ts';
 
 const root = new URL('../../../', import.meta.url);
-const rom = new URL('input/virus-b.bin', root);
+// The bundled free firmware, which the site boots by default, and the user's own image (make firmware) when present.
+const images = [new URL('firmware/vaccine-b-free.bin', root), new URL('input/virus-b.bin', root)].filter((image) => existsSync(image));
 
 test('a single dump round-trips and a wrong checksum is refused', () => {
   const data = Array.from({ length: 256 }, (_, i) => (i * 7) & 127);
@@ -15,9 +16,8 @@ test('a single dump round-trips and a wrong checksum is refused', () => {
   expect([...messages(Uint8Array.of(0x90, 60, 100, ...dump, 0xc0, 3))].map((m) => m.length)).toEqual([3, dump.length, 2]);
 });
 
-// The user's own image (make firmware); without it this test is skipped.
-test.skipIf(!existsSync(rom))('the engine answers dumps, program changes and page A/B changes', async () => {
-  const synth = await OfflineVaSynth.open({ model: 'virus-b', firmware: new Uint8Array(readFileSync(rom)), sampleRate: 44100, assetBase: new URL('engines/', root) });
+for (const image of images) test(`the engine answers dumps, program changes and page A/B changes (${image.pathname.split('/').pop()})`, async () => {
+  const synth = await OfflineVaSynth.open({ model: 'virus-b', firmware: new Uint8Array(readFileSync(image)), sampleRate: 44100, assetBase: new URL('engines/', root) });
   try {
     const run = (seconds: number) => { synth.render(Math.round(seconds * 44100)); return synth.takeMidiOut(); };
     const read = (bank: number, program: number) => { synth.send(requestSingle(bank, program)); return [...messages(run(0.2))].map(parseSingle).find(Boolean)!; };

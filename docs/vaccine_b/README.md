@@ -1,6 +1,6 @@
 # defuss Vaccine B
 
-This site recreates the front panel of a 1999 virtual analog desktop synthesizer and plays it on the instrument's own firmware, emulated in WebAssembly, with a ROM you supply. It has the desktop unit's 32 knobs, 30 buttons, 53 LEDs and 16×2 display, in the hardware's arrangement. On top of the panel the site adds a performance keyboard with a bend and modulation stick, Web MIDI input, a list of the firmware's patches, presets kept in the browser with `.syx` export and import, and offline rendering of a recorded take to WAV.
+This site recreates the front panel of a 1999 virtual analog desktop synthesizer and plays it on the instrument's firmware, emulated in WebAssembly: the bundled free firmware, or a ROM you supply. It has the desktop unit's 32 knobs, 30 buttons, 53 LEDs and 16×2 display, in the hardware's arrangement. On top of the panel the site adds a performance keyboard with a bend and modulation stick, Web MIDI input, a list of the firmware's patches, presets kept in the browser with `.syx` export and import, and offline rendering of a recorded take to WAV.
 
 ## Run it
 
@@ -9,7 +9,7 @@ make docs     # builds docs/vaccine_b/app.js, app.css, render-worker.js and lib/
 make start    # serves it at http://127.0.0.1:4173/docs/vaccine_b/
 ```
 
-`make docs` copies the library's worker, worklet and this instrument's engine into `lib/`. There is no free firmware for this instrument: load your own 512 KiB flash image under Firmware & MIDI. It stays in this browser (IndexedDB) and is never uploaded. `docs/coi.js` makes the page cross-origin isolated on hosts that cannot send the COOP and COEP headers.
+`make docs` copies the library's worker, worklet, this instrument's engine and the bundled free firmware (`firmware/vaccine-b-free.bin`, [its notes](../../firmware/README.md)) into `lib/`. POWER boots the free firmware unless you load your own 512 KiB flash image under Firmware & MIDI. Your image stays in this browser (IndexedDB) and is never uploaded; forgetting it brings the free firmware back. `docs/coi.js` makes the page cross-origin isolated on hosts that cannot send the COOP and COEP headers.
 
 ## How it works
 
@@ -59,4 +59,4 @@ The firmware image you load stays in this browser (IndexedDB) and is never uploa
 
 ## Check it
 
-`python3 docs/vaccine_b/browser_check.py output/e2e [--firmware <your image>.bin]` drives every view and the panel in Chromium; `make e2e` runs it. Without an image it checks the panel and the views. It also measures the panel's alignments, such as SHAPE above AMOUNT and the two envelopes' knobs above each other: 26 offsets that must be 0 px. Results land in `output/e2e/vaccine-b-site.json`, with the rendered take and the exported presets.
+`python3 docs/vaccine_b/browser_check.py output/e2e [--firmware <your image>.bin]` drives every view and the panel in Chromium, on the bundled free firmware; `make e2e` runs it. With your image it also loads that, plays a note on it, forgets it and boots the free firmware again. It also measures the panel's alignments, such as SHAPE above AMOUNT and the two envelopes' knobs above each other: 26 offsets that must be 0 px. Results land in `output/e2e/vaccine-b-site.json`, with the rendered take and the exported presets.

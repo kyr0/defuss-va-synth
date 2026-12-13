@@ -18,7 +18,7 @@ import { createMidiInput } from '../../shared/midi.tsx';
 import { FirmwareSetup, Footer, Header, NotFound, PresetsView, RenderView, View, renderMessage, renderTake, startRouter, type PresetActions } from '../../shared/site.tsx';
 import { Lcd } from '../../jl8000/src/lcd.ts';
 import { VaccineB, assetBase } from './engine.ts';
-import { readFirmware, userFirmware } from './firmware.ts';
+import { freeFirmwareUrl, readFirmware, userFirmware } from './firmware.ts';
 import { Face, Instrument } from './panel.tsx';
 import { VALUE_LISTS } from '../../../src/virus/param-table.ts';
 import { offset, pageOf, param, valueText, type ParamDef } from './params.ts';
@@ -271,13 +271,14 @@ const midi = createMidiInput({
 });
 
 // ---- power ----
+/** The user's image when there is one, else the bundled free firmware, as on the JL8000 site. The name shown is the
+ *  file's own, not the release's variant, which would name the original instrument (site.test.ts naming rule). */
 async function chooseFirmware(): Promise<Firmware> {
   const stored = await userFirmware.load().catch(() => undefined);
-  if (!stored) throw new Error('Load your firmware image first (Firmware & MIDI).');
-  const bytes = new Uint8Array(stored.bytes);
+  const bytes = stored ? new Uint8Array(stored.bytes) : await fetch(freeFirmwareUrl).then((r) => { if (!r.ok) throw new Error(`The bundled firmware is missing (${r.status}).`); return r.arrayBuffer(); }).then((b) => new Uint8Array(b));
   const known = await describeFirmware(bytes);
   if (known.model && known.model !== 'virus-b') throw new Error('That image belongs to another instrument.');
-  return { bytes, name: `${stored.name}${known.model ? '' : ' (unverified image)'}`, verified: !!known.model };
+  return { bytes, name: stored ? `${stored.name}${known.model ? '' : ' (unverified image)'}` : 'Bundled free firmware', verified: !!known.model };
 }
 async function powerOn() {
   session.set('power', 'booting'); status('Booting the firmware…');
@@ -305,7 +306,7 @@ async function powerOff() {
 }
 const togglePower = () => { if (session.value.power === 'on') void powerOff(); else if (session.value.power !== 'booting') void powerOn(); };
 
-// ---- firmware choice: the user's own image only ----
+// ---- firmware choice: the bundled free firmware, or the user's own image ----
 async function useFirmwareFile(file: File) {
   try {
     const bytes = await readFirmware(file);
@@ -319,8 +320,8 @@ async function useFirmwareFile(file: File) {
 }
 async function forgetFirmware() {
   await userFirmware.forget().catch(() => {});
-  session.set('firmware', '');
-  if (session.value.power === 'on') await powerOff();
+  session.set('firmware', 'Bundled free firmware');
+  if (session.value.power === 'on') { await powerOff(); await powerOn(); }
 }
 void userFirmware.load().then((s) => { if (s) session.set('firmware', s.name); }).catch(() => {});
 
@@ -402,8 +403,8 @@ morph($('app'), (
           onRender={() => renderTake({ session, prefs, assetBase, firmware: async () => (firmware ??= await chooseFirmware()), prefix: 'vaccine-b' })}
           description="Record what you play, knobs and buttons included, then render it offline: a second instrument boots the same firmware, starts from the sound you recorded with and plays your take into a WAV file, without dropouts." />
         <View id="setup" title="Firmware and MIDI">
-          <FirmwareSetup session={session} none="No firmware loaded" forget="Forget it" onFile={useFirmwareFile} onForget={forgetFirmware}
-            note="There is no free firmware for this instrument: load your own 512 KiB flash image (.bin) to play it. It stays in this browser and is never uploaded." />
+          <FirmwareSetup session={session} none="Bundled free firmware" forget="Use the bundled free firmware" onFile={useFirmwareFile} onForget={forgetFirmware}
+            note="The instrument boots the bundled free firmware. Load your own 512 KiB flash image (.bin) of this instrument instead: it stays in this browser and is never uploaded." />
           <midi.MidiSetup note="Once the instrument is on, every connected MIDI keyboard plays it on any channel; program changes select patches in the current bank. The browser asks for MIDI access the first time you press POWER." />
         </View>
         <GuideView />

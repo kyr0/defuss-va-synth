@@ -112,6 +112,20 @@ test('the free firmware split leads are polyphonic and its phrase presets carry 
   }
 });
 
+test('the free Virus B split leads are polyphonic and its phrase presets carry their category', async () => {
+  // The bundled free image (firmware/vaccine-b-free.bin): each phrase's lead an LD or PD single of bank A with key mode
+  // (single byte 94) 0, poly; its bass a BS single. VERIFIED (offline): its LD Classic, key mode 1, cut a held note's
+  // fundamental by 19 dB when a fifth joined; every chosen lead kept it within 0.6 dB (demo/score.ts).
+  const image = new Uint8Array(await Bun.file('firmware/vaccine-b-free.bin').arrayBuffer());
+  const programs = readPrograms('virus-b', image), keyMode = (program: number) => image[0x50000 + (program - 1) * 256 + 94];
+  expect([programs[44]!.name, keyMode(45)]).toEqual(['LD Classic', 1]);
+  for (const song of songs) {
+    const { bass, lead } = song.presets['virus-b-free'];
+    expect([song.id, ['LD ', 'PD '].includes(programs[lead - 1]!.name.slice(0, 3)), keyMode(lead)]).toEqual([song.id, true, 0]);
+    expect([song.id, programs[bass - 1]!.name.slice(0, 3)]).toEqual([song.id, 'BS ']);
+  }
+});
+
 test('MIDI input: channel filter, omni, note-on velocity 0 and system messages', () => {
   expect(fromInput([0x93, 60, 90], 4)).toEqual(Uint8Array.of(0x90, 60, 90));
   expect(fromInput([0x93, 60, 90], 1)).toBeNull();

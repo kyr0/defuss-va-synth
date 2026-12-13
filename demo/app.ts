@@ -67,15 +67,18 @@ let base = 60;
 let firmware: Uint8Array | undefined;
 let filename = '';
 // One selected image per model, so a rack or a split can mix both instruments; its program table is read once.
-/** free: the image is the free JL8000 firmware, whose own presets the phrases choose from (score.ts 'jp8000-free').
- *  verified: FIRMWARE lists its hash; any other image, such as an OSS build, boots with allowUnverifiedFirmware. */
+/** free: the image is its instrument's free firmware, whose own presets the phrases choose from (score.ts
+ *  'jp8000-free', 'virus-b-free'). verified: FIRMWARE lists its hash; any other image, such as an OSS build, boots
+ *  with allowUnverifiedFirmware. */
 type Image = { bytes: Uint8Array; filename: string; programs: Program[]; free: boolean; verified: boolean };
 const images = new Map<Model, Image>();
 // Every image loaded per model, by label (the bundled free firmware, the user's own files): the Firmware select
 // switches between them, and a switch while live restarts the modules with the other image (restart()).
 const loaded = new Map<Model, Map<string, Image>>();
 const FREE_LABEL = 'Free firmware (bundled)';
-const freeFirmwareUrl = new URL('../firmware/jp8000-free.bin', location.href);
+/** Each instrument's bundled free firmware in firmware/ (firmware/README.md): loaded at page start, so either plays
+ *  without a file. */
+const FREE_FIRMWARE: Record<Model, string> = { jp8000: 'jp8000-free.bin', 'virus-b': 'vaccine-b-free.bin' };
 let phase: 'empty' | 'ready' | 'reading' | 'booting' | 'live' | 'error' =
   'empty';
 let generation = 0;
@@ -151,11 +154,7 @@ function state(next: typeof phase, detail?: string) {
     !supported
       ? 'Live audio requires localhost or HTTPS with cross-origin isolation headers.'
       : (detail ??
-          (filename
-            ? filename
-            : model() === 'jp8000'
-              ? 'Loading the bundled free JL8000 firmware…'
-              : `Load or drop a 512 KiB ${modelName(model())} .bin flash image.`)),
+          (filename ? filename : `Loading the bundled free ${modelName(model())} firmware…`)),
   );
   const fixed = active || busy;
   select('model').disabled = fixed;
@@ -257,7 +256,7 @@ async function selectFile(file?: File) {
   state('reading', file.name);
   try {
     const bytes = await readFirmware(file);
-    const { describeFirmware, FREE_JP8000_SHA256 } = await import('../src/firmware-host.ts');
+    const { describeFirmware, FREE_JP8000_SHA256, FREE_VIRUS_B_SHA256 } = await import('../src/firmware-host.ts');
     const { model: listed, variant, sha256 } = await describeFirmware(bytes);
     if (version !== generation) return;
     // An image no release lists (an OSS build, a patched ROM) boots as the selected instrument, on request.
@@ -266,7 +265,8 @@ async function selectFile(file?: File) {
       select('model').value = detected;
       resetControls();
     }
-    addImage(detected, listed ? file.name : `${file.name} (unverified)`, bytes, file.name, sha256 === FREE_JP8000_SHA256, !!listed);
+    const free = sha256 === FREE_JP8000_SHA256 || sha256 === FREE_VIRUS_B_SHA256;
+    addImage(detected, listed ? file.name : `${file.name} (unverified)`, bytes, file.name, free, !!listed);
     state(
       'ready',
       listed
@@ -287,17 +287,18 @@ function addImage(of: Model, label: string, bytes: Uint8Array, name: string, fre
   loaded.get(of)!.set(label, { bytes, filename: name, programs: readPrograms(of, bytes), free, verified });
   useImage(of, label);
 }
-/** Selects one of the model's loaded images: its bytes boot the next start, its program table fills the presets. */
+/** Selects one of the model's loaded images: its bytes boot the next start; for the selected instrument, its program
+ *  table fills the presets (another instrument's image, such as its free firmware loading, leaves them alone). */
 function useImage(of: Model, label: string) {
   const image = loaded.get(of)?.get(label);
   if (!image) return;
   images.set(of, image);
+  firmwareOptions();
   if (of === model()) {
     firmware = image.bytes;
     filename = image.filename;
+    loadPresets();
   }
-  firmwareOptions();
-  loadPresets();
   rackInfo();
 }
 /** The Firmware select lists the current model's loaded images, the selected one chosen; hidden while none. */
@@ -309,26 +310,35 @@ function firmwareOptions() {
   if (current) list.value = current[0];
   el('firmware-source-control').hidden = choices.size === 0;
 }
-/** Fetches the bundled free firmware at page load, checks that it is the listed release, and makes it the
- *  JL8000's image unless a file was chosen meanwhile: the page plays without a file, and a ROM or an OSS build is
- *  one Load .bin away. A file read started meanwhile owns the status line (generation). */
+/** Fetches each instrument's bundled free firmware at page load, checks that it is the listed release, and makes it
+ *  that instrument's image unless a file was chosen meanwhile: the page plays without a file, and a ROM or an OSS
+ *  build is one Load .bin away. A file read started meanwhile owns the status line (generation). */
 async function loadFreeFirmware() {
   const version = generation;
   state('reading', FREE_LABEL);
   try {
-    const response = await fetch(freeFirmwareUrl);
-    if (!response.ok) throw new Error(`Could not load the free firmware (${response.status})`);
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const { describeFirmware, FREE_JP8000_SHA256 } = await import('../src/firmware-host.ts');
-    const { model: listed, sha256 } = await describeFirmware(bytes);
-    if (listed !== 'jp8000' || sha256 !== FREE_JP8000_SHA256) throw new Error('The bundled free firmware is not the listed release.');
-    const image = { bytes, filename: 'jp8000-free.bin', programs: readPrograms('jp8000', bytes), free: true, verified: true };
-    // First in the Firmware select, above any file loaded meanwhile.
-    loaded.set('jp8000', new Map([[FREE_LABEL, image], ...(loaded.get('jp8000') ?? [])]));
-    if (!images.has('jp8000')) useImage('jp8000', FREE_LABEL);
-    else firmwareOptions();
+    const { describeFirmware, FREE_JP8000_SHA256, FREE_VIRUS_B_SHA256 } = await import('../src/firmware-host.ts');
+    const hashes: Record<Model, string> = { jp8000: FREE_JP8000_SHA256, 'virus-b': FREE_VIRUS_B_SHA256 };
+    await Promise.all(
+      (Object.keys(FREE_FIRMWARE) as Model[]).map(async (of) => {
+        const response = await fetch(new URL(`../firmware/${FREE_FIRMWARE[of]}`, location.href));
+        if (!response.ok) throw new Error(`Could not load the free ${modelName(of)} firmware (${response.status})`);
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const { model: listed, sha256 } = await describeFirmware(bytes);
+        if (listed !== of || sha256 !== hashes[of])
+          throw new Error(`The bundled free ${modelName(of)} firmware is not the listed release.`);
+        const image = { bytes, filename: FREE_FIRMWARE[of], programs: readPrograms(of, bytes), free: true, verified: true };
+        // First in the Firmware select, above any file loaded meanwhile.
+        loaded.set(of, new Map([[FREE_LABEL, image], ...(loaded.get(of) ?? [])]));
+        if (!images.has(of)) useImage(of, FREE_LABEL);
+        else firmwareOptions();
+      }),
+    );
     if (version === generation)
-      state(firmware ? 'ready' : 'empty', model() === 'jp8000' ? `${FREE_LABEL} · GPL-3.0-or-later · 512 KiB` : undefined);
+      state(
+        firmware ? 'ready' : 'empty',
+        images.get(model()) === loaded.get(model())?.get(FREE_LABEL) ? `${FREE_LABEL} · GPL-3.0-or-later · 512 KiB` : undefined,
+      );
   } catch (error) {
     if (version === generation) state('error', errorText(error));
   }
@@ -795,9 +805,9 @@ function endSequence() {
 }
 /** The part of the test phrase a module plays: the melody in single mode; bass below the split, lead above it. */
 const partOf = (layer: number): Part => (!split() ? 'melody' : layer ? 'lead' : 'bass');
-/** The phrase's presets for the selected instrument and image: the free firmware's own on the free JL8000 image. */
+/** The phrase's presets for the selected instrument and image: the free firmware's own on a free image. */
 function presetOf(of: Song) {
-  return of.presets[model() === 'jp8000' && images.get('jp8000')?.free ? 'jp8000-free' : model()];
+  return of.presets[images.get(model())?.free ? (`${model()}-free` as const) : model()];
 }
 /** The phrase's octave shift for a part on the selected instrument's preset (score.ts Preset). */
 const shiftOf = (of: Song, part: Part) => {

@@ -49,7 +49,7 @@ export interface MidiInputOptions {
 interface OpenOptions extends MidiInputOptions {
     /** Initial values by name. Those not given keep the instrument's own (their defaults, but on the Vaccine B). */
     params?: Readonly<Record<string, number>>;
-    /** The user's firmware: required by the Vaccine B, optional on the JL8000 (default: the bundled free image) and the
+    /** The user's firmware: optional on the JL8000 and the Vaccine B (default: each one's bundled free image) and the
      *  LA-303 (a 2,048-byte controller image). */
     firmware?: Uint8Array;
     /** Where the engines are, as for VaSynth (default: next to the bundle). */

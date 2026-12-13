@@ -1,7 +1,8 @@
-"""Drive the built Vaccine B site (make docs) in Chromium: every route and the panel's controls; with the user's own
-image (--firmware), the display, knobs, buttons and LEDs on the running firmware, the patch list, the keys, MIDI
-input, presets with .syx export and import, and a recorded take rendered to WAV. Writes the rendered take and a
-summary to the output folder given. VERIFIED: it passes under make e2e, whose summary is output/e2e/vaccine-b-site.json."""
+"""Drive the built Vaccine B site (make docs) in Chromium: every route and the panel's controls; on the bundled free
+firmware, the display, knobs, buttons and LEDs, the patch list, the keys, MIDI input, presets with .syx export and
+import, and a recorded take rendered to WAV; with the user's own image (--firmware), that image booting in place of
+the free one and a note on it, then the free one again once it is forgotten. Writes the rendered take and a summary
+to the output folder given. VERIFIED: it passes under make e2e, whose summary is output/e2e/vaccine-b-site.json."""
 import argparse
 import json
 from pathlib import Path
@@ -136,19 +137,13 @@ def check(page, url, out: Path, rom: Path | None):
     for _ in range(31):
         page.keyboard.press('ArrowDown')
     assert knob(page, 'volume') == 96
-    # Without an image there is nothing to boot: POWER says so.
-    page.click('#power')
-    expect(page.locator('#status')).to_contain_text('Load your firmware image first')
-    if not rom:
-        result['firmware'] = 'absent'
-        return result
-
+    # Without an image of the user's, POWER boots the bundled free firmware.
     page.click('a[href="#/setup"]')
-    page.set_input_files('#firmware-file', str(rom))
-    expect(page.locator('#firmware-name')).to_have_text(rom.name)
+    expect(page.locator('#firmware-name')).to_have_text('Bundled free firmware')
     page.click('a[href="#/"]')
     page.click('#power')
     until(page, lambda: page.get_attribute('#instrument', 'data-power') == 'on' and 'SINGLE' in lcd(page), 'power on', 90)
+    expect(page.locator('#status')).to_contain_text('On · Bundled free firmware')
     boot = lcd(page)
     result['display'] = boot
     assert 'vb-lit' in lit(page, 'single'), 'SINGLE LED lit'
@@ -252,11 +247,11 @@ def check(page, url, out: Path, rom: Path | None):
     assert (heard, ignored) == (2, 0), (heard, ignored)
     result['midi'] = 'on by default: note 64 on channel 3 reached the instrument; None ignores it'
 
-    # The patch list: bank C's names, and choosing one plays it.
+    # The patch list: bank A's names (the free firmware's own singles), and choosing one plays it.
     page.click('a[href="#/patches"]')
     started = page.evaluate('performance.now()')
-    page.click('[data-bank="3"]')
-    expect(page.locator('#patch-list [data-program="0"]')).to_contain_text('C000', timeout=60000)
+    page.click('[data-bank="1"]')
+    expect(page.locator('#patch-list [data-program="0"]')).to_contain_text('A000', timeout=60000)
     result['bankReadMs'] = round(page.evaluate('performance.now()') - started)
     expect(page.locator('#patch-list [data-program]')).to_have_count(128)
     distinct = len(set(page.locator('#patch-list [data-program]').all_inner_texts()))
@@ -266,7 +261,7 @@ def check(page, url, out: Path, rom: Path | None):
     result['bankNames'] = len(names)
     name = page.locator('#patch-list [data-program="5"]').inner_text().split(' ', 1)[1].strip()
     page.click('#patch-list [data-program="5"]')
-    until(page, lambda: 'C005' in lcd(page) and name in lcd(page), 'patch C005 plays')
+    until(page, lambda: 'A005' in lcd(page) and name in lcd(page), 'patch A005 plays')
     result['patch'] = lcd(page)
 
     # Presets: the cutoff turned up is in the stored edit buffer; store, change the sound, load back, export, import.
@@ -280,7 +275,7 @@ def check(page, url, out: Path, rom: Path | None):
     stored = page.evaluate("JSON.parse(localStorage.getItem('defuss-vaccine-b:presets')).value.presets[0]")
     assert stored['name'] == 'E2E Bass' and len(stored['single']) == 256 and stored['single'][40] == 127, stored['name']
     click(page, 'value:1')
-    until(page, lambda: 'C006' in lcd(page), 'another patch')
+    until(page, lambda: 'A006' in lcd(page), 'another patch')
     page.click('#preset-list [data-action="load"]')
     expect(page.locator('#preset-message')).to_contain_text('Loaded')
     until(page, lambda: 'E2E Bass' in lcd(page), 'the preset plays under its name')
@@ -319,10 +314,30 @@ def check(page, url, out: Path, rom: Path | None):
     assert peak > 0.01, peak
     result['render'] = {'seconds': round((len(head) - 44) / 4 / 44100, 2), 'peak': round(peak, 4)}
 
-    # Forgetting the image switches the instrument off; POWER then asks for one again.
-    page.click('a[href="#/setup"]')
-    page.click('#firmware-forget')
-    expect(page.locator('#firmware-name')).to_have_text('No firmware loaded')
+    # Your own image: it boots in place of the free firmware, as a listed release (no 'unverified' mark), and plays;
+    # forgetting it brings the free one back.
+    if rom:
+        page.click('a[href="#/setup"]')
+        page.set_input_files('#firmware-file', str(rom))
+        until(page, lambda: page.inner_text('#firmware-name') == rom.name, 'firmware name')
+        until(page, lambda: page.get_attribute('#instrument', 'data-power') == 'on' and 'SINGLE' in lcd(page)
+              and page.inner_text('#status').strip() == f'On · {rom.name}', 'reboot on your image', 90)
+        page.click('a[href="#/"]')
+        key = page.locator('.jp-key[data-note="60"]')
+        box = key.bounding_box()
+        page.mouse.move(box['x'] + box['width'] / 2, box['y'] + box['height'] * 0.8)
+        page.mouse.down()
+        page.wait_for_timeout(700)
+        played = level(page)
+        page.mouse.up()
+        assert played['peak'] > 0.01, played
+        result['userFirmware'] = {'name': page.inner_text('#firmware-name'), 'display': lcd(page), 'keyPeak': round(played['peak'], 4)}
+        page.click('a[href="#/setup"]')
+        page.click('#firmware-forget')
+        until(page, lambda: page.inner_text('#firmware-name') == 'Bundled free firmware', 'forget firmware')
+        until(page, lambda: page.get_attribute('#instrument', 'data-power') == 'on' and 'On · Bundled free firmware' in page.inner_text('#status'),
+              'reboot on the free firmware', 90)
+    page.click('#power')
     until(page, lambda: page.get_attribute('#instrument', 'data-power') == 'off', 'power off')
     return result
 
@@ -331,7 +346,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('out', type=Path)
     parser.add_argument('--chromium')
-    parser.add_argument('--firmware', type=Path, help='your own 512 KiB flash image (optional)')
+    parser.add_argument('--firmware', type=Path, help='your own 512 KiB Virus B flash image, the original release (optional)')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     proc = subprocess.Popen(['node', 'scripts/serve.mjs', '--port', '0'], cwd=ROOT, text=True, stdout=subprocess.PIPE)

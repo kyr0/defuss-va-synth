@@ -75,7 +75,7 @@ export interface MidiInputOptions {
 interface OpenOptions extends MidiInputOptions {
   /** Initial values by name. Those not given keep the instrument's own (their defaults, but on the Vaccine B). */
   params?: Readonly<Record<string, number>>;
-  /** The user's firmware: required by the Vaccine B, optional on the JL8000 (default: the bundled free image) and the
+  /** The user's firmware: optional on the JL8000 and the Vaccine B (default: each one's bundled free image) and the
    *  LA-303 (a 2,048-byte controller image). */
   firmware?: Uint8Array;
   /** Where the engines are, as for VaSynth (default: next to the bundle). */
@@ -218,7 +218,7 @@ const MODELS: Record<InstrumentModel, Model> = {
   // the first or a later one; changes after it do, even ones sent in the same block as the request. So the facade boots
   // 0.25 s and asks for a read at open, before it sets anything.
   'virus-b': {
-    label: 'defuss Vaccine B', firmware: 'required', params: VIRUS_PARAMS.map(plain), applyDefaults: false, prerollSeconds: 0.25, primeRead: true,
+    label: 'defuss Vaccine B', firmware: 'bundled', params: VIRUS_PARAMS.map(plain), applyDefaults: false, prerollSeconds: 0.25, primeRead: true,
     encode: (name, value) => virusParamMessages(VIRUS_PARAMS.find((p) => p.name === name)!, value),
     realtime: () => null,
     channel: channelMessage,
@@ -261,6 +261,8 @@ const MODELS: Record<InstrumentModel, Model> = {
 };
 
 const FREE_JP8000 = new URL('../firmware/jp8000-free.bin', import.meta.url);
+/** The Vaccine B's default since the package bundles a free image for it (firmware/README.md), as for the JL8000. */
+const FREE_VIRUS_B = new URL('../firmware/vaccine-b-free.bin', import.meta.url);
 
 /** The bytes at a URL: read from disk for file: URLs (Node, Bun), fetched otherwise. */
 async function bytesAt(url: URL): Promise<Uint8Array> {
@@ -276,7 +278,7 @@ async function bytesAt(url: URL): Promise<Uint8Array> {
 
 function firmwareFor(model: InstrumentModel, given: Uint8Array | undefined): Promise<Uint8Array | undefined> {
   if (given !== undefined) return Promise.resolve(given);
-  if (model === 'virus-b') return Promise.reject(new RangeError('virus-b: pass the user\'s firmware (options.firmware)'));
+  if (model === 'virus-b') return bytesAt(FREE_VIRUS_B);
   return model === 'jp8000' ? bytesAt(FREE_JP8000) : Promise.resolve(undefined);
 }
 

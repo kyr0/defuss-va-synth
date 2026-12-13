@@ -1,5 +1,6 @@
 // The instrument facade (src/instrument.ts) as a defuss-audio-processors host uses it: the specs it reads, the MIDI it
-// hands over, and offline renders through the real engines. The Vaccine B part needs the user's image in input/.
+// hands over, and offline renders through the real engines. The Vaccine B part runs on the bundled free image, and on
+// the user's image in input/ when present.
 import { expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { INSTRUMENTS, jl8000, la303, ls101, vaccineB, OfflineVaSynth, la303Control, ls101Control, type InstrumentModel } from '../src/index.ts';
@@ -28,7 +29,7 @@ test('every spec is a generator whose parameters are whole-number ranges with un
       if (p.values) expect([p.min, p.values.length]).toEqual([0, p.max + 1]);
     }
   }
-  expect([jl8000.spec.firmware, vaccineB.spec.firmware, ls101.spec.firmware, la303.spec.firmware]).toEqual(['bundled', 'required', 'bundled', 'bundled']);
+  expect([jl8000.spec.firmware, vaccineB.spec.firmware, ls101.spec.firmware, la303.spec.firmware]).toEqual(['bundled', 'bundled', 'bundled', 'bundled']);
 });
 
 test('a parameter travels as each instrument takes it, rounded and clamped; unknown names and NaN are refused', () => {
@@ -135,15 +136,13 @@ test('JL8000 renders the bundled free image without a firmware argument', async 
   expect(peak(left!, 4800, 28800)).toBeGreaterThan(0.05);
 }, 60000);
 
-test('Vaccine B needs the user\'s image', async () => {
-  await expect(vaccineB.render({ sampleRate: rate, frames: 128, assetBase })).rejects.toThrow('firmware');
-});
-
-test.skipIf(!hasVirus)('Vaccine B: a note at frame 0 sounds, initial values apply, and changes read back after a first read', async () => {
-  const firmware = new Uint8Array(readFileSync(virusImage));
+// The bundled free image, which open takes without a firmware argument, and the user's image when present.
+const virusImages: [string, Uint8Array | undefined][] = [['the bundled free image', undefined], ...(hasVirus ? [['the user\'s image', new Uint8Array(readFileSync(virusImage))] as [string, Uint8Array]] : [])];
+for (const [label, given] of virusImages) test(`Vaccine B on ${label}: a note at frame 0 sounds, initial values apply, and changes read back after a first read`, async () => {
+  const firmware = given ?? new Uint8Array(readFileSync(new URL('firmware/vaccine-b-free.bin', root)));
   const midi = [note(0, 57, true, 4), note(36000, 57, false, 4)];
-  const [left] = await vaccineB.render({ sampleRate: rate, frames: rate, assetBase, firmware, midi });
-  const [dark] = await vaccineB.render({ sampleRate: rate, frames: rate, assetBase, firmware, midi, params: { cutoff: 0, cutoff2: 0 } });
+  const [left] = await vaccineB.render({ sampleRate: rate, frames: rate, assetBase, ...(given ? { firmware: given } : {}), midi });
+  const [dark] = await vaccineB.render({ sampleRate: rate, frames: rate, assetBase, ...(given ? { firmware: given } : {}), midi, params: { cutoff: 0, cutoff2: 0 } });
   expect(peak(left!, 0, 36000)).toBeGreaterThan(0.05);
   expect(peak(dark!, 12000, 36000)).toBeLessThan(peak(left!, 12000, 36000) / 4);
   const pageB = vaccineB.spec.params.find((p) => vaccineB.messages(p.name, 0)[0]![6] === 0x71 && p.max === 127)!;

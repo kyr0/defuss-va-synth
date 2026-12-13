@@ -13,7 +13,7 @@ export const PlayView = () => (
   <View id="play" title="Play it like the hardware" prose contentId="play-help"
     description="The panel above is the instrument's front panel. Its sound engine runs on its own firmware in WebAssembly; the panel turns your moves into the parameter changes the hardware's controller would send.">
     <ol>
-      <li>Load your own firmware image under <Link to="/setup">Firmware &amp; MIDI</Link> once (it stays in this browser), then press <strong>ON/OFF</strong> at the top right. The display shows the MIDI channel, bank, program and the patch's name.</li>
+      <li>Press <strong>ON/OFF</strong> at the top right: the instrument boots the bundled free firmware, or your own image if you loaded one under <Link to="/setup">Firmware &amp; MIDI</Link> (it stays in this browser). The display shows the MIDI channel, bank, program and the patch's name.</li>
       <li>Play the keys with the mouse, a finger, a MIDI keyboard or the computer keyboard: <Kbd>A</Kbd>–<Kbd>K</Kbd> plays C to C, <Kbd>W</Kbd> <Kbd>E</Kbd> <Kbd>T</Kbd> <Kbd>Y</Kbd> <Kbd>U</Kbd> the black keys, <Kbd>Z</Kbd> and <Kbd>X</Kbd> shift the octave. The stick at the left bends the pitch and works the modulation wheel.</li>
       <li><strong>VALUE −/+</strong> steps through the programs, <strong>&lt; PARAMETER &gt;</strong> through the banks; the <Link to="/patches">Patches</Link> view lists them all by name.</li>
       <li>Turn any knob: the display names the parameter and shows its value, then returns to the patch.</li>

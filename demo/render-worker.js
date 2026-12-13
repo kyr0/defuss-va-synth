@@ -3738,10 +3738,12 @@ async function readWasm(url) {
   return new Uint8Array(await res.arrayBuffer());
 }
 var FREE_JP8000_SHA256 = "b24e3e3c7e38c814ce9a2114e2f5564233fe838e6963791b5a8b9697ad3b7a26";
+var FREE_VIRUS_B_SHA256 = "39c3c847c58dcc02719bfb8589de782d6f9b183eb1705ee6d80c960896013e0a";
 var FIRMWARE = {
   [devices.jp8000.hash]: { model: "jp8000", variant: "Original vendor JL8000 v1.05" },
   [devices["virus-b"].hash]: { model: "virus-b", variant: "Access Virus B" },
-  [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS JL8000 free" }
+  [FREE_JP8000_SHA256]: { model: "jp8000", variant: "OSS JL8000 free" },
+  [FREE_VIRUS_B_SHA256]: { model: "virus-b", variant: "OSS Vaccine B free" }
 };
 async function describeFirmware(bytes) {
   if (!(bytes instanceof Uint8Array) || bytes.byteLength !== 524288) throw new Error("Expected a 512 KiB JL8000 or Virus B flash image");
@@ -4010,8 +4012,10 @@ var songs = [
       // Big & Dark, Bread'n Butter
       "jp8000-free": { bass: 121, lead: 87, bassDb: -22.4, leadDb: -19.1 },
       // BS Fat Saws, PL Detuned Keys
-      "virus-b": { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 }
+      "virus-b": { bass: 121, lead: 3, bassDb: -13.2, leadDb: -20.2, bassShift: 12, leadShift: 12 },
       // SmoothBs, Calliope
+      "virus-b-free": { bass: 100, lead: 24, bassDb: -23.6, leadDb: -17.3 }
+      // BS SawUni, PD SoftSaw
     }
   },
   {
@@ -4067,8 +4071,10 @@ var songs = [
       // Juno Sub Bass, Euro SAW
       "jp8000-free": { bass: 51, lead: 65, bassDb: -14.7, leadDb: -23.7, bassShift: -12 },
       // BS Sub Sine, PL SSaw Pluck
-      "virus-b": { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 }
+      "virus-b": { bass: 121, lead: 39, bassDb: -15.9, leadDb: -6.9, bassShift: 12, leadShift: 12 },
       // SmoothBs, Rough
+      "virus-b-free": { bass: 89, lead: 34, bassDb: -25.4, leadDb: -20.8 }
+      // BS Sub, PD HiStrng
     }
   },
   {
@@ -4124,8 +4130,10 @@ var songs = [
       // JP-303, Waspy Synth
       "jp8000-free": { bass: 52, lead: 66, bassDb: -24.6, leadDb: -23.6, bassShift: -12 },
       // BS Acid, PL Trance Pluck
-      "virus-b": { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 }
+      "virus-b": { bass: 107, lead: 110, bassDb: -23.4, leadDb: -15.5, leadShift: 12 },
       // Hybrid, Anabolic
+      "virus-b-free": { bass: 107, lead: 61, bassDb: -24.6, leadDb: -18.8 }
+      // BS Ladder, LD SawUni
     }
   },
   {
@@ -4181,8 +4189,10 @@ var songs = [
       // Juice Bass, Rave 5th
       "jp8000-free": { bass: 58, lead: 86, bassDb: -16.5, leadDb: -24.7, bassShift: -12 },
       // BS Pluck Bass, PL Chord Hit
-      "virus-b": { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 }
+      "virus-b": { bass: 9, lead: 65, bassDb: -14.3, leadDb: -13.7, bassShift: 12, leadShift: 12 },
       // Bassic, Prodigy (the user's choice)
+      "virus-b-free": { bass: 92, lead: 87, bassDb: -25.7, leadDb: -21 }
+      // BS Pluck, LD Stab
     }
   },
   {
@@ -4237,8 +4247,10 @@ var songs = [
       // Hard Core Bass, Wurly Piano 1
       "jp8000-free": { bass: 122, lead: 125, bassDb: -20.7, leadDb: -21.6, bassShift: -12 },
       // BS Electro, PL Bright Keys
-      "virus-b": { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 }
+      "virus-b": { bass: 7, lead: 92, bassDb: -15.1, leadDb: -23.4, bassShift: 12 },
       // Uprite, Hover
+      "virus-b-free": { bass: 128, lead: 7, bassDb: -27.1, leadDb: -21.9 }
+      // BS Analog, PD Strings
     }
   }
 ];

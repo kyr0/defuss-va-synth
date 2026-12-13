@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { OfflineVaSynth } from '../src/transport/offline.ts';
-import { describeFirmware, FREE_JP8000_SHA256 } from '../src/device.ts';
+import { describeFirmware, FREE_JP8000_SHA256, FREE_VIRUS_B_SHA256 } from '../src/device.ts';
 
 // The supported flash images, unpacked by `make firmware` into the gitignored input/. Each control score is
 // rendered through the public offline API and compared with the digest the native x86-64 build produced for the
@@ -93,6 +93,42 @@ test.skipIf(!existsSync(new URL('input/jp8000.bin', root)))('the free and the or
   const free = new Uint8Array(readFileSync(freeImage)), originalVendor = new Uint8Array(readFileSync(new URL('input/jp8000.bin', root)));
   const renders = [];
   for (const firmware of [free, originalVendor, free]) renders.push(await noteRender(firmware));
+  for (const render of renders) expect(Math.max(...render.map(Math.abs))).toBeGreaterThan(0.01);
+  expect(renders[2]).toEqual(renders[0]!);
+  expect(renders[1]).not.toEqual(renders[0]!);
+}, 300000);
+
+// The bundled free/libre Virus B firmware (firmware/vaccine-b-free.bin, built by vaccine-b-firmware-oss): a listed
+// release, so it boots as the Virus B without allowUnverifiedFirmware, and a note sounds alike in the JIT and the
+// interpreter. With the user's original image present, both open one after the other in one process, as the demo's
+// Firmware select and the Vaccine B site switch them, and each keeps its own sound.
+const freeVirus = new URL('firmware/vaccine-b-free.bin', root);
+const virusNote = [{ frame: 22050, bytes: new Uint8Array([0x90, 60, 100]) }];
+async function virusRender(firmware: Uint8Array, mode: 'jit' | 'interpreter' = 'jit') {
+  const synth = await OfflineVaSynth.open({ model: 'virus-b', firmware, sampleRate: 44100, mode, assetBase, initialEvents: virusNote });
+  try { return { left: synth.render(66150).left, stats: synth.stats() }; } finally { synth.close(); }
+}
+test('the bundled free Virus B firmware is a listed release and sounds alike in the JIT and the interpreter', async () => {
+  const bytes = new Uint8Array(readFileSync(freeVirus));
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  expect(sha256).toBe(FREE_VIRUS_B_SHA256);
+  for (const page of ['README.md', 'firmware/README.md']) expect([page, readFileSync(new URL(page, root), 'utf8').includes(sha256)]).toEqual([page, true]);
+  expect(await describeFirmware(bytes)).toEqual({ model: 'virus-b', variant: 'OSS Vaccine B free', sha256 });
+  await expect(OfflineVaSynth.open({ model: 'jp8000', firmware: bytes, sampleRate: 44100, assetBase })).rejects.toThrow('different instrument');
+  const rebuilt = bytes.slice();
+  rebuilt[rebuilt.length - 1] ^= 1;
+  expect(await describeFirmware(rebuilt)).toEqual({ sha256: createHash('sha256').update(rebuilt).digest('hex') });
+  const jit = await virusRender(bytes), interpreter = await virusRender(bytes, 'interpreter');
+  expect(Math.max(...jit.left.map(Math.abs))).toBeGreaterThan(0.01);
+  expect([jit.stats.nativeRate, jit.stats.jitRegionInstructions > 0]).toEqual([46875, true]);
+  expect(interpreter.left).toEqual(jit.left);
+}, 120000);
+const virusRom = new URL('input/virus-b.bin', root);
+test.skipIf(!existsSync(virusRom))('the free and the original Virus B firmware switch in one process', async () => {
+  const free = new Uint8Array(readFileSync(freeVirus)), original = new Uint8Array(readFileSync(virusRom));
+  expect((await describeFirmware(original)).variant).toBe('Access Virus B');
+  const renders = [];
+  for (const firmware of [free, original, free]) renders.push((await virusRender(firmware)).left);
   for (const render of renders) expect(Math.max(...render.map(Math.abs))).toBeGreaterThan(0.01);
   expect(renders[2]).toEqual(renders[0]!);
   expect(renders[1]).not.toEqual(renders[0]!);

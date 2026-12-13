@@ -66,15 +66,14 @@ try {
   assert.ok(left.every(Number.isFinite) && left.some(v=>Math.abs(v)>0.02));
   assert.ok(la.stats().strobes>=4);
 } finally {la.close();}
-// The instrument facade from the installed package: the JL8000 finds its bundled free image next to the bundle.
+// The instrument facade from the installed package: the JL8000 and the Vaccine B find their bundled free images next to the bundle.
 const sounding={};
-for (const model of ['ls101','la303','jp8000']) {
+for (const model of ['ls101','la303','jp8000','virus-b']) {
   const [left,right]=await INSTRUMENTS[model].render({sampleRate:48000,frames:24000,midi:[{frame:2400,bytes:Uint8Array.of(0x90,57,100)}],events:[{frame:0,param:INSTRUMENTS[model].spec.params[0].name,value:INSTRUMENTS[model].spec.params[0].default}]});
   assert.equal(left.length,24000); assert.equal(right.length,24000);
   let peak=0; for (const v of left.subarray(2400)) peak=Math.max(peak,Math.abs(v));
   assert.ok(peak>0.02,model); sounding[model]=Number(peak.toFixed(3));
 }
-await assert.rejects(INSTRUMENTS['virus-b'].render({sampleRate:48000,frames:128}),/firmware/);
 console.log(JSON.stringify({packagedEngines:4,bothHandlesDestroyed:true,invalidInputsRejected:true,ls101ScheduledFrame:47,la303FactoryPatterns:LA303_PRESETS.length,instrumentPeaks:sounding}));
 """)
     (consumer/'check.ts').write_text('''
