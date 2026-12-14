@@ -162,6 +162,8 @@ python3 -m playwright install chromium
 make verify
 ```
 
+VERIFIED: packing or publishing, with npm or bun, runs the same build first (`prepack`), so the package carries a `dist/` built from its own `src/`.
+
 Set `CHROMIUM=/absolute/path/to/chromium` for an installed browser executable. Put your flash images, raw or zipped, into `firmware/` and run `make firmware`; it copies the supported ones into `input/`. Your images in either folder are neither tracked nor published; of `firmware/`, only the bundled open images (`jp8000-free.bin`, `vaccine-b-free.bin`, `ls101.bin`, `la303.bin`) and their page are. `make bench` then times the native-rate scores and checks each PCM digest against its native receipt. The verification creates a fresh package consumer, constructs both Wasm engines, then exercises the served demo and the real AudioWorklet. With firmware it also checks every native control render, note pitch and level, live playback and an eight-module rack. See [the oracle](native/oracle/README.md) and [verification](VERIFICATION.md).
 
 To rebuild the engine binaries, activate Emscripten 5.0.4 with CMake and Ninja on PATH and run `python3 scripts/build-engines.py`, followed by `bun run build`. The script builds the vendored source tree in `vendor/gearmulator`; `python3 scripts/vendor-diff.py` lists its changes against the included pristine archive. Native-source identifiers are in [sources.lock.json](vendor/sources.lock.json). See [architecture](ARCH.md) for deployment headers, scheduling, JIT scope and the data path.

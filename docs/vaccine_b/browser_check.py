@@ -142,7 +142,8 @@ def check(page, url, out: Path, rom: Path | None):
     expect(page.locator('#firmware-name')).to_have_text('Bundled free firmware')
     page.click('a[href="#/"]')
     page.click('#power')
-    until(page, lambda: page.get_attribute('#instrument', 'data-power') == 'on' and 'SINGLE' in lcd(page), 'power on', 90)
+    # VERIFIED: the slot shows some 8 ms before the patch's name is read (probe 2026-12-14), so wait for the name too.
+    until(page, lambda: page.get_attribute('#instrument', 'data-power') == 'on' and 'SINGLE' in lcd(page) and lcd(page).partition('/')[2].strip(), 'power on', 90)
     expect(page.locator('#status')).to_contain_text('On · Bundled free firmware')
     boot = lcd(page)
     result['display'] = boot

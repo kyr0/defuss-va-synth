@@ -1,9 +1,9 @@
 """Play every free instrument live through the instrument facade of a packed library, in Chromium.
 
-For each of the LS-101, the LA-303 and the JL8000 (its bundled free image): open it on a running AudioContext, check
-that a note sent with a Web MIDI timestamp 400 ms ahead is silent 200 ms later and sounds 700 ms later, read every
-parameter (the JL8000 reads them from the instrument), set one and read it back. Prints one JSON line and writes it to
-OUT/instrument-live.json.
+For each of the LS-101, the LA-303, the JL8000 and the Vaccine B (these two on their bundled free images, without a
+firmware argument): open it on a running AudioContext, check that a note sent with a Web MIDI timestamp 400 ms ahead is
+silent 200 ms later and sounds 700 ms later, read every parameter (the JL8000 and the Vaccine B read them from the
+instrument), set one and read it back. Prints one JSON line and writes it to OUT/instrument-live.json.
 """
 import argparse
 import functools
@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 PLAY = '''async (model) => {
   const { INSTRUMENTS } = await import('/dist/index.js');
   const instrument = INSTRUMENTS[model];
-  const param = { ls101: 'cutoff', la303: 'cutoff', jp8000: 'cutoffFrequency' }[model];
+  const param = { ls101: 'cutoff', la303: 'cutoff', jp8000: 'cutoffFrequency', 'virus-b': 'cutoff' }[model];
   const context = new AudioContext();
   await context.resume();
   const live = await instrument.live(context);
@@ -36,11 +36,12 @@ PLAY = '''async (model) => {
     const sounding = level();
     live.receive([0x82, 57, 0]);
     const before = await live.values();
-    const defaults = instrument.spec.params.every(p => before[p.name] === p.default);
+    // The Vaccine B opens on its power-on program, whose values differ from the neutral defaults: each must lie in its range.
+    const initial = instrument.spec.params.every(p => model === 'virus-b' ? before[p.name] >= p.min && before[p.name] <= p.max : before[p.name] === p.default);
     live.set(param, 10);
-    await sleep(model === 'jp8000' ? 400 : 50);
+    await sleep(model === 'jp8000' || model === 'virus-b' ? 400 : 50);
     const after = await live.values();
-    return { model, quiet, early, sounding, defaults, param, set: after[param], failure: live.failure?.message ?? null };
+    return { model, quiet, early, sounding, initial, param, was: before[param], set: after[param], failure: live.failure?.message ?? null };
   } finally { await live.close(); await context.close(); }
 }'''
 
@@ -83,7 +84,7 @@ def main():
             page = browser.new_page()
             page.goto(f'http://127.0.0.1:{server.server_port}/instrument-check.html')
             assert page.evaluate('crossOriginIsolated')
-            runs = [page.evaluate(PLAY, model) for model in ('ls101', 'la303', 'jp8000')]
+            runs = [page.evaluate(PLAY, model) for model in ('ls101', 'la303', 'jp8000', 'virus-b')]
             version = browser.version
         finally:
             browser.close()
@@ -92,8 +93,8 @@ def main():
         assert run['failure'] is None, run
         assert run['quiet'] < 1e-4 and run['early'] < 1e-4, run
         assert run['sounding'] > 0.02, run
-        assert run['defaults'], run
-        assert run['set'] == 10, run
+        assert run['initial'], run
+        assert run['was'] != 10 and run['set'] == 10, run
     result = {'chromium': version, 'runs': runs}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / 'instrument-live.json').write_text(json.dumps(result, indent=2) + '\n')

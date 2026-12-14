@@ -18,7 +18,7 @@ import { KNOB_BYTES, type Block, type Performance } from '../../../src/jl8000/pr
  * All the blocks a sync reads are asked at once: the firmware queues them and answers one per tick, so common (TEMPO)
  * comes a tick after the last patch instead of two (VERIFIED: in Chromium on the original firmware the TEMPO knob, the
  * only control common moves, followed the patch knobs by about 420 ms before).
- * VERIFIED: browser_check.py, a preset change moves the knobs within 450 ms, median of three (about 0.3 s here, 0.45 s
+ * VERIFIED: browser_check.py, a preset change moves the knobs within 460 ms, median of three (about 0.3 s here, 0.45 s
  * when the new performance selects the other part, whose reply comes a tick later; it was 0.5 s, and 1.5 s before).
  */
 export function createKnobSync({ engine, shownPart, show, dragging }: {

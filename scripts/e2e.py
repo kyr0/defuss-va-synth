@@ -18,12 +18,14 @@ out.mkdir(exist_ok=True)
 firmware={m:root/'input'/f'{m}.bin' for m in ('jp8000','virus-b') if (root/'input'/f'{m}.bin').exists()}
 def capture(cmd, cwd=root):
     return subprocess.check_output(cmd,cwd=cwd,text=True)
-subprocess.run(['node','scripts/esbuild.mjs'],cwd=root,check=True)
-subprocess.run(['node','scripts/docs.mjs'],cwd=root,check=True)
+# VERIFIED: 0.4.0 shipped the dist/ of 0.3.0, because publishing did not build. Packing has to replace an old bundle itself (prepack).
+(root/'dist').mkdir(exist_ok=True)
+(root/'dist/index.js').write_text('throw new Error("stale dist/: packing did not rebuild it");\n')
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     subprocess.run(['bun','pm','pack','--destination',str(folder),'--quiet'],cwd=root,check=True)
     package,=folder.glob('*.tgz')
+    subprocess.run(['node','scripts/docs.mjs'],cwd=root,check=True)
     consumer=folder/'consumer'
     consumer.mkdir()
     (consumer/'package.json').write_text('{"name":"consumer","private":true,"type":"module"}')
